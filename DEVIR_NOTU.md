@@ -289,3 +289,21 @@ Ana cihaz; Akkurtlar Teksen kayıtları; kayıtlı irtibat bilgisi; plan onayı.
 - Sıra eki: "Dosya arşivi" (yalnız Kerem'in kendi veya kullanma izni olan belgeleri; herkese açık depoya dosya konmaz). Evrak'tan sonraki bir iş; yeri öneri olarak sol menüden sonra, saklama yeri ayrıca planlanacak.
 - Not: benim-sitem herkese açık; bu devir notu (KVKK durumu dahil) herkesçe okunabilir. Gizli depoya taşınması Kerem'e soruldu.
 - Sıradaki: bilgisayarda sol menü ve geniş sayfa (önce plan, onay).
+
+## Yeni sohbete devir (29.11.2026, 00.35) — buradan devam et
+(Yukarıdaki "Sıradaki: sol menü" satırı yerine bu bölüm geçerli.)
+### Durum
+- `/yeni/` sürüm 15, eski uygulama v235. Kerem: iki cihazda 15 görünüyor; Evrak durum ve tarihleri doğru.
+- **Açık sorun:** gerçek cihazlar arasında ziyaret notu geçmiyor. Depo adı aynı; bilgisayar ana, telefon ikinci cihaz. Nedeni bilinmiyor. Taklit GitHub + uydurma veride iki yön de geçiyor.
+- Cevapsız: (a) ana "Ziyaret" listesinde diğer cihazın ziyareti ayrı satır olarak var mı; (b) iki cihazda en alttaki "Ziyaret eşitleme: …" satırı aynen ne yazıyor.
+### Kararlar (Kerem "sen karar ver" dedi)
+1. Sürüm 16: eşitleme sayfasına "Eşitleme denetimi" (yalnız görüntüleme): bu cihazdaki ziyaret sayısı, depodan okunan sayı, son okuma ve gönderme saati, dosya ve şifreleme kurulumunu karşılaştırmaya yarayan kısa kodlar, hata veya yarıda kalan adım. Firma adı, not içeriği, parola, anahtar gösterilmez. Testten geçince yüklenir. Önce (a) ve (b) sorulur; cevap (a) "var" ise sorun buna göre yeniden değerlendirilir.
+2. İncelenecek olasılık (doğrulanmadı): `esitle.js` istek() için zaman aşımı yok; takılan bir istek sonraki eşitlemeleri bekletebilir.
+3. Bulunan sorun düzeltilir. Sonra sol menü (plan Kerem'e anlatıldı).
+### Sol menü planı
+- Geniş ekranda solda sabit menü: Günlük (Ana sayfa, Bugün, Ziyaret); Kayıtlar (Firmalar, Personel, Evrak); İşlemler (Teksen verisi al, Raporlar); Sistem (İki cihaz eşitleme, Ayarlar ve yedek, KVKK hatırlatması).
+- Seçili sayfa belirgin; eşitleme sorunu/onay bekleyen işte uyarı. Listeler genişler, formlar okunur genişlikte kalır. Telefon ve dar ekran değişmez. Hazır olmayan bölüm menüye girmez. Kayıtlar değişmez. Test: telefon, dar, farklı bilgisayar genişlikleri, yazdırma.
+### Bekleyenler
+- Devir notunu gizli depoya taşıma: Kerem "daha sonra" dedi (benim-sitem herkese açık; eski metin geçmişte kalır).
+- Koton belgeleri (Kerem haber verecek; rapor bitişi Aralık sonu). D: gerçek Teksen alımı. KVKK: yukarıdaki listede, en sonda.
+- Test betikleri depoda değil; yeni sohbette yeniden yazılır (Playwright, adres https://test.local, api.github.com taklidi).
