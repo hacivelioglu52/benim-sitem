@@ -246,3 +246,35 @@ Ana cihaz; Akkurtlar Teksen kayıtları; kayıtlı irtibat bilgisi; plan onayı.
 - Bağımsız kod incelemesi yapıldı; geri alma kopyası, geçersiz kurulumda gönderim, çevrimdışı onay ve geri alma sorusu düzeltildi.
 - Uydurma veri + taklit GitHub ile iki cihaz tarayıcı testi geçti (41 kontrol, ~2 MB şifreli dosya). **Gerçek GitHub, gerçek veri ve gerçek telefonda denenmedi.** Test betikleri depoda değil.
 - Sıradaki: Kerem'in gerçek cihaz denemesi (önce yedek, sonra bilgisayarda "ana cihaz", sonra telefonda "ikinci cihaz"). Bekleyenler: ziyaret kaydı geçiş denemesi, D (gerçek Teksen alımı), personel/firma eşitlemesi (ayrı plan), elle uygunsuzluk kapatma.
+
+## 28.11.2026 gece: deneme sonucu, onaylı sıra, KVKK durumu
+### Gerçek cihaz denemesi (Kerem'in bildirdiği)
+- Telefon ve bilgisayarda sürüm 14 görünüyor; 19:26–19:28 arasında eşitlendi. Karşılaştırılan: rakamlar, sürüm no, eşitleme saati ("fark yok").
+- Sonra: deneme-telefon ve deneme-PC ziyaret kayıtları **eşitlenmemiş**. Gerçek cihazlar arasında kayıt geçişi doğrulanmadı. Nedeni henüz bilinmiyor.
+- Teksen eşitlemesinde cihaz seçimi (ana / ikinci) yapılıp yapılmadığı teyit edilmedi. Teksen verisinin gerçek geçişi doğrulanmadı.
+### Asistanın incelemesi (uygulama kodu değiştirilmedi)
+- Uydurma veri + taklit GitHub, sürüm 14: ziyaret notu PC→telefon ve telefon→PC geçti.
+- Açık ziyaret formunda imleç yazı kutusundayken o ziyarete gelen değişiklik bekliyor; alt satırda eski saat kalıyor, açıklama yalnız eşitleme sayfasında. İmleç çıkınca geliyor. Gerçek sorunun nedeni olduğu gösterilmedi.
+- Kontrol edilecek: iki cihazda eşitleme sayfasındaki "Depo:" adı aynı mı; durum satırında hata var mı; gönderen cihazda yazıdan sonra eşitlendi mi.
+
+### Onaylı sıra
+1 ziyaret geçiş denemesi; 2 sürüm 15 Evrak (yalnız görüntüleme: firma/şube seç, kayıtlı Teksen belge bilgileri, durum, son tarih, süzgeç); 3 bilgisayarda sol menü ve geniş sayfa (telefon düzeni kalır); 4 firma uyum karnesi; 5 ziyaret programı ve periyodik kontrol takvimi; 6 personel/firma eşitlemesi (ayrı plan); 7 eğitim, planlar, tutanaklar, iş kazası, DÖF; 8 atama yazıları ve tahliyede refakat; 9 Akkurtlar RD/sertifika; 10 KVKK soruları ve çözüm.
+- Sürüm 15'i kodlamaya başlamak için ayrıca sorulan soru (yap ve yükle) net cevaplanmadı; başlamadan sor.
+- Koton belgeleri henüz yok; Kerem haber verecek. (Rapor bitişi: Aralık sonu.)
+- D (gerçek Teksen alımı) beklemede.
+
+### Ekran görüntüleri
+- 150 görüntü İSG Pratik adlı başka bir programdan. Yalnız düzen ve eksik tespiti için; tasarım, metin, afiş, şablon, risk listesi ve arşiv dosyaları kopyalanmaz. Görüntüler depoya eklenmedi.
+
+## KVKK: SON DURUM ve HATIRLATMA (sorular uygulama bitince; KAPANMADI)
+- Kerem'in kararı: KVKK soruları en sona bırakıldı. Eşitleme açık kalacak.
+- Kerem'in isteği: KVKK gerektiren veriler için hatırlatma tutulsun; personelden veya imza yetkilisinden ayrıca imzalı evrak/onay istenecek. Henüz metin hazırlanmadı, onay alınmadı.
+- Asistan uyarısı: ertelemek yükümlülükleri ertelemez. İmza yetkilisinin imzası, personelin kendi açık rızasının yerine geçer sayılmamalı. İmzalı onayın tek başına yurt dışı aktarımı (m.9) çözdüğü söylenemez. Hukuki görüş alınmadı.
+- Hatırlatma listesi:
+  1. Engelli bilgisi (tür, oran) ve gebelik: sağlık verisi. Netleşmeden gerçek bilgi girilmemesi önerildi. Tanı/rapor tutulmayacak.
+  2. TC kimlik no (isteğe bağlı alan; yedeğe girer).
+  3. Teksen eşitlemesi: irtibat, hizmet kayıtlarındaki kişi ve varsa kazazede bilgisi, Akkurtlar; yurt dışı sunucuya şifreli gider.
+  4. Ziyaret notları eşitlenir: nota ad soyad veya sağlık bilgisi yazılmaması önerilir.
+  5. Yedek dosyaları kişisel veri içerir.
+  6. Personel eşitlemesi (sıra 6) başlamadan KVKK durumu yeniden hatırlatılacak.
+- Refakat taslağı (kodlanmadı): gerekçe (engelli/gebe/yaşlı/diğer), gereken yardım (yürüme/görme/işitme/anlama/diğer), engel türü ve oranı, gebelikte takip bitiş tarihi, refakatçi ve yedeği. Yönetmelik refakat tedbiri istiyor; incelenen metinde oran şartı görülmedi.
