@@ -6,6 +6,42 @@ window.Esitle=(function(){
   var API='https://api.github.com', DOSYA='ziyaretler.sifreli.json', TUR_SAYISI=600000, SITE_DEPOSU='benim-sitem';
   var UI=null, cfg=null, calisiyor=null, tekrar=false, bekleyen=null, hata='', bilgiNotu='';
 
+  /* ---- Eşitleme denetimi: yalnız izler ve gösterir, eşitlemenin çalışmasını değiştirmez.
+     Firma adı, not içeriği, parola ve erişim anahtarı tutulmaz. ---- */
+  var iz={adim:'',basla:0,sonuc:null,hata:null}, kurulumKodu={tuz:'',kod:''};
+  function adim(ad){ iz.adim=ad; iz.basla=ad?Date.now():0; denetimCiz(); }
+  async function ozetKodu(algo,bayt){ var h=new Uint8Array(await crypto.subtle.digest(algo,bayt)); return Array.prototype.map.call(h,function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); }
+  /* GitHub'ın dosya için kullandığı özet; gönderilen (şifreli) dosyanın kodu cihazda hesaplanır */
+  function dosyaKodu(metin){
+    var g=new TextEncoder().encode(metin), b=new TextEncoder().encode('blob '+g.length+'\0'), u=new Uint8Array(b.length+g.length); u.set(b); u.set(g,b.length);
+    return ozetKodu('SHA-1',u).then(function(h){ return h.slice(0,7); },function(){ return ''; });
+  }
+  function say(L){ var s=L.filter(function(z){ return z.silindi; }).length; return {var_:L.length-s,silinen:s}; }
+  function sayiYazi(n){ return n.var_+' ziyaret'+(n.silinen?' (ayrıca '+n.silinen+' silinmiş)':''); }
+  function tamSaat(t){ return new Date(t).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}); }
+  function denetimSatirlari(){
+    var L=[], o=cfg.okuma, g=cfg.gonderme, yerel;
+    try{ yerel=sayiYazi(say(window.Ziyaret.oku().list)); }catch(e){ yerel='okunamadı'; }
+    L.push(['Bu cihazda',yerel]);
+    L.push(['Depodan son okuma',o?tamSaat(o.t)+' · depoda '+sayiYazi(o.sayi):'henüz kayıt yok']);
+    L.push(['Depoya son gönderme',g?tamSaat(g.t)+' · '+sayiYazi(g.sayi)+' gönderildi':'bu bölüm eklendiğinden beri gönderme yok']);
+    L.push(['Dosya kodu',cfg.dosyaKodu||'henüz yok']);
+    L.push(['Şifreleme kurulum kodu',kurulumKodu.tuz===cfg.tuz&&kurulumKodu.kod||'hesaplanıyor…']);
+    var sn=iz.adim?Math.round((Date.now()-iz.basla)/1000):0;
+    L.push(['Şu anki adım',iz.adim?iz.adim+' · '+sn+' saniyedir'+(sn>=60?' · UZUN SÜRDÜ, takılmış olabilir':''):'çalışan işlem yok',sn>=60]);
+    L.push(['Bu açılışta son deneme',iz.sonuc?tamSaat(iz.sonuc.t)+' · '+iz.sonuc.y:'henüz bitmedi']);
+    L.push(['Bu açılışta son hata',iz.hata?tamSaat(iz.hata.t)+' · adım: '+iz.hata.adim+' · '+iz.hata.m:'yok']);
+    if(window.TeksenEsit.acik()) L.push(['Teksen eşitlemesi',window.TeksenEsit.durumYazi()]);
+    return L;
+  }
+  function denetimCiz(){
+    var k=document.getElementById('esit-denetim'); if(!k||!cfg) return;
+    if(kurulumKodu.tuz!==cfg.tuz){ var tz=cfg.tuz; kurulumKodu={tuz:tz,kod:''}; ozetKodu('SHA-256',new TextEncoder().encode(tz)).then(function(h){ if(kurulumKodu.tuz===tz){ kurulumKodu.kod=h.slice(0,8); denetimCiz(); } },function(){ kurulumKodu.kod='hesaplanamadı'; }); }
+    k.textContent='';
+    denetimSatirlari().forEach(function(x){ var p=document.createElement('p'); if(x[2]) p.className='dikkat'; var b=document.createElement('b'); b.textContent=x[0]+': '; p.appendChild(b); p.appendChild(document.createTextNode(x[1])); k.appendChild(p); });
+  }
+  setInterval(denetimCiz,5000);
+
   /* ---- Cihazdaki ayar ---- */
   function depo(mod,fn){
     return new Promise(function(ok,no){
@@ -178,19 +214,28 @@ window.Esitle=(function(){
 
   /* ---- Eşitleme turu ---- */
   async function tur(){
+    adim('eşitleme ayarı okunuyor');
     var a=await ayarOku(); cfg=a; if(!a) return;
+    adim('depo denetleniyor');
     await depoDenetle(a);
     for(var i=0;i<4;i++){
+      adim('depodan okunuyor');
       var d=await dosyaAl(a), uzak=[];
+      adim('okunan dosya açılıyor');
       if(d){ if(d.zarf.tuz!==a.tuz) throw kurulumHata(new Error('Depodaki dosya yeniden oluşturulmuş. Bu cihazda eşitlemeyi kapatıp yeniden kurun.')); try{ uzak=await coz(a.anahtar,d.zarf); }catch(e){ throw kurulumHata(e); } }
+      a.okuma={t:Date.now(),sayi:say(uzak)}; a.dosyaKodu=d?String(d.sha||'').slice(0,7):'';
+      adim('bu cihaza yazılıyor');
       var s=uygula(a.taban||{},uzak);
       if(!s){ bilgiNotu='Yazı yazdığınız için diğer cihazdan gelen değişiklik bekliyor.'; tetikle(20000); return; }
       a.taban=harita(uzak); await ayarYaz(a);
       ekranYenile(s.degisen);
       var gonder=!d||s.list.some(function(z){ var o=a.taban[z.id]; return !o||imza(o)!==imza(z); });
       if(gonder){
-        if(!(await dosyaYaz(a,await sifrele(a.anahtar,a.tuz,s.list),d&&d.sha))) continue;
+        adim('depoya gönderiliyor');
+        var metin=await sifrele(a.anahtar,a.tuz,s.list);
+        if(!(await dosyaYaz(a,metin,d&&d.sha))) continue;
         a.taban=harita(s.list);
+        a.gonderme={t:Date.now(),sayi:say(s.list)}; a.dosyaKodu=await dosyaKodu(metin);
       }
       /* bu arada eşitleme kapatıldıysa ayar geri yazılmaz */
       if(!(await ayarOku())) return;
@@ -202,14 +247,16 @@ window.Esitle=(function(){
     if(!UI||!UI.veri()) return Promise.resolve();
     if(calisiyor){ tekrar=true; return calisiyor; }
     clearTimeout(bekleyen); bekleyen=null;
+    adim('sıra bekleniyor (uygulama başka sekme veya pencerede de açık olabilir)');
     /* Birinin hatası diğerini durdurmaz */
     var is=kilitle(function(){
       var gecersiz=false;
-      return tur().then(function(){ hata=''; },function(e){ hata=e&&e.message||String(e); gecersiz=!!(e&&e.kurulum); })
-        .then(ayarOku).then(function(a){ if(!a) return; if(gecersiz) return window.TeksenEsit.atla(); return window.TeksenEsit.tur(a); });
+      return tur().then(function(){ hata=''; iz.sonuc={t:Date.now(),y:bilgiNotu?'gelen değişiklik, imleç yazı kutusunda olduğu için bekletildi':'ziyaret eşitlemesi tamamlandı'}; },
+        function(e){ hata=e&&e.message||String(e); gecersiz=!!(e&&e.kurulum); iz.hata={t:Date.now(),adim:iz.adim,m:hata}; iz.sonuc={t:Date.now(),y:'ziyaret eşitlemesi hata verdi'}; })
+        .then(ayarOku).then(function(a){ if(!a) return; if(gecersiz) return window.TeksenEsit.atla(); adim('Teksen eşitlemesi yapılıyor'); return window.TeksenEsit.tur(a); });
     });
-    calisiyor=is.catch(function(e){ hata=e&&e.message||String(e); }).then(function(){
-      calisiyor=null; durumCiz(); window.TeksenEsit.ekran(); anaYenile(); if(tekrar){ tekrar=false; tetikle(1000); }
+    calisiyor=is.catch(function(e){ hata=e&&e.message||String(e); iz.hata={t:Date.now(),adim:iz.adim,m:hata}; }).then(function(){
+      adim(''); calisiyor=null; durumCiz(); window.TeksenEsit.ekran(); anaYenile(); if(tekrar){ tekrar=false; tetikle(1000); }
     });
     durumCiz(); return calisiyor;
   }
@@ -240,6 +287,7 @@ window.Esitle=(function(){
     bekleyenCiz();
     var f=document.getElementById('esitdurum'); if(f) f.textContent=cfg?' · Ziyaret eşitleme: '+durumYazi()+(window.TeksenEsit.acik()?' · Teksen eşitleme: '+window.TeksenEsit.durumYazi():''):'';
     window.TeksenEsit.ciz();
+    denetimCiz();
     Array.prototype.forEach.call(document.querySelectorAll('[data-esit]'),function(x){ x.textContent=durumYazi()+(hata?' · '+hata:'')+(bilgiNotu?' · '+bilgiNotu:''); x.className=hata?'bilgi uyari':'bilgi'; });
   }
   function ziyaretNotu(){ return cfg?'Ziyaret kayıtları iki cihaz arasında şifreli olarak kendiliğinden eşitlenir. Elle eklenen firma/şube ve personel kayıtları eşitlenmez.':'Ziyaret kayıtları yalnız bu cihazda durur. İki cihazda aynı olması için Ayarlar’dan eşitlemeyi kurun.'; }
@@ -300,6 +348,9 @@ window.Esitle=(function(){
     dugme('Şimdi eşitle',function(){ simdi(); });
     dugme('Bu cihazda eşitlemeyi kapat',function(){ if(!confirm('Eşitleme bu cihazda kapatılsın mı? Ziyaretler ve Teksen verisi bu cihazda kalır; depodaki kopya silinmez.')) return; clearTimeout(bekleyen); var bitir=calisiyor||Promise.resolve(); bitir.then(ayarSil).then(function(){ cfg=null; hata=''; bilgiNotu=''; durumCiz(); U.ciz(); },function(e){ alert(e&&e.message||e); }); });
     window.TeksenEsit.sayfa(ana);
+    ana.appendChild(E('h2',null,'Eşitleme denetimi'));
+    ana.appendChild(E('p','not','Yalnız bilgi gösterir. Karşılaştırmak için önce bir cihazda, sonra diğerinde “Şimdi eşitle” deyin; ilk cihazda bir kez daha basın. Sonra iki cihazda “Dosya kodu” ve “Şifreleme kurulum kodu” aynı olmalı. Burada firma adı, not, parola veya erişim anahtarı yazmaz.'));
+    var dn=E('div','bilgi'); dn.id='esit-denetim'; ana.appendChild(dn); denetimCiz();
     var det=E('details'); det.appendChild(E('summary',null,'Erişim anahtarını yenile (süresi dolduğunda)')); ana.appendChild(det);
     var f2=E('form','bilgi form'); det.appendChild(f2); var t2=alan(f2,'Yeni erişim anahtarı','password',''); gonder(f2,'Anahtarı değiştir',function(){ return anahtarYenile(t2.value); });
   }

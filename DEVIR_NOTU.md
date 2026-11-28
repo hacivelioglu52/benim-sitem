@@ -307,3 +307,11 @@ Ana cihaz; Akkurtlar Teksen kayıtları; kayıtlı irtibat bilgisi; plan onayı.
 - Devir notunu gizli depoya taşıma: Kerem "daha sonra" dedi (benim-sitem herkese açık; eski metin geçmişte kalır).
 - Koton belgeleri (Kerem haber verecek; rapor bitişi Aralık sonu). D: gerçek Teksen alımı. KVKK: yukarıdaki listede, en sonda.
 - Test betikleri depoda değil; yeni sohbette yeniden yazılır (Playwright, adres https://test.local, api.github.com taklidi).
+
+## Yeni sürüm 16: Eşitleme denetimi (29.11.2026 gece)
+(Yukarıdaki "Açık sorun" ve "Cevapsız (a)/(b)" satırlarının güncel hali budur.)
+- Sürüm 16 öncesi, gerçek cihazlarda sürüm 15 ile denendi (Kerem'in bildirdiği): iki cihazda da 2 deneme ziyareti var ve notlar iki cihazda görünüyor. Bir ara bilgisayarda 2, telefonda 1 ziyaret vardı; sonra telefonda da 2 oldu.
+- İlk denemelerde notun neden geçmediği **bilinmiyor**; şu an tekrarlamıyor. Deneme firmalarında SGK no boştu; koda göre bu aktarımı engellemez (yalnız firmaya bağlamayı etkiler).
+- Yapıldı: `yeni/esitle.js` içinde, eşitleme sayfasında "Eşitleme denetimi": cihazdaki ve depodan okunan ziyaret sayısı, son okuma/gönderme saati, dosya kodu, şifreleme kurulum kodu (tuz özeti), şu anki adım ve süresi (60 sn üstü uyarı), bu açılışta son deneme ve hata. Uygulama kapanırsa yarıda kalan adım saklanmaz.
+- Uydurma veri + taklit GitHub, iki cihaz tarayıcı testi 18/18 geçti. Teksen cihaz seçimi yapılmış halde ve "imleç yazı kutusunda, bekletildi" satırı denenmedi (Teksen eşitleme kodu değişmedi). Gerçek cihazda sürüm 16 henüz görülmedi. Betikler depoda değil.
+- Sıradaki: sorun tekrarlarsa denetim bilgisine bakılır. `esitle.js` istek() için zaman aşımı hâlâ yok (sorunun nedeni olduğu gösterilmedi; Kerem'e sorulacak). Sonra bilgisayar için sol menü.
