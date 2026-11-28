@@ -107,6 +107,29 @@ div.secimler h3{font-size:15px;margin:12px 0 4px}
   #yazdir td.gun{white-space:nowrap;overflow-wrap:normal}
   #yazdir tr{break-inside:avoid}
 }
+#bekleyen-not{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;padding:12px 14px;background:#fff7ed;color:var(--yazi);border:2px solid var(--uyari);border-radius:12px;font-weight:600;z-index:5}
+#bekleyen-not[hidden]{display:none}
+.cipler{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.cip{font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--cizgi);border-radius:999px;background:#fff;color:var(--yazi);cursor:pointer}
+.cip[aria-pressed=true]{background:var(--ana);border-color:var(--ana);color:#fff;font-weight:700}
+.evrak-liste{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.evrak-liste .bilgi{border:0;margin:0}
+.evrak-satir{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;width:100%;padding:10px 12px;background:none;border:0;border-bottom:1px solid var(--cizgi);text-align:left;font:inherit;color:inherit;cursor:pointer}
+.evrak-satir:last-child{border-bottom:0}
+.evrak-ad{grid-column:1/-1;overflow-wrap:anywhere}
+.evrak-ad b,.evrak-ad small{display:block}
+.evrak-ad small,.evrak-tarih{font-size:13px;color:var(--soluk)}
+.rozet{justify-self:start;font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;background:#eef0f4;color:var(--soluk)}
+.rozet.e-eksik{background:#fde8e8;color:#9b1c1c}
+.rozet.e-yak{background:#fef3c7;color:#92400e}
+.rozet.e-kontrol{background:#e0e7ff;color:#3730a3}
+.rozet.e-uygun{background:#dcfce7;color:#166534}
+@media (min-width:700px){
+  .evrak-sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
+  .evrak-sec label{margin-top:0}
+  .evrak-satir{grid-template-columns:minmax(0,1fr) 190px 160px}
+  .evrak-ad{grid-column:auto}
+}
 .z-is{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:12px;padding:12px;margin-bottom:10px;overflow-wrap:anywhere}
 .z-is b{display:block}
 .z-is small{display:block;color:var(--soluk);font-size:13px}
@@ -131,26 +154,28 @@ div.secimler h3{font-size:15px;margin:12px 0 4px}
   <nav class="sekmeler" aria-label="Sayfalar"><a href="#ana" data-sekme="ana">Ana sayfa</a><a href="#bugun" data-sekme="bugun">Bugün</a><a href="#firmalar" data-sekme="firmalar">Firmalar</a><a href="#personel" data-sekme="personel">Personel</a></nav>
 </div></header>
 <main id="ana"><p>Veriler okunuyor…</p></main>
+<div id="bekleyen-not" role="status" hidden>Diğer cihazdan yeni not geldi, bekliyor. Almak için yazı kutusunun dışında boş bir yere dokunun.</div>
 <footer>
   Şube adı değiştirme, toplu silme ve Teksen verisi silme işlemleri <a href="../index.html">eski uygulamada</a> yapılır.<br>
-  <span id="appver">Yeni sürüm 14 · 28.11.2026</span><span id="cevrimdisi"></span><span id="esitdurum"></span>
+  <span id="appver">Yeni sürüm 15 · 29.11.2026</span><span id="cevrimdisi"></span><span id="esitdurum"></span>
 </footer>
 <dialog id="pencere" aria-labelledby="pencere-baslik">
   <div class="pencere-ust"><h2 id="pencere-baslik"></h2><button type="button" id="pencere-kapat">Kapat</button></div>
   <div id="pencere-icerik"></div>
 </dialog>
-<script src="hesap.js?v=14"></script>
-<script src="veri.js?v=14"></script>
-<script src="kayit.js?v=14"></script>
-<script src="yedek.js?v=14"></script>
-<script src="personel.js?v=14"></script>
-<script src="teksen.js?v=14"></script>
-<script src="jszip.min.js?v=14"></script>
-<script src="rapor.js?v=14"></script>
-<script src="ziyaret.js?v=14"></script>
-<script src="esitle.js?v=14"></script>
-<script src="teksen-esit.js?v=14"></script>
-<script src="uygulama.js?v=14"></script>
+<script src="hesap.js?v=15"></script>
+<script src="veri.js?v=15"></script>
+<script src="kayit.js?v=15"></script>
+<script src="yedek.js?v=15"></script>
+<script src="personel.js?v=15"></script>
+<script src="teksen.js?v=15"></script>
+<script src="jszip.min.js?v=15"></script>
+<script src="rapor.js?v=15"></script>
+<script src="evrak.js?v=15"></script>
+<script src="ziyaret.js?v=15"></script>
+<script src="esitle.js?v=15"></script>
+<script src="teksen-esit.js?v=15"></script>
+<script src="uygulama.js?v=15"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(r){

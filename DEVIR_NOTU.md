@@ -278,3 +278,14 @@ Ana cihaz; Akkurtlar Teksen kayıtları; kayıtlı irtibat bilgisi; plan onayı.
   5. Yedek dosyaları kişisel veri içerir.
   6. Personel eşitlemesi (sıra 6) başlamadan KVKK durumu yeniden hatırlatılacak.
 - Refakat taslağı (kodlanmadı): gerekçe (engelli/gebe/yaşlı/diğer), gereken yardım (yürüme/görme/işitme/anlama/diğer), engel türü ve oranı, gebelikte takip bitiş tarihi, refakatçi ve yedeği. Yönetmelik refakat tedbiri istiyor; incelenen metinde oran şartı görülmedi.
+
+## Yeni sürüm 15 (29.11.2026 gece)
+- Kerem'in cevapları: iki cihazda "Depo:" adı aynı; bilgisayar ana, telefon ikinci cihaz seçildi; uyarı konusunda ve dosya arşivinde karar asistana bırakıldı; KVKK hatırlatması uygulama içinde de olsun. Sürüm 15 sorusuna "hâlâ sürüm 14 gözüküyor" dedi; yap ve yükle olarak yorumlandı.
+- Yapıldı: `yeni/evrak.js`, `#evrak` (yalnız görüntüleme; 7 belge türü, firma/şube/tür seçimi, durum süzgeci, arama, ayrıntı penceresi; pasif/arşiv listelenmez; kural `hesap.js` docEval).
+- Yapıldı: imleç yazı kutusundayken gelen not beklerse ekranın altında uyarı; imleç çıkınca hemen eşitler.
+- Yapıldı: Ana sayfa ve Ayarlar'da "KVKK hatırlatması" (yalnız bilgi). KVKK listesi değişirse uygulamadaki metin de güncellenmeli.
+- Uydurma veriyle tarayıcı testi geçti (1300 ve 375 px; kayıtlar değişmedi; iki cihaz ziyaret notu ve bekleyen not uyarısı taklit GitHub ile). Teksen eşitleme testi yeniden çalıştırılmadı (kodu değişmedi). Gerçek cihaz ve gerçek veriyle denenmedi.
+- Açık: gerçek cihazlarda ziyaret notu geçmedi; nedeni bilinmiyor. Sürüm 15 ile, "Şimdi eşitle" sırasıyla yeniden denenecek (önce yazan cihaz, sonra diğeri).
+- Sıra eki: "Dosya arşivi" (yalnız Kerem'in kendi veya kullanma izni olan belgeleri; herkese açık depoya dosya konmaz). Evrak'tan sonraki bir iş; yeri öneri olarak sol menüden sonra, saklama yeri ayrıca planlanacak.
+- Not: benim-sitem herkese açık; bu devir notu (KVKK durumu dahil) herkesçe okunabilir. Gizli depoya taşınması Kerem'e soruldu.
+- Sıradaki: bilgisayarda sol menü ve geniş sayfa (önce plan, onay).

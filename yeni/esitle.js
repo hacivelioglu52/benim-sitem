@@ -231,7 +231,13 @@ window.Esitle=(function(){
     if(hata) return 'EŞİTLENEMEDİ · '+son;
     return son;
   }
+  /* Yazı kutusunda imleç kaldığı için bekleyen gelen not: ekranın altında açıkça gösterilir */
+  function bekleyenCiz(){
+    var x=document.getElementById('bekleyen-not'); if(!x) return;
+    x.hidden=!(cfg&&bilgiNotu);
+  }
   function durumCiz(){
+    bekleyenCiz();
     var f=document.getElementById('esitdurum'); if(f) f.textContent=cfg?' · Ziyaret eşitleme: '+durumYazi()+(window.TeksenEsit.acik()?' · Teksen eşitleme: '+window.TeksenEsit.durumYazi():''):'';
     window.TeksenEsit.ciz();
     Array.prototype.forEach.call(document.querySelectorAll('[data-esit]'),function(x){ x.textContent=durumYazi()+(hata?' · '+hata:'')+(bilgiNotu?' · '+bilgiNotu:''); x.className=hata?'bilgi uyari':'bilgi'; });
@@ -305,6 +311,8 @@ window.Esitle=(function(){
     window.TeksenEsit.bagla({depo:depo,istek:istek,ghHata:ghHata,depoDenetle:depoDenetle,zarf:zarf,b64:b64,ub64:ub64,yerler:yerler,esle:esle,saat:saat,yaziyor:yaziyor,tetikle:tetikle,simdi:simdi,kilitle:kilitle,
       bekle:function(){ return calisiyor||Promise.resolve(); },ayarVar:function(){ return ayarOku().then(function(a){ return !!a; }); },UI:function(){ return UI; }});
     window.addEventListener('online',function(){ tetikle(500); });
+    /* imleç yazı kutusundan çıkınca bekleyen not hemen alınır */
+    document.addEventListener('focusout',function(){ if(bilgiNotu) tetikle(600); });
     document.addEventListener('visibilitychange',function(){ tetikle(document.hidden?0:800); });
     setInterval(function(){ if(!document.hidden&&!calisiyor&&!bekleyen) simdi(); },120000);
     ayarOku().then(function(a){ cfg=a; durumCiz(); if(a){ if(location.hash.indexOf('#esitle')===0||/^#(ziyaret|ana)?$/.test(location.hash||'#')) UI.ciz(); simdi(); } },function(){});

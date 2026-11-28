@@ -158,10 +158,26 @@
     var nF=V.firmalar.filter(function(f){ return !f.pasif; }).length;
     kutu(g,{ad:'Firmalar',alt:nF+' firma · şubeler ve panolar',href:'#firmalar'});
     kutu(g,{ad:'Personel',alt:window.Personel.say(UI)+' kişi · eğitim durumları',href:'#personel'});
-    [['Evrak','firma ve personel evrakları, planlar'],['Eğitim','katılım formu, sınav, rehber ve afiş']].forEach(function(x){ kutu(g,{ad:x[0],alt:'Hazırlanıyor · '+x[1],ton:'bekliyor'}); });
+    kutu(g,{ad:'Evrak',alt:'firma belgelerinin durumu',href:'#evrak'});
+    [['Eğitim','katılım formu, sınav, rehber ve afiş']].forEach(function(x){ kutu(g,{ad:x[0],alt:'Hazırlanıyor · '+x[1],ton:'bekliyor'}); });
     kutu(g,{ad:'Raporlar',alt:'PDF, Excel veya Word raporu al',href:'#raporlar'});
     var gec=!sonYedek()||Date.now()-sonYedek()>=7*864e5;
     kutu(g,{ad:'Ayarlar ve yedek',alt:yedekYazi(),ton:gec?'uyari':'',href:'#ayarlar'});
+    kvkkKutusu(g);
+  }
+
+  /* ---- KVKK hatırlatması (yalnız bilgi; kayıt tutmaz) ---- */
+  function kvkkKutusu(g){ kutu(g,{ad:'KVKK hatırlatması',alt:'sorular sonuçlanmadı',ton:'uyari',tik:kvkkPenceresi}); }
+  function kvkkPenceresi(){
+    ac('KVKK hatırlatması',[
+      {b:'Durum',a:'KVKK soruları uygulama tamamlandıktan sonra ele alınacak. Konu kapanmadı; erteleme yükümlülükleri ertelemez.'},
+      {b:'İmzalı evrak ve onay',a:'Personelden veya imza yetkilisinden ayrıca istenecek. Metin henüz hazırlanmadı. İmza yetkilisinin imzası kişinin kendi onayının yerine sayılmamalı. İmzalı onayın yurt dışına aktarımı tek başına çözdüğü varsayılmamalı.'},
+      {b:'Engel ve gebelik bilgisi',a:'Sağlık verisidir. Konu netleşmeden gerçek bilgi girmemeniz önerilir. Tanı ve sağlık raporu tutulmaz.'},
+      {b:'TC kimlik no',a:'İsteğe bağlıdır; girilirse yedek dosyasında bulunur.'},
+      {b:'Eşitleme',a:'Ziyaret kayıtları ve açıldıysa Teksen verisi (irtibat ve hizmet kayıtlarındaki kişi bilgileri dahil) yurt dışındaki sunucuya şifreli gider.'},
+      {b:'Ziyaret notları',a:'Nota ad soyad veya sağlık bilgisi yazmamanız önerilir.'},
+      {b:'Yedek dosyaları',a:'Kişisel bilgi içerir; güvenli yerde saklayın.'}
+    ]);
   }
 
   /* ---- Ayarlar ve yedek ---- */
@@ -172,6 +188,7 @@
     kutu(g,{ad:'Yedek al',alt:yedekYazi(),tik:yedekPenceresi});
     kutu(g,{ad:'Yedekten geri yükle',alt:'bu cihazdaki kayıtların üzerine yazar',tik:geriPenceresi});
     kutu(g,{ad:'İki cihaz eşitleme',alt:window.Esitle.durumYazi(),ton:window.Esitle.hataVar()?'uyari':'',href:'#esitle'});
+    kvkkKutusu(g);
     kutu(g,{ad:'Diğer ayarlar',alt:'Hazırlanıyor',ton:'bekliyor'});
     ana.appendChild(E('p','not','Yedek dosyasında kişisel bilgiler bulunur. Güvenli bir yerde saklayın; GitHub gibi herkese açık yerlere yüklemeyin. Eski ve yeni uygulama aynı yedek dosyasını kullanır.'));
   }
@@ -497,7 +514,7 @@
   function yonlendir(){
     if(!V) return; if(pen.open) pen.close();
     var p=location.hash.slice(1).split('/'), s=p[0]||'ana';
-    if(s==='firmalar') firmalarSayfa(); else if(s==='firma') firmaSayfa(coz(p[1])); else if(s==='pano') panoSayfa(coz(p[1]),coz(p[2])); else if(s==='personel') window.Personel.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='bugun') bugunSayfa(); else if(s==='ayarlar') ayarSayfa(); else if(s==='raporlar') window.Rapor.sayfa(UI); else if(s==='ziyaret') window.Ziyaret.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='esitle') window.Esitle.sayfa(UI); else if(s==='zform') window.Ziyaret.formSayfa(UI,coz(p[1])); else anaSayfa();
+    if(s==='firmalar') firmalarSayfa(); else if(s==='firma') firmaSayfa(coz(p[1])); else if(s==='pano') panoSayfa(coz(p[1]),coz(p[2])); else if(s==='personel') window.Personel.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='bugun') bugunSayfa(); else if(s==='ayarlar') ayarSayfa(); else if(s==='evrak') window.Evrak.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='raporlar') window.Rapor.sayfa(UI); else if(s==='ziyaret') window.Ziyaret.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='esitle') window.Esitle.sayfa(UI); else if(s==='zform') window.Ziyaret.formSayfa(UI,coz(p[1])); else anaSayfa();
     document.querySelectorAll('[data-sekme]').forEach(function(a){ var on=a.getAttribute('data-sekme')===(s==='firma'||s==='pano'?'firmalar':(s==='firmalar'||s==='bugun'||s==='personel'?s:'ana')); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
     window.scrollTo(0,0);
   }
