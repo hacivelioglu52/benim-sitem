@@ -430,3 +430,21 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Sürüm 22 (yalnız görüntüleme): "Ziyaret programı". Gecikenler, bu hafta, bu ay, sonraki ay, hesaplanamayanlar; Teksen aylık planı varsa planlanan günler ve gerçekleşme karşılaştırması (kural eskidekiyle aynı). Akkurtlar dışarıda.
 - Sürüm 23 (kayıt tutar): periyodik kontrol ve ortam ölçümü takvimi; firma/şube, tür, ad, son tarih, süre (ay, Kerem yazar; hazır yasal süre yok) veya raporda yazan sonraki tarih; silme geri alınabilir; yedek + eşitleme. 
 - EK-2 ilk aşamada yok (kişiye bağlı, sağlıkla ilgili; KVKK sonrası ayrıca).
+
+## Yeni sürüm 22: ziyaret programı (29.11.2026 gece)
+(Yukarıdaki "Ziyaret programı ve periyodik kontrol takvimi" başlığındaki "PLAN ONAY BEKLİYOR" notu sürüm 22 kısmı için geçersiz.)
+- Kerem: "Kontrol edemiyorum, sen karar ve devam et." Asistanın kararları: sürüm 22 yazılsın, testten geçerse yüklensin; Teksen aylık planı için Kerem'den şimdi işlem istenmesin; EK-2 sonraya; sürüm 23 bu turda yazılmasın (yedek ve eşitlemeye dokunur, başlamadan ayrıca onay). Sürüm 19, 20, 21 ve 22 Kerem'in cihazında **doğrulanmadı**.
+- Yapıldı: `yeni/program.js`, `#program` (yan menüde Günlük altında, ana sayfada kutu). Yalnız görüntüleme. Gruplar: gecikenler, zamanı gelmiş (7 günlük pay içinde), önümüzdeki 7 gün, bu ayın kalanı, gelecek ay, daha sonra, hiç ziyaret kaydı yok, hesaplanamayanlar. Arama. Plandaki "bu hafta" yerine "önümüzdeki 7 gün" kullanıldı. Hedef tarih = son hizmet kaydı + periyotGun; gecikmiş ve kayıt yok kuralı `hesap.js` visitStats ile aynı. Uygulamadaki ziyaret formları hesaba katılmaz.
+- Teksen aylık planı varsa: ay seçimi, sayılar ve beş durum (kural eski plCalc ile aynı). Plan yeni uygulamadan alınamaz; eski uygulamadan alınır. `program.js` içindeki vDate kopyadır.
+- Akkurtlar ve pasif/arşiv listelenmez (plan satırları dahil; sayıları not olarak yazılır, bu yüzden eskidekinden az olabilir).
+- Uydurma veriyle tarayıcı testi 85/85 geçti (360 ve 1300 px; plan satırları eski plCalc işleviyle karşılaştırıldı; kayıtlar değişmedi). Ayrı kod incelemesi ciddi hata bulmadı; üç küçük eksik düzeltildi. Gerçek veri, gerçek cihaz ve gerçek plan verisi **denenmedi**. Betikler depoda değil.
+
+## Yeni sohbete devir (29.11.2026, sürüm 22 sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümlerinin yerine geçer. KVKK hatırlatma listesi yukarıda aynen geçerli; sürüm 19 bölümündeki 7. madde eklenir.)
+- Durum: `/yeni/` sürüm 22, eski uygulama v235. Sürüm 19–22 cihazda doğrulanmadı.
+- Sıradaki: sürüm 23, periyodik kontrol ve ortam ölçümü takvimi (plan "Ziyaret programı ve periyodik kontrol takvimi" bölümünde). Kayıt tutar; yedek (`yedek.js`) ve iki cihaz eşitlemesine dokunur. Kod yazılmadı; başlamadan planı sade anlat ve onay al.
+- Bekleyenler: karnenin PDF/Excel çıktısı (ayrı plan), personel/firma eşitlemesi (ayrı plan, önce KVKK hatırlatması), elle uygunsuzluk kapatma, dosya arşivi, D (gerçek Teksen alımı), Koton raporu (bitiş Aralık sonu; Kerem belgeleri haber verecek).
+- Kararlar: TC rapor dışında; Akkurtlar rapor, karne ve program dışında; EK-2 sonraya; KVKK en sonda.
+- Dosya kütüphanesi: ayrı gizli GitHub deposu denenecek (önerilen ad `isg-kutuphane`, Private). 29.11.2026 akşamı erişilebilen depolar yalnız `benim-sitem` ve `ziyaret-esitleme`; kütüphane deposu görünmedi. Her dosya türü konacak; kişisel bilgi içeren dosya konmaz.
+- Testler depoda değil. Yöntem: Playwright, https://test.local, `service_workers='block'`, sabit saat; uydurma veride localStorage `isg-firms-v1` {"list":[...]}, IndexedDB `teksen-takip`.
+- Sohbet kuralları ve "Yeni sohbet kuralı (Kerem)" geçerli.
