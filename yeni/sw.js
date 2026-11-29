@@ -1,6 +1,6 @@
 /* Yeni uygulamanın internetsiz kullanımı. Her sürümde CACHE adı ve ?v= numaraları artırılır. */
-const CACHE='kigu-v19';
-const FILES=['./','./index.html','./hesap.js?v=19','./veri.js?v=19','./kayit.js?v=19','./yedek.js?v=19','./personel.js?v=19','./teksen.js?v=19','./jszip.min.js?v=19','./rapor.js?v=19','./evrak.js?v=19','./ziyaret.js?v=19','./esitle.js?v=19','./teksen-esit.js?v=19','./uygulama.js?v=19'];
+const CACHE='kigu-v20';
+const FILES=['./','./index.html','./hesap.js?v=20','./veri.js?v=20','./kayit.js?v=20','./yedek.js?v=20','./personel.js?v=20','./teksen.js?v=20','./jszip.min.js?v=20','./rapor.js?v=20','./evrak.js?v=20','./ziyaret.js?v=20','./esitle.js?v=20','./teksen-esit.js?v=20','./uygulama.js?v=20'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 /* Yalnız kendi eski önbellekleri silinir; eski uygulamanınkine dokunulmaz */
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('kigu-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
