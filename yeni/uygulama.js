@@ -176,7 +176,8 @@
       {b:'TC kimlik no',a:'İsteğe bağlıdır; girilirse yedek dosyasında bulunur.'},
       {b:'Eşitleme',a:'Ziyaret kayıtları ve açıldıysa Teksen verisi (irtibat ve hizmet kayıtlarındaki kişi bilgileri dahil) yurt dışındaki sunucuya şifreli gider.'},
       {b:'Ziyaret notları',a:'Nota ad soyad veya sağlık bilgisi yazmamanız önerilir.'},
-      {b:'Yedek dosyaları',a:'Kişisel bilgi içerir; güvenli yerde saklayın.'}
+      {b:'Yedek dosyaları',a:'Kişisel bilgi içerir; güvenli yerde saklayın.'},
+      {b:'Raporlar',a:'“Kişi adları” veya irtibat seçilirse rapor kişisel bilgi içerir. İndirilen veya yazdırılan raporu yalnız yetkili kişilerle paylaşın.'}
     ]);
   }
 

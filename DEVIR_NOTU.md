@@ -366,3 +366,14 @@ Ana cihaz; Akkurtlar Teksen kayıtları; kayıtlı irtibat bilgisi; plan onayı.
 - **Cevaplanacak soru:** Çok yer kaplar mı, uygulamayı ağırlaştırır mı, başka olumsuzluğu olur mu?
   - Cevap için bilgi: ayrı depo uygulamaya yüklenmez, uygulamayı ağırlaştırmaz (uygulamaya bağlanmadığı sürece). GitHub sınırı: tarayıcıdan dosya başına 25 MiB ve bir seferde 100 dosya; git ile 50 MiB üstü uyarı, 100 MiB üstü engel (docs.github.com, 29.11.2026'da bakıldı).
   - Riskler: dolu raporlarda ad, imza, sağlık bilgisi olabilir (yüklenmeden Kerem ayıklamalı; yüklenen dosya silinse de geçmişte kalır); yalnız kendi veya izinli belgeler; eşitleme deposundan ayrı tutulmalı; asistan her sohbette yalnız gereken dosyayı okumalı (büyük okuma mesaj sınırını tüketir); taranmış ve eski biçimli dosyalar zor okunabilir. Uygunluk incelemesi hukuki onay değildir; güncel mevzuat ayrıca doğrulanır.
+
+## Yeni sürüm 19: rapor süzgeçleri, zamanı gelenler, seçmeli ad (29.11.2026, Kerem onayıyla)
+- Kerem'in cevapları: iki aşamalı rapor planı uygun; sürüm 19 testten geçerse yüklensin; firma adı, ad soyad dahil ne varsa **seçilebilsin**; Akkurtlar rapor dışında kalsın; kütüphaneye her dosya türü konacak.
+- Yapıldı (`yeni/rapor.js`): "Zamanı gelenler" (belge, ziyaret, Teksen eğitim kaydı, kişi eğitimi, uygunsuzluk termini, görevlendirme eksiği; yalnız gecikenler / 7, 30, 60, 90 gün / tarihe kadar); belge durumu ve türü, uygunsuzluk durumu ve önemi, il, tehlike sınıfı süzgeci; firmayı tüm şubeleriyle seçme; bu ay / geçen ay; kişi listesi bölümü.
+- Kişi adları ayrı kutu, kapalı başlar (kişi listesi, kişi eğitimleri, Teksen katılımcıları, ekipte adı geçenler). Seçilmezse yalnız sayı. TC, kazazede alanları, Akkurtlar rapora girmez. Teksen kaydı olmayan yerlerin kişileri girmez, sayısı yazılır. Uygunsuzluk metnine elle yazılan adlar ayıklanamaz.
+- Ekip adları, eski uygulamadaki rol anahtarı yöntemiyle okunur; gerçek Teksen verisinde hangi alanların geldiği **doğrulanmadı**.
+- `rapor.js` içinde `sonrakiTarih` ve `kisiVade`, `hesap.js` / `personel.js` kurallarına bağlıdır; biri değişirse diğeri de değişmeli. `hesap.js` değişmedi. Tarihler uygulama kuralıdır, mevzuat doğrulaması yapılmadı.
+- KVKK hatırlatmasına (uygulama içi dahil) "Raporlar" maddesi eklendi. KVKK listesine ek: 7. Kişi adlı raporlar kişisel veri içerir.
+- Uydurma veriyle tarayıcı testi 74/74 geçti (1300 ve 375 px; eski seçimlerde rapor tabloları sürüm 18 ile aynı; kayıtlar değişmedi). Excel ve Word LibreOffice'te açıldı. Gerçek veri, gerçek telefon, telefonda PDF kaydetme denenmedi. Betikler depoda değil.
+- Sıradaki: sürüm 20 (firma firma / şube şube / karışık diziliş, her biri yeni sayfada, firmaya ayrı dosya, tek tıkla hazır raporlar; sütun / alan seçimi, firma adı dahil, bu aşamada ele alınacak). Sonra 4 firma uyum karnesi.
+- Dosya kütüphanesi: açma adımları Kerem'e anlatıldı (önerilen ad `isg-kutuphane`, Private). Depo henüz açılmadı.
