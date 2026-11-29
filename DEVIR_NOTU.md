@@ -419,3 +419,14 @@ Ana cihaz; Akkurtlar Teksen kayıtları; kayıtlı irtibat bilgisi; plan onayı.
 - Durum: `/yeni/` sürüm 21, eski uygulama v235.
 - Önce sorulacak: sürüm 21 görünüyor mu; karne ve raporda sorun var mı.
 - Sıradaki ve bekleyenler: sürüm 21 bölümünde. Sohbet kuralları ve "Yeni sohbet kuralı (Kerem)" geçerli.
+
+## Ziyaret programı ve periyodik kontrol takvimi: inceleme ve plan (29.11.2026 akşam) — PLAN ONAY BEKLİYOR, kod yazılmadı
+Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan olarak yorumlandı. Sürüm 21 cihazında hâlâ doğrulanmadı.
+### Bulgular
+- Eski uygulamada "Aylık plan karşılaştırması" var: Teksen "Aylık Plan Formu" sayfa kaynağı yapıştırılır; `teksen-takip` meta `plan:<tarih>` (sicil listesi) ve `plannames`. Durumlar: kaydı var / aynı ay başka gün / kaydı yok (tarihi geçti) / bekliyor / Teksen'de yok. Yeni uygulama bu veriyi okuyabilir ama göstermiyor (yalnız Teksen eşitlemesi taşıyor). Gerçek cihazda plan verisi olup olmadığı bilinmiyor.
+- Sonraki ziyaret tahmini: son hizmet tarihi + `periyotGun` ("AYDA 1" yaklaşık 30 gün); periyot yoksa hesaplanamaz.
+- Periyodik kontrol / ölçüm tarihi için incelenen yeni uygulama dosyalarında kayıt alanı görülmedi (ziyaret formunda yalnız adım var). Yeni kayıt türü; yedek (`yedek.js`) ve iki cihaz eşitlemesine ayrıca eklenmeli (ziyaret dosyasından ayrı). Eski uygulama yedeği bu kaydı içermez; geri yüklemede silinmemeli.
+### Önerilen plan
+- Sürüm 22 (yalnız görüntüleme): "Ziyaret programı". Gecikenler, bu hafta, bu ay, sonraki ay, hesaplanamayanlar; Teksen aylık planı varsa planlanan günler ve gerçekleşme karşılaştırması (kural eskidekiyle aynı). Akkurtlar dışarıda.
+- Sürüm 23 (kayıt tutar): periyodik kontrol ve ortam ölçümü takvimi; firma/şube, tür, ad, son tarih, süre (ay, Kerem yazar; hazır yasal süre yok) veya raporda yazan sonraki tarih; silme geri alınabilir; yedek + eşitleme. 
+- EK-2 ilk aşamada yok (kişiye bağlı, sağlıkla ilgili; KVKK sonrası ayrıca).
