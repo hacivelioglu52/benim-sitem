@@ -143,6 +143,31 @@ div.secimler h3{font-size:15px;margin:12px 0 4px}
   .evrak-satir{grid-template-columns:minmax(0,1fr) 190px 160px}
   .evrak-ad{grid-column:auto}
 }
+.karne-firma{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.karne-bas{display:block;width:100%;padding:10px 12px;background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.karne-ad{display:block;margin-bottom:8px;overflow-wrap:anywhere}
+.karne-ad b,.karne-ad small{display:block}
+.karne-ad small{font-size:13px;color:var(--soluk)}
+.karne-alanlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.karne-konu{display:block;padding:7px 8px;border-radius:8px;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.karne-konu small,.karne-konu b,.karne-konu span{display:block}
+.karne-konu small{font-weight:700}
+.karne-konu.e-eksik{background:#fde8e8;color:#9b1c1c}
+.karne-konu.e-yak{background:#fef3c7;color:#92400e}
+.karne-konu.e-kontrol{background:#e0e7ff;color:#3730a3}
+.karne-konu.e-uygun{background:#dcfce7;color:#166534}
+.karne-konu .karne-ek{margin-top:4px;padding-top:4px;border-top:1px solid rgba(0,0,0,.12)}
+.karne-ayrinti{padding:0 12px 10px;border-top:1px solid var(--cizgi)}
+.karne-ayrinti[hidden]{display:none}
+.karne-birim h3{font-size:15px;margin:12px 0 6px;overflow-wrap:anywhere}
+.karne-birim p{margin:0 0 6px}
+.karne-pano{display:inline-block;padding:8px 0 2px;color:var(--ana)}
+@media (min-width:700px){
+  .karne-alanlar{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .karne-sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+  .karne-sec label{margin-top:0}
+}
+@media (min-width:1280px){.karne-alanlar{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .z-is{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:12px;padding:12px;margin-bottom:10px;overflow-wrap:anywhere}
 .z-is b{display:block}
 .z-is small{display:block;color:var(--soluk);font-size:13px}
@@ -192,6 +217,7 @@ div.secimler h3{font-size:15px;margin:12px 0 4px}
   <a href="#firmalar" data-menu="firmalar"><span>Firmalar</span></a>
   <a href="#personel" data-menu="personel"><span>Personel</span></a>
   <a href="#evrak" data-menu="evrak"><span>Evrak</span></a>
+  <a href="#karne" data-menu="karne"><span>Firma karnesi</span></a>
   <p>İşlemler</p>
   <button type="button" id="menu-teksen">Teksen verisi al</button>
   <a href="#raporlar" data-menu="raporlar"><span>Raporlar</span></a>
@@ -208,25 +234,26 @@ div.secimler h3{font-size:15px;margin:12px 0 4px}
 <div id="bekleyen-not" role="status" hidden>Diğer cihazdan yeni not geldi, bekliyor. Almak için yazı kutusunun dışında boş bir yere dokunun.</div>
 <footer>
   Şube adı değiştirme, toplu silme ve Teksen verisi silme işlemleri <a href="../index.html">eski uygulamada</a> yapılır.<br>
-  <span id="appver">Yeni sürüm 20 · 29.11.2026</span><span id="cevrimdisi"></span><span id="esitdurum"></span>
+  <span id="appver">Yeni sürüm 21 · 29.11.2026</span><span id="cevrimdisi"></span><span id="esitdurum"></span>
 </footer>
 <dialog id="pencere" aria-labelledby="pencere-baslik">
   <div class="pencere-ust"><h2 id="pencere-baslik"></h2><button type="button" id="pencere-kapat">Kapat</button></div>
   <div id="pencere-icerik"></div>
 </dialog>
-<script src="hesap.js?v=20"></script>
-<script src="veri.js?v=20"></script>
-<script src="kayit.js?v=20"></script>
-<script src="yedek.js?v=20"></script>
-<script src="personel.js?v=20"></script>
-<script src="teksen.js?v=20"></script>
-<script src="jszip.min.js?v=20"></script>
-<script src="rapor.js?v=20"></script>
-<script src="evrak.js?v=20"></script>
-<script src="ziyaret.js?v=20"></script>
-<script src="esitle.js?v=20"></script>
-<script src="teksen-esit.js?v=20"></script>
-<script src="uygulama.js?v=20"></script>
+<script src="hesap.js?v=21"></script>
+<script src="veri.js?v=21"></script>
+<script src="kayit.js?v=21"></script>
+<script src="yedek.js?v=21"></script>
+<script src="personel.js?v=21"></script>
+<script src="teksen.js?v=21"></script>
+<script src="jszip.min.js?v=21"></script>
+<script src="rapor.js?v=21"></script>
+<script src="evrak.js?v=21"></script>
+<script src="ziyaret.js?v=21"></script>
+<script src="esitle.js?v=21"></script>
+<script src="teksen-esit.js?v=21"></script>
+<script src="karne.js?v=21"></script>
+<script src="uygulama.js?v=21"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(r){

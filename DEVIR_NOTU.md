@@ -405,3 +405,17 @@ Ana cihaz; Akkurtlar Teksen kayıtları; kayıtlı irtibat bilgisi; plan onayı.
 - Dosya kütüphanesi: Kerem gizli depoyu açınca (önerilen ad `isg-kutuphane`, Private) erişim denenecek. Her dosya türü konacak. Kişisel bilgi içeren dosya konmaz.
 - Testler depoda değil. Yöntem: Playwright, https://test.local, `service_workers='block'`, sabit saat; uydurma veride localStorage `isg-firms-v1` {"list":[...]}, `isg-evrakp-v1`, IndexedDB `teksen-takip`; yeni rapor eski seçimlerde önceki sürümle karşılaştırılır.
 - Sohbet kuralları ve "Yeni sohbet kuralı (Kerem)" geçerli.
+
+## Yeni sürüm 21: firma karnesi (29.11.2026 akşam, Kerem onayıyla)
+- Kerem: sürüm 20'ye henüz bakamadı, devam edilsin. Plan "yaz ve yükle" ile onaylandı. Akkurtlar karne dışında, puan/yüzde yok, ek istek yok. Sürüm 19, 20 ve 21 cihazında **doğrulanmadı**.
+- Yapıldı: `yeni/karne.js`, `#karne` (yan menüde Kayıtlar altında, ana sayfada kutu). Yalnız görüntüleme. 6 konu: ziyaret, belgeler (5 temel), uygunsuzluk, Teksen eğitimi, kişi eğitimleri, görevlendirme. Durumlar: sorun / yaklaşıyor / bilinmiyor-kontrol / sorun görünmüyor. Şubeli firmada en çok dikkat isteyen durum gösterilir. Arama, konu ve durum süzgeci. Pasif/arşiv, Akkurtlar, TC, kişi adı, uygunsuzluk metni yok.
+- Bilinmeyen durum "sorun yok" sayılmaz (belge bilgisi yok, ziyaret sıklığı yok, hizmet kaydı yok, çalışan sayısı veya tehlike sınıfı yok, kişi listesi boş, Teksen kaydı yok). Uygunsuzluk termini `Teksen.gunOku` ile okunur. `hesap.js` değişmedi; kişi eğitimi `Rapor.kisiVade` kullanır.
+- Uydurma veriyle tarayıcı testi 63/63 geçti (durumlar, Bugün kurallarıyla karşılaştırma, kayıtlar değişmedi, 360–1920 px yatay taşma yok). Gerçek veri ve gerçek cihaz **denenmedi**. Betikler depoda değil.
+- Sonraki aşama (ayrı plan ve onay): karnenin PDF/Excel çıktısı. Sırada 5: ziyaret programı ve periyodik kontrol takvimi (önce inceleme ve plan). TC rapor dışında, Akkurtlar rapor dışında, KVKK en sonda.
+- Dosya kütüphanesi: Kerem depo adı bildirmedi; bu oturumda yeniden bakılmadı.
+
+## Yeni sohbete devir (29.11.2026, sürüm 21 sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümlerinin yerine geçer. KVKK hatırlatma listesi yukarıda aynen geçerli; sürüm 19 bölümündeki 7. madde eklenir.)
+- Durum: `/yeni/` sürüm 21, eski uygulama v235.
+- Önce sorulacak: sürüm 21 görünüyor mu; karne ve raporda sorun var mı.
+- Sıradaki ve bekleyenler: sürüm 21 bölümünde. Sohbet kuralları ve "Yeni sohbet kuralı (Kerem)" geçerli.
