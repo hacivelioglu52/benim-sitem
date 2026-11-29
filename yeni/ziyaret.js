@@ -318,5 +318,5 @@ window.Ziyaret=(function(){
     }catch(e){ return 'kayıtlar okunamadı'; }
   }
 
-  return {ANAHTAR:ANAHTAR,ADIM:ADIM,coz:coz,oku:oku,birlestir:birlestir,kalanlar:kalanlar,yeni:yeni,defterTaslagi:defterTaslagi,ozetMetni:ozetMetni,sayfa:sayfa,formSayfa:formSayfa,durumYazi:durumYazi};
+  return {ANAHTAR:ANAHTAR,ADIM:ADIM,adimAd:adimAd,coz:coz,oku:oku,birlestir:birlestir,kalanlar:kalanlar,yeni:yeni,defterTaslagi:defterTaslagi,ozetMetni:ozetMetni,sayfa:sayfa,formSayfa:formSayfa,durumYazi:durumYazi};
 })();

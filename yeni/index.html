@@ -180,6 +180,25 @@ a.prog-satir b{color:var(--ana)}
 .prog-sayilar{margin-bottom:10px;grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}
 .prog-sayilar .kutu{min-height:0}
 @media (min-width:700px){.prog-satir{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+.haz-liste{margin:6px 0}
+.haz-yer{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:10px;margin-bottom:6px;overflow-wrap:anywhere}
+.haz-yer>summary{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;padding:10px 12px;cursor:pointer;list-style:none}
+.haz-yer>summary::-webkit-details-marker{display:none}
+.haz-ad{flex:1 1 200px;min-width:0}
+.haz-ad b,.haz-ad small{display:block}
+.haz-ad b{color:var(--ana)}
+.haz-ad b::before{content:"▸ "}
+.haz-yer[open] .haz-ad b::before{content:"▾ "}
+.haz-ad small{font-size:13px;color:var(--soluk)}
+.haz-ic{padding:0 12px 10px;border-top:1px solid var(--cizgi)}
+.haz-liste h4{font-size:14px;margin:12px 0 4px}
+.haz-ic ul,.haz-konu ul{margin:0;padding-left:20px}
+.haz-ic li{margin-bottom:4px}
+.haz-bag{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px}
+.haz-bag a{color:var(--ana);padding:6px 0}
+.haz-konu{padding:8px 12px;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:10px;margin-bottom:4px;overflow-wrap:anywhere}
+.haz-konu summary{cursor:pointer}
+.prog-grup .haz-konu summary{padding:2px 0;background:none;border:0;border-radius:0}
 .z-is{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:12px;padding:12px;margin-bottom:10px;overflow-wrap:anywhere}
 .z-is b{display:block}
 .z-is small{display:block;color:var(--soluk);font-size:13px}
@@ -224,6 +243,7 @@ a.prog-satir b{color:var(--ana)}
   <p>Günlük</p>
   <a href="#ana" data-menu="ana"><span>Ana sayfa</span></a>
   <a href="#bugun" data-menu="bugun"><span>Bugün</span></a>
+  <a href="#takvim" data-menu="takvim"><span>Ziyaret takvimi</span></a>
   <a href="#ziyaret" data-menu="ziyaret"><span>Ziyaret</span></a>
   <a href="#program" data-menu="program"><span>Ziyaret programı</span></a>
   <p>Kayıtlar</p>
@@ -247,27 +267,28 @@ a.prog-satir b{color:var(--ana)}
 <div id="bekleyen-not" role="status" hidden>Diğer cihazdan yeni not geldi, bekliyor. Almak için yazı kutusunun dışında boş bir yere dokunun.</div>
 <footer>
   Şube adı değiştirme, toplu silme ve Teksen verisi silme işlemleri <a href="../index.html">eski uygulamada</a> yapılır.<br>
-  <span id="appver">Yeni sürüm 22 · 29.11.2026</span><span id="cevrimdisi"></span><span id="esitdurum"></span>
+  <span id="appver">Yeni sürüm 23 · 29.11.2026</span><span id="cevrimdisi"></span><span id="esitdurum"></span>
 </footer>
 <dialog id="pencere" aria-labelledby="pencere-baslik">
   <div class="pencere-ust"><h2 id="pencere-baslik"></h2><button type="button" id="pencere-kapat">Kapat</button></div>
   <div id="pencere-icerik"></div>
 </dialog>
-<script src="hesap.js?v=22"></script>
-<script src="veri.js?v=22"></script>
-<script src="kayit.js?v=22"></script>
-<script src="yedek.js?v=22"></script>
-<script src="personel.js?v=22"></script>
-<script src="teksen.js?v=22"></script>
-<script src="jszip.min.js?v=22"></script>
-<script src="rapor.js?v=22"></script>
-<script src="evrak.js?v=22"></script>
-<script src="ziyaret.js?v=22"></script>
-<script src="esitle.js?v=22"></script>
-<script src="teksen-esit.js?v=22"></script>
-<script src="karne.js?v=22"></script>
-<script src="program.js?v=22"></script>
-<script src="uygulama.js?v=22"></script>
+<script src="hesap.js?v=23"></script>
+<script src="veri.js?v=23"></script>
+<script src="kayit.js?v=23"></script>
+<script src="yedek.js?v=23"></script>
+<script src="personel.js?v=23"></script>
+<script src="teksen.js?v=23"></script>
+<script src="jszip.min.js?v=23"></script>
+<script src="rapor.js?v=23"></script>
+<script src="evrak.js?v=23"></script>
+<script src="ziyaret.js?v=23"></script>
+<script src="esitle.js?v=23"></script>
+<script src="teksen-esit.js?v=23"></script>
+<script src="karne.js?v=23"></script>
+<script src="program.js?v=23"></script>
+<script src="hazirlik.js?v=23"></script>
+<script src="uygulama.js?v=23"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(r){

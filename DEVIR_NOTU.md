@@ -448,3 +448,23 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Dosya kütüphanesi: ayrı gizli GitHub deposu denenecek (önerilen ad `isg-kutuphane`, Private). 29.11.2026 akşamı erişilebilen depolar yalnız `benim-sitem` ve `ziyaret-esitleme`; kütüphane deposu görünmedi. Her dosya türü konacak; kişisel bilgi içeren dosya konmaz.
 - Testler depoda değil. Yöntem: Playwright, https://test.local, `service_workers='block'`, sabit saat; uydurma veride localStorage `isg-firms-v1` {"list":[...]}, IndexedDB `teksen-takip`.
 - Sohbet kuralları ve "Yeni sohbet kuralı (Kerem)" geçerli.
+
+## Yeni sürüm 23: ziyaret takvimi ve ziyaret hazırlığı (29.11.2026 gece, Kerem onayıyla)
+- Kerem: sürüm 22 görünüyor ("sürüm 22"); sorun bildirmedi. "Yazılsın ve yükle". İstek: "Takvim Teksen verilerine göre işlem yapmalı, aylık ziyarete göre destek vermeli; kademeli: bugün, bu hafta, bu ay; gidilecek firmalardaki eksik veri ve belgeler için hazırlık yapmalı."
+- Asistanın yorumu: sürüm 23 bu istek oldu. Daha önce planlanan **elle periyodik kontrol / ölçüm kaydı yazılmadı** (yedek ve eşitleme kodu değişmedi); ayrıca sorulacak. Akkurtlar mevcut "program dışında" kararıyla takvime girmedi. Sürüm 19–21 cihazda doğrulanmadı; 22 için yalnız göründüğü bildirildi.
+- Yapıldı: `yeni/hazirlik.js`, `#takvim` (yan menüde Günlük altında, ana sayfada kutu). Yalnız görüntüleme. Bugün / Bu hafta / Gelecek hafta / Bu ay / Gelecek ay (hafta pazartesi başlar); boşsa "sıradaki ziyaret günü". Planı olan ayda günler Teksen aylık planından (`program.js` planAyi); planı olmayan ayda tahmini hedef tarih. Planlanıp kaydı olmayanlar, planda görünmeyen gecikmişler ve kaydı olanlar ayrı grup. Dönem için ortak hazırlık özeti (konu başına yer sayısı).
+- Yer kartı: hazırlanacak (7 belge türü, ziyaret gününe kadar dolacaklar dahil, sözleşme hariç; eğitim; görevlendirme; kişi eğitimi yalnız sayı), yerinde kontrol (açık uygunsuzluk metinleri, son ziyaret formundan kalanlar), yaklaşanlar, bilgisi eksik. Kişi adı ve TC alanı alınmaz; serbest metin (uygunsuzluk, ziyaret notu) yazıldığı gibi görünür. Şube panosu ve ziyaret formu bağlantısı.
+- Diğer değişiklik: `ziyaret.js` adimAd dışa açıldı. `hazirlik.js` hesap.js / rapor.js kisiVade / program.js kurallarını kullanır.
+- Uydurma veriyle tarayıcı testi 97/97 geçti (360 ve 1300 px; plan satır durumları eski plCalc ile karşılaştırıldı; kayıtlar değişmedi; 300 yerlik liste). Ayrı bağımsız kod incelemesi yapılmadı. Gerçek veri, gerçek plan ve gerçek cihaz **denenmedi**. Betikler depoda değil.
+- Sınır: aylık plan yeni uygulamadan alınamıyor; eski uygulamadaki "Aylık plan karşılaştırması" ile alınır (telefona Teksen eşitlemesiyle gider; gerçek cihazda doğrulanmadı). Öneri (onaylanmadı): planı yeni uygulamadan yapıştırarak alma.
+
+## Yeni sohbete devir (29.11.2026, sürüm 23 sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümlerinin yerine geçer. KVKK hatırlatma listesi yukarıda aynen geçerli; sürüm 19 bölümündeki 7. madde eklenir.)
+- Durum: `/yeni/` sürüm 23, eski uygulama v235.
+- Önce sorulacak: sürüm 23 görünüyor mu; bu cihazda aylık plan var mı; takvimde yanlış veya eksik ne var.
+- Sırada (onay gerekir): planı yeni uygulamadan alma; hazırlık listesini yazdırma/PDF; elle periyodik kontrol ve ölçüm takvimi (yedek ve eşitlemeye dokunur).
+- Diğer bekleyenler: karnenin PDF/Excel çıktısı, personel/firma eşitlemesi (ayrı plan, önce KVKK hatırlatması), elle uygunsuzluk kapatma, dosya arşivi, D (gerçek Teksen alımı), Koton raporu (bitiş Aralık sonu).
+- Kararlar: TC rapor dışında; Akkurtlar rapor, karne, program ve takvim dışında; EK-2 sonraya; KVKK en sonda.
+- Dosya kütüphanesi: `isg-kutuphane` (gizli) açıldı; 29.11.2026'da erişim ve indirme çalıştı, depo boştu, yazma yapılmadı. Dosya okuma henüz denenmedi (deneme dosyaları bekleniyor). Kişisel bilgi içeren dosya konmaz.
+- Testler depoda değil. Yöntem: Playwright, https://test.local, `service_workers='block'`, sabit saat; uydurma veride localStorage `isg-firms-v1` {"list":[...]}, IndexedDB `teksen-takip`.
+- Sohbet kuralları ve "Yeni sohbet kuralı (Kerem)" geçerli.
