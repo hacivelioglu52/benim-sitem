@@ -315,3 +315,10 @@ Ana cihaz; Akkurtlar Teksen kayıtları; kayıtlı irtibat bilgisi; plan onayı.
 - Yapıldı: `yeni/esitle.js` içinde, eşitleme sayfasında "Eşitleme denetimi": cihazdaki ve depodan okunan ziyaret sayısı, son okuma/gönderme saati, dosya kodu, şifreleme kurulum kodu (tuz özeti), şu anki adım ve süresi (60 sn üstü uyarı), bu açılışta son deneme ve hata. Uygulama kapanırsa yarıda kalan adım saklanmaz.
 - Uydurma veri + taklit GitHub, iki cihaz tarayıcı testi 18/18 geçti. Teksen cihaz seçimi yapılmış halde ve "imleç yazı kutusunda, bekletildi" satırı denenmedi (Teksen eşitleme kodu değişmedi). Gerçek cihazda sürüm 16 henüz görülmedi. Betikler depoda değil.
 - Sıradaki: sorun tekrarlarsa denetim bilgisine bakılır. `esitle.js` istek() için zaman aşımı hâlâ yok (sorunun nedeni olduğu gösterilmedi; Kerem'e sorulacak). Sonra bilgisayar için sol menü.
+
+## Yeni sürüm 17: eşitlemede 60 sn süre sınırı (29.11.2026 sabah, Kerem onayıyla)
+- Kerem sürüm 16'yı iki cihazda gördü; dosya kodu ve şifreleme kurulum kodu aynı.
+- Yapıldı: `esitle.js` istek() — her GitHub isteği (cevabın tamamı dahil) 60 sn sonra bırakılır, hata yazılır, sonraki turda yeniden denenir. Teksen eşitlemesi de aynı yolu kullanır.
+- Uydurma veri + taklit GitHub testi 23/23 geçti (takılan okuma, cevapsız yazma sonrası kayıp/çift kayıt yok, Teksen verisinin ikinci cihaza geçişi). Yavaş bağlantıda büyük dosya denenmedi: aktarım 60 sn'den uzun sürerse her denemede kesilir; böyle bir hata görülürse süre artırılmalı. Gerçek cihazda henüz görülmedi.
+- **Açık / netleşecek:** Kerem: "hala deneme telefon, telefonda, deneme pc ise pc de". Firmalar listesi mi, ziyaretler mi kastedildiği soruldu. Elle eklenen firmaların geçmemesi mevcut tasarım (personel/firma eşitlemesi sıra 6, ayrı plan, önce KVKK hatırlatması).
+- Kerem onayı: sürüm 17'den sonra yeni sohbete geçilecek, sol menüye orada başlanacak.

@@ -3,7 +3,7 @@
    Parola saklanmaz. Erişim anahtarı ve şifre anahtarı yalnız bu cihazda (IndexedDB 'kigu-esit') durur; yedeğe girmez.
    Firma, personel ve Teksen kayıtlarını yalnız okur (ziyareti doğru firmaya bağlamak için). Ziyaret silmez: silme bir işarettir. */
 window.Esitle=(function(){
-  var API='https://api.github.com', DOSYA='ziyaretler.sifreli.json', TUR_SAYISI=600000, SITE_DEPOSU='benim-sitem';
+  var API='https://api.github.com', DOSYA='ziyaretler.sifreli.json', TUR_SAYISI=600000, SITE_DEPOSU='benim-sitem', BEKLEME_SN=60;
   var UI=null, cfg=null, calisiyor=null, tekrar=false, bekleyen=null, hata='', bilgiNotu='';
 
   /* ---- Eşitleme denetimi: yalnız izler ve gösterir, eşitlemenin çalışmasını değiştirmez.
@@ -85,8 +85,14 @@ window.Esitle=(function(){
   async function istek(a,yol,secenek){
     var s=secenek||{}, b={'Authorization':'Bearer '+a.token,'Accept':s.accept||'application/vnd.github+json'};
     if(s.body) b['Content-Type']='application/json';
-    try{ return await fetch(API+'/repos/'+a.depo+yol,{method:s.method||'GET',headers:b,body:s.body,cache:'no-store'}); }
-    catch(e){ var h=new Error('GitHub’a ulaşılamadı (internet bağlantısını kontrol edin).'); h.ag=true; throw h; }
+    /* Süre sınırı cevabın tamamını kapsar: takılan istek sonraki eşitlemeleri bekletmez */
+    var kes=new AbortController(), doldu=false, sayac=setTimeout(function(){ doldu=true; kes.abort(); },BEKLEME_SN*1000);
+    try{
+      var r=await fetch(API+'/repos/'+a.depo+yol,{method:s.method||'GET',headers:b,body:s.body,cache:'no-store',signal:kes.signal}), govde=await r.arrayBuffer();
+      return new Response([204,205,304].indexOf(r.status)>=0?null:govde,{status:r.status,headers:r.headers});
+    }
+    catch(e){ var h=new Error(doldu?'GitHub '+BEKLEME_SN+' saniye içinde cevabı tamamlamadı; istek bırakıldı, sonra yeniden denenecek.':'GitHub’a ulaşılamadı (internet bağlantısını kontrol edin).'); h.ag=true; throw h; }
+    finally{ clearTimeout(sayac); }
   }
   function ghHata(r){
     if(r.status===401) return new Error('Erişim anahtarı geçersiz veya süresi dolmuş.');
