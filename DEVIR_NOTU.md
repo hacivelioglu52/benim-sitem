@@ -377,3 +377,12 @@ Ana cihaz; Akkurtlar Teksen kayıtları; kayıtlı irtibat bilgisi; plan onayı.
 - Uydurma veriyle tarayıcı testi 74/74 geçti (1300 ve 375 px; eski seçimlerde rapor tabloları sürüm 18 ile aynı; kayıtlar değişmedi). Excel ve Word LibreOffice'te açıldı. Gerçek veri, gerçek telefon, telefonda PDF kaydetme denenmedi. Betikler depoda değil.
 - Sıradaki: sürüm 20 (firma firma / şube şube / karışık diziliş, her biri yeni sayfada, firmaya ayrı dosya, tek tıkla hazır raporlar; sütun / alan seçimi, firma adı dahil, bu aşamada ele alınacak). Sonra 4 firma uyum karnesi.
 - Dosya kütüphanesi: açma adımları Kerem'e anlatıldı (önerilen ad `isg-kutuphane`, Private). Depo henüz açılmadı.
+
+## Yeni sohbete devir (29.11.2026, sürüm 19 sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümlerinin yerine geçer. KVKK hatırlatma listesi yukarıda aynen geçerli; sürüm 19 bölümündeki 7. madde eklenir.)
+- Durum: `/yeni/` sürüm 19 yüklendi (f39d473), eski uygulama v235. Yayında göründüğü ve gerçek veriyle sonucu **henüz doğrulanmadı**.
+- Önce sorulacak: (1) sürüm 19 görünüyor mu, raporda sorun var mı; (2) sürüm 20 planı ve yükleme onayı; (3) TC kimlik no rapor dışında kalsın mı ("ne varsa seçilebilsin" dedi; eski kural "raporlarda gösterilmez" olduğu için eklenmedi, netleşmedi).
+- Sıradaki: sürüm 20 (ayrıntı sürüm 19 bölümünde), sonra 4 firma uyum karnesi. KVKK en sonda.
+- Dosya kütüphanesi: Kerem depoyu açınca erişim denenecek; her dosya türü konacak (Word, Excel, PDF, taranmış, fotoğraf). Kişisel bilgi içeren dosya konmaz.
+- Testler depoda değil. Yöntem: Playwright, https://test.local, `service_workers='block'`, sabit saat; uydurma veride localStorage `isg-firms-v1` {"list":[...]}, `isg-evrakp-v1`, IndexedDB `teksen-takip`; yeni rapor eski seçimlerde önceki sürümle karşılaştırılır.
+- Sohbet kuralları ve "Yeni sohbet kuralı (Kerem)" geçerli.
