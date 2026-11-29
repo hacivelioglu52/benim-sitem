@@ -358,3 +358,11 @@ Ana cihaz; Akkurtlar Teksen kayıtları; kayıtlı irtibat bilgisi; plan onayı.
 ### Yeni soru: dosya kütüphanesi
 - Kerem bilgisayarında bir klasör oluşturulup asistanın görmesini, her seferinde dosya yüklememeyi istiyor.
 - Verilen cevap: mevcut ücretsiz planda asistan bilgisayardaki dosyalara bağlanamaz (ücretli planda var). Seçenek: ayrı **gizli** GitHub deposu (kütüphane); asistanın erişebildiği denenmeli. Yalnız kişisel veri içermeyen, Kerem'in kendi veya kullanma izni olan belgeler (boş şablon vb.). Yedek, personel listesi, sağlık belgesi, imzalı evrak konmaz. Herkese açık benim-sitem'e dosya konmaz. Henüz onaylanmadı, depo açılmadı.
+
+### Ek (29.11.2026, 07.47) — son cevaplar; yukarıdaki "sorulacak" maddelerinin güncel hali
+- Sıra: "sen karar ver" → **önce rapor** (önce karşılaştırma, plan, onay), sonra 4 firma uyum karnesi.
+- Dosya kütüphanesi: "**deneyelim**". Gizli depo henüz açılmadı.
+- Konacaklar: İSG evrak örnekleri, talimatlar, raporlar, formlar vb. Kerem: "kontrol ettikten sonra uygunluğu verirsin".
+- **Cevaplanacak soru:** Çok yer kaplar mı, uygulamayı ağırlaştırır mı, başka olumsuzluğu olur mu?
+  - Cevap için bilgi: ayrı depo uygulamaya yüklenmez, uygulamayı ağırlaştırmaz (uygulamaya bağlanmadığı sürece). GitHub sınırı: tarayıcıdan dosya başına 25 MiB ve bir seferde 100 dosya; git ile 50 MiB üstü uyarı, 100 MiB üstü engel (docs.github.com, 29.11.2026'da bakıldı).
+  - Riskler: dolu raporlarda ad, imza, sağlık bilgisi olabilir (yüklenmeden Kerem ayıklamalı; yüklenen dosya silinse de geçmişte kalır); yalnız kendi veya izinli belgeler; eşitleme deposundan ayrı tutulmalı; asistan her sohbette yalnız gereken dosyayı okumalı (büyük okuma mesaj sınırını tüketir); taranmış ve eski biçimli dosyalar zor okunabilir. Uygunluk incelemesi hukuki onay değildir; güncel mevzuat ayrıca doğrulanır.
