@@ -291,6 +291,7 @@ window.Esitle=(function(){
   }
   function durumCiz(){
     bekleyenCiz();
+    if(window.menuUyari) window.menuUyari();
     var f=document.getElementById('esitdurum'); if(f) f.textContent=cfg?' · Ziyaret eşitleme: '+durumYazi()+(window.TeksenEsit.acik()?' · Teksen eşitleme: '+window.TeksenEsit.durumYazi():''):'';
     window.TeksenEsit.ciz();
     denetimCiz();

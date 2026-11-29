@@ -516,8 +516,21 @@
     var p=location.hash.slice(1).split('/'), s=p[0]||'ana';
     if(s==='firmalar') firmalarSayfa(); else if(s==='firma') firmaSayfa(coz(p[1])); else if(s==='pano') panoSayfa(coz(p[1]),coz(p[2])); else if(s==='personel') window.Personel.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='bugun') bugunSayfa(); else if(s==='ayarlar') ayarSayfa(); else if(s==='evrak') window.Evrak.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='raporlar') window.Rapor.sayfa(UI); else if(s==='ziyaret') window.Ziyaret.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='esitle') window.Esitle.sayfa(UI); else if(s==='zform') window.Ziyaret.formSayfa(UI,coz(p[1])); else anaSayfa();
     document.querySelectorAll('[data-sekme]').forEach(function(a){ var on=a.getAttribute('data-sekme')===(s==='firma'||s==='pano'?'firmalar':(s==='firmalar'||s==='bugun'||s==='personel'?s:'ana')); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    var m={firma:'firmalar',pano:'firmalar',zform:'ziyaret'}[s]||s; if(!document.querySelector('[data-menu="'+m.replace(/\W/g,'')+'"]')) m='ana';
+    document.querySelectorAll('[data-menu]').forEach(function(a){ if(a.getAttribute('data-menu')===m) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    ana.setAttribute('data-sayfa',s);
+    menuUyari();
     window.scrollTo(0,0);
   }
+  /* Sol menüde eşitleme sorunu veya onay bekleyen iş işareti */
+  function menuUyari(){
+    var x=document.getElementById('menu-uyari'), y=window.TeksenEsit.soruVar()?'onayınız bekliyor':(window.Esitle.hataVar()?'eşitleme sorunu':'');
+    x.hidden=!y; if(y){ x.title=y; x.setAttribute('aria-label',y); }
+  }
+  window.menuUyari=menuUyari;
+  /* Veri okunmadan pencere açılmaz */
+  document.getElementById('menu-teksen').addEventListener('click',function(){ if(V) teksenPenceresi(); });
+  document.getElementById('menu-kvkk').addEventListener('click',kvkkPenceresi);
   var sira=0;
   function yukle(){
     var n=++sira;

@@ -146,9 +146,47 @@ div.secimler h3{font-size:15px;margin:12px 0 4px}
 .z-not,.z-metin{width:100%;padding:10px;border:1px solid var(--cizgi);border-radius:10px;font:inherit;background:#fff;color:var(--yazi);resize:vertical}
 .z-metin{margin-bottom:6px}
 @media (max-width:430px){.sekmeler{gap:4px}.sekmeler a{padding:8px 9px;font-size:14px}}
+#yanmenu{display:none}
+/* Bilgisayar: solda sabit menü ve geniş sayfa. Yalnız ekranda; dar ekran ve yazdırma değişmez */
+@media screen and (min-width:1000px){
+  body{padding-left:232px}
+  header{display:none}
+  #yanmenu{display:block;position:fixed;top:0;bottom:0;left:0;width:232px;overflow-y:auto;background:var(--yuzey);border-right:1px solid var(--cizgi);padding:0 10px 16px;z-index:4}
+  #yanmenu .marka{display:block;margin:0 -10px;padding:14px 20px;background:var(--ana);color:#fff}
+  #yanmenu p{margin:14px 10px 4px;font-size:12px;font-weight:700;color:var(--soluk)}
+  #yanmenu a,#yanmenu button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;color:var(--yazi);font:inherit;font-size:15px;text-align:left;text-decoration:none;cursor:pointer}
+  #yanmenu a:hover,#yanmenu button:hover{background:var(--zemin)}
+  #yanmenu a[aria-current]{background:var(--ana);color:#fff;font-weight:700}
+  #yanmenu .isaret{flex:none;min-width:20px;padding:0 6px;border-radius:999px;background:var(--uyari);color:#fff;font-size:13px;font-weight:700;text-align:center}
+  #yanmenu .isaret[hidden]{display:none}
+  main,footer{max-width:1320px}
+  main{padding:18px 24px}
+  footer{padding:6px 24px 24px}
+  main:is([data-sayfa=zform],[data-sayfa=raporlar],[data-sayfa=esitle])>*{max-width:760px}
+  main>.form,main>div.form,main>.bilgi.form{max-width:760px}
+  #bekleyen-not{left:242px}
+}
 </style>
 </head>
 <body>
+<nav id="yanmenu" aria-label="Menü">
+  <span class="marka">Kerem İGU</span>
+  <p>Günlük</p>
+  <a href="#ana" data-menu="ana"><span>Ana sayfa</span></a>
+  <a href="#bugun" data-menu="bugun"><span>Bugün</span></a>
+  <a href="#ziyaret" data-menu="ziyaret"><span>Ziyaret</span></a>
+  <p>Kayıtlar</p>
+  <a href="#firmalar" data-menu="firmalar"><span>Firmalar</span></a>
+  <a href="#personel" data-menu="personel"><span>Personel</span></a>
+  <a href="#evrak" data-menu="evrak"><span>Evrak</span></a>
+  <p>İşlemler</p>
+  <button type="button" id="menu-teksen">Teksen verisi al</button>
+  <a href="#raporlar" data-menu="raporlar"><span>Raporlar</span></a>
+  <p>Sistem</p>
+  <a href="#esitle" data-menu="esitle"><span>İki cihaz eşitleme</span><span class="isaret" id="menu-uyari" role="img" hidden>!</span></a>
+  <a href="#ayarlar" data-menu="ayarlar"><span>Ayarlar ve yedek</span></a>
+  <button type="button" id="menu-kvkk">KVKK hatırlatması</button>
+</nav>
 <header><div class="ust">
   <span class="marka">Kerem İGU</span>
   <nav class="sekmeler" aria-label="Sayfalar"><a href="#ana" data-sekme="ana">Ana sayfa</a><a href="#bugun" data-sekme="bugun">Bugün</a><a href="#firmalar" data-sekme="firmalar">Firmalar</a><a href="#personel" data-sekme="personel">Personel</a></nav>
@@ -157,25 +195,25 @@ div.secimler h3{font-size:15px;margin:12px 0 4px}
 <div id="bekleyen-not" role="status" hidden>Diğer cihazdan yeni not geldi, bekliyor. Almak için yazı kutusunun dışında boş bir yere dokunun.</div>
 <footer>
   Şube adı değiştirme, toplu silme ve Teksen verisi silme işlemleri <a href="../index.html">eski uygulamada</a> yapılır.<br>
-  <span id="appver">Yeni sürüm 17 · 29.11.2026</span><span id="cevrimdisi"></span><span id="esitdurum"></span>
+  <span id="appver">Yeni sürüm 18 · 29.11.2026</span><span id="cevrimdisi"></span><span id="esitdurum"></span>
 </footer>
 <dialog id="pencere" aria-labelledby="pencere-baslik">
   <div class="pencere-ust"><h2 id="pencere-baslik"></h2><button type="button" id="pencere-kapat">Kapat</button></div>
   <div id="pencere-icerik"></div>
 </dialog>
-<script src="hesap.js?v=17"></script>
-<script src="veri.js?v=17"></script>
-<script src="kayit.js?v=17"></script>
-<script src="yedek.js?v=17"></script>
-<script src="personel.js?v=17"></script>
-<script src="teksen.js?v=17"></script>
-<script src="jszip.min.js?v=17"></script>
-<script src="rapor.js?v=17"></script>
-<script src="evrak.js?v=17"></script>
-<script src="ziyaret.js?v=17"></script>
-<script src="esitle.js?v=17"></script>
-<script src="teksen-esit.js?v=17"></script>
-<script src="uygulama.js?v=17"></script>
+<script src="hesap.js?v=18"></script>
+<script src="veri.js?v=18"></script>
+<script src="kayit.js?v=18"></script>
+<script src="yedek.js?v=18"></script>
+<script src="personel.js?v=18"></script>
+<script src="teksen.js?v=18"></script>
+<script src="jszip.min.js?v=18"></script>
+<script src="rapor.js?v=18"></script>
+<script src="evrak.js?v=18"></script>
+<script src="ziyaret.js?v=18"></script>
+<script src="esitle.js?v=18"></script>
+<script src="teksen-esit.js?v=18"></script>
+<script src="uygulama.js?v=18"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(r){

@@ -331,3 +331,17 @@ Ana cihaz; Akkurtlar Teksen kayıtları; kayıtlı irtibat bilgisi; plan onayı.
 - Sıradaki: bilgisayarda sol menü ve geniş sayfa (plan yukarıda). Başlamadan planı anlatıp onay al.
 - Testler depoda değil; yeniden yazılırken not: cihaz seçimi `confirm` açar (testte dialog kabul edilmeli).
 - Sohbet kuralları ve "Yeni sohbet kuralı (Kerem)" geçerli.
+
+## Yeni sürüm 18: bilgisayarda sol menü ve geniş sayfa (29.11.2026 sabah, Kerem onayıyla)
+- Kerem: sürüm 17 görünüyor; "deneme telefon / deneme PC" sözü **Firmalar** içindi (beklenen durum: elle eklenen firmalar eşitlenmiyor). Sol menü planı ve yükleme onaylandı. (Aşağıdaki/üstteki "önce sorulacak" maddeleri kapandı.)
+- Yapıldı: `yeni/index.html` içinde #yanmenu ve yalnız ekranda 1000 px üstü kurallar; `uygulama.js` seçili sayfa + menuUyari(); `esitle.js` durumCiz menü işaretini günceller. Geniş ekranda üst sekmeler gizli. Ziyaret formu, Raporlar, Eşitleme sayfaları 760 px.
+- Uydurma veriyle tarayıcı testi 639/639 (360–2560 px, yazdırma; 375 ve 999 px sürüm 17 ile yerleşim aynı). Teksen verisi yüklü haliyle geniş ekran ve gerçek cihaz **denenmedi**. Betikler depoda değil; test verisinde isg-firms-v1 biçimi {"list":[...]}.
+- Kalan sıra (onaylı): 4 firma uyum karnesi; 5 ziyaret programı ve periyodik kontrol takvimi; 6 personel/firma eşitlemesi (ayrı plan, önce KVKK hatırlatması); 7 eğitim, planlar, tutanaklar, iş kazası, DÖF; 8 atama yazıları ve tahliyede refakat; 9 Akkurtlar RD/sertifika; 10 KVKK soruları ve çözüm. Sırası belirsiz: dosya arşivi, elle uygunsuzluk kapatma. Dış bağımlı: D (gerçek Teksen alımı), Koton raporu (bitiş Aralık sonu).
+- Kerem bitiş ve devreye alma zamanını sordu; kesin tarih verilmedi. Öneri (onaylanmadı): Koton belgeleri gelince öne al; gerçek veriyle kontrol sonrası günlük kullanıma geç; 6 ve gerçek kişi verisi gerektiren işlerden önce KVKK'yi öne çekmeyi değerlendir.
+
+## Yeni sohbete devir (29.11.2026, sürüm 18 sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümünün yerine geçer. KVKK hatırlatma listesi yukarıda aynen geçerli.)
+- Durum: `/yeni/` sürüm 18, eski uygulama v235.
+- Önce sorulacak: sürüm 18 bilgisayarda sol menüyle, telefonda eski düzenle görünüyor mu; sıralama/takvim önerisine cevap.
+- Sıradaki: 4 firma uyum karnesi (önce inceleme ve plan, onay).
+- Sohbet kuralları ve "Yeni sohbet kuralı (Kerem)" geçerli.
