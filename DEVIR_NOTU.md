@@ -345,3 +345,16 @@ Ana cihaz; Akkurtlar Teksen kayıtları; kayıtlı irtibat bilgisi; plan onayı.
 - Önce sorulacak: sürüm 18 bilgisayarda sol menüyle, telefonda eski düzenle görünüyor mu; sıralama/takvim önerisine cevap.
 - Sıradaki: 4 firma uyum karnesi (önce inceleme ve plan, onay).
 - Sohbet kuralları ve "Yeni sohbet kuralı (Kerem)" geçerli.
+
+## Yeni sohbete devir (29.11.2026, 07.42) — buradan devam et
+(Önceki "buradan devam et" bölümlerinin yerine geçer. KVKK hatırlatma listesi yukarıda aynen geçerli.)
+### Kerem'in cevapları
+- Sürüm 18 bilgisayarda sol menüyle, telefonda eski düzenle görünüyor ("evet").
+- Onaylı iş sırası aynı kalsın ("evet"). KVKK **sona** kalsın (6. işten önceye alınmayacak; 6'ya başlarken KVKK durumu yine hatırlatılacak).
+### Yeni istek: rapor
+- Kerem: "raporda her kombinasyon olsun, eksik evrak, zamanı gelen vs, firma firma, şube şube, karışık, tarihli vs".
+- Kod yazılmadı, `yeni/rapor.js` bu istek için henüz incelenmedi. Mevcut rapor (sürüm 10 notu): veri türü, firma/şube seçimi, dönem, belge durumu. Önce mevcutla istek karşılaştırılacak, plan ve onay.
+- Sıradaki iş 4 (firma uyum karnesi) mi, rapor mu önce: sorulacak.
+### Yeni soru: dosya kütüphanesi
+- Kerem bilgisayarında bir klasör oluşturulup asistanın görmesini, her seferinde dosya yüklememeyi istiyor.
+- Verilen cevap: mevcut ücretsiz planda asistan bilgisayardaki dosyalara bağlanamaz (ücretli planda var). Seçenek: ayrı **gizli** GitHub deposu (kütüphane); asistanın erişebildiği denenmeli. Yalnız kişisel veri içermeyen, Kerem'in kendi veya kullanma izni olan belgeler (boş şablon vb.). Yedek, personel listesi, sağlık belgesi, imzalı evrak konmaz. Herkese açık benim-sitem'e dosya konmaz. Henüz onaylanmadı, depo açılmadı.
