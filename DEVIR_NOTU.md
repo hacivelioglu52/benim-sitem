@@ -386,3 +386,22 @@ Ana cihaz; Akkurtlar Teksen kayıtları; kayıtlı irtibat bilgisi; plan onayı.
 - Dosya kütüphanesi: Kerem depoyu açınca erişim denenecek; her dosya türü konacak (Word, Excel, PDF, taranmış, fotoğraf). Kişisel bilgi içeren dosya konmaz.
 - Testler depoda değil. Yöntem: Playwright, https://test.local, `service_workers='block'`, sabit saat; uydurma veride localStorage `isg-firms-v1` {"list":[...]}, `isg-evrakp-v1`, IndexedDB `teksen-takip`; yeni rapor eski seçimlerde önceki sürümle karşılaştırılır.
 - Sohbet kuralları ve "Yeni sohbet kuralı (Kerem)" geçerli.
+
+## Yeni sürüm 20: rapor dizilişi, ayrı dosyalar, hazır raporlar, sütun seçimi (29.11.2026 öğleden sonra)
+- Kerem "kontrol etme imkanım şuan yok, sen karar ver, devam et" dedi. Asistanın kararları: sürüm 20 yapılsın, testten geçerse yüklensin; TC rapor dışında kalsın; kütüphane deposuna bakılsın. Sürüm 19 Kerem'in cihazında **doğrulanmadı**.
+- Yapıldı (`yeni/rapor.js`): D bölümü diziliş (karışık / firma firma / şube şube, her biri yeni sayfada; Excel'de ayrı sekme); her firmaya ayrı Excel/Word dosyası (zip; bu seçimde PDF kapalı); 5 hazır rapor (kişi adı ve irtibat kapanır, firma seçimi korunur); E bölümü sütun seçimi (Firma ve Şube tüm tablolarda; diğerleri tablo tablo). Gizlenen sütunun verisi dosyaya yazılmaz; firma gizlenince başlık ve dosya adında da yazılmaz. "Ad soyad" sütunu listede yoktur; adları yalnız "Kişi adları" kutusu belirler.
+- Ayrı dosyalar her firma için baştan hazırlanır; tüm listeye ait notlar (seçilmeyen kayıt sayısı, rapora alınmayan kişi sayısı, pasif sayısı, kısmi alma ayrıntısı) bu dosyalara yazılmaz. Elle yazılmış uygunsuzluk metnindeki başka adlar ayıklanamaz. Uygulamada tek firmaya elle bağlanan farklı unvanlı kayıtlar aynı dosyaya girer.
+- Firma adı gizlense de şube adı, adres, SGK no ve serbest metin firmayı belli edebilir (ekranda uyarı var).
+- Bilinen sınır: gruplu Excel sayfaları kâğıda basılırsa yazı küçük çıkar.
+- Uydurma veriyle tarayıcı testi 269/269 geçti (sürüm 19 ile karışık diziliş tabloları ve notları aynı; parça toplamları genel özetle aynı; ayrı dosyalarda başka firma verisi yok; 1300 ve 375 px; kayıtlar değişmedi). Word/Excel LibreOffice'te açıldı, PDF sayfaları gözle bakıldı. 303 uydurma kayıtta firma firma hazırlama ~1 sn, ayrı Excel dosyaları ~2 sn (bu ortamda; telefonda daha yavaş olabilir).
+- Gerçek veri, gerçek telefon, telefonda PDF kaydetme ve zip açma **denenmedi**. GitHub yayınlama işi başarılı görünüyor (fb6a9e5); canlı sayfa asistan tarafından açılamadı. Betikler depoda değil.
+- Dosya kütüphanesi: 29.11.2026'da erişilebilen depolar yalnız `benim-sitem` ve gizli `ziyaret-esitleme` (eşitleme deposu, kütüphane olarak kullanılmayacak). Kütüphane deposu henüz görünmüyor.
+
+## Yeni sohbete devir (29.11.2026, sürüm 20 sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümlerinin yerine geçer. KVKK hatırlatma listesi yukarıda aynen geçerli; sürüm 19 bölümündeki 7. madde eklenir.)
+- Durum: `/yeni/` sürüm 20 yüklendi (fb6a9e5), eski uygulama v235. Sürüm 19 ve 20 Kerem'in cihazında henüz doğrulanmadı.
+- Sıradaki: 4 firma uyum karnesi. Henüz karne için kod incelemesi yapılmadı, kod yazılmadı. Önce inceleme ve plan, Kerem'in onayı.
+- Kararlar: TC rapor dışında; KVKK en sonda; Akkurtlar rapor dışında.
+- Dosya kütüphanesi: Kerem gizli depoyu açınca (önerilen ad `isg-kutuphane`, Private) erişim denenecek. Her dosya türü konacak. Kişisel bilgi içeren dosya konmaz.
+- Testler depoda değil. Yöntem: Playwright, https://test.local, `service_workers='block'`, sabit saat; uydurma veride localStorage `isg-firms-v1` {"list":[...]}, `isg-evrakp-v1`, IndexedDB `teksen-takip`; yeni rapor eski seçimlerde önceki sürümle karşılaştırılır.
+- Sohbet kuralları ve "Yeni sohbet kuralı (Kerem)" geçerli.
