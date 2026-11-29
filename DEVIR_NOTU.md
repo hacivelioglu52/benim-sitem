@@ -322,3 +322,12 @@ Ana cihaz; Akkurtlar Teksen kayıtları; kayıtlı irtibat bilgisi; plan onayı.
 - Uydurma veri + taklit GitHub testi 23/23 geçti (takılan okuma, cevapsız yazma sonrası kayıp/çift kayıt yok, Teksen verisinin ikinci cihaza geçişi). Yavaş bağlantıda büyük dosya denenmedi: aktarım 60 sn'den uzun sürerse her denemede kesilir; böyle bir hata görülürse süre artırılmalı. Gerçek cihazda henüz görülmedi.
 - **Açık / netleşecek:** Kerem: "hala deneme telefon, telefonda, deneme pc ise pc de". Firmalar listesi mi, ziyaretler mi kastedildiği soruldu. Elle eklenen firmaların geçmemesi mevcut tasarım (personel/firma eşitlemesi sıra 6, ayrı plan, önce KVKK hatırlatması).
 - Kerem onayı: sürüm 17'den sonra yeni sohbete geçilecek, sol menüye orada başlanacak.
+
+## Yeni sohbete devir (29.11.2026, sabah, sürüm 17 sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümünün yerine geçer; Sol menü planı ve KVKK hatırlatma listesi yukarıda aynen geçerli.)
+- Durum: `/yeni/` sürüm 17 yüklendi (6d22958), eski uygulama v235. Sürüm 17'nin yayında göründüğü henüz doğrulanmadı.
+- Eşitleme: Kerem'in sürüm 15-16 denemesinde iki cihazda 2 ziyaret ve notlar görüldü; dosya ve kurulum kodu aynıydı. İlk başarısızlığın nedeni bilinmiyor.
+- Önce sorulacak: (1) sürüm 17 iki cihazda görünüyor mu; (2) "hala deneme telefon telefonda, deneme pc pc de" sözü Firmalar listesi için mi, Ziyaret listesi için mi. Firmalar ise beklenen durum (elle eklenen firmalar eşitlenmiyor). Ziyaretler ise iki cihazın "Eşitleme denetimi" görüntüsü istenecek.
+- Sıradaki: bilgisayarda sol menü ve geniş sayfa (plan yukarıda). Başlamadan planı anlatıp onay al.
+- Testler depoda değil; yeniden yazılırken not: cihaz seçimi `confirm` açar (testte dialog kabul edilmeli).
+- Sohbet kuralları ve "Yeni sohbet kuralı (Kerem)" geçerli.
