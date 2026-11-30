@@ -88,8 +88,9 @@ window.Program=(function(){
     });
 
     /* ---- Teksen aylık planı ---- */
-    var aylar={};
+    var aylar={}, yarim={}, kendi=window.PlanAl.meta(V.data.meta).aylar;
     Object.keys(P.gunler).forEach(function(d){ if(P.gunler[d].length) aylar[d.slice(0,7)]=1; });
+    Object.keys(aylar).forEach(function(m){ if(window.PlanAl.ayDurum(P.gunler,kendi,m)==='yarim') yarim[m]=true; });
     function planAyi(ym){
       var rows=[], atlanan={akkurt:0,pasif:0};
       Object.keys(P.gunler).filter(function(d){ return d.indexOf(ym+'-')===0; }).sort().forEach(function(d){
@@ -104,7 +105,15 @@ window.Program=(function(){
       });
       return {rows:rows,atlanan:atlanan};
     }
-    return {satirlar:satirlar,pasif:pasif,planAylari:Object.keys(aylar).sort(),planT:P.t,planAyi:planAyi,buAy:buAy,gelecekAy:gelecek};
+    /* Planlı yeri olan günler (yarım ayda tahminle karışmasın diye) */
+    function planGunu(d){ return !!(P.gunler[d]&&P.gunler[d].length); }
+    return {satirlar:satirlar,pasif:pasif,planAylari:Object.keys(aylar).sort(),yarimAy:yarim,planGunu:planGunu,tamAy:function(m){ return !!aylar[m]&&!yarim[m]; },planT:P.t,planAyi:planAyi,buAy:buAy,gelecekAy:gelecek};
+  }
+
+  /* Ayın son haftasında (22'sinden itibaren) gelecek ayın planı tam değilse */
+  function sonHaftaUyarisi(R,bugun){
+    if(+bugun.slice(8)<22||R.tamAy(R.gelecekAy)) return '';
+    return 'Ayın son haftasındasınız ve '+ayAd(R.gelecekAy)+(R.yarimAy[R.gelecekAy]?' planı yarım: kendi sayfası henüz alınmadı.':' planı henüz alınmadı.');
   }
 
   /* ---- Ekran ---- */
@@ -162,13 +171,15 @@ window.Program=(function(){
     }
     function cizPlan(){
       planYer.textContent='';
-      if(!R.planAylari.length){ planYer.appendChild(E('p','bilgi','Bu cihazda Teksen aylık planı yok. Yukarıdaki program plan olmadan da çalışır. Plan şimdilik eski uygulamadaki “Aylık plan karşılaştırması” bölümünden alınır.')); return; }
+      var al=E('div','islemler'), ab=E('button','dugme ana','Planı al'); ab.type='button'; ab.id='plan-al'; ab.addEventListener('click',function(){ window.PlanAl.pencere(UI); }); al.appendChild(ab); planYer.appendChild(al);
+      var uy=sonHaftaUyarisi(R,bugun); if(uy) planYer.appendChild(E('p','bilgi uyari',uy));
+      if(!R.planAylari.length){ planYer.appendChild(E('p','bilgi','Bu cihazda Teksen aylık planı yok. Yukarıdaki program plan olmadan da çalışır.')); return; }
       var ym=R.planAylari.indexOf(SEC.ay)>=0?SEC.ay:(R.planAylari.indexOf(R.buAy)>=0?R.buAy:R.planAylari[R.planAylari.length-1]);
       var fm=E('div','form'), lb=E('label'); lb.appendChild(E('span',null,'Plan ayı')); var s=E('select');
-      R.planAylari.forEach(function(m){ var o=E('option',null,ayAd(m)); o.value=m; s.appendChild(o); }); s.value=ym; lb.appendChild(s); fm.appendChild(lb); planYer.appendChild(fm);
+      R.planAylari.forEach(function(m){ var o=E('option',null,ayAd(m)+(R.yarimAy[m]?' (yarım)':'')); o.value=m; s.appendChild(o); }); s.value=ym; lb.appendChild(s); fm.appendChild(lb); planYer.appendChild(fm);
       s.addEventListener('change',function(){ SEC.ay=s.value; cizPlan(); var y=planYer.querySelector('select'); if(y) y.focus(); });
       if(R.planT) planYer.appendChild(E('p','not','Plan son güncelleme: '+new Date(R.planT).toLocaleString('tr-TR')+'.'));
-      if(+bugun.slice(8)>=22&&R.planAylari.indexOf(R.gelecekAy)<0) planYer.appendChild(E('p','bilgi uyari','Ayın son haftasındasınız ve '+ayAd(R.gelecekAy)+' planı henüz alınmadı.'));
+      if(R.yarimAy[ym]) planYer.appendChild(E('p','bilgi uyari',ayAd(ym)+' planı yarım: yalnız komşu ayın sayfasından gelen günler var. Bu ayın kendi sayfasını “Planı al” ile alın.'));
       if(!V.data.f.length){ planYer.appendChild(E('p','bilgi','Karşılaştırma için önce Teksen verisini alın.')); return; }
       var P=R.planAyi(ym), g=E('div','kutular prog-sayilar');
       [['','Planlı satır'],['ok','Planlanan günde'],['bsk','Başka günde'],['yok','Kaydı yok'],['bek','Bekleyen'],['es','Teksen’de yok']].forEach(function(x){
@@ -188,5 +199,5 @@ window.Program=(function(){
     cizListe(); cizPlan();
   }
 
-  return {sayfa:sayfa,hesapla:hesapla};
+  return {sayfa:sayfa,hesapla:hesapla,sonHaftaUyarisi:sonHaftaUyarisi};
 })();

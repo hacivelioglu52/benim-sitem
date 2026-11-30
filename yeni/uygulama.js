@@ -512,7 +512,7 @@
 
   /* Personel sayfasının kullandığı ortak ekran parçaları */
   var UI={E:E,sayfa:sayfa,izgara:izgara,kutu:kutu,islem:islem,firma:firma,firmaAd:firmaAd,birimler:birimler,panoAdres:panoAdres,
-    veri:function(){ return V; },pencere:function(b){ pencereAc(b); return penI; },kapat:function(){ pen.close(); },yenile:function(){ yukle(); },ciz:function(){ yonlendir(); }};
+    veri:function(){ return V; },pencere:function(b){ pencereAc(b); return penI; },kapat:function(){ pen.close(); },yenileSonra:function(){ pen.addEventListener('close',function(){ yukle(); },{once:true}); },yenile:function(){ yukle(); },ciz:function(){ yonlendir(); }};
 
   function coz(x){ try{ return decodeURIComponent(x||''); }catch(e){ return ''; } }
   function yonlendir(){

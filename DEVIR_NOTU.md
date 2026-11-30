@@ -494,3 +494,13 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Dosya kütüphanesi `isg-kutuphane` (gizli): dosya okuma henüz denenmedi. Kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.
 - Testler depoda değil. Yöntem: Playwright, https://test.local, `service_workers='block'`, sabit saat; uydurma veride localStorage `isg-firms-v1` {"list":[...]}, IndexedDB `teksen-takip`.
 - Sohbet kuralları geçerli. **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
+
+## Yeni sürüm 25: planı yeni uygulamadan alma (30.11.2026, Kerem onayıyla)
+(Yukarıdaki "Aralık planı sorunu: DÜZELTME ONAY BEKLİYOR" notu geçersiz.)
+- Kerem'in cevapları: Aralık için B; plan onaylı, testten geçerse yüklensin; Akkurtlar plan satırları saklansın ama gösterilmesin; sonraki iki çıktı işi (hazırlık listesi PDF, karne PDF/Excel) ayrıca sorulmadan yapılıp yüklensin; her yüklemede bu not güncellensin. Koton belgeleri henüz hazır değil. Takvimde "olumsuzluk yok gibi". Kısayolu linkten kendisi kuracak.
+- Yapıldı: `yeni/planal.js` (yeni), `program.js`, `hazirlik.js`, `uygulama.js`. Ziyaret programı → "Planı al" → "Özeti göster" → yedek indir → "Planı kaydet". Yalnız `teksen-takip` meta: `plan:<gün>`, `plannames`, yeni `planay:<ay>` (hangi ayın sayfası alındı). Eski uygulama değişmedi, `planay:` kaydını okumaz.
+- planal.js "KOPYA" bölümü eski plJson/plParse'tır; eskide değişirse burada da değişmeli.
+- Kaydetmez: sayfada ay/yıl yoksa, günler yazan ayla uyuşmuyorsa, o ayda planlı yer yoksa. Sayfanın kendi ayı bütünüyle yenilenir; komşu ayın planı "tam" ise korunur.
+- Ay "tam": kendi sayfası alınmış; ya da (eski plan, ay bilgisi yok) planlı günler yalnız ilk 6 güne veya yalnız son 6 güne sıkışmamış. "Son 6 gün" kuralı onaylanan plana asistanın eki (sonraki ayın sayfasındaki önceki ay günleri için). Yarım ayda plan günleri + diğer günlerde tahmin; son hafta uyarısı programda ve takvimde.
+- Eski uygulamadan sonradan plan alınırsa aynı tarihlerin üzerine yine yazabilir; plan yeni uygulamadan alınmalı. İki cihaz birleştirmesinde aynı günün yeni tarihli kaydı kalır (komşu ay koruması orada uygulanmaz).
+- Testler (uydurma veri): sorun sürüm 24'te canlandırıldı 2/2; sürüm 25 58/58 (1300 ve 375 px; okuma sonucu eski uygulamayla aynı; diğer kayıtlar değişmedi; yedek ve geri yükleme); taklit GitHub ile iki cihazda plan geçişi doğrulandı. **Gerçek plan sayfası, gerçek veri ve gerçek cihaz denenmedi.** İlk gerçek alımda kaydetmeden önce özet sayıları Teksen ile karşılaştırılmalı. Betikler depoda değil.

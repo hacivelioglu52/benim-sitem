@@ -28,13 +28,15 @@ window.Hazirlik=(function(){
     return [ym+'-01',aySonu(ym)];
   }
 
-  /* Seçilen aralıktaki ziyaretler. Planı alınmış ayda yalnız plan; planı olmayan ayda tahmini hedef tarih kullanılır. */
+  /* Seçilen aralıktaki ziyaretler. Planı tam olan ayda yalnız plan; planı olmayan ayda tahmini hedef tarih;
+     yarım ayda plan günlerinde plan, kalan günlerde tahmin (o ayın plan satırlarında adı geçen yer için tahmin eklenmez). */
   function liste(R,bas,son,bugun){
-    var planli={}, gelecek=[], kacan=[], yapilan=[], plansizAy=[], gorulen={};
+    var planli={}, gelecek=[], kacan=[], yapilan=[], plansizAy=[], yarimAy=[], yarimYer={}, gorulen={};
     for(var ym=bas.slice(0,7); ym<=son.slice(0,7); ym=gunEkle(aySonu(ym),1).slice(0,7)){
       if(R.planAylari.indexOf(ym)<0){ plansizAy.push(ym); continue; }
-      planli[ym]=1;
       var P=R.planAyi(ym);
+      if(R.yarimAy[ym]){ yarimAy.push(ym); P.rows.forEach(function(r){ if(r.sicil) yarimYer[ym+'|'+r.sicil]=1; }); }
+      else planli[ym]=1;
       P.rows.forEach(function(r){
         if(r.d<bas||r.d>son) return;
         var x={d:r.d,sicil:r.sicil,sic:r.sic,ad:r.ad,durum:r.durum,inM:r.inM,tahmin:false};
@@ -45,6 +47,7 @@ window.Hazirlik=(function(){
     }
     R.satirlar.forEach(function(s){
       if(!s.hedef||s.g==='gec'||s.hedef<bugun||s.hedef<bas||s.hedef>son||planli[s.hedef.slice(0,7)]) return;
+      if(yarimAy.indexOf(s.hedef.slice(0,7))>=0&&(R.planGunu(s.hedef)||yarimYer[s.hedef.slice(0,7)+'|'+s.sicil])) return;
       gelecek.push({d:s.hedef,sicil:s.sicil,sic:s.sicil,ad:s.ad,durum:'tahmin',inM:[],tahmin:true}); gorulen[s.sicil]=1;
     });
     /* Programa göre gecikmiş olup bu listede görünmeyenler de unutulmasın */
@@ -52,7 +55,7 @@ window.Hazirlik=(function(){
       .map(function(s){ return {d:'',sicil:s.sicil,sic:s.sicil,ad:s.ad,durum:s.g,inM:[],gec:s.gec,hedef:s.hedef,tahmin:false}; });
     function sira(a,b){ return a.d<b.d?-1:a.d>b.d?1:H.trd(a.ad).localeCompare(H.trd(b.ad),'tr'); }
     gelecek.sort(sira); kacan.sort(sira); yapilan.sort(sira);
-    return {gelecek:gelecek,kacan:kacan,yapilan:yapilan,gecikmis:gecikmis,plansizAy:plansizAy};
+    return {gelecek:gelecek,kacan:kacan,yapilan:yapilan,gecikmis:gecikmis,plansizAy:plansizAy,yarimAy:yarimAy};
   }
 
   /* Bir Teksen kaydı için hazırlık maddeleri. gun: ziyaret günü (bilinmiyorsa boş).
@@ -152,8 +155,8 @@ window.Hazirlik=(function(){
   function durumYazi(V){
     if(!V.data.f.length) return 'Teksen verisi yok';
     var bugun=H.today(), R=window.Program.hesapla(V,bugun), L=liste(R,bugun,bugun,bugun);
-    if(L.gelecek.length) return 'bugün '+L.gelecek.length+(L.plansizAy.length?' tahmini ziyaret':' planlı yer');
-    return L.plansizAy.length?'bu ayın planı bu cihazda yok':'bugün planlı yer yok';
+    if(L.gelecek.length) return 'bugün '+L.gelecek.length+(L.gelecek.every(function(x){ return x.tahmin; })?' tahmini ziyaret':' planlı yer');
+    return L.plansizAy.length?'bu ayın planı bu cihazda yok':L.yarimAy.length&&!R.planGunu(bugun)?'bu ayın planı yarım':'bugün planlı yer yok';
   }
 
   /* ---- Ekran ---- */
@@ -168,10 +171,11 @@ window.Hazirlik=(function(){
     if(!ortak.z) ana.appendChild(E('p','bilgi uyari','Ziyaret formu kayıtları okunamadı; önceki formdan kalan işler listede yok.'));
     function al(x){ var k=x.sicil+'|'+x.d; if(!(k in bellek)) bellek[k]=x.sicil?hazirlik(V,x.sicil,x.d,bugun,ortak):null; return bellek[k]; }
 
+    var uy=window.Program.sonHaftaUyarisi(R,bugun); if(uy&&V.data.f.length) ana.appendChild(E('p','bilgi uyari son-hafta',uy));
     var cipler=E('div','cipler'); cipler.setAttribute('role','group'); cipler.setAttribute('aria-label','Dönem'); ana.appendChild(cipler);
     var fm=E('div','bilgi form'), lb=E('label'); lb.appendChild(E('span',null,'Ara')); var q=E('input'); q.type='search'; q.value=SEC.ara; q.placeholder='Firma veya şube adı'; lb.appendChild(q); fm.appendChild(lb); ana.appendChild(fm);
     var yer=E('div'); ana.appendChild(yer);
-    ana.appendChild(E('p','not','Planı alınmış ayda günler Teksen aylık planındandır. Planı olmayan ayda tarih tahminidir: son hizmet kaydı + ziyaret sıklığı; tarihi hesaplanamayan yerler bu listelerde görünmez, Ziyaret programı sayfasında durur.'));
+    ana.appendChild(E('p','not','Planı alınmış ayda günler Teksen aylık planındandır. Planı olmayan ayda (yarım ayda plan dışı günlerde) tarih tahminidir: son hizmet kaydı + ziyaret sıklığı; tarihi hesaplanamayan yerler bu listelerde görünmez, Ziyaret programı sayfasında durur.'));
     ana.appendChild(E('p','not','Hazırlık listesi uygulamadaki kayıtlardan çıkar; Teksen’e girilip henüz alınmamış bilgiler görünmez. Süreler uygulamanın kurallarıdır, güncel mevzuattan doğrulanmadı. Akkurtlar bu sayfada yoktur.'));
 
     function uyan(x){ var a=H.trd(SEC.ara.trim()); return !a||H.trd(x.ad).indexOf(a)>=0; }
@@ -240,7 +244,8 @@ window.Hazirlik=(function(){
       var a=aralik(SEC.donem,bugun,SEC.gun), L=liste(R,a[0],a[1],bugun);
       var gelecek=L.gelecek.filter(uyan), kacan=L.kacan.filter(uyan), yapilan=L.yapilan.filter(uyan), gecikmis=L.gecikmis.filter(uyan);
       yer.appendChild(E('h2',null,a[0]===a[1]?gunYazi(a[0]):H.vTr(a[0])+' – '+H.vTr(a[1])));
-      if(L.plansizAy.length&&V.data.f.length) yer.appendChild(E('p','bilgi uyari',L.plansizAy.map(ayAd).join(' ve ')+' planı bu cihazda yok; bu ayın tarihleri tahminidir. Planı eski uygulamada “Aylık plan karşılaştırması” bölümünden alabilirsiniz.'));
+      if(L.plansizAy.length&&V.data.f.length) yer.appendChild(E('p','bilgi uyari',L.plansizAy.map(ayAd).join(' ve ')+' planı bu cihazda yok; bu ayın tarihleri tahminidir. Planı Ziyaret programı sayfasındaki “Planı al” ile alabilirsiniz.'));
+      if(L.yarimAy.length) yer.appendChild(E('p','bilgi uyari',L.yarimAy.map(ayAd).join(' ve ')+' planı yarım (kendi sayfası alınmadı). Plandaki birkaç gün gösteriliyor, diğer günler tahminidir. Planı Ziyaret programı sayfasındaki “Planı al” ile alabilirsiniz.'));
       var say=E('p','not'); say.setAttribute('role','status'); say.textContent=gelecek.length+' ziyaret'+(kacan.length?' · '+kacan.length+' planlanan ziyaretin kaydı yok':'')+(yapilan.length?' · '+yapilan.length+' tanesinin kaydı var':''); yer.appendChild(say);
 
       var hazirlanacak=gelecek.concat(kacan), O=ozet(hazirlanacak,al);
