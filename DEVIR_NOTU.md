@@ -563,3 +563,9 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Kararlar: TC rapor dışında; Akkurtlar rapor, karne, program, takvim ve kontrol takvimi dışında; EK-2 sonraya; KVKK en sonda.
 - Testler depoda değil. Yöntem: Playwright, yerel http sunucusu, `service_workers='block'`, saat 30.11.2026; taklit GitHub `contents/` listesini ve `git/blobs/` adresini de yanıtlamalı.
 - Sohbet kuralları geçerli. **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
+
+### Ek (30.11.2026, 23.22): yükleme onayı ve yeni çalışma kuralı — yukarıdaki son bölümle birlikte geçerli
+- Kerem sürüm 28'in yüklenmesini onayladı. Sürüm 27'ye telefonda henüz bakmadı.
+- **Yeni kural (Kerem):** Aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir. Yani asistan sıradaki işi seçip sade dille açıklar ve onay ister; onaysız başlamaz.
+- Asistanın sıradaki iş kararı (**onay bekliyor**): sürüm 28'in eşitleme ve yedek kısmını, kodu yazandan bağımsız bir incelemeden geçirmek. Önce yalnız inceleme ve bulgu raporu; düzeltme ve yükleme için bulgular anlatılıp onay alınır.
+- Kerem yeni sohbete geçmeyi onayladı.
