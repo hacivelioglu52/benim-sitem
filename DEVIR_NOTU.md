@@ -504,3 +504,20 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Ay "tam": kendi sayfası alınmış; ya da (eski plan, ay bilgisi yok) planlı günler yalnız ilk 6 güne veya yalnız son 6 güne sıkışmamış. "Son 6 gün" kuralı onaylanan plana asistanın eki (sonraki ayın sayfasındaki önceki ay günleri için). Yarım ayda plan günleri + diğer günlerde tahmin; son hafta uyarısı programda ve takvimde.
 - Eski uygulamadan sonradan plan alınırsa aynı tarihlerin üzerine yine yazabilir; plan yeni uygulamadan alınmalı. İki cihaz birleştirmesinde aynı günün yeni tarihli kaydı kalır (komşu ay koruması orada uygulanmaz).
 - Testler (uydurma veri): sorun sürüm 24'te canlandırıldı 2/2; sürüm 25 58/58 (1300 ve 375 px; okuma sonucu eski uygulamayla aynı; diğer kayıtlar değişmedi; yedek ve geri yükleme); taklit GitHub ile iki cihazda plan geçişi doğrulandı. **Gerçek plan sayfası, gerçek veri ve gerçek cihaz denenmedi.** İlk gerçek alımda kaydetmeden önce özet sayıları Teksen ile karşılaştırılmalı. Betikler depoda değil.
+
+## Yeni sürüm 26: hazırlık PDF, firma karnesi PDF/Excel; sürüm 25 düzeltmeleri (30.11.2026, Kerem onayıyla)
+- Takvim: "Hazırlık listesini yazdır / PDF" (seçili dönem ve arama; gecikmişler kutuyla, kapalı başlar). Aynı yer bir kez yazılır, tüm tarihlerin maddeleri birleştirilir. Serbest metinde TC biçimli sayı, telefon, e-posta gizlenir; adlar ayıklanamaz.
+- Karne: "Yazdır / PDF" ve "Excel indir" (ekranda süzülen firmalar; ayrıntı tablosu kutuyla). `rapor.js` yazdir ve indir dışa açıldı. Çıktılar kayıt değiştirmez; Akkurtlar yok.
+- Bağımsız kod incelemesi (sürüm 25 + 26) üç hata buldu, üçü de düzeltildi: (1) iki komşu sayfa bir ayın başını ve sonunu doldurunca ay yanlışlıkla "tam" oluyordu. Yeni kural: ay bilgisi yoksa her planlı gün ilk 6 veya son 6 gün içindeyse ay "yarım" (sürüm 25 notundaki kuralın yerine geçer); (2) PDF ikinci ziyaret gününün uyarısını atlayabiliyordu; (3) Teksen kaydı olmayan cihazda alınan plan yedeğe girmiyordu: artık Teksen verisi yokken plan kaydedilmiyor (`yedek.js` değişmedi).
+- Testler (uydurma veri): düzeltmeler 5/5, plan alma 58/58, iki cihaz plan geçişi (taklit GitHub; anlamlı 5 kontrol + 1 boş kontrol, hepsi geçti), çıktılar 30/30. PDF sayfaları gözle bakıldı; karne Excel'i LibreOffice'te açıldı. **Gerçek veri, gerçek plan sayfası, gerçek telefon ve telefonda PDF kaydetme denenmedi.** Betikler depoda değil.
+
+## Yeni sohbete devir (30.11.2026, sürüm 26 sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümlerinin yerine geçer. KVKK hatırlatma listesi yukarıda aynen geçerli; sürüm 19 bölümündeki 7. madde eklenir.)
+- Durum: `/yeni/` sürüm 26, eski uygulama v235. Yayında göründüğü doğrulanmadı.
+- Önce sorulacak: sürüm 26 görünüyor mu; telefonda kısayol çalışıyor ve kayıtlar görünüyor mu; ilk gerçek plan alımında özet sayıları Teksen ile uyuştu mu (kaydetmeden önce kontrol; plan sayfası kaynağı sohbete veya depoya konmaz); iki çıktıda sorun var mı.
+- Sırada, önce ayrı plan ve onay: elle periyodik kontrol ve ölçüm takvimi; elle uygunsuzluk kapatma; personel/firma eşitlemesi (önce KVKK hatırlatması); dosya arşivi.
+- Onaylı sırada daha sonra: eğitim, planlar, tutanaklar, iş kazası, DÖF; atama yazıları ve tahliyede refakat; Akkurtlar işleri; KVKK soruları.
+- Dışarıdan bekleyen: Koton raporu (Kerem 30.11'de belgelerin henüz hazır olmadığını yazdı; bitiş Aralık sonu), D (gerçek Teksen alımı), dosya kütüphanesi okuma denemesi.
+- Kararlar: TC rapor dışında; Akkurtlar rapor, karne, program ve takvim dışında (plan satırları saklanır, gösterilmez); EK-2 sonraya; KVKK en sonda.
+- Testler depoda değil. Yöntem: Playwright, yerel http sunucusu, `service_workers='block'`, saat 30.11.2026; sahte `window.print` kurarken işlev bir sarmalayıcı içinde verilmeli.
+- Sohbet kuralları geçerli. **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.

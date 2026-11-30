@@ -805,5 +805,5 @@ window.Rapor=(function(){
     altGuncelle(); listeCiz(); ciz();
   }
 
-  return {sayfa:sayfa,sonrakiTarih:sonrakiTarih,kisiVade:kisiVade,donemBul:donemBul,ufukBul:ufukBul,birimler:birimler,hazirla:hazirla,duzenle:duzenle,gruplar:firmaGruplari,firmayaAyri:firmayaAyri,paket:paket,excel:excel,word:word,yazdirAlani:yazdirAlani,temiz:temiz};
+  return {sayfa:sayfa,sonrakiTarih:sonrakiTarih,kisiVade:kisiVade,donemBul:donemBul,ufukBul:ufukBul,birimler:birimler,hazirla:hazirla,duzenle:duzenle,gruplar:firmaGruplari,firmayaAyri:firmayaAyri,paket:paket,excel:excel,word:word,yazdirAlani:yazdirAlani,yazdir:yazdir,indir:indir,temiz:temiz};
 })();

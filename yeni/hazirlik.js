@@ -159,6 +159,37 @@ window.Hazirlik=(function(){
     return L.plansizAy.length?'bu ayın planı bu cihazda yok':L.yarimAy.length&&!R.planGunu(bugun)?'bu ayın planı yarım':'bugün planlı yer yok';
   }
 
+  /* ---- Yazdırma / PDF ----
+     gruplar: {gelecek, kacan, gecikmis}; al(satır) hazırlık listesini verir. Aynı yer bir kez yazılır, tarihleri birlikte gösterilir.
+     Serbest metinde TC biçimli sayı, telefon ve e-posta gizlenir (rapor.js temiz); adlar ayıklanamaz. */
+  function cikti(gruplar,al,bilgi){
+    var yerler=[], bul={};
+    gruplar.forEach(function(g){ g[1].forEach(function(x){
+      var k=x.sicil||x.sic, y=bul[k]; if(!y){ y=bul[k]={x:x,tum:[],zaman:[]}; yerler.push(y); }
+      y.tum.push(x);
+      var z=(x.d?H.vTr(x.d):'Tarihsiz')+' · '+g[0](x); if(y.zaman.indexOf(z)<0) y.zaman.push(z);
+    }); });
+    var bad={}; BOLUM.forEach(function(b){ bad[b[0]]=b[1]; });
+    function t(s){ return window.Rapor.temiz(s,false); }
+    var ozetSatir=[], parcalar=yerler.map(function(y,i){
+      /* Her ziyaret gününün listesi ayrıdır (ör. o güne kadar süresi dolacak belge): maddeler tekrarsız birleştirilir */
+      var h=null, satir=[], gor={};
+      y.tum.forEach(function(x){ var g=al(x); if(!g) return; if(!h) h={bilgi:g.bilgi,maddeler:[]};
+        g.maddeler.forEach(function(k){ var a=k.b+'|'+k.m+'|'+k.ek.join('|'); if(!gor[a]){ gor[a]=1; h.maddeler.push(k); } }); });
+      ozetSatir.push([String(i+1),y.x.ad,y.zaman.join('; ')]);
+      if(h){
+        satir.push(['Bilgi',t(h.bilgi)]);
+        BOLUM.forEach(function(b){ h.maddeler.filter(function(k){ return k.b===b[0]; }).forEach(function(k){
+          satir.push([bad[b[0]],t(k.m)]); k.ek.forEach(function(e){ satir.push(['','– '+t(e)]); });
+        }); });
+        if(!h.maddeler.length) satir.push(['','Kayıtlara göre eksik görünmüyor. Bu, yerinde kontrol gerekmediği anlamına gelmez.']);
+      }
+      return {ad:(i+1)+'. '+y.x.ad,bolumler:[{id:'is',ad:y.zaman.join('; '),kisa:'Özet',sutunlar:[{ad:'Bölüm',gen:24},{ad:'Yapılacak veya bakılacak',gen:100}],satirlar:satir,bos:'Hazırlık listesi çıkarılamadı (Teksen verisinde bulunamadı).'}]};
+    });
+    return {baslik:bilgi.baslik,dosyaAdi:bilgi.dosyaAdi,notlar:bilgi.notlar,yeniSayfa:false,parcalar:parcalar,
+      bolumler:[{id:'liste',ad:'Gidilecek yerler',kisa:'Yerler',sutunlar:[{ad:'No',gen:6},{ad:'Firma / şube',gen:70},{ad:'Tarih ve durum',gen:48}],satirlar:ozetSatir,bos:'Yer yok.'}]};
+  }
+
   /* ---- Ekran ---- */
   function sayfa(UI){
     var E=UI.E, V=UI.veri(), ana=document.getElementById('ana'), bugun=H.today();
@@ -249,6 +280,27 @@ window.Hazirlik=(function(){
       var say=E('p','not'); say.setAttribute('role','status'); say.textContent=gelecek.length+' ziyaret'+(kacan.length?' · '+kacan.length+' planlanan ziyaretin kaydı yok':'')+(yapilan.length?' · '+yapilan.length+' tanesinin kaydı var':''); yer.appendChild(say);
 
       var hazirlanacak=gelecek.concat(kacan), O=ozet(hazirlanacak,al);
+      if(hazirlanacak.length||gecikmis.length){
+        var ck=E('div','bilgi cikti');
+        var gl=E('label','secim kutucuk'), gc=E('input'); gc.type='checkbox'; gc.checked=!!SEC.gecikmisEkle; gl.appendChild(gc); gl.appendChild(document.createTextNode(' Gecikmiş veya zamanı gelmiş diğer yerleri de ekle ('+gecikmis.length+')'));
+        if(gecikmis.length) ck.appendChild(gl);
+        var pb=E('button','dugme ana','Hazırlık listesini yazdır / PDF'); pb.type='button'; pb.id='haz-pdf'; ck.appendChild(pb);
+        function pbDurum(){ pb.disabled=!(hazirlanacak.length+(gc.checked?gecikmis.length:0)); }
+        gc.addEventListener('change',function(){ SEC.gecikmisEkle=gc.checked; pbDurum(); }); pbDurum();
+        pb.addEventListener('click',function(){
+          var G=[[function(x){ return rozet(x)[0]; },gelecek],[function(x){ return rozet(x)[0]; },kacan]];
+          if(gc.checked) G.push([function(x){ return rozet(x)[0]; },gecikmis]);
+          var aralikYazi=a[0]===a[1]?H.vTr(a[0]):H.vTr(a[0])+' – '+H.vTr(a[1]);
+          var notlar=['Dönem: '+aralikYazi+(SEC.ara.trim()?' · arama: '+window.Rapor.temiz(SEC.ara.trim(),false):'')+' · hazırlandığı gün: '+H.vTr(bugun),
+            t&&!isNaN(t)?'Teksen verisi en son '+t.toLocaleString('tr-TR')+' tarihinde alındı.'+(son&&son.R&&son.R.kismi?' Kısmi alma — '+son.R.kismi+'.':''):'Teksen verisinin alınma tarihi bilinmiyor.'];
+          if(L.plansizAy.length) notlar.push(L.plansizAy.map(ayAd).join(' ve ')+' planı bu cihazda yok; bu ayın tarihleri tahminidir.');
+          if(L.yarimAy.length) notlar.push(L.yarimAy.map(ayAd).join(' ve ')+' planı yarım; plan dışı günler tahminidir.');
+          if(!ortak.z) notlar.push('Ziyaret formu kayıtları okunamadı; önceki formdan kalan işler listede yok.');
+          notlar.push('Uygunsuzluk metinleri ve ziyaret notları yazıldığı gibidir; kişisel bilgi içerebilir. Süreler uygulama kuralıdır, mevzuattan doğrulanmadı. Akkurtlar listede yoktur.');
+          window.Rapor.yazdir(cikti(G,al,{baslik:'Ziyaret hazırlık listesi',dosyaAdi:'ziyaret-hazirlik-'+a[0]+(a[1]!==a[0]?'-'+a[1]:''),notlar:notlar}));
+        });
+        yer.appendChild(ck);
+      }
       if(O.length){
         var od=E('details','prog-grup haz-ozet'); od.appendChild(E('summary',null,'Bu dönem için ortak hazırlık ('+O.length+' konu)'));
         od.open=!!SEC.acik.ozet; od.addEventListener('toggle',function(){ if(od.open) SEC.acik.ozet=true; else delete SEC.acik.ozet; });
@@ -285,5 +337,5 @@ window.Hazirlik=(function(){
     ciz();
   }
 
-  return {sayfa:sayfa,durumYazi:durumYazi,aralik:aralik,liste:liste,hazirlik:hazirlik,hazirVeri:hazirVeri};
+  return {sayfa:sayfa,cikti:cikti,durumYazi:durumYazi,aralik:aralik,liste:liste,hazirlik:hazirlik,hazirVeri:hazirVeri};
 })();

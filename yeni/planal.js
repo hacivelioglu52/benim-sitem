@@ -27,7 +27,7 @@ window.PlanAl=(function(){
     /* ---- KOPYA sonu ---- */
 
   /* ---- Ay durumu ----
-     'tam': o ayın kendi sayfası alınmış; ya da (ay bilgisi olmayan eski planda) planlı günler yalnız ilk 6 güne veya yalnız son 6 güne sıkışmamış.
+     'tam': o ayın kendi sayfası alınmış; ya da (ay bilgisi olmayan eski planda) ilk 6 ve son 6 gün dışında da planlı gün var.
      'yarim': yalnız komşu ayın sayfasından gelmiş gibi duran birkaç gün. '': planlı yer yok.
      gunler: {gün:[sicil]}, aylar: {ay:true} (kendi sayfası alınanlar) */
   function ayDurum(gunler,aylar,ym){
@@ -35,8 +35,8 @@ window.PlanAl=(function(){
     var dolu=Object.keys(gunler).filter(function(d){ return d.indexOf(ym+'-')===0&&(gunler[d]||[]).length; }).map(function(d){ return +d.slice(8); });
     if(!dolu.length) return '';
     if(aylar[ym]) return 'tam';
-    var bas=dolu.every(function(g){ return g<=6; }), kuyruk=dolu.every(function(g){ return g>son-6; });
-    return bas||kuyruk?'yarim':'tam';
+    /* iki komşu sayfa ayın hem başını hem sonunu doldurabilir: her gün bu iki uçtan birindeyse yine yarımdır */
+    return dolu.every(function(g){ return g<=6||g>son-6; })?'yarim':'tam';
   }
 
   function meta(metas){
@@ -95,8 +95,9 @@ window.PlanAl=(function(){
         var db=r.result, tx, hata=null, sonuc=null; db.onversionchange=function(){ db.close(); };
         try{
           tx=db.transaction(ADLAR,'readwrite');
-          var s=tx.objectStore('meta'), q=s.getAll();
-          q.onsuccess=function(){ try{ var H=hesapla(P,q.result||[],Date.now()); H.yaz.forEach(function(x){ s.put(x); }); sonuc=H.ozet; }catch(e){ hata=e; tx.abort(); } };
+          /* istekler sırayla sonuçlanır: sayım, meta okunmadan önce hazır olur */
+          var say=tx.objectStore('firms').count(), s=tx.objectStore('meta'), q=s.getAll();
+          q.onsuccess=function(){ try{ if(!say.result) throw new Error(TEKSEN_ONCE); var H=hesapla(P,q.result||[],Date.now()); H.yaz.forEach(function(x){ s.put(x); }); sonuc=H.ozet; }catch(e){ hata=e; tx.abort(); } };
           tx.oncomplete=function(){ db.close(); ok(sonuc); };
           tx.onabort=function(){ db.close(); no(hata||tx.error||new Error('Kayıt iptal edildi')); };
         }catch(e){ try{ tx.abort(); }catch(x){} db.close(); no(e); }
@@ -104,9 +105,13 @@ window.PlanAl=(function(){
     });
   }
 
+  /* Teksen kaydı olmayan cihazda yedek planı içermez; bu yüzden plan o durumda kaydedilmez */
+  var TEKSEN_ONCE='Önce Teksen verisini alın (veya eşitlemeyle gelmesini bekleyin), sonra planı alın.';
+
   /* ---- Pencere ---- */
   function pencere(UI){
     var E=UI.E, V=UI.veri(), kutu=UI.pencere('Teksen aylık planını al');
+    if(!V.data.f.length){ kutu.appendChild(E('p','bilgi uyari',TEKSEN_ONCE)); return; }
     kutu.appendChild(E('p',null,'Bilgisayarda Teksen’de “Aylık Plan Formu” sayfasını açın, Ctrl+U ile sayfa kaynağını açıp tümünü kopyalayın ve aşağıya yapıştırın. Siz onaylamadan hiçbir şey kaydedilmez.'));
     var ta=E('textarea','plan-metin'); ta.rows=6; ta.setAttribute('aria-label','Aylık Plan Formu sayfa kaynağı'); ta.placeholder='Aylık Plan Formu sayfa kaynağı'; kutu.appendChild(ta);
     var b=E('button','dugme ana','Özeti göster'); b.type='button'; kutu.appendChild(b);
@@ -126,13 +131,10 @@ window.PlanAl=(function(){
       alan.appendChild(E('p','not','Satır sayısı Teksen’deki bütün plan satırlarıdır; Akkurtlar satırları saklanır ama bu uygulamada gösterilmez. Sayılar Teksen’dekiyle uyuşmuyorsa kaydetmeyin.'));
       var durum=E('p','durum'); durum.setAttribute('role','status');
       var kay=E('button','dugme ana','2) Planı kaydet'); kay.type='button';
-      var bos=!V.data.f.length&&!V.firmalar.length&&!V.data.meta.length;
-      if(!bos){
-        kay.disabled=true;
-        var yd=E('button','dugme ana','1) Önce yedeği indir'); yd.type='button'; alan.appendChild(yd);
-        yd.addEventListener('click',function(){ yd.disabled=true; durum.className='durum'; durum.textContent='Yedek hazırlanıyor…';
-          window.Yedek.indir().then(function(r){ durum.textContent='İndirme başlatıldı: '+r.ad+'. Dosyanın indiğini kontrol edin.'; kay.disabled=false; },function(e){ durum.className='durum hata'; durum.textContent=e&&e.message||String(e); }).then(function(){ yd.disabled=false; }); });
-      } else kay.textContent='Planı kaydet';
+      kay.disabled=true;
+      var yd=E('button','dugme ana','1) Önce yedeği indir'); yd.type='button'; alan.appendChild(yd);
+      yd.addEventListener('click',function(){ yd.disabled=true; durum.className='durum'; durum.textContent='Yedek hazırlanıyor…';
+        window.Yedek.indir().then(function(r){ durum.textContent='İndirme başlatıldı: '+r.ad+'. Dosyanın indiğini kontrol edin.'; kay.disabled=false; },function(e){ durum.className='durum hata'; durum.textContent=e&&e.message||String(e); }).then(function(){ yd.disabled=false; }); });
       alan.appendChild(kay); alan.appendChild(durum);
       kay.addEventListener('click',function(){
         kay.disabled=true; ta.disabled=true; b.disabled=true; durum.className='durum'; durum.textContent='Kaydediliyor…';
