@@ -545,3 +545,21 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Kerem "hepsi tamamdır" dedi. Yorum (Kerem'e yazıldı): PDF indir raporlar + hazırlık listesi + karne; resim PDF uygun; testten geçerse yüklensin. A'nın kodu yazılsın, süreleri Kerem yazsın, A **yüklenmeden önce ayrıca onay** alınsın.
 - Yapıldı: `yeni/pdfindir.js` (yeni). "PDF (yazdır)" düğmeleri duruyor. Sayfalar resimdir (yazı aranamaz). 150 sayfa sınırı. Raporda "her firmaya ayrı dosya" seçiliyken PDF kapalı (öncekiyle aynı). Eski uygulama değişmedi.
 - Uydurma veriyle tarayıcı testi 32/32 geçti (1300 ve 375 px; kayıtlar değişmedi); örnek sayfalar gözle bakıldı. Uydurma veride 82 sayfalık rapor yaklaşık 15 MB. Gerçek veri ve gerçek telefon **denenmedi**. Betikler depoda değil.
+
+## Yeni sürüm 28: periyodik kontrol ve ortam ölçümü takvimi (30.11.2026, kod Kerem onayıyla)
+- Süreleri Kerem yazar; hazır yasal süre yok. Tür adları eski uygulamadaki listeler örnek alınarak yazıldı.
+- Yapıldı: `yeni/kontrol.js` (sayfa `#kontrol`, kayıt `kigu-kontrol-v1`), `yeni/kontrol-esit.js` (aynı gizli depo ve parola, `kontrol.sifreli.json`; eşitleme kuruluysa kendiliğinden). Yedeğe girer, geri yüklemede birleştirilir. Ziyaret hazırlık listesinde görünür. Akkurtlar ve EK-2 yok. Karne ve raporlara eklenmedi. "Yaklaşıyor" sınırı 30 gün (uygulama kuralı).
+- Kayıt tam o firma/şubeye bağlıdır: firma geneline girilen kayıt şubelerin hazırlık listesinde görünmez. Hazırlık listesinde yalnız Teksen kaydı olan yerler vardır.
+- Uydurma veri + taklit GitHub: takvim 40/40, ziyaret ve Teksen eşitlemesi gerilemesi 9/9, PDF 32/32. Ayrı bağımsız kod incelemesi yapılmadı. Gerçek veri, gerçek GitHub ve gerçek cihaz **denenmedi**. Betikler depoda değil.
+- KVKK listesine ek: 8. Kontrol takvimi notları yedeğe girer ve eşitlenir; kişi adı yazılmaması önerilir.
+
+## Yeni sohbete devir (30.11.2026 gece, sürüm 28 sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümlerinin yerine geçer. KVKK hatırlatma listesi yukarıda aynen geçerli; sürüm 19 (7. madde) ve sürüm 28 (8. madde) eklenir.)
+- Durum: `/yeni/` sürüm 28, eski uygulama v235. Sürüm 27 ve 28 Kerem'in cihazında doğrulanmadı.
+- Önce sorulacak: sürüm 28 görünüyor mu; "PDF indir" telefonda çalışıyor mu; kontrol takvimine deneme kaydı iki cihazda görünüyor mu.
+- Sırada, önce ayrı plan ve onay: elle uygunsuzluk kapatma; personel/firma eşitlemesi (önce KVKK hatırlatması); dosya arşivi.
+- Onaylı sırada daha sonra: eğitim, planlar, tutanaklar, iş kazası, DÖF; atama yazıları ve tahliyede refakat; Akkurtlar işleri; KVKK soruları.
+- Dışarıdan bekleyen: Koton raporu (30.11'de belgeler hazır değil; bitiş Aralık sonu), D (gerçek Teksen alımı), dosya kütüphanesi okuma denemesi.
+- Kararlar: TC rapor dışında; Akkurtlar rapor, karne, program, takvim ve kontrol takvimi dışında; EK-2 sonraya; KVKK en sonda.
+- Testler depoda değil. Yöntem: Playwright, yerel http sunucusu, `service_workers='block'`, saat 30.11.2026; taklit GitHub `contents/` listesini ve `git/blobs/` adresini de yanıtlamalı.
+- Sohbet kuralları geçerli. **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.

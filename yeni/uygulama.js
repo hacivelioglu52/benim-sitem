@@ -156,6 +156,7 @@
     if(window.Esitle.hataVar()) kutu(g,{ad:'Eşitleme sorunu',alt:'bazı kayıtlar diğer cihaza geçmiyor',ton:'uyari',href:'#esitle'});
     if(window.TeksenEsit.soruVar()) kutu(g,{ad:'Teksen eşitlemesi',alt:'onayınız bekliyor',ton:'uyari',href:'#esitle'});
     kutu(g,{ad:'Ziyaret programı',alt:'gecikenler ve sıradaki ziyaretler',href:'#program'});
+    kutu(g,{ad:'Kontrol ve ölçüm takvimi',alt:window.Kontrol.durumYazi(V),href:'#kontrol'});
     kutu(g,{ad:'Teksen verisi al',alt:sonTeksen(),tik:teksenPenceresi});
     var nF=V.firmalar.filter(function(f){ return !f.pasif; }).length;
     kutu(g,{ad:'Firmalar',alt:nF+' firma · şubeler ve panolar',href:'#firmalar'});
@@ -177,8 +178,8 @@
       {b:'İmzalı evrak ve onay',a:'Personelden veya imza yetkilisinden ayrıca istenecek. Metin henüz hazırlanmadı. İmza yetkilisinin imzası kişinin kendi onayının yerine sayılmamalı. İmzalı onayın yurt dışına aktarımı tek başına çözdüğü varsayılmamalı.'},
       {b:'Engel ve gebelik bilgisi',a:'Sağlık verisidir. Konu netleşmeden gerçek bilgi girmemeniz önerilir. Tanı ve sağlık raporu tutulmaz.'},
       {b:'TC kimlik no',a:'İsteğe bağlıdır; girilirse yedek dosyasında bulunur.'},
-      {b:'Eşitleme',a:'Ziyaret kayıtları ve açıldıysa Teksen verisi (irtibat ve hizmet kayıtlarındaki kişi bilgileri dahil) yurt dışındaki sunucuya şifreli gider.'},
-      {b:'Ziyaret notları',a:'Nota ad soyad veya sağlık bilgisi yazmamanız önerilir.'},
+      {b:'Eşitleme',a:'Ziyaret kayıtları, kontrol takvimi ve açıldıysa Teksen verisi (irtibat ve hizmet kayıtlarındaki kişi bilgileri dahil) yurt dışındaki sunucuya şifreli gider.'},
+      {b:'Ziyaret ve kontrol notları',a:'Nota ad soyad veya sağlık bilgisi yazmamanız önerilir.'},
       {b:'Yedek dosyaları',a:'Kişisel bilgi içerir; güvenli yerde saklayın.'},
       {b:'Raporlar',a:'“Kişi adları” veya irtibat seçilirse rapor kişisel bilgi içerir. İndirilen veya yazdırılan raporu yalnız yetkili kişilerle paylaşın.'}
     ]);
@@ -215,7 +216,7 @@
       var f=i.files&&i.files[0]; alan.textContent=''; if(!f) return;
       f.text().then(function(t){
         var o=window.Yedek.coz(t), t2=new Date(o.date);
-        alan.appendChild(E('p','bilgi uyari','Seçilen yedek: '+(isNaN(t2)?'tarihi bilinmiyor':t2.toLocaleString('tr-TR'))+' · '+window.Yedek.ozet(o)+'. Yedekte bulunan bölümler bu cihazdakilerin yerine geçer; o tarihten sonra girdikleriniz kaybolur. Ziyaret kayıtları ise silinmez, birleştirilir (aynı ziyarette son değiştirilen kalır).'));
+        alan.appendChild(E('p','bilgi uyari','Seçilen yedek: '+(isNaN(t2)?'tarihi bilinmiyor':t2.toLocaleString('tr-TR'))+' · '+window.Yedek.ozet(o)+'. Yedekte bulunan bölümler bu cihazdakilerin yerine geçer; o tarihten sonra girdikleriniz kaybolur. Ziyaret ve kontrol takvimi kayıtları ise silinmez, birleştirilir (aynı ziyarette son değiştirilen kalır).'));
         var git=dugme('2) Geri yükle',function(){
           if(!confirm('Bu cihazdaki kayıtlar seçtiğiniz yedekle değiştirilsin mi?')) return;
           git.disabled=true; yukleniyor=true; sonuc.className='durum'; sonuc.textContent='Geri yükleniyor, sayfayı kapatmayın…';
@@ -518,7 +519,7 @@
   function yonlendir(){
     if(!V) return; if(pen.open) pen.close();
     var p=location.hash.slice(1).split('/'), s=p[0]||'ana';
-    if(s==='firmalar') firmalarSayfa(); else if(s==='firma') firmaSayfa(coz(p[1])); else if(s==='pano') panoSayfa(coz(p[1]),coz(p[2])); else if(s==='personel') window.Personel.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='bugun') bugunSayfa(); else if(s==='ayarlar') ayarSayfa(); else if(s==='evrak') window.Evrak.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='karne') window.Karne.sayfa(UI); else if(s==='program') window.Program.sayfa(UI); else if(s==='takvim') window.Hazirlik.sayfa(UI); else if(s==='raporlar') window.Rapor.sayfa(UI); else if(s==='ziyaret') window.Ziyaret.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='esitle') window.Esitle.sayfa(UI); else if(s==='zform') window.Ziyaret.formSayfa(UI,coz(p[1])); else anaSayfa();
+    if(s==='firmalar') firmalarSayfa(); else if(s==='firma') firmaSayfa(coz(p[1])); else if(s==='pano') panoSayfa(coz(p[1]),coz(p[2])); else if(s==='personel') window.Personel.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='bugun') bugunSayfa(); else if(s==='ayarlar') ayarSayfa(); else if(s==='evrak') window.Evrak.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='karne') window.Karne.sayfa(UI); else if(s==='kontrol') window.Kontrol.sayfa(UI); else if(s==='program') window.Program.sayfa(UI); else if(s==='takvim') window.Hazirlik.sayfa(UI); else if(s==='raporlar') window.Rapor.sayfa(UI); else if(s==='ziyaret') window.Ziyaret.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='esitle') window.Esitle.sayfa(UI); else if(s==='zform') window.Ziyaret.formSayfa(UI,coz(p[1])); else anaSayfa();
     document.querySelectorAll('[data-sekme]').forEach(function(a){ var on=a.getAttribute('data-sekme')===(s==='firma'||s==='pano'?'firmalar':(s==='firmalar'||s==='bugun'||s==='personel'?s:'ana')); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
     var m={firma:'firmalar',pano:'firmalar',zform:'ziyaret'}[s]||s; if(!document.querySelector('[data-menu="'+m.replace(/\W/g,'')+'"]')) m='ana';
     document.querySelectorAll('[data-menu]').forEach(function(a){ if(a.getAttribute('data-menu')===m) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
@@ -555,6 +556,6 @@
   }
   window.addEventListener('hashchange',yonlendir);
   /* Eski uygulamada yapılan değişiklikler, bu sayfaya dönünce görünsün */
-  document.addEventListener('visibilitychange',function(){ if(!document.hidden&&!pen.open&&!/^#(ziyaret|zform)/.test(location.hash)) yukle(); }); /* ziyaret formu yazarken yerinden oynamasın */
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden&&!pen.open&&!/^#(ziyaret|zform)/.test(location.hash)&&!document.getElementById('kontrol-form')) yukle(); }); /* ziyaret formu yazarken yerinden oynamasın */
   yukle();
 })();

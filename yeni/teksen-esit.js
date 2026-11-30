@@ -237,7 +237,7 @@ window.TeksenEsit=(function(){
   }
   /* Eşitleme turu bittikten sonra çağrılır: gelen veri ekrana yansıtılır (açık pencere ya da yazı varken beklenir) */
   function ekran(){
-    if(yenileBekliyor&&!mesgul()&&!ORT.yaziyor()){ yenileBekliyor=false; var y=window.scrollY; Promise.resolve(ORT.UI().yenile()).then(function(){ window.scrollTo(0,y); }); }
+    if(yenileBekliyor&&!mesgul()&&!ORT.yaziyor()&&!document.getElementById('kontrol-form')){ yenileBekliyor=false; var y=window.scrollY; Promise.resolve(ORT.UI().yenile()).then(function(){ window.scrollTo(0,y); }); }
   }
 
   async function rolSec(rol){

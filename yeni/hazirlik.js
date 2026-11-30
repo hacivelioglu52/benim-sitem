@@ -118,6 +118,8 @@ window.Hazirlik=(function(){
       if(kalan.length) ekle('yerinde','Önceki ziyaret formundan kalan iş','Önceki ziyaret formundan ('+H.vTr(once.tarih)+') kalan '+kalan.length+' iş',kalan.map(function(x){ return window.Ziyaret.adimAd(x.kod)+(x.not?': '+x.not:''); }));
     }
 
+    if(link&&ortak.k) window.Kontrol.maddeler(ortak.k,link.fid,link.sube,gun,bugun).forEach(function(x){ ekle(x.b,x.tur,x.m); });
+
     var bilgi=[v&&v.last?'Son Teksen ziyareti '+H.vTr(v.last):'Teksen’de geçmiş ziyaret kaydı yok'];
     if(r.calisan) bilgi.push('çalışan: '+r.calisan);
     var say={}; BOLUM.forEach(function(b){ say[b[0]]=M.filter(function(x){ return x.b===b[0]; }).length; });
@@ -132,6 +134,7 @@ window.Hazirlik=(function(){
     H.visitStats(tum,bugun).forEach(function(v){ o.v[v.f.sicil]=v; });
     H.staffStats(tum,bugun).forEach(function(s){ o.s[s.f.sicil]=s; });
     try{ o.z=window.Ziyaret.oku().list; }catch(e){ o.z=null; }
+    try{ o.k=window.Kontrol.oku().list; }catch(e){ o.k=null; }
     return o;
   }
 
@@ -199,6 +202,7 @@ window.Hazirlik=(function(){
       (t&&!isNaN(t)?'Teksen verisi en son '+t.toLocaleString('tr-TR')+' tarihinde alındı. Eksikler bu veriye göredir.':'Teksen verisinin alınma tarihi bilinmiyor.')+(son&&son.R&&son.R.kismi?' Kısmi alma — '+son.R.kismi+'. Diğer bilgiler daha eski olabilir.':'')));
     var R=window.Program.hesapla(V,bugun), ortak=hazirVeri(V,bugun), bellek={};
     if(R.planT) ana.appendChild(E('p','not','Teksen aylık planı son güncelleme: '+new Date(R.planT).toLocaleString('tr-TR')+'.'));
+    if(!ortak.k) ana.appendChild(E('p','bilgi uyari','Kontrol takvimi kayıtları okunamadı; kontrol ve ölçüm tarihleri listede yok.'));
     if(!ortak.z) ana.appendChild(E('p','bilgi uyari','Ziyaret formu kayıtları okunamadı; önceki formdan kalan işler listede yok.'));
     function al(x){ var k=x.sicil+'|'+x.d; if(!(k in bellek)) bellek[k]=x.sicil?hazirlik(V,x.sicil,x.d,bugun,ortak):null; return bellek[k]; }
 
@@ -298,6 +302,7 @@ window.Hazirlik=(function(){
             t&&!isNaN(t)?'Teksen verisi en son '+t.toLocaleString('tr-TR')+' tarihinde alındı.'+(son&&son.R&&son.R.kismi?' Kısmi alma — '+son.R.kismi+'.':''):'Teksen verisinin alınma tarihi bilinmiyor.'];
           if(L.plansizAy.length) notlar.push(L.plansizAy.map(ayAd).join(' ve ')+' planı bu cihazda yok; bu ayın tarihleri tahminidir.');
           if(L.yarimAy.length) notlar.push(L.yarimAy.map(ayAd).join(' ve ')+' planı yarım; plan dışı günler tahminidir.');
+          if(!ortak.k) notlar.push('Kontrol takvimi kayıtları okunamadı; kontrol ve ölçüm tarihleri listede yok.');
           if(!ortak.z) notlar.push('Ziyaret formu kayıtları okunamadı; önceki formdan kalan işler listede yok.');
           notlar.push('Uygunsuzluk metinleri ve ziyaret notları yazıldığı gibidir; kişisel bilgi içerebilir. Süreler uygulama kuralıdır, mevzuattan doğrulanmadı. Akkurtlar listede yoktur.');
           return cikti(G,al,{baslik:'Ziyaret hazırlık listesi',dosyaAdi:'ziyaret-hazirlik-'+a[0]+(a[1]!==a[0]?'-'+a[1]:''),notlar:notlar});
