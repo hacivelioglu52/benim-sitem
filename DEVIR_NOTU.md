@@ -521,3 +521,22 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Kararlar: TC rapor dışında; Akkurtlar rapor, karne, program ve takvim dışında (plan satırları saklanır, gösterilmez); EK-2 sonraya; KVKK en sonda.
 - Testler depoda değil. Yöntem: Playwright, yerel http sunucusu, `service_workers='block'`, saat 30.11.2026; sahte `window.print` kurarken işlev bir sarmalayıcı içinde verilmeli.
 - Sohbet kuralları geçerli. **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
+
+## Yeni sohbete devir (30.11.2026 akşam, sürüm 26 kontrolü sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümlerinin yerine geçer. KVKK hatırlatma listesi yukarıda aynen geçerli; sürüm 19 bölümündeki 7. madde eklenir.)
+### Kerem'in bildirdiği (kendi cihazları)
+- Sürüm 26 görünüyor. Telefonda kısayol çalışıyor, kayıtlar görünüyor.
+- Plan özetindeki sayılar Teksen ile uyuştu, plan telefona geçti ("evet").
+- Raporlarda "PDF (yazdır)" var, "PDF indir" yok. Telefonda PDF kaydetme sonucu ayrıca bildirilmedi. Hazırlık listesi ve karne çıktıları için ayrı sonuç bildirilmedi.
+- Koton belgeleri hazır değil.
+### Kerem'in yönlendirmesi
+- Yapılacak işler eski uygulamadaki (ana adres) işlere benziyor; oradan örnek alınabilir. Bu, eski uygulamayı değiştirme onayı değildir.
+### İnceleme (kod değiştirilmedi)
+- `yeni/rapor.js`: PDF yalnız yazdırma ekranıyla (`window.print`). Excel ve Word doğrudan iner.
+- Eski uygulama doğrudan PDF indiriyor: `PdfGen` (sayfa canvas'a çizilir, JPEG olarak PDF'e konur). Bu yöntemde yazı seçilip aranamaz.
+- Eski uygulamada periyodik kontrol ve ölçüm adlarının, bazılarında sürenin yazılı olduğu listeler görüldü. Süreler güncel mevzuattan doğrulanmadı. Tarih takibi yapan bir kayıt yalnız anahtar sözcükle arandı; kesin sonuç yok.
+### Bekleyen onaylar
+- "PDF indir" düğmesi (raporlar; hazırlık listesi ve karne dahil mi sorulacak).
+- A: periyodik kontrol ve ölçüm takvimi (plan anlatıldı/anlatılacak; kod için ayrıca onay).
+- Diğer bekleyenler, onaylı sıra ve kararlar: yukarıdaki sürüm 26 devir bölümünde aynen geçerli.
+- Sohbet kuralları geçerli. **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
