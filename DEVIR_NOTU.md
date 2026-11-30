@@ -468,3 +468,29 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Dosya kütüphanesi: `isg-kutuphane` (gizli) açıldı; 29.11.2026'da erişim ve indirme çalıştı, depo boştu, yazma yapılmadı. Dosya okuma henüz denenmedi (deneme dosyaları bekleniyor). Kişisel bilgi içeren dosya konmaz.
 - Testler depoda değil. Yöntem: Playwright, https://test.local, `service_workers='block'`, sabit saat; uydurma veride localStorage `isg-firms-v1` {"list":[...]}, IndexedDB `teksen-takip`.
 - Sohbet kuralları ve "Yeni sohbet kuralı (Kerem)" geçerli.
+
+## Aralık planı sorunu: inceleme (30.11.2026) — DÜZELTME ONAY BEKLİYOR, kod yazılmadı
+- Kerem tarafının plan okuma denemesine göre Kasım plan sayfasında 1–4 Aralık günleri de var. Bu oturumda gerçek sayfa görülmedi.
+- Kodda görülen: bir ayda planlı yeri olan tek gün bile varsa o ay "plan alınmış" sayılıyor (`program.js` planAylari). Bu günler planlı yerlerle kaydedilirse: "Aralık planı henüz alınmadı" uyarısı çıkmaz; `hazirlik.js` liste() Aralık'ın tamamı için tahmini hedef günleri göstermez (gecikmişler ayrı grupta kalır). Eski uygulamanın uyarısı da aynı mantıkta.
+- Eski uygulama kayıtta planın hangi ayın sayfasından alındığını saklamıyor (plParse ay/yıl okuyor, plSave günlere yazmıyor).
+- Tarayıcıda canlandırılmadı. "Sıradaki ziyaretler" listesinin grupları ve hedef tarihleri plana bağlı değil.
+- Konuşulan öneri: yalnız ilk 6 günde planı olan ay "yarım" sayılsın (o günler plan, kalanı tahmin, uyarı devam). Yalnız yeni uygulama.
+- Kerem: "Teksen'de hangi aylar için veri varsa onlara göre işlem yapılabilsin. Genelde mevcut ayın son haftasında gelecek ayın planı yapılır." Bu, düzeltme/yükleme onayı sayılmadı; sorulacak.
+- Kerem: kullandığı cihazda aylık plan yok, Teksen sayfasında var. (Planı yeni uygulamadan alma işi hâlâ onaylanmadı.)
+
+## Yeni sürüm 24: telefon kısayolu (30.11.2026, Kerem onayıyla)
+- Kerem'in telefonu Android. Sürüm 23 görünüyor. Takvimi kontrol ediyor (sonuç bekleniyor).
+- Yapıldı: `yeni/manifest.webmanifest` (ad "Kerem İGU", yalnız `/yeni/`), `yeni/icon-192.png`, `icon-512.png`, `icon-maskable-512.png`; `yeni/index.html` bağlantıları; `yeni/sw.js` önbellek listesi. Eski uygulamanın dosyaları değişmedi.
+- Bilgisayarda yerel sunucu + uydurma veriyle tarayıcı testi 11/11 geçti (manifest hatasız, kurulabilirlik hatası yok, sunucu kapalıyken açılıyor, deneme kaydı duruyor). Gerçek Android telefonda **denenmedi**. Betik depoda değil.
+- Not: eski uygulamanın manifest kapsamı `/yeni/` adresini de içerir. Eski uygulama telefonda yüklüyse yeninin kurulmasına etkisi gerçek telefonda görülmeli.
+
+## Yeni sohbete devir (30.11.2026, sürüm 24 sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümlerinin yerine geçer. KVKK hatırlatma listesi yukarıda aynen geçerli; sürüm 19 bölümündeki 7. madde eklenir.)
+- Durum: `/yeni/` sürüm 24, eski uygulama v235.
+- Önce sorulacak: Aralık planı düzeltmesi onayı (yukarıdaki bölüm); telefonda kısayol çalışıyor mu, kayıtlar görünüyor mu; takvim kontrolünün sonucu.
+- Sırada (onay gerekir): planı yeni uygulamadan alma; hazırlık listesini yazdırma/PDF; elle periyodik kontrol ve ölçüm takvimi.
+- Diğer bekleyenler: karnenin PDF/Excel çıktısı, personel/firma eşitlemesi (ayrı plan, önce KVKK hatırlatması), elle uygunsuzluk kapatma, dosya arşivi, D (gerçek Teksen alımı), Koton raporu (bitiş Aralık sonu; Kerem belgeleri haber verecek).
+- Kararlar: TC rapor dışında; Akkurtlar rapor, karne, program ve takvim dışında; EK-2 sonraya; KVKK en sonda.
+- Dosya kütüphanesi `isg-kutuphane` (gizli): dosya okuma henüz denenmedi. Kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.
+- Testler depoda değil. Yöntem: Playwright, https://test.local, `service_workers='block'`, sabit saat; uydurma veride localStorage `isg-firms-v1` {"list":[...]}, IndexedDB `teksen-takip`.
+- Sohbet kuralları geçerli. **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
