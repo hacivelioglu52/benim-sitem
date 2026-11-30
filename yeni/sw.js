@@ -1,6 +1,6 @@
 /* Yeni uygulamanın internetsiz kullanımı. Her sürümde CACHE adı ve ?v= numaraları artırılır. */
-const CACHE='kigu-v26';
-const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./hesap.js?v=26','./veri.js?v=26','./kayit.js?v=26','./yedek.js?v=26','./personel.js?v=26','./teksen.js?v=26','./jszip.min.js?v=26','./rapor.js?v=26','./evrak.js?v=26','./ziyaret.js?v=26','./esitle.js?v=26','./teksen-esit.js?v=26','./karne.js?v=26','./planal.js?v=26','./program.js?v=26','./hazirlik.js?v=26','./uygulama.js?v=26'];
+const CACHE='kigu-v27';
+const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./hesap.js?v=27','./veri.js?v=27','./kayit.js?v=27','./yedek.js?v=27','./personel.js?v=27','./teksen.js?v=27','./jszip.min.js?v=27','./rapor.js?v=27','./pdfindir.js?v=27','./evrak.js?v=27','./ziyaret.js?v=27','./esitle.js?v=27','./teksen-esit.js?v=27','./karne.js?v=27','./planal.js?v=27','./program.js?v=27','./hazirlik.js?v=27','./uygulama.js?v=27'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 /* Yalnız kendi eski önbellekleri silinir; eski uygulamanınkine dokunulmaz */
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('kigu-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

@@ -1,4 +1,4 @@
-/* Seçmeli rapor: PDF (yazdırma ekranı), Excel ve Word. Yalnız okur; hiçbir kaydı YAZMAZ, DEĞİŞTİRMEZ, SİLMEZ.
+/* Seçmeli rapor: PDF (doğrudan: pdfindir.js; ya da yazdırma ekranı), Excel ve Word. Yalnız okur; hiçbir kaydı YAZMAZ, DEĞİŞTİRMEZ, SİLMEZ.
    Kurallar: Akkurtlar rapora girmez. TC kimlik no alanı alınmaz. Kayıtlardan yalnız aşağıda tek tek adı yazılan alanlar rapora girer.
    Kişi adları (personel listesi, eğitime katılanlar, ekipte adı geçenler) yalnız "kişi adları" seçilirse girer. İrtibat bilgisi ve uygunsuzluk "sorumlu" alanı yalnız irtibat seçilirse girer.
    Zamanı gelenlerin tarihleri hesap.js kurallarından hesaplanır; o kurallar değişirse buradaki sonrakiTarih ve kisiVade de değişmeli.
@@ -752,7 +752,7 @@ window.Rapor=(function(){
     var onizleme=E('div'); ana.appendChild(onizleme);
     var dugmeler=E('div','islemler'); ana.appendChild(dugmeler);
     var durum=E('p','durum'); durum.setAttribute('role','status'); ana.appendChild(durum);
-    ana.appendChild(E('p','not','PDF için açılan yazdırma ekranında yazıcı olarak “PDF olarak kaydet” seçin; sayfa yönünü yatay yapın. Excel ve Word dosyaları indirilenler klasörüne iner. Raporlar firma bilgisi içerir; paylaşırken dikkat edin.'));
+    ana.appendChild(E('p','not','“PDF indir” dosyayı doğrudan indirir; sayfalar resim olduğu için içinde yazı aranamaz. “PDF (yazdır)” için açılan yazdırma ekranında yazıcı olarak “PDF olarak kaydet” seçin; sayfa yönünü yatay yapın. Excel ve Word dosyaları indirilenler klasörüne iner. Raporlar firma bilgisi içerir; paylaşırken dikkat edin.'));
     var son=null;
     function secimAl(){
       var sic={}; L.forEach(function(o){ if(!S.cikarilan[o.sicil]) sic[o.sicil]=true; });
@@ -780,6 +780,14 @@ window.Rapor=(function(){
       },'dugme ana'); dugmeler.appendChild(b); return b;
     }
     function hata(e){ durum.className='durum hata'; durum.textContent='Rapor hazırlanamadı: '+(e&&e.message||e); }
+    var bI=dugme('PDF indir',function(){
+      if(!son) return; var R; durum.className='durum'; durum.textContent='PDF hazırlanıyor…'; bI.disabled=true;
+      function bitti(){ bI.disabled=!son||S.ayri; }
+      setTimeout(function(){
+        try{ R=uret(); }catch(e){ bitti(); hata(e); return; }
+        window.PdfIndir.pdf(R).then(function(blob){ bitti(); indir(blob,R.dosyaAdi+'.pdf'); durum.textContent='İndirme başlatıldı: '+R.dosyaAdi+'.pdf'; },function(e){ bitti(); hata(e); });
+      },30);
+    },'dugme ana'); dugmeler.appendChild(bI);
     var bP=dugme('PDF (yazdır)',function(){ if(!son) return; durum.className='durum'; durum.textContent=''; try{ yazdir(uret()); }catch(e){ hata(e); } },'dugme ana'); dugmeler.appendChild(bP);
     var bE=dosya('Excel indir','.xlsx',excel), bW=dosya('Word indir','.docx',word);
     function ciz(){
@@ -797,7 +805,7 @@ window.Rapor=(function(){
         var sa=secimAl();
         onizleme.appendChild(E('p','not',S.ayri?firmaGruplari(V,sa,'firma').length+' ayrı firma dosyası hazırlanacak (tek zip içinde).':'Diziliş: '+firmaGruplari(V,sa,S.dizi).length+' bölüm.'));
       }
-      bE.disabled=bW.disabled=!son; bP.disabled=!son||S.ayri;
+      bE.disabled=bW.disabled=!son; bP.disabled=bI.disabled=!son||S.ayri;
     }
     /* Seçim değişince hazırlanmış yazdırma alanı silinir. Sayfa kendiliğinden yenilenirse silinmez:
        telefonda yazdırma ekranı açıkken silinirse PDF boş çıkabilir. */

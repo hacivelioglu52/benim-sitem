@@ -540,3 +540,8 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - A: periyodik kontrol ve ölçüm takvimi (plan anlatıldı/anlatılacak; kod için ayrıca onay).
 - Diğer bekleyenler, onaylı sıra ve kararlar: yukarıdaki sürüm 26 devir bölümünde aynen geçerli.
 - Sohbet kuralları geçerli. **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
+
+## Yeni sürüm 27: doğrudan "PDF indir" (30.11.2026, Kerem onayıyla)
+- Kerem "hepsi tamamdır" dedi. Yorum (Kerem'e yazıldı): PDF indir raporlar + hazırlık listesi + karne; resim PDF uygun; testten geçerse yüklensin. A'nın kodu yazılsın, süreleri Kerem yazsın, A **yüklenmeden önce ayrıca onay** alınsın.
+- Yapıldı: `yeni/pdfindir.js` (yeni). "PDF (yazdır)" düğmeleri duruyor. Sayfalar resimdir (yazı aranamaz). 150 sayfa sınırı. Raporda "her firmaya ayrı dosya" seçiliyken PDF kapalı (öncekiyle aynı). Eski uygulama değişmedi.
+- Uydurma veriyle tarayıcı testi 32/32 geçti (1300 ve 375 px; kayıtlar değişmedi); örnek sayfalar gözle bakıldı. Uydurma veride 82 sayfalık rapor yaklaşık 15 MB. Gerçek veri ve gerçek telefon **denenmedi**. Betikler depoda değil.

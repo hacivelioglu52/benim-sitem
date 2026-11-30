@@ -180,7 +180,7 @@ window.Karne=(function(){
     ac_.addEventListener('change',function(){ SEC.ayrinti=ac_.checked; });
     var cd=E('div','islemler'); ck.appendChild(cd);
     function dugme(ad,id){ var b=E('button','dugme ana',ad); b.type='button'; b.id=id; cd.appendChild(b); return b; }
-    var bP=dugme('Yazdır / PDF','karne-pdf'), bE=dugme('Excel indir','karne-excel');
+    var bI=dugme('PDF indir','karne-pdfindir'), bP=dugme('Yazdır / PDF','karne-pdf'), bE=dugme('Excel indir','karne-excel');
     var cdurum=E('p','durum'); cdurum.setAttribute('role','status'); ck.appendChild(cdurum);
     ck.appendChild(E('p','not','Ekranda süzülen firmaların tamamı alınır.'));
     var secili=[];
@@ -194,6 +194,10 @@ window.Karne=(function(){
     }
     function chata(e){ cdurum.className='durum hata'; cdurum.textContent='Çıktı hazırlanamadı: '+(e&&e.message||e); }
     bP.addEventListener('click',function(){ cdurum.className='durum'; cdurum.textContent=''; try{ window.Rapor.yazdir(ciktiHazirla()); }catch(e){ chata(e); } });
+    bI.addEventListener('click',function(){ var c; cdurum.className='durum'; cdurum.textContent='PDF hazırlanıyor…'; bI.disabled=true;
+      function bitti(){ bI.disabled=!secili.length; }
+      try{ c=ciktiHazirla(); window.PdfIndir.pdf(c).then(function(blob){ bitti(); window.Rapor.indir(blob,c.dosyaAdi+'.pdf'); cdurum.textContent='İndirme başlatıldı: '+c.dosyaAdi+'.pdf'; },function(e){ bitti(); chata(e); }); }catch(e){ bitti(); chata(e); }
+    });
     bE.addEventListener('click',function(){ var c; cdurum.className='durum'; cdurum.textContent='Excel hazırlanıyor…'; bE.disabled=true;
       try{ c=ciktiHazirla(); window.Rapor.excel(c).then(function(blob){ bE.disabled=!secili.length; window.Rapor.indir(blob,c.dosyaAdi+'.xlsx'); cdurum.textContent='İndirme başlatıldı: '+c.dosyaAdi+'.xlsx'; },function(e){ bE.disabled=false; chata(e); }); }catch(e){ bE.disabled=false; chata(e); } });
     var sayac=E('p','not'); sayac.setAttribute('role','status'); ana.appendChild(sayac);
@@ -238,7 +242,7 @@ window.Karne=(function(){
         b.addEventListener('click',function(){ SEC.durum=d[0]; sinir=ADIM; ciz(); var y=cipler.querySelector('[aria-pressed=true]'); if(y) y.focus(); }); cipler.appendChild(b);
       });
       var gos=on.filter(function(F){ return uyar(F,SEC.konu,SEC.durum); });
-      secili=gos; bP.disabled=bE.disabled=!gos.length; cdurum.textContent='';
+      secili=gos; bP.disabled=bE.disabled=bI.disabled=!gos.length; cdurum.textContent='';
       sayac.textContent=gos.length+' firma'+(gos.length>sinir?' · ilk '+sinir+' tanesi gösteriliyor':'')+' · en çok sorunlu olan üstte';
       liste.textContent='';
       if(!gos.length) liste.appendChild(E('p','bilgi','Bu seçime uyan firma yok.'));

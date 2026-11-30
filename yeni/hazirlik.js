@@ -285,9 +285,12 @@ window.Hazirlik=(function(){
         var gl=E('label','secim kutucuk'), gc=E('input'); gc.type='checkbox'; gc.checked=!!SEC.gecikmisEkle; gl.appendChild(gc); gl.appendChild(document.createTextNode(' Gecikmiş veya zamanı gelmiş diğer yerleri de ekle ('+gecikmis.length+')'));
         if(gecikmis.length) ck.appendChild(gl);
         var pb=E('button','dugme ana','Hazırlık listesini yazdır / PDF'); pb.type='button'; pb.id='haz-pdf'; ck.appendChild(pb);
-        function pbDurum(){ pb.disabled=!(hazirlanacak.length+(gc.checked?gecikmis.length:0)); }
+        var ib=E('button','dugme ana','Hazırlık listesini PDF indir'); ib.type='button'; ib.id='haz-pdfindir'; ck.appendChild(document.createTextNode(' ')); ck.appendChild(ib);
+        var idurum=E('p','durum'); idurum.setAttribute('role','status'); ck.appendChild(idurum);
+        var calisiyor=false;
+        function pbDurum(){ pb.disabled=!(hazirlanacak.length+(gc.checked?gecikmis.length:0)); ib.disabled=pb.disabled||calisiyor; }
         gc.addEventListener('change',function(){ SEC.gecikmisEkle=gc.checked; pbDurum(); }); pbDurum();
-        pb.addEventListener('click',function(){
+        function belge(){
           var G=[[function(x){ return rozet(x)[0]; },gelecek],[function(x){ return rozet(x)[0]; },kacan]];
           if(gc.checked) G.push([function(x){ return rozet(x)[0]; },gecikmis]);
           var aralikYazi=a[0]===a[1]?H.vTr(a[0]):H.vTr(a[0])+' – '+H.vTr(a[1]);
@@ -297,7 +300,17 @@ window.Hazirlik=(function(){
           if(L.yarimAy.length) notlar.push(L.yarimAy.map(ayAd).join(' ve ')+' planı yarım; plan dışı günler tahminidir.');
           if(!ortak.z) notlar.push('Ziyaret formu kayıtları okunamadı; önceki formdan kalan işler listede yok.');
           notlar.push('Uygunsuzluk metinleri ve ziyaret notları yazıldığı gibidir; kişisel bilgi içerebilir. Süreler uygulama kuralıdır, mevzuattan doğrulanmadı. Akkurtlar listede yoktur.');
-          window.Rapor.yazdir(cikti(G,al,{baslik:'Ziyaret hazırlık listesi',dosyaAdi:'ziyaret-hazirlik-'+a[0]+(a[1]!==a[0]?'-'+a[1]:''),notlar:notlar}));
+          return cikti(G,al,{baslik:'Ziyaret hazırlık listesi',dosyaAdi:'ziyaret-hazirlik-'+a[0]+(a[1]!==a[0]?'-'+a[1]:''),notlar:notlar});
+        }
+        function ihata(e){ idurum.className='durum hata'; idurum.textContent='Çıktı hazırlanamadı: '+(e&&e.message||e); }
+        pb.addEventListener('click',function(){ idurum.className='durum'; idurum.textContent=''; try{ window.Rapor.yazdir(belge()); }catch(e){ ihata(e); } });
+        ib.addEventListener('click',function(){
+          calisiyor=true; pbDurum(); idurum.className='durum'; idurum.textContent='PDF hazırlanıyor…';
+          function bitti(){ calisiyor=false; pbDurum(); }
+          setTimeout(function(){
+            var R; try{ R=belge(); }catch(e){ bitti(); ihata(e); return; }
+            window.PdfIndir.pdf(R).then(function(blob){ bitti(); window.Rapor.indir(blob,R.dosyaAdi+'.pdf'); idurum.textContent='İndirme başlatıldı: '+R.dosyaAdi+'.pdf'; },function(e){ bitti(); ihata(e); });
+          },30);
         });
         yer.appendChild(ck);
       }
