@@ -692,3 +692,20 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Testler depoda değil. Yöntem: Playwright, adres https://test.local (route ile dosyalar), `service_workers='block'`, taklit api.github.com (`contents/` listesi, `git/blobs/`, sha çakışmasında 409); ikinci cihazın Teksen verisi boş başlatılır.
 - Çalışma kuralları: sade Türkçe; önce açıkla, onay al, sonra yap, sonra rapor ver; Kerem aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir; onay soruları mesaj sonunda numaralı; cevabı boş soru varsa o işe başlamadan sor; kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.
 - **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
+
+## Koton formu ve Evrak deposu: Kerem'in cevapları (01.12.2026 gece) — PLAN ONAY BEKLİYOR, kod yazılmadı
+- Koton formu (Excel + PDF, "2026 İSG Yıl Sonu Değerlendirme Raporu"): Kerem: yıllık değerlendirme planı, **ayrıca düzenleme gerekmez**; Koton firması için hazırlanacak form, Koton sayfalarında / Koton evraklarında olsun. Dosyalar depoya konmadı. Belgeler (diğer şubeler) **cumartesi 05.12**'ye kadar gelmeyecek; Koton raporu cumartesi yapılacak, bugün başka işler.
+- Teksen'deki güncel Koton uygunsuzlukları uygulamaya alındı (evet). Günlük ziyaretler Teksen'e girildikten sonra Kerem İGU'ya yapıştırılıyor; 01.12'de 4 ziyaret işlendi.
+- Yeni istek: Kerem Sertifika (eski uygulama) "Evrak deposu"ndaki evrakları Kerem İGU'ya eklemek.
+  - İnceleme (yalnız okuma): eski `index.html` ~13,7 MB; "Hazır formlar" = 29 Teksen OSGB formu (PDF/Word), `osgb-files` JSON'unda base64 gömülü (~5,8 MB). Kendi evrakları IndexedDB `teksen-osgb` (`files`) içinde, klasörlerle, cihazda; `readyList()`. "Form şablonları" sekmesi ayrı (doldurulabilir şablonlar, kodda gömülü).
+  - Henüz sorulacak: yalnız 29 hazır form mu, Kerem'in kendi yüklediği evraklar da mı (bunlar cihazda; yedeğe/aktarıma ihtiyaç var, kişisel bilgi içerenler depoya konmaz); "Form şablonları" da alınsın mı.
+- 4. madde (bu not güncellemesi) Kerem onayıyla yüklendi.
+
+## Yeni sohbete devir (01.12.2026 gece, Koton formu cevapları sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümlerinin yerine geçer. KVKK hatırlatma listesi aynen geçerli; sürüm 19 (7), 28 (8), 31 (9) maddeleri eklenir.)
+- Durum: `/yeni/` sürüm 31, eski uygulama v235. Bu oturumda uygulama kodu değişmedi.
+- Sıradaki: Evrak deposunu Kerem İGU'ya taşıma (yukarıdaki bölüm; önce plan ve onay). Koton raporu: belgeler 05.12 cumartesi; şablon görüldü, düzenleme istenmedi; Koton sayfası/evrakı olarak eklenecek (ayrıca plan ve onay; "Koton mağaza sayfalarına dokunma" kuralı korunur).
+- Diğer bekleyenler: personel/firma eşitlemesi (önce KVKK hatırlatması); eğitim, planlar, tutanaklar, iş kazası, DÖF; atama yazıları ve refakat; Akkurtlar işleri; KVKK soruları; D (gerçek Teksen alımı); dosya kütüphanesi okuma denemesi (onay sorulmadı/verilmedi).
+- Kararlar: TC rapor dışında; Akkurtlar rapor, karne, program, takvim ve kontrol takvimi dışında; EK-2 sonraya; KVKK en sonda.
+- Çalışma kuralları: sade Türkçe; önce açıkla, onay al, sonra yap, sonra rapor ver; Kerem aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir; onay soruları mesaj sonunda numaralı; cevabı boş soru varsa o işe başlamadan sor; kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.
+- **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
