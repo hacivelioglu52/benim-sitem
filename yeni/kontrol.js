@@ -10,7 +10,7 @@ window.Kontrol=(function(){
   ];
   var TURAD={}; TURLER.forEach(function(g){ g[1].forEach(function(t){ TURAD[t[0]]=t[1]; }); });
   /* [kod, grup başlığı, rozet yazısı, rozet rengi] */
-  var DURUM=[['gec','Gecikenler','Gecikti','e-eksik'],['yak','Önümüzdeki '+YAKIN_GUN+' gün','Yaklaşıyor','e-yak'],['bil','Sonraki tarihi bilinmeyenler','Tarih bilinmiyor','e-kontrol'],['ileri','Daha sonra','İleri tarihli','e-uygun']];
+  var DURUM=[['kon','Tarihleri kontrol edin','Tarihleri kontrol edin','e-kontrol'],['gec','Gecikenler','Gecikti','e-eksik'],['yak','Önümüzdeki '+YAKIN_GUN+' gün','Yaklaşıyor','e-yak'],['bil','Sonraki tarihi bilinmeyenler','Tarih bilinmiyor','e-kontrol'],['ileri','Daha sonra','İleri tarihli','e-uygun']];
   var ALAN=['fid','sube','tur','ad','son','ay','sonraki','not'];
 
   /* ---- Tarih kuralı ---- */
@@ -20,19 +20,25 @@ window.Kontrol=(function(){
     var y=+iso.slice(0,4), m=+iso.slice(5,7)-1+n, g=+iso.slice(8,10), son=new Date(Date.UTC(y,m+1,0)).getUTCDate();
     return new Date(Date.UTC(y,m,Math.min(g,son))).toISOString().slice(0,10);
   }
+  /* İki cihazda ayrı ayrı yapılan değişiklikler birleşince sonraki tarih son kontrolden önceye düşebilir.
+     Hiçbir tarih kendiliğinden silinmez: kayıt işaretlenir, hangi tarihin doğru olduğuna kullanıcı karar verir. */
+  function celiski(k){ return !!(k.son&&k.sonraki&&gecerli(k.son)&&gecerli(k.sonraki)&&k.sonraki<k.son); }
   /* Raporda yazan sonraki tarih varsa o geçerlidir; yoksa son kontrol + yazılan süre; ikisi de yoksa bilinmiyor */
   function vade(k){
+    if(celiski(k)) return {d:'',kaynak:'',celiski:true};
     if(k.sonraki&&gecerli(k.sonraki)) return {d:k.sonraki,kaynak:'rapor'};
     if(k.son&&gecerli(k.son)&&k.ay>0) return {d:ayEkle(k.son,+k.ay),kaynak:'sure'};
     return {d:'',kaynak:''};
   }
   function durum(k,bugun){
-    var v=vade(k); if(!v.d) return {k:'bil',d:'',gun:null,kaynak:''};
+    var v=vade(k); if(v.celiski) return {k:'kon',d:'',gun:null,kaynak:'',son:k.son,sonraki:k.sonraki};
+    if(!v.d) return {k:'bil',d:'',gun:null,kaynak:''};
     var g=H.dayNum(v.d)-H.dayNum(bugun);
     return {k:g<0?'gec':g<=YAKIN_GUN?'yak':'ileri',d:v.d,gun:g,kaynak:v.kaynak};
   }
   function ad(k){ var t=TURAD[k.tur]||'Kontrol'; return k.ad?(/^diger_/.test(k.tur)?k.ad:t+' · '+k.ad):t; }
   function durumMetni(s){
+    if(s.k==='kon') return 'tarihleri kontrol edin: sonraki tarih ('+H.vTr(s.sonraki)+') son kontrol tarihinden ('+H.vTr(s.son)+') önce';
     if(s.k==='bil') return 'sonraki tarih bilinmiyor';
     var t=H.vTr(s.d)+(s.kaynak==='rapor'?' (yazılan tarih)':' (son kontrol + süre)');
     return 'sonraki: '+t+(s.gun<0?' · '+(-s.gun)+' gün gecikmiş':s.gun===0?' · bugün':' · '+s.gun+' gün kaldı');
@@ -55,15 +61,18 @@ window.Kontrol=(function(){
     return JSON.stringify({v:1,list:sira.map(function(i){ return m[i]; })});
   }
   function canli(L){ return L.filter(function(k){ return !k.silindi; }); }
-  function denetle(g,bugun){
-    var k={fid:g.fid||'',sube:g.sube||'',tur:g.tur||'',ad:String(g.ad||'').trim(),son:g.son||'',ay:String(g.ay==null?'':g.ay).trim(),sonraki:g.sonraki||'',not:String(g.not||'').trim()};
+  function duzenle(g){ return {fid:g.fid||'',sube:g.sube||'',tur:g.tur||'',ad:String(g.ad||'').trim(),son:g.son||'',ay:String(g.ay==null?'':g.ay).trim(),sonraki:g.sonraki||'',not:String(g.not||'').trim()}; }
+  var SIRA_HATASI='Sonraki tarih son kontrol tarihinden önce olamaz. Yeni kontrol yapıldıysa eski “sonraki tarih” alanını güncelleyin veya silin.';
+  /* siraSerbest: tarihleri zaten çelişen bir kaydın diğer alanları da düzenlenebilsin */
+  function denetle(g,bugun,siraSerbest){
+    var k=duzenle(g);
     if(!k.fid) throw new Error('Firma seçin.');
     if(!TURAD[k.tur]) throw new Error('Kontrol veya ölçüm türünü seçin.');
     if(/^diger_/.test(k.tur)&&!k.ad) throw new Error('“Diğer” seçtiğinizde ad yazın.');
     if(k.son&&!gecerli(k.son)) throw new Error('Son kontrol tarihi geçersiz.');
     if(k.son&&k.son>bugun) throw new Error('Son kontrol tarihi bugünden sonra olamaz.');
     if(k.sonraki&&!gecerli(k.sonraki)) throw new Error('Sonraki kontrol tarihi geçersiz.');
-    if(k.son&&k.sonraki&&k.sonraki<k.son) throw new Error('Sonraki tarih son kontrol tarihinden önce olamaz. Yeni kontrol yapıldıysa eski “sonraki tarih” alanını güncelleyin veya silin.');
+    if(!siraSerbest&&celiski(k)) throw new Error(SIRA_HATASI);
     if(k.ay!==''){ if(!/^\d{1,3}$/.test(k.ay)||+k.ay<1||+k.ay>240) throw new Error('Süreyi ay olarak 1 ile 240 arasında bir sayıyla yazın.'); k.ay=+k.ay; }
     return k;
   }
@@ -77,12 +86,19 @@ window.Kontrol=(function(){
     o.list.push(k); yaz(o); return k.id;
   }
   function guncelle(id,fn){ var o=oku(), k=o.list.filter(function(x){ return x.id===id; })[0]; if(!k) throw new Error('Kayıt bulunamadı.'); fn(k); k.t=Date.now(); yaz(o); return k; }
-  /* Yalnız formda değiştirilen alanlar yazılır: form açıkken diğer cihazdan gelen başka alan ezilmez */
+  /* İki taraf notu farklı yazdıysa ikisi de tutulur */
+  function notBirlestir(a,b){ return !a?b:!b?a:a.indexOf(b)>=0?a:b.indexOf(a)>=0?b:a+'\n[Diğer cihazda yazılan]: '+b; }
+  /* Yalnız formda değiştirilen alanlar yazılır: form açıkken diğer cihazdan gelen başka alan ezilmez.
+     Not hem formda hem diğer cihazda değiştiyse ikisi de tutulur.
+     Tarih sırası yalnız bu formda bir tarih değiştirildiyse zorunludur. */
   function degistir(id,acilis,g,bugun){
-    var yeni=denetle(g,bugun), eski=denetle(Object.assign({},acilis),'2100-12-31');
+    var yeni=denetle(g,bugun,true), eski=duzenle(acilis); if(/^\d+$/.test(eski.ay)) eski.ay=+eski.ay;
+    var tarihDegisti=yeni.son!==eski.son||yeni.sonraki!==eski.sonraki;
     return guncelle(id,function(k){
       var s=Object.assign({},k); ALAN.forEach(function(a){ if(yeni[a]!==eski[a]) s[a]=yeni[a]; });
-      var son=denetle(s,bugun); ALAN.forEach(function(a){ k[a]=son[a]; });
+      var simdiki=String(k.not||'').trim();
+      if(yeni.not!==eski.not&&simdiki!==eski.not) s.not=notBirlestir(yeni.not,simdiki);
+      var son=denetle(s,bugun,!tarihDegisti); ALAN.forEach(function(a){ k[a]=son[a]; });
     });
   }
 
@@ -107,6 +123,7 @@ window.Kontrol=(function(){
     var d=gun&&gun>bugun?gun:bugun, out=[];
     canli(L).filter(function(k){ return k.fid===fid&&k.sube===sube; }).forEach(function(k){
       var v=vade(k), a=ad(k);
+      if(v.celiski){ out.push({b:'bilgi',tur:'Kontrol veya ölçüm tarihleri kontrol edilmeli',m:a+': '+durumMetni(durum(k,bugun))+' (kontrol takvimi)'}); return; }
       if(!v.d){ out.push({b:'bilgi',tur:'Kontrol veya ölçüm tarihi bilinmiyor',m:a+': sonraki tarih bilinmiyor (kontrol takvimi)'}); return; }
       if(v.d<bugun) out.push({b:'hazirla',tur:'Periyodik kontrol / ölçüm',m:a+': tarihi geçmiş ('+H.vTr(v.d)+') (kontrol takvimi)'});
       else if(v.d<=d) out.push({b:'hazirla',tur:'Periyodik kontrol / ölçüm',m:a+': ziyaret gününe kadar zamanı geliyor ('+H.vTr(v.d)+') (kontrol takvimi)'});
@@ -116,10 +133,10 @@ window.Kontrol=(function(){
   }
   function durumYazi(V){
     try{
-      var bugun=H.today(), n={gec:0,yak:0}, A=ayir(V,oku().list);
-      A.yerli.forEach(function(k){ var s=durum(k,bugun).k; if(s==='gec'||s==='yak') n[s]++; });
+      var bugun=H.today(), n={kon:0,gec:0,yak:0}, A=ayir(V,oku().list);
+      A.yerli.forEach(function(k){ var s=durum(k,bugun).k; if(n[s]!==undefined) n[s]++; });
       if(!A.yerli.length&&!A.yersiz.length) return 'henüz kayıt yok';
-      return n.gec||n.yak?[n.gec?n.gec+' gecikmiş':'',n.yak?n.yak+' yaklaşan':''].filter(Boolean).join(' · '):'geciken veya yaklaşan yok';
+      return n.kon||n.gec||n.yak?[n.kon?n.kon+' kayıtta tarihleri kontrol edin':'',n.gec?n.gec+' gecikmiş':'',n.yak?n.yak+' yaklaşan':''].filter(Boolean).join(' · '):'geciken veya yaklaşan yok';
     }catch(e){ return 'kayıtlar okunamadı'; }
   }
 
@@ -139,6 +156,8 @@ window.Kontrol=(function(){
 
     function form(kayit){
       formYeri.textContent='';
+      /* Liste eski kalmış olabilir (form açıkken eşitleme geldiyse): form kaydın şimdiki haliyle açılır */
+      if(kayit){ try{ kayit=oku().list.filter(function(x){ return x.id===kayit.id; })[0]||kayit; }catch(e){} }
       var acilis=kayit?Object.assign({},kayit):null;
       var f=E('form','bilgi form'); f.id='kontrol-form'; f.noValidate=true; formYeri.appendChild(f);
       f.appendChild(E('b',null,kayit?'Kaydı düzenle':'Yeni kayıt'));
@@ -169,7 +188,7 @@ window.Kontrol=(function(){
       var hata=E('p','hata'); hata.setAttribute('role','alert'); f.appendChild(hata);
       var d=E('div','islemler'); f.appendChild(d);
       var kaydet=E('button','dugme ana','Kaydet'); kaydet.type='submit'; d.appendChild(kaydet);
-      d.appendChild(dugme('Vazgeç',function(){ formYeri.textContent=''; }));
+      d.appendChild(dugme('Vazgeç',function(){ UI.ciz(); }));
       if(kayit) d.appendChild(dugme('Kaydı sil',function(){
         if(!confirm('“'+ad(kayit)+'” kaydı silinsin mi? Sayfanın altındaki “Silinenler” bölümünden geri alabilirsiniz.')) return;
         try{ guncelle(kayit.id,function(x){ x.silindi=Date.now(); }); UI.ciz(); }catch(e){ hata.textContent=e.message||String(e); }

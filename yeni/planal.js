@@ -147,5 +147,5 @@ window.PlanAl=(function(){
       });
     });
   }
-  return {coz:coz,hesapla:hesapla,kaydet:kaydet,ayDurum:ayDurum,meta:meta,pencere:pencere,parse:plParse};
+  return {ayAd:ayAd,coz:coz,hesapla:hesapla,kaydet:kaydet,ayDurum:ayDurum,meta:meta,pencere:pencere,parse:plParse};
 })();

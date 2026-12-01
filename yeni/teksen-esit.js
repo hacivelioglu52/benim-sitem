@@ -60,16 +60,25 @@ window.TeksenEsit=(function(){
     }).join('\n');
   }
   function sonAlim(v){ var s=v.meta.filter(function(m){ return m.k==='son'; })[0]; return (s&&s.t)||''; }
+  /* Aylık plan: hangi ayın planı var. 2: tam, 1: yarım (kural planal.js ayDurum). Planı olmayan ay yazılmaz. */
+  function planAylari(veri){
+    var m=window.PlanAl.meta(veri.meta), o={};
+    Object.keys(m.gunler).forEach(function(d){ var ym=String(d).slice(0,7); if(ym in o) return; var r=window.PlanAl.ayDurum(m.gunler,m.aylar,ym); if(r) o[ym]=r==='tam'?2:1; });
+    return o;
+  }
   async function ozetle(veri){
     var metin=kanon(veri), h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(metin))), say={};
     ADLAR.forEach(function(n){ say[n]=veri[n].length; });
-    return {ozet:Array.from(h,function(b){ return (b<16?'0':'')+b.toString(16); }).join(''),say:say,sonT:sonAlim(veri),kanon:metin,veri:veri};
+    return {ozet:Array.from(h,function(b){ return (b<16?'0':'')+b.toString(16); }).join(''),say:say,sonT:sonAlim(veri),plan:planAylari(veri),kanon:metin,veri:veri};
   }
 
   /* ---- Karar (saf hesap) ---- */
   function bosMu(x){ return ADLAR.every(function(n){ return !x.say[n]; }); }
   /* Belirgin az: bir kayıt türü tamamen boşalmış ya da en az 3 kayıt ve onda birden fazlası eksilmiş */
   function azMi(yeni,eski){ return SAYILAN.some(function(n){ var e=eski.say[n]||0, y=yeni.say[n]||0; return e>0&&(y===0||(e-y>=3&&y<e*0.9)); }); }
+  /* Bir ayın planı bütünüyle kayboluyor ya da tam plandan yalnız komşu sayfadan kalan birkaç güne iniyor.
+     Aynı ayın sayfası yeniden alınınca günlerin değişmesi buraya girmez. */
+  function planKayip(yeni,eski){ var y=yeni.plan||{}, e=eski.plan||{}; return Object.keys(e).filter(function(m){ return (y[m]||0)<e[m]; }).sort(); }
   function eskiMi(yeni,eski){ return !!eski.sonT&&(!yeni.sonT||yeni.sonT<eski.sonT); }
   /* L: bu cihaz, U: depodaki kopya (yoksa null), T: en son ortak hal (yoksa null) */
   function karar(L,U,T,rol,durdu){
@@ -78,12 +87,13 @@ window.TeksenEsit=(function(){
       if(rol!=='ana') return 'bekle-ana';
       if(bosMu(L)) return 'bos';
       if(durdu) return 'sor-gerial';
-      return T&&azMi(L,T)?'sor-az-giden':'gonder';
+      return T&&azMi(L,T)?'sor-az-giden':(T&&planKayip(L,T).length?'sor-plan-giden':'gonder');
     }
     if(durdu) return 'sor-gerial';
     if(!T) return bosMu(L)?'al':(rol==='ana'?'sor-ilk-ana':'sor-ilk');
-    if(L.ozet===T.ozet) return azMi(U,L)?'sor-az-gelen':(eskiMi(U,L)?'sor-eski-gelen':'al');
-    if(U.ozet===T.ozet) return azMi(L,T)?'sor-az-giden':(eskiMi(L,T)?'sor-eski-giden':'gonder');
+    if(L.ozet===T.ozet) return azMi(U,L)?'sor-az-gelen':(planKayip(U,L).length?'sor-plan-gelen':(eskiMi(U,L)?'sor-eski-gelen':'al'));
+    /* burada depodaki kopya ortak halin aynısıdır; plan karşılaştırması onunla yapılır */
+    if(U.ozet===T.ozet) return azMi(L,T)?'sor-az-giden':(planKayip(L,U).length?'sor-plan-giden':(eskiMi(L,T)?'sor-eski-giden':'gonder'));
     return 'sor-cakisma';
   }
 
@@ -196,7 +206,7 @@ window.TeksenEsit=(function(){
     var y=await ORT.depo('readonly',function(s){ return s.get('teksen-onceki-yeni'); }); if(!y) return;
     if(kanon(await oku())===kanon(y.veri)) await kayitSil(y.k); else await yukselt(y);
   }
-  function ortak(x,sha){ return {ozet:x.ozet,say:x.say,sonT:x.sonT,sha:sha}; }
+  function ortak(x,sha){ return {ozet:x.ozet,say:x.say,sonT:x.sonT,plan:x.plan,sha:sha}; }
   function mesgul(){ return !!document.getElementById('pencere').open; }
 
   async function tur(a){
@@ -206,13 +216,14 @@ window.TeksenEsit=(function(){
     if(!d||!d.rol){ soru=null; return; }
     for(var i=0;i<4;i++){
       var L=await ozetle(await oku()), T=d.taban||null, sha=await uzakSha(a), U=null;
-      if(sha) U=T&&T.sha===sha?Object.assign({},T):await indir(a,sha);
+      /* Önceki sürümün sakladığı ortak halde plan bilgisi yoktur: o durumda dosya bir kez indirilir */
+      if(sha) U=T&&T.sha===sha&&T.plan?Object.assign({},T):await indir(a,sha);
       var k=karar(L,U,T,d.rol,!!d.durdu), lo=L.ozet, uo=U?U.ozet:'';
       /* Kullanıcının seçimi yalnız gördüğü haller aynen duruyorsa uygulanır */
       if(secim){ if(secim.lo===lo&&secim.uo===uo&&k.indexOf('sor-')===0) k=secim.is; secim=null; }
       if(k==='ayni'){ d.taban=ortak(U,sha); d.durdu=false; return bitti(d,true); }
       if(k==='bos'||k==='bekle-ana'){ bilgi=k==='bos'?'Bu cihazda henüz Teksen verisi yok.':'Ana cihazın ilk gönderimi bekleniyor. Bilgisayarda uygulamayı açın.'; return bitti(d,false); }
-      if(k.indexOf('sor-')===0){ soru={tur:k,lo:lo,uo:uo,yerel:{say:L.say,sonT:L.sonT},uzak:U?{say:U.say,sonT:U.sonT}:null}; bilgi=''; return; }
+      if(k.indexOf('sor-')===0){ soru={tur:k,lo:lo,uo:uo,yerel:{say:L.say,sonT:L.sonT,plan:L.plan},uzak:U?{say:U.say,sonT:U.sonT,plan:U.plan}:null}; bilgi=''; return; }
       if(k==='gonder'){
         var yeniSha=await gonder(a,tarifEkle(L.veri,await yerListesi()),sha); if(!yeniSha) continue;
         d.taban=ortak(L,yeniSha); d.durdu=false; return bitti(d,true);
@@ -256,13 +267,16 @@ window.TeksenEsit=(function(){
   function sifirla(){ durum=null; soru=null; hata=''; bilgi=''; secim=null; return ORT.depo('readwrite',function(s){ return s.delete('teksen'); }); }
 
   /* ---- Ekran ---- */
-  function sayim(x){ return x.say.firms+' firma/şube kaydı, '+x.say.hizmet+' hizmet, '+x.say.uyg+' uygunsuzluk, '+x.say.docs+' belge bilgisi · son Teksen alımı: '+(x.sonT?new Date(x.sonT).toLocaleString('tr-TR'):'yok'); }
+  function sayim(x){ return x.say.firms+' firma/şube kaydı, '+x.say.hizmet+' hizmet, '+x.say.uyg+' uygunsuzluk, '+x.say.docs+' belge bilgisi · son Teksen alımı: '+(x.sonT?new Date(x.sonT).toLocaleString('tr-TR'):'yok')+' · aylık plan: '+planYazi(x.plan); }
+  function planYazi(p){ return Object.keys(p||{}).sort().reverse().map(function(m){ return window.PlanAl.ayAd(m)+(p[m]===1?' (yarım)':''); }).join(', ')||'yok'; }
   var SORU={
     'sor-ilk':['İlk bağlantı: bu cihaza ana cihazdaki kopya alınacak. Bu cihazdaki Teksen verisinin yerine geçer. Önce yedek indirin.',[['al','Ana cihazdaki kopyayı al','Bu cihazdaki Teksen verisi ana cihazdaki kopyayla değiştirilsin mi?']]],
     'sor-ilk-ana':['Depoda bu cihazdakinden farklı bir Teksen kopyası var.',[['gonder','Bu cihazdakini gönder','Depodaki kopya bu cihazdaki veriyle değiştirilsin mi?'],['birlestir','Birleştir (hiçbir kayıt silinmez)']]],
     'sor-cakisma':['İki cihazda da Teksen verisi değişmiş. Birleştirirseniz hiçbir kayıt silinmez, aynı kayıtta yeni tarihli kalır. Bir cihazda sildiğiniz kayıtlar geri gelebilir.',[['birlestir','Birleştir (hiçbir kayıt silinmez)']]],
     'sor-az-gelen':['Diğer cihazdan gelen veri belirgin biçimde daha az. Orada bilerek silmediyseniz almayın.',[['al','Evet, gelen kopyayı al','Gelen kopya daha az kayıt içeriyor. Bu cihazdaki veri onunla değiştirilsin mi?'],['gonder','Hayır, bu cihazdakini koru ve gönder','Diğer taraftaki kopya bu cihazdaki veriyle değiştirilsin mi?'],['birlestir','Birleştir (hiçbir kayıt silinmez)']]],
     'sor-az-giden':['Bu cihazdaki Teksen verisi belirgin biçimde azalmış. Bilerek silmediyseniz göndermeyin.',[['gonder','Evet, bu hâli gönder','Diğer cihaza da bu azalmış veri gidecek. Emin misiniz?'],['al','Hayır, depodaki kopyayı geri al','Bu cihazdaki veri depodaki kopyayla değiştirilsin mi?'],['birlestir','Birleştir (hiçbir kayıt silinmez)']]],
+    'sor-plan-gelen':['Diğer cihazdan gelen veride bazı ayların planı yok ya da eksik (orada eski bir yedek yüklenmiş olabilir). Emin değilseniz almayın.',[['al','Yine de gelen kopyayı al','Gelen kopyayı alırsanız belirtilen ayların planı bu cihazdan da gider. Alınsın mı?'],['gonder','Bu cihazdakini koru ve gönder','Diğer taraftaki kopya bu cihazdaki veriyle değiştirilsin mi?'],['birlestir','Birleştir (hiçbir kayıt silinmez)']]],
+    'sor-plan-giden':['Bu cihazdaki veride bazı ayların planı yok ya da eksik (eski bir yedek yüklenmiş olabilir). Gönderirseniz diğer cihazdan da gider.',[['gonder','Yine de bu hâli gönder','Belirtilen ayların planı diğer cihazdan da gidecek. Emin misiniz?'],['al','Depodaki kopyayı geri al','Bu cihazdaki veri depodaki kopyayla değiştirilsin mi?'],['birlestir','Birleştir (hiçbir kayıt silinmez)']]],
     'sor-eski-gelen':['Diğer cihazdan gelen veri daha eski bir Teksen alımına ait (eski bir yedek yüklenmiş olabilir).',[['al','Yine de gelen kopyayı al','Bu cihazdaki daha yeni veri, gelen eski kopyayla değiştirilsin mi?'],['gonder','Bu cihazdakini koru ve gönder','Diğer taraftaki kopya bu cihazdaki veriyle değiştirilsin mi?'],['birlestir','Birleştir (hiçbir kayıt silinmez)']]],
     'sor-eski-giden':['Bu cihazdaki veri, daha önce eşitlenenden eski bir Teksen alımına ait (eski bir yedek yüklenmiş olabilir).',[['gonder','Yine de bu hâli gönder','Daha eski veri diğer cihaza da gidecek. Emin misiniz?'],['al','Depodaki kopyayı geri al','Bu cihazdaki veri depodaki kopyayla değiştirilsin mi?'],['birlestir','Birleştir (hiçbir kayıt silinmez)']]],
     'sor-gerial':['Önceki kopyayı geri aldınız. Siz seçene kadar Teksen eşitlemesi bekler.',[['gonder','Bu hâli diğer cihaza da gönder','Diğer cihazdaki Teksen verisi de bu hâle gelecek. Emin misiniz?'],['al','Depodaki kopyayı yeniden al','Geri aldığınız hâlin yerine depodaki kopya yazılsın mı?']]]
@@ -303,6 +317,12 @@ window.TeksenEsit=(function(){
           dugmeler=dugmeler.concat([['birlestir','Birleştir (hiçbir kayıt silinmez)']]);
         }
       }
+      /* hangi soru sorulursa sorulsun, kaybolacak plan ayları ayrıca yazılır */
+      if(q.uzak){
+        var gelenYon=/-gelen$/.test(q.tur), gidenYon=/-giden$/.test(q.tur);
+        var kayip=gelenYon?planKayip(q.uzak,q.yerel):(gidenYon?planKayip(q.yerel,q.uzak):[]);
+        if(kayip.length) k.appendChild(E('p','dikkat','Planı kaybolacak veya eksilecek ay: '+kayip.map(window.PlanAl.ayAd).join(', ')));
+      }
       k.appendChild(E('p',null,'Bu cihaz: '+sayim(q.yerel)));
       if(q.uzak) k.appendChild(E('p',null,'Depodaki kopya: '+sayim(q.uzak)));
       var yedekGerek=q.tur==='sor-ilk', kilitli=[];
@@ -329,5 +349,5 @@ window.TeksenEsit=(function(){
     /* Kurulum geçersizse Teksen verisi gönderilmez */
     atla:function(){ secim=null; soru=null; hata='Eşitleme kurulumu geçersiz olduğu için Teksen verisi gönderilmedi. Bu cihazda eşitlemeyi kapatıp yeniden kurun.'; },
     acik:function(){ return !!(durum&&durum.rol); },soruVar:function(){ return !!soru; },hataVar:function(){ return !!hata; },
-    _test:{karar:karar,azMi:azMi,birlestir:birlestir,kanon:kanon}};
+    _test:{karar:karar,azMi:azMi,planAylari:planAylari,planKayip:planKayip,birlestir:birlestir,kanon:kanon}};
 })();
