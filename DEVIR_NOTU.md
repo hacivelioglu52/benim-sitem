@@ -615,3 +615,24 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Testler depoda değil. Yöntem: Playwright, adres https://test.local (route ile dosyalar), `service_workers='block'`, taklit api.github.com (`contents/` listesi, `git/blobs/`, sha çakışmasında 409); ikinci cihazın Teksen verisi boş başlatılır, yoksa "ilk bağlantı" onayı çıkar.
 - Çalışma kuralları: sade Türkçe; önce açıkla, onay al, sonra yap, sonra rapor ver; Kerem aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir; onay soruları mesaj sonunda numaralı; cevabı boş soru varsa o işe başlamadan sor; kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.
 - **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
+
+## Yeni sürüm 30: bulgu 4 düzeltmesi (01.12.2026, Kerem onayıyla yüklendi, 14d13e9)
+- Kerem: sürüm 29 görünüyor, hata görmedi (hangi cihazlarda göründüğü ayrıca yazılmadı); bulgu 4 planı onaylandı ("uygun devam et"). Plan metni önceki devir notunda yoktu; yalnız bulgu 4 düzeltildi.
+- Yapıldı: elle bağlamada ziyarete `bag` (zaman) yazılır (`ziyaret.js` yerSec). `esitle.js`: yeni `bag` gönderme sebebidir (gonderilmeli); birleştirmede en yeni `bag` korunur; firma tarifi bağlaması yeni olan taraftan alınır. Firma kimliği/tarifi `imza`ya eklenmedi (iki cihaz sürekli birbirine gönderirdi).
+- Ziyaret bir cihazda zaten bir firmaya bağlıysa o cihaz kendi bağını korur (değişmedi). İki cihaz farklı yere bağlarsa her biri kendi seçimini tutar.
+- Sınır: 29 ve öncesinde yapılmış, gönderilmemiş bağlama kendiliğinden gitmez; o ziyarette bir not vb. değişince gider. Bağlamayı yapan cihaz 30 olmalı.
+- Test (uydurma veri + taklit GitHub, iki tarayıcı, 375 ve 1300 px): hata sürüm 29'da canlandırıldı (12/14; iki beklenen kalma); sürüm 30 14/14; 29'dan 30'a geçiş, not eşitleme, farklı seçim, 14 sayfa 10/10. Bir cihaz 29, diğeri 30 iken iki yönde de 13/14: kalan kontrol, bağlamayı yapanın 29 olduğu adım; yapılan kontrollerde döngü görülmedi. Betikler depoda değil.
+- Denenmedi: gerçek veri, gerçek GitHub, gerçek cihaz. Kontrol ve Teksen eşitleme testleri yeniden çalıştırılmadı (kodları değişmedi). Ayrı bağımsız inceleme yapılmadı. GitHub yayınlama işi başarılı; canlı sayfa asistan tarafından açılmadı.
+
+## Yeni sohbete devir (01.12.2026, sürüm 30 sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümlerinin ve eklerinin yerine geçer. KVKK hatırlatma listesi yukarıda aynen geçerli; sürüm 19 (7. madde) ve sürüm 28 (8. madde) eklenir.)
+- Durum: `/yeni/` sürüm 30, eski uygulama v235.
+- Önce sorulacak: sürüm 30 telefonda ve bilgisayarda görünüyor mu; beklenmeyen eşitleme sorusu veya hata çıktı mı; Koton belgeleri hazır mı (rapor bitişi Aralık sonu; hazırsa Koton raporu öne alınır).
+- Asistanın sıradaki iş kararı (**onay bekliyor**, başlanmadı): elle uygunsuzluk kapatma için yalnız inceleme ve plan (kod yok). Netleşecek: elle işlemin kapsamı ve Teksen'le çelişirse ne olacağı (öneri: yalnız bu uygulamada "kapatıldı" işareti, Teksen'e bir şey gönderilmez).
+- Sonra, her biri ayrı plan ve onayla: personel/firma eşitlemesi (önce KVKK hatırlatması); dosya arşivi.
+- Onaylı sırada daha sonra: eğitim, planlar, tutanaklar, iş kazası, DÖF; atama yazıları ve tahliyede refakat; Akkurtlar işleri; KVKK soruları.
+- Dışarıdan bekleyen: Koton raporu, D (gerçek Teksen alımı), dosya kütüphanesi okuma denemesi.
+- Kararlar: TC rapor dışında; Akkurtlar rapor, karne, program, takvim ve kontrol takvimi dışında; EK-2 sonraya; KVKK en sonda.
+- Testler depoda değil. Yöntem: Playwright, adres https://test.local (route ile dosyalar), `service_workers='block'`, taklit api.github.com (`contents/` listesi, `git/blobs/`, sha çakışmasında 409); ikinci cihazın Teksen verisi boş başlatılır, yoksa "ilk bağlantı" onayı çıkar.
+- Çalışma kuralları: sade Türkçe; önce açıkla, onay al, sonra yap, sonra rapor ver; Kerem aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir; onay soruları mesaj sonunda numaralı; cevabı boş soru varsa o işe başlamadan sor; kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.
+- **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
