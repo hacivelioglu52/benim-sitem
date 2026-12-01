@@ -569,3 +569,28 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - **Yeni kural (Kerem):** Aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir. Yani asistan sıradaki işi seçip sade dille açıklar ve onay ister; onaysız başlamaz.
 - Asistanın sıradaki iş kararı (**onay bekliyor**): sürüm 28'in eşitleme ve yedek kısmını, kodu yazandan bağımsız bir incelemeden geçirmek. Önce yalnız inceleme ve bulgu raporu; düzeltme ve yükleme için bulgular anlatılıp onay alınır.
 - Kerem yeni sohbete geçmeyi onayladı.
+
+## Sürüm 28 yedek ve eşitleme incelemesi (01.12.2026) — kod değiştirilmedi
+- Kerem: sürüm 28 görünüyor; "PDF indir" telefonda çalışıyor; kontrol takvimine henüz kayıt girmemiş (cihazlar arası geçiş **denenmedi**); iki cihazda yedek aldığını bildirdi. Cihazlar telefon ve bilgisayar.
+- Ayrı yardımcı kullanım sınırı yüzünden yarıda kaldı, bulgu vermedi. İnceleme, o oturumda (kodu yazmayan oturum) `yedek.js`, `kontrol.js`, `kontrol-esit.js`, `esitle.js`, `teksen-esit.js` okunarak yapıldı; `ziyaret.js` kısmen.
+- Bulgu 1 ve 2, uygulamanın kendi işlevleri Node ile uydurma veride çalıştırılarak gösterildi. Tarayıcıda uçtan uca iki cihaz testi **yapılmadı**.
+- **Bulgu 1 (kontrol takvimi):** `kontrol-esit.js` birKayit `son`, `ay`, `sonraki` alanlarını ayrı ayrı birleştiriyor. Örnek: taban son=2025-06-01; A sonraki=2026-06-01; B (daha yeni) son=2026-11-01, ay=12. Sonuç sonraki < son; kayıt 183 gün gecikmiş görünüyor. `kontrol.js` degistir açılış halini de denetlediği için not değiştirmek ve hatalı tarihi silmek reddediliyor.
+  - Düzeltme önerisi: tarih kendiliğinden silinmesin; kayıt "tarihleri kontrol edin" diye işaretlensin ve düzenlenebilsin.
+- **Bulgu 2 (Teksen eşitlemesi):** `teksen-esit.js` azMi plan kayıtlarını (meta) saymıyor; `planal.js` meta `son` tarihini değiştirmiyor. Son Teksen alımından sonra, plan alınmadan önce indirilmiş yedek yüklenirse karar "gonder", diğer cihazda "al" (sormadan). Plan iki cihazdan da gider. Alan cihazda "Önceki kopyayı geri al" olması gerekir (denenmedi).
+  - Düzeltme önerisi: bir ayın planı tamamen kaybolacaksa sorulsun (ayın kendi sayfası yeniden alınınca gün değişmesi soru açmamalı). Hem gönderen hem alan yön.
+- Küçük, yalnız kodda görüldü: (3) `kontrol.js` degistir: form açıkken diğer cihazdan not gelir, kullanıcı da notu değiştirirse gelen not ezilebilir. (4) Ziyareti elle firmaya bağlama (`ziyaret.js`, fid/sube) `esitle.js` imza'ya girmediği için başka değişiklik olmadan gönderilmiyor.
+- Okumada uygun görülen: kontrol silmesi işaret olarak tutuluyor; yedek geri yüklemede ziyaret ve kontrol birleştiriliyor; parola saklanmıyor, anahtar yedeğe girmiyor; yazmadan önce depo gizliliği denetleniyor; açılamayan / başka kurulumlu eşitleme dosyasının üzerine yazılmıyor; kontrol takviminde Akkurtlar kapalı. Eski uygulamanın BK listesinde yeni uygulama anahtarları yok; aramada `localStorage.clear` bulunmadı.
+- Denenmedi: gerçek veri, gerçek GitHub, gerçek cihaz, ağ kesilmesi, dolu depolama. Başka hata olmadığı söylenemez.
+
+## Yeni sohbete devir (01.12.2026, sürüm 28 incelemesi sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümlerinin ve eklerinin yerine geçer. KVKK hatırlatma listesi yukarıda aynen geçerli; sürüm 19 (7. madde) ve sürüm 28 (8. madde) eklenir.)
+- Durum: `/yeni/` sürüm 28, eski uygulama v235.
+- **Onaylı iş (Kerem, 01.12.2026): sürüm 29.** Yukarıdaki bulgu 1, 2 ve 3 düzeltilecek; uydurma veriyle iki cihaz testi (taklit GitHub) geçerse ayrıca sorulmadan yüklenecek. Bulgu 4 sonraya. Eski uygulama değişmeyecek.
+- Kerem'e verilen geçici öneri: eşitleme açıkken eski yedek yüklemesin; aynı kontrol kaydını iki cihazda değiştirmesin; deneme kaydını yalnız bir cihazda eklesin, "Şimdi eşitle"ye önce o cihazda sonra diğerinde bassın. Deneme sonucu bekleniyor.
+- Sırada, önce ayrı plan ve onay: elle uygunsuzluk kapatma; personel/firma eşitlemesi (önce KVKK hatırlatması); dosya arşivi.
+- Onaylı sırada daha sonra: eğitim, planlar, tutanaklar, iş kazası, DÖF; atama yazıları ve tahliyede refakat; Akkurtlar işleri; KVKK soruları.
+- Dışarıdan bekleyen: Koton raporu (30.11'de belgeler hazır değildi; bitiş Aralık sonu), D (gerçek Teksen alımı), dosya kütüphanesi okuma denemesi.
+- Kararlar: TC rapor dışında; Akkurtlar rapor, karne, program, takvim ve kontrol takvimi dışında; EK-2 sonraya; KVKK en sonda.
+- Testler depoda değil. Yöntem: Playwright, yerel http sunucusu, `service_workers='block'`, saat 30.11.2026; taklit GitHub `contents/` listesini ve `git/blobs/` adresini de yanıtlamalı.
+- Çalışma kuralları: sade Türkçe; önce açıkla, onay al, sonra yap, sonra rapor ver; Kerem aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir; onay soruları mesaj sonunda numaralı; cevabı boş soru varsa o işe başlamadan sor; kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.
+- **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
