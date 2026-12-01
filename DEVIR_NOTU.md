@@ -636,3 +636,32 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Testler depoda değil. Yöntem: Playwright, adres https://test.local (route ile dosyalar), `service_workers='block'`, taklit api.github.com (`contents/` listesi, `git/blobs/`, sha çakışmasında 409); ikinci cihazın Teksen verisi boş başlatılır, yoksa "ilk bağlantı" onayı çıkar.
 - Çalışma kuralları: sade Türkçe; önce açıkla, onay al, sonra yap, sonra rapor ver; Kerem aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir; onay soruları mesaj sonunda numaralı; cevabı boş soru varsa o işe başlamadan sor; kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.
 - **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
+
+## Elle uygunsuzluk kapatma: inceleme ve plan (01.12.2026) — PLAN ONAY BEKLİYOR, kod yazılmadı
+- Kerem (01.12): sürüm 30 görünüyor (telefon ve bilgisayar sorusuna cevap). Güncelleme sonrası eşitlemeyi **denemedi**, sonra deneyecek. Koton belgeleri cumartesi (05.12) hazır olacak. Bu inceleme ve planı onayladı (kod yok).
+### Bulgular (yalnız kod okuma; çalıştırılmadı)
+- Teksen alımı gelen uygunsuzluk kaydını baştan kurar (`yeni/teksen.js` plan(); eskide de aynı). Kayda eklenecek elle alan sonraki alımda silinir. İşaret ayrı kayıtta tutulmalı.
+- Açık/kapalı bilgisi kullanılan yerler: `hesap.js` summaryData (Bugün), `uygulama.js` pano, `hazirlik.js`, `karne.js`, `ziyaret.js` hatırlatma, `rapor.js` (liste ve zamanı gelen terminler).
+- Kayıtta Teksen kimliği (`id`) ve güncelleme zamanı (`guncellemeZ`) alanı var. Gerçek veride `guncellemeZ` dolu mu, biçimi ne, değişiklikte güncelleniyor mu: **doğrulanmadı**.
+### Plan (sürüm 31)
+- Şube panosu → Açık uygunsuzluk → kayıt → "Kapatıldı olarak işaretle": kapatma tarihi (gelecek olamaz, tespitten önce olamaz), isteğe bağlı not ("ad yazmayın" uyarısı), "İşareti kaldır". Toplu işaretleme yok. Akkurtlar kapalı. Teksen'e bir şey gönderilmez; `teksen-takip` ve eski uygulama değişmez.
+- Kayıt: `kigu-uygkapat-v1` (Teksen uygunsuzluk kimliği, tarih, not, o andaki güncelleme zamanı, işlem zamanı). Tanım ve sorumlu kopyalanmaz.
+- Sayılar (öneri): yeni uygulamada işaretli kayıt "açık"tan düşer, "N tanesi sizin işaretiniz" diye ayrı gösterilir. `hesap.js` kuralı değişmez; ona süzülmüş kopya verilir. Eski uygulama Teksen durumunu göstermeye devam eder. Raporda durum "Kapalı (uygulamada işaretlendi; Teksen'de açık)", ayrı sayı.
+- Çelişme (öneri): Teksen kapalıysa Teksen geçerli. Teksen yeni alımda hâlâ açıksa işaret kalır, "Teksen'de açık" yazar. Teksen kaydının güncelleme zamanı işarettekinden **yeniyse** işaret sayılmaz, kayıt açık sayılır ve "kontrol edin" denir (eski Teksen verisi olan cihazda uyarı çıkmaz). Teksen'de silinen gösterilmez. Güncelleme zamanı yoksa yeniden açılma fark edilemeyebilir.
+- Yedek (`yedek.js`, geri yüklemede birleştirme) ve iki cihaz eşitlemesi (ayrı dosya `uygkapat.sifreli.json`): son işlem kazanır, farklı notların ikisi de tutulur. İki cihaz da 31 olmalı.
+- Test: uydurma veri + taklit GitHub, iki tarayıcı; sayfaların sayıları birbiriyle tutarlı, Teksen alımı işareti silmiyor, `teksen-takip` değişmiyor.
+- KVKK listesine eklenecek (kod yazılırsa): kapatma notu yedeğe girer ve eşitlenir.
+
+## Yeni sohbete devir (01.12.2026, kapatma planı sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümlerinin ve eklerinin yerine geçer. KVKK hatırlatma listesi yukarıda aynen geçerli; sürüm 19 (7. madde) ve sürüm 28 (8. madde) eklenir.)
+- Durum: `/yeni/` sürüm 30, eski uygulama v235.
+- Cevap bekleyen: yukarıdaki kapatma planı (sayılar, çelişme kuralı, kodlama ve yükleme onayı).
+- Kerem sonra deneyecek: sürüm 30 sonrası eşitleme.
+- Koton belgeleri 05.12 cumartesi bekleniyor; gelince Koton raporu öne alınır (rapor bitişi Aralık sonu). Raporda elle işaretlerin sayılıp sayılmayacağı o zaman sorulacak.
+- Sonra, her biri ayrı plan ve onayla: personel/firma eşitlemesi (önce KVKK hatırlatması); dosya arşivi.
+- Onaylı sırada daha sonra: eğitim, planlar, tutanaklar, iş kazası, DÖF; atama yazıları ve tahliyede refakat; Akkurtlar işleri; KVKK soruları.
+- Dışarıdan bekleyen: D (gerçek Teksen alımı), dosya kütüphanesi okuma denemesi.
+- Kararlar: TC rapor dışında; Akkurtlar rapor, karne, program, takvim ve kontrol takvimi dışında; EK-2 sonraya; KVKK en sonda.
+- Testler depoda değil. Yöntem: Playwright, adres https://test.local (route ile dosyalar), `service_workers='block'`, taklit api.github.com (`contents/` listesi, `git/blobs/`, sha çakışmasında 409); ikinci cihazın Teksen verisi boş başlatılır.
+- Çalışma kuralları: sade Türkçe; önce açıkla, onay al, sonra yap, sonra rapor ver; Kerem aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir; onay soruları mesaj sonunda numaralı; cevabı boş soru varsa o işe başlamadan sor; kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.
+- **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
