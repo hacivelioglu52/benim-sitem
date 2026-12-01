@@ -221,7 +221,8 @@ window.Ziyaret=(function(){
     kart.appendChild(dugme(UI,'Bu yere bağla',function(){
       var u=L[s.value]; if(s.value===''||!u) return;
       if(!confirm('“'+z.ad+'” ziyareti “'+u.ad+'” yerine bağlansın mı?')) return;
-      if(kaydet(function(x){ x.fid=u.fid; x.sube=u.sube; delete x.yer; })) UI.ciz();
+      /* bag: elle bağlama işareti; eşitleme bu bağı diğer cihaza gönderir */
+      if(kaydet(function(x){ x.fid=u.fid; x.sube=u.sube; delete x.yer; x.bag=Math.max(Date.now(),(x.bag||0)+1); })) UI.ciz();
     },'dugme ana'));
     ana.appendChild(kart);
   }

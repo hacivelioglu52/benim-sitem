@@ -138,7 +138,8 @@ window.Esitle=(function(){
   function birKayit(taban,yerel,uzak){
     if(!yerel) return Object.assign({},uzak);
     if(!uzak) return Object.assign({},yerel);
-    if(imza(yerel)===imza(uzak)) return Object.assign({},yerel,{t:Math.max(yerel.t||0,uzak.t||0)});
+    var bag=Math.max(yerel.bag||0,uzak.bag||0);
+    if(imza(yerel)===imza(uzak)) return Object.assign({},yerel,{t:Math.max(yerel.t||0,uzak.t||0)},bag?{bag:bag}:null);
     var yy=(yerel.t||0)>=(uzak.t||0), y=yy?yerel:uzak, e=yy?uzak:yerel, v=!!taban, t=taban||{adimlar:{},devir:[]};
     var s=Object.assign({},e,y);
     s.tarih=sec(t.tarih,y.tarih,e.tarih,v); s.ad=sec(t.ad,y.ad,e.ad,v);
@@ -152,7 +153,7 @@ window.Esitle=(function(){
     var dt=kodla(t.devir), dy=kodla(y.devir), de=kodla(e.devir), sira=y.devir.map(function(x){ return x.kod; });
     e.devir.forEach(function(x){ if(!dy[x.kod]) sira.push(x.kod); });
     s.devir=sira.map(function(k){ return Object.assign({},de[k],dy[k],is(dt[k],dy[k],de[k])); });
-    s.t=Math.max(y.t||0,e.t||0);
+    s.t=Math.max(y.t||0,e.t||0); if(bag) s.bag=bag;
     return s;
   }
 
@@ -186,7 +187,9 @@ window.Esitle=(function(){
   function yerlestir(Y,s,yerel,uzak){
     var u=null;
     [yerel,uzak].forEach(function(z){ if(!u&&z) u=Y.anahtar[z.fid+'|'+z.sube]||null; });
-    var tarif=(uzak&&uzak.yer)||(yerel&&yerel.yer);
+    /* firma tarifi: elle bağlaması daha yeni olan taraftan */
+    var once=yerel&&yerel.yer&&(yerel.bag||0)>((uzak&&uzak.bag)||0);
+    var tarif=once?yerel.yer:(uzak&&uzak.yer)||(yerel&&yerel.yer);
     if(!u) u=esle(Y,tarif);
     if(u){ s.fid=u.fid; s.sube=u.sube; s.yer={firma:u.firma,sube:u.sube,sgk:u.sgk}; }
     else { var k=yerel||uzak; s.fid=k.fid; s.sube=k.sube; if(tarif) s.yer=tarif; }
@@ -198,6 +201,10 @@ window.Esitle=(function(){
     uzak.forEach(function(z){ if(!l[z.id]) sira.push(z.id); });
     return sira.map(function(id){ return yerlestir(Y,birKayit(taban[id],l[id],u[id]),l[id],u[id]); });
   }
+
+  /* Gönderilecek fark: içerik ya da yeni bir elle bağlama. Firma kimliği ve tarifi cihaza göre değiştiği için
+     karşılaştırılmaz; karşılaştırılsa iki cihaz birbirine sürekli gönderirdi. */
+  function gonderilmeli(z,o){ return !o||imza(o)!==imza(z)||(z.bag||0)>(o.bag||0); }
 
   /* Açık ziyaret formunda yazı yazılırken o ziyaret altından değiştirilmez */
   function acikForm(){ var m=/^#zform\/(.+)$/.exec(location.hash); if(!m) return ''; try{ return decodeURIComponent(m[1]); }catch(e){ return ''; } }
@@ -236,7 +243,7 @@ window.Esitle=(function(){
       if(!s){ bilgiNotu='Yazı yazdığınız için diğer cihazdan gelen değişiklik bekliyor.'; tetikle(20000); return; }
       a.taban=harita(uzak); await ayarYaz(a);
       ekranYenile(s.degisen);
-      var gonder=!d||s.list.some(function(z){ var o=a.taban[z.id]; return !o||imza(o)!==imza(z); });
+      var gonder=!d||s.list.some(function(z){ return gonderilmeli(z,a.taban[z.id]); });
       if(gonder){
         adim('depoya gönderiliyor');
         var metin=await sifrele(a.anahtar,a.tuz,s.list);
