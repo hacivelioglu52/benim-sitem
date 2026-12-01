@@ -671,3 +671,24 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Testler depoda değil. Yöntem: Playwright, adres https://test.local (route ile dosyalar), `service_workers='block'`, taklit api.github.com (`contents/` listesi, `git/blobs/`, sha çakışmasında 409); ikinci cihazın Teksen verisi boş başlatılır.
 - Çalışma kuralları: sade Türkçe; önce açıkla, onay al, sonra yap, sonra rapor ver; Kerem aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir; onay soruları mesaj sonunda numaralı; cevabı boş soru varsa o işe başlamadan sor; kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.
 - **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
+
+## Koton raporu: ilk inceleme ve plan (01.12.2026 gece) — kod değiştirilmedi
+- Kerem (01.12): sürüm 31 telefonda ve bilgisayarda görünüyor; işaret koyma, diğer cihaza geçme ve geri kaldırma çalıştı; beklenmeyen eşitleme sorusu veya hata çıkmadı (Kerem'in kendi cihazlarında; asistan görmedi). Koton belgeleri henüz hazır değil. İnceleme ve plan kararını asistana bıraktı.
+- Bulgular: `benim-sitem` güncel dosyalarında ve `yeni/` içinde Koton rapor şablonu görülmedi (eski sürüm geçmişine bakılmadı). `isg-kutuphane` boş. Şablonun başlıkları bilinmiyor.
+- `yeni/rapor.js` (kod okuma, çalıştırılmadı): firma seçimi + iki tarih ile şube başına tespit, açık, termini geçmiş, kapalı, uygulamada kapalı işaretli, dönem dışı açık, tarihsiz sayıları veriyor. Adres ayrı "Firma ve şube bilgileri" tablosunda. Teksen kaydı olmayan yer girmez; pasif/arşiv yalnız kutuyla girer.
+- Plan: boş şablon → başlık incelemesi (uygulama / belge / elle; "Sağlık" boş) → doldurma yöntemi (öneri: şablon uygunsa uygulama Kerem'in cihazında doldursun, şablonu Kerem cihazdan seçsin, herkese açık depoya konmasın; kod için ayrı onay) → mağaza başına eksik belge listesi → genel değerlendirme taslağı → Aralık'taki son ziyaretten sonra güncel Teksen verisiyle sayı kontrolü.
+- Kerem'in kararı: Koton raporunda elle kapatma işaretlerinde **Teksen'deki durum esas alınır** (yalnız uygulamada işaretli kayıt açık sayılır, ayrıca kontrol listesinde gösterilir).
+- Mağaza sayısı: şu an 14, değişebilir.
+- Açık: Kerem "Koton şablonu nedir", "hangi uygunsuzluk kayıtları, Koton çalışması ile ne kastediliyor" diye sordu; açıklandı, cevap bekleniyor: (a) Koton'un istediği hazır rapor formu var mı; (b) mağazaların güncel Teksen uygunsuzluk kayıtları uygulamaya alındı mı.
+
+## Yeni sohbete devir (01.12.2026 gece, Koton planı sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümlerinin ve eklerinin yerine geçer. KVKK hatırlatma listesi yukarıda aynen geçerli; sürüm 19 (7. madde), sürüm 28 (8. madde) ve sürüm 31 (9. madde) eklenir.)
+- Durum: `/yeni/` sürüm 31, eski uygulama v235.
+- Sıradaki: Koton raporu (yukarıdaki bölüm). Önce (a) ve (b) cevapları. Şablon görülmeden kod yazılmaz. Belgelerin 05.12'de hazır olacağı daha önce söylenmişti; rapor bitişi Aralık sonu.
+- Sonra, her biri ayrı plan ve onayla: personel/firma eşitlemesi (önce KVKK hatırlatması); dosya arşivi.
+- Onaylı sırada daha sonra: eğitim, planlar, tutanaklar, iş kazası, DÖF; atama yazıları ve tahliyede refakat; Akkurtlar işleri; KVKK soruları.
+- Dışarıdan bekleyen: D (gerçek Teksen alımı; sonrasında güncelleme zamanı alanı da kontrol edilecek), dosya kütüphanesi okuma denemesi.
+- Kararlar: TC rapor dışında; Akkurtlar rapor, karne, program, takvim ve kontrol takvimi dışında; Koton mağaza sayfalarına dokunulmaz; EK-2 sonraya; KVKK en sonda.
+- Testler depoda değil. Yöntem: Playwright, adres https://test.local (route ile dosyalar), `service_workers='block'`, taklit api.github.com (`contents/` listesi, `git/blobs/`, sha çakışmasında 409); ikinci cihazın Teksen verisi boş başlatılır.
+- Çalışma kuralları: sade Türkçe; önce açıkla, onay al, sonra yap, sonra rapor ver; Kerem aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir; onay soruları mesaj sonunda numaralı; cevabı boş soru varsa o işe başlamadan sor; kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.
+- **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
