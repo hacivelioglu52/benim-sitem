@@ -709,3 +709,22 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Kararlar: TC rapor dışında; Akkurtlar rapor, karne, program, takvim ve kontrol takvimi dışında; EK-2 sonraya; KVKK en sonda.
 - Çalışma kuralları: sade Türkçe; önce açıkla, onay al, sonra yap, sonra rapor ver; Kerem aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir; onay soruları mesaj sonunda numaralı; cevabı boş soru varsa o işe başlamadan sor; kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.
 - **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
+
+## Yeni sürüm 32: Evrak deposu ve Form şablonları (01.12.2026 gece, Kerem onayıyla)
+(Yukarıdaki "Koton formu ve Evrak deposu: PLAN ONAY BEKLİYOR" bölümündeki Evrak deposu kısmı uygulanmıştır.)
+- Kerem'in cevapları: 29 hazır form evet; kendi evrakları da taşınsın (planla ve yükle); Form şablonları da alınsın; Koton formu planı zamanına asistan karar versin (karar: cumartesi, belgeler gelince).
+- Yapıldı: `yeni/depo.js` (`#depo`, yan menüde Kayıtlar altında "Evrak deposu", ana sayfada kutu), `yeni/formlar.json` (eski index.html'deki 29 hazır formun aynısı, ~5,8 MB), sw.js (formlar.json önbelleğe alınır, hata verirse kurulum bozulmaz).
+- `depo.js` eski index.html'deki Evrak deposu / Form şablonları kodunu neredeyse aynen taşır (19 hazır şablon, PDF çıktısı eskiyle aynı yöntem: sayfa resmi, yazı aranamaz). Eskide değişirse burada da değişmeli. `depo.js` elle üretilmedi, betikle üretildi; betik depoda değil.
+- Kendi evrakları: aynı tarayıcı veritabanı `teksen-osgb` (eski uygulamayla ortak), klasörler `osgb-folders`, kendi şablonları `osgb-forms` (localStorage). Yeni uygulama bunları eskiden okur; eski uygulamada eklenen evrak yenide görünür ve tersi. **İnternete veya depoya yüklenmez.** Başka cihaza taşıma: yedek (`yedek.js` bu dosyaları ve klasörleri zaten kapsıyor) veya dosyayı indirip diğer cihazda eklemek. İki cihaz eşitlemesine **dahil değil** (KVKK ve boyut nedeniyle ayrı karar).
+- Test (uydurma veri, yerel sunucu, 1300 ve 375 px): 56 kontrol geçti; 29 hazır form listeleniyor ve indiriliyor, arama, kendi evrak listesi (kayıt sayısı değişmedi), 19 şablonun tamamı geçerli PDF üretiyor, diğer sayfalar hatasız. Test sonundaki "şablon sayısı 25" hatası testin yanlış eşiğiydi (eskide de 19). Gerçek cihazda ve gerçek evraklarla **denenmedi**. Betikler depoda değil.
+- Not: dosya adları ve içerikleri depoda zaten eski index.html içindeydi (yeni kopya değil, aynı Teksen OSGB formları). Kişisel bilgi içeren dosya depoya konmadı.
+
+## Yeni sohbete devir (01.12.2026 gece, sürüm 32 sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümlerinin yerine geçer. KVKK hatırlatma listesi aynen geçerli; sürüm 19 (7), 28 (8), 31 (9) maddeleri eklenir.)
+- Durum: `/yeni/` sürüm 32, eski uygulama v235.
+- Önce sorulacak: sürüm 32 iki cihazda görünüyor mu; Evrak deposunda 29 hazır form ve kendi evrakları görünüyor mu; hazır bir formun ve bir şablonun PDF'i telefonda açılıyor mu.
+- Kerem kalan işlerin listesini istedi; sıralamayı kendisi yapacak (liste sohbette verildi). Öncelik cevabına göre devam.
+- Koton raporu: belgeler cumartesi 05.12; Koton formu (Excel+PDF, düzenleme yok) Koton sayfasına/evrakına eklenecek; cumartesi plan. Teksen'deki güncel Koton uygunsuzlukları uygulamada (Kerem: evet).
+- Kararlar: TC rapor dışında; Akkurtlar rapor, karne, program, takvim ve kontrol takvimi dışında; Koton mağaza sayfalarına dokunulmaz; EK-2 sonraya; KVKK en sonda.
+- Çalışma kuralları: sade Türkçe; önce açıkla, onay al, sonra yap, sonra rapor ver; Kerem aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir; onay soruları mesaj sonunda numaralı; cevabı boş soru varsa o işe başlamadan sor; kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.
+- **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
