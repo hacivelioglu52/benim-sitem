@@ -594,3 +594,24 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Testler depoda değil. Yöntem: Playwright, yerel http sunucusu, `service_workers='block'`, saat 30.11.2026; taklit GitHub `contents/` listesini ve `git/blobs/` adresini de yanıtlamalı.
 - Çalışma kuralları: sade Türkçe; önce açıkla, onay al, sonra yap, sonra rapor ver; Kerem aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir; onay soruları mesaj sonunda numaralı; cevabı boş soru varsa o işe başlamadan sor; kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.
 - **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
+
+## Yeni sürüm 29: inceleme bulgusu 1, 2, 3 düzeltmeleri (01.12.2026, Kerem onayıyla yüklendi, 6fc35b9)
+- Kerem (sürüm 29 öncesi, kendi cihazları): kontrol takvimine girilen deneme kaydı diğer cihazda **görünüyor**. İkinci cevabı "aynı çıkıyor"; asistan "iki cihazda aynı" diye anladı ve bunu Kerem'e yazdı. Sorulan iki soruya üç cevap geldi; 3. "evet" yeni iş onayı sayılmadı. İki cihazda yedek aldığını bildirdi.
+- Bulgu 1: sonraki < son olan kontrol kaydı "Tarihleri kontrol edin" grubunda; hiçbir tarih silinmez. Not düzenlenebilir, hatalı tarih silinebilir veya düzeltilebilir. Yeni kayıtta ve formda tarih değiştirilirken sıra kuralı aynen. Hazırlık listesinde "tarihleri kontrol edilmeli".
+- Bulgu 2: `teksen-esit.js` planAylari / planKayip. Bir ayın planı tamamen kayboluyorsa **veya tam plandan yarım plana iniyorsa** (ikincisi asistanın eki) gönderen ve alan cihazda sorulur (`sor-plan-giden`, `sor-plan-gelen`). Aynı ayın sayfası yeniden alınınca soru yok. Sürüm 28'in sakladığı ortak halde plan bilgisi olmadığı için dosya bir kez indirilir. İki cihaz da 29 olmalı: eski sürümdeki cihaz sormaz. `planal.js` yalnız ayAd'ı dışa açtı.
+- Bulgu 3: not hem formda hem diğer cihazda değiştiyse ikisi de tutulur ("[Diğer cihazda yazılan]:"). Düzenleme formu kaydın güncel haliyle açılır; "Vazgeç" listeyi yeniler.
+- Test (uydurma veri + taklit GitHub, iki tarayıcı, 1300 ve 375 px): 45/45. Bunun 5'i üç bulgunun sürüm 28'de canlandırılması (1 hazırlık dahil). 28'den 29'a geçişte gereksiz soru yok. Gerileme: ziyaret geçişi ve 12 sayfa hatasız. Betikler depoda değil.
+- Denenmedi: gerçek veri, gerçek GitHub, gerçek cihaz, ağ kesilmesi, dolu depolama. Önceki sürümlerin test takımları yeniden çalıştırılmadı. Ayrı bağımsız kod incelemesi yapılmadı (kod farkı yazan oturumda gözden geçirildi). GitHub yayınlama işi başarılı; canlı sayfa asistan tarafından açılmadı.
+- Eski uygulama değişmedi. **Bulgu 4 bekliyor** (ziyareti elle firmaya bağlama, başka değişiklik yoksa gönderilmiyor).
+
+## Yeni sohbete devir (01.12.2026, sürüm 29 sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümlerinin ve eklerinin yerine geçer. KVKK hatırlatma listesi yukarıda aynen geçerli; sürüm 19 (7. madde) ve sürüm 28 (8. madde) eklenir.)
+- Durum: `/yeni/` sürüm 29, eski uygulama v235.
+- Önce sorulacak: sürüm 29 iki cihazda görünüyor mu; güncellemeden sonra beklenmeyen eşitleme sorusu veya hata çıktı mı. Kerem gerçek cihazda hata canlandırmak için eski yedek **yüklememeli**.
+- Sıradaki öneri (onay gerekir, başlanmadı): bulgu 4 (önce plan). Sonra, her biri ayrı plan ve onayla: elle uygunsuzluk kapatma; personel/firma eşitlemesi (önce KVKK hatırlatması); dosya arşivi.
+- Onaylı sırada daha sonra: eğitim, planlar, tutanaklar, iş kazası, DÖF; atama yazıları ve tahliyede refakat; Akkurtlar işleri; KVKK soruları.
+- Dışarıdan bekleyen: Koton raporu (30.11'de belgeler hazır değildi; bitiş Aralık sonu), D (gerçek Teksen alımı), dosya kütüphanesi okuma denemesi.
+- Kararlar: TC rapor dışında; Akkurtlar rapor, karne, program, takvim ve kontrol takvimi dışında; EK-2 sonraya; KVKK en sonda.
+- Testler depoda değil. Yöntem: Playwright, adres https://test.local (route ile dosyalar), `service_workers='block'`, taklit api.github.com (`contents/` listesi, `git/blobs/`, sha çakışmasında 409); ikinci cihazın Teksen verisi boş başlatılır, yoksa "ilk bağlantı" onayı çıkar.
+- Çalışma kuralları: sade Türkçe; önce açıkla, onay al, sonra yap, sonra rapor ver; Kerem aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir; onay soruları mesaj sonunda numaralı; cevabı boş soru varsa o işe başlamadan sor; kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.
+- **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
