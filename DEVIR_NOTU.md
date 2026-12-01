@@ -652,15 +652,21 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Test: uydurma veri + taklit GitHub, iki tarayıcı; sayfaların sayıları birbiriyle tutarlı, Teksen alımı işareti silmiyor, `teksen-takip` değişmiyor.
 - KVKK listesine eklenecek (kod yazılırsa): kapatma notu yedeğe girer ve eşitlenir.
 
-## Yeni sohbete devir (01.12.2026, kapatma planı sonrası) — buradan devam et
-(Önceki "buradan devam et" bölümlerinin ve eklerinin yerine geçer. KVKK hatırlatma listesi yukarıda aynen geçerli; sürüm 19 (7. madde) ve sürüm 28 (8. madde) eklenir.)
-- Durum: `/yeni/` sürüm 30, eski uygulama v235.
-- Cevap bekleyen: yukarıdaki kapatma planı (sayılar, çelişme kuralı, kodlama ve yükleme onayı).
-- Kerem sonra deneyecek: sürüm 30 sonrası eşitleme.
+## Sürüm 31 — elle uygunsuzluk kapatma (01.12.2026) — kodlandı ve yüklendi
+- Kerem onayı (01.12): sayılar (işaretli kayıt yeni uygulamada açıktan düşer, ayrı gösterilir), Teksen çelişme kuralı, "yaz ve yükle". Yukarıdaki "PLAN ONAY BEKLİYOR" bölümü uygulanmıştır.
+- Yeni dosyalar: `yeni/uygkapat.js` (kayıt `kigu-uygkapat-v1`, kural, form), `yeni/uygkapat-esit.js` (depoda `uygkapat.sifreli.json`). İşaret `veri.js` içinde okunan kopyaya uygulanır; `data.uTeksen` Teksen halidir. `teksen-takip` ve eski uygulama değişmedi.
+- Kullanım: Şube panosu → Açık uygunsuzluk → kayda dokun. Bugün'de "Kapatma işaretleriniz" kutusu; takvim, karne, ziyaret hatırlatması ve raporda ayrı yazılır. Rapora işaret notu girmez. Yedeğe girer, geri yüklemede birleştirilir. Akkurtlar'da işaret konmaz ve uygulanmaz.
+- Test (uydurma veri, taklit GitHub; depoda değil): 54/54 ve 20/20. 1300 ve 375 piksel, iki tarayıcı; işaret yokken sayfalar ve rapor sürüm 30 ile karşılaştırıldı; 30'dan 31'e geçiş. Ayrı incelemeci kullanılmadı (asistan farkı kendisi gözden geçirdi). Gerçek cihaz, gerçek GitHub ve gerçek Teksen verisiyle **denenmedi**. `guncellemeZ` gerçek veride doğrulanmadı.
+- KVKK hatırlatma listesine ek (9. madde): uygunsuzluk kapatma notu yedeğe girer ve şifreli olarak eşitlenir.
+
+## Yeni sohbete devir (01.12.2026, sürüm 31 sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümlerinin ve eklerinin yerine geçer. KVKK hatırlatma listesi yukarıda aynen geçerli; sürüm 19 (7. madde), sürüm 28 (8. madde) ve sürüm 31 (9. madde) eklenir.)
+- Durum: `/yeni/` sürüm 31, eski uygulama v235.
+- Kerem deneyecek: iki cihazda sürüm 31; eşitleme (sürüm 30 sonrası da henüz denenmedi); bir kayıtta işaretle ve geri kaldır.
 - Koton belgeleri 05.12 cumartesi bekleniyor; gelince Koton raporu öne alınır (rapor bitişi Aralık sonu). Raporda elle işaretlerin sayılıp sayılmayacağı o zaman sorulacak.
 - Sonra, her biri ayrı plan ve onayla: personel/firma eşitlemesi (önce KVKK hatırlatması); dosya arşivi.
 - Onaylı sırada daha sonra: eğitim, planlar, tutanaklar, iş kazası, DÖF; atama yazıları ve tahliyede refakat; Akkurtlar işleri; KVKK soruları.
-- Dışarıdan bekleyen: D (gerçek Teksen alımı), dosya kütüphanesi okuma denemesi.
+- Dışarıdan bekleyen: D (gerçek Teksen alımı; sonrasında güncelleme zamanı alanı da kontrol edilecek), dosya kütüphanesi okuma denemesi.
 - Kararlar: TC rapor dışında; Akkurtlar rapor, karne, program, takvim ve kontrol takvimi dışında; EK-2 sonraya; KVKK en sonda.
 - Testler depoda değil. Yöntem: Playwright, adres https://test.local (route ile dosyalar), `service_workers='block'`, taklit api.github.com (`contents/` listesi, `git/blobs/`, sha çakışmasında 409); ikinci cihazın Teksen verisi boş başlatılır.
 - Çalışma kuralları: sade Türkçe; önce açıkla, onay al, sonra yap, sonra rapor ver; Kerem aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir; onay soruları mesaj sonunda numaralı; cevabı boş soru varsa o işe başlamadan sor; kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.

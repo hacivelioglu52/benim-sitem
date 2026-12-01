@@ -133,7 +133,9 @@ window.Ziyaret=(function(){
     var sicil={}; recs.forEach(function(r){ sicil[r.sicil]=1; });
     var acik=V.data.u.filter(function(u){ return u.state==='acik'&&sicil[u.sicil]; });
     var gec=acik.filter(function(u){ return u.termin&&u.termin<bugun; }).length;
-    ekle(['p_onceki'],'Teksen’de açık uygunsuzluk: '+acik.length+(gec?', termini geçmiş: '+gec:''),acik.length>0);
+    var is=window.UygKapat.sayim(V.data.u.filter(function(u){ return sicil[u.sicil]; })), isy=window.UygKapat.yazi(is);
+    ekle(['p_onceki'],(isy?'Açık uygunsuzluk: ':'Teksen’de açık uygunsuzluk: ')+acik.length+(gec?', termini geçmiş: '+gec:''),acik.length>0);
+    if(isy) ekle(['p_onceki'],isy,is.kontrol>0);
     acik.slice(0,15).forEach(function(u){ ekle(['p_onceki'],'• '+(u.tanim||'(tanım yok)')); });
     if(acik.length>15) ekle(['p_onceki'],'+'+(acik.length-15)+' uygunsuzluk daha (şube panosunda)');
     return o;

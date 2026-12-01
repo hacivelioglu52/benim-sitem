@@ -178,8 +178,8 @@
       {b:'İmzalı evrak ve onay',a:'Personelden veya imza yetkilisinden ayrıca istenecek. Metin henüz hazırlanmadı. İmza yetkilisinin imzası kişinin kendi onayının yerine sayılmamalı. İmzalı onayın yurt dışına aktarımı tek başına çözdüğü varsayılmamalı.'},
       {b:'Engel ve gebelik bilgisi',a:'Sağlık verisidir. Konu netleşmeden gerçek bilgi girmemeniz önerilir. Tanı ve sağlık raporu tutulmaz.'},
       {b:'TC kimlik no',a:'İsteğe bağlıdır; girilirse yedek dosyasında bulunur.'},
-      {b:'Eşitleme',a:'Ziyaret kayıtları, kontrol takvimi ve açıldıysa Teksen verisi (irtibat ve hizmet kayıtlarındaki kişi bilgileri dahil) yurt dışındaki sunucuya şifreli gider.'},
-      {b:'Ziyaret ve kontrol notları',a:'Nota ad soyad veya sağlık bilgisi yazmamanız önerilir.'},
+      {b:'Eşitleme',a:'Ziyaret kayıtları, kontrol takvimi, uygunsuzluk kapatma işaretleri ve açıldıysa Teksen verisi (irtibat ve hizmet kayıtlarındaki kişi bilgileri dahil) yurt dışındaki sunucuya şifreli gider.'},
+      {b:'Ziyaret, kontrol ve uygunsuzluk kapatma notları',a:'Nota ad soyad veya sağlık bilgisi yazmamanız önerilir.'},
       {b:'Yedek dosyaları',a:'Kişisel bilgi içerir; güvenli yerde saklayın.'},
       {b:'Raporlar',a:'“Kişi adları” veya irtibat seçilirse rapor kişisel bilgi içerir. İndirilen veya yazdırılan raporu yalnız yetkili kişilerle paylaşın.'}
     ]);
@@ -349,6 +349,8 @@
     satir((R.mod===3?'Tüm firmalar':'Tek firma')+(R.ilk?' · ilk alma':'')+'. Firma/şube: '+R.firmaIslendi+' ('+R.firmaYeni+' yeni, '+R.firmaGuncel+' güncellenen).');
     satir('Hizmet: '+R.hizmetYeni+' yeni, '+R.hizmetDegisen+' değişen. Uygunsuzluk: '+R.uygYeni+' yeni, '+R.uygKapanan+' kapanan'+(R.uygYenidenAcilan?', '+R.uygYenidenAcilan+' yeniden açılan':'')+'.');
     satir('İşlemden sonra açık uygunsuzluk: '+R.acik+', termini geçmiş: '+R.gecikmis+'.');
+    var isr=false; try{ isr=window.UygKapat.oku().list.some(function(k){ return !k.silindi; }); }catch(e){}
+    if(isr) satir('Bu sayılar Teksen’e göredir; sizin kapatma işaretleriniz düşülmedi.','not');
     if(R.kismi) satir('Kısmi alma — '+R.kismi+'.','dikkat');
     if(R.zorunluTemel) satir(R.zorunluTemel+' yeni kayıtta temel firma/şube bilgisi zorunlu olarak yazılır.','dikkat');
     if(R.zorunluBelge) satir(R.zorunluBelge+' kayıtta daha önce belge bilgisi olmadığı için tüm belge bilgileri yazılır (yoksa seçilmeyenler yanlışlıkla “yüklenmemiş” görünür).','dikkat');
@@ -376,6 +378,13 @@
     var g=izgara(), rows=sirali();
     kutu(g,{sayi:rows.filter(function(m){ return m.pts>0; }).length,ad:'Öncelikli liste',alt:'en önemliden başlar',tik:function(){ ac('Öncelikli liste',rows.filter(function(m){ return m.pts>0; }).map(recSatir),'Uyarı yok.'); }});
     kategoriler().forEach(function(x){ kutu(g,{sayi:x.sayi,ad:x.ad,alt:'firma/şube',ton:x.sayi?'uyari':'iyi',tik:x.tik}); });
+    var is=window.UygKapat.sayim(V.data.u);
+    if(is.elle) ana.appendChild(E('p','bilgi',is.elle+' uygunsuzluk sizin işaretinizle kapalı sayılıyor (Teksen’de açık). Eski uygulamanın sayıları bu yüzden farklı olabilir.'));
+    if(is.kontrol) ana.appendChild(E('p','bilgi uyari',is.kontrol+' kapatma işareti kontrol edilmeli: kayıt Teksen’de güncellenmiş ve açık sayılıyor.'));
+    if(is.elle||is.kontrol){
+      var yerler=V.data.u.filter(function(u){ return u.elle||u.elleKontrol; }).map(function(u){ var l=V.lk.byRec[u.sicil], r=V.data.f.filter(function(x){ return x.sicil===u.sicil; })[0]; return {b:(r?recAd(r):u.sicil)+' · '+(u.tanim||'(tanım yok)'),a:u.elle?'Kapalı işaretli · '+H.vTr(u.elle.tarih):'İşaret kontrol edilmeli',href:l?panoAdres(l.fid,l.sube):''}; });
+      kutu(g,{sayi:is.elle+is.kontrol,ad:'Kapatma işaretleriniz',alt:is.kontrol?is.kontrol+' tanesi kontrol edilmeli':'uygulamada kapalı',ton:is.kontrol?'uyari':'',tik:function(){ ac('Kapatma işaretleriniz',yerler,'İşaret yok.'); }});
+    }
     var son=V.data.meta.filter(function(m){ return m.k==='son'; })[0];
     if(son&&son.t) ana.appendChild(E('p','not','Teksen verisi en son '+new Date(son.t).toLocaleString('tr-TR')+' tarihinde alındı.'+(son.R&&son.R.kismi?' Kısmi alma — '+son.R.kismi+'. Diğer bilgiler daha eski olabilir.':'')));
   }
@@ -481,7 +490,7 @@
       var sicil={}; recs.forEach(function(r){ sicil[r.sicil]=r; });
       V.data.u.filter(function(u){ return u.state==='acik'&&sicil[u.sicil]; }).sort(function(a,b){ return String(a.termin||'9').localeCompare(String(b.termin||'9')); }).forEach(function(u){
         var gec=u.termin&&u.termin<bugun; if(gec) ugGec++;
-        ugAcik.push({b:ad(sicil[u.sicil],u.tanim||'(tanım yok)'),a:[u.onem,u.termin?'termin '+(/^\d{4}-\d{2}-\d{2}/.test(u.termin)?H.vTr(u.termin.slice(0,10)):u.termin):'termin yok',gec?'süresi geçmiş':'',u.gorunmuyor?'son Teksen alımında görünmedi':''].filter(Boolean).join(' · ')});
+        ugAcik.push({u:u,b:ad(sicil[u.sicil],u.tanim||'(tanım yok)'),a:[u.elleKontrol?'İşaretiniz kontrol edilmeli':'',u.onem,u.termin?'termin '+(/^\d{4}-\d{2}-\d{2}/.test(u.termin)?H.vTr(u.termin.slice(0,10)):u.termin):'termin yok',gec?'süresi geçmiş':'',u.gorunmuyor?'son Teksen alımında görünmedi':''].filter(Boolean).join(' · ')});
       });
       recs.forEach(function(r){
         var x=V.data.d.filter(function(d){ return d.sicil===r.sicil; })[0];
@@ -501,7 +510,9 @@
       b(uyar.length,'Uyarılar','bakılacak konu',uyar.length?'uyari':'iyi',uyar,'Uyarı yok.');
       var son=H.visitStats(tum,bugun), gecZ=son.some(function(v){ return v.state==='gec'||v.state==='yok'; });
       b(null,'Ziyaretler',cok?recs.length+' kayıt':(son[0].last?'son: '+H.vTr(son[0].last):'kayıt yok'),gecZ?'uyari':'',ziy);
-      b(ugAcik.length,'Açık uygunsuzluk',ugGec+' tanesinin süresi geçmiş',ugGec?'uyari':'',ugAcik,'Kayıtlı açık uygunsuzluk yok.');
+      var isaretli=V.data.u.filter(function(u){ return u.elle&&sicil[u.sicil]; }).map(function(u){ return {u:u,b:ad(sicil[u.sicil],u.tanim||'(tanım yok)'),a:'Kapatma: '+H.vTr(u.elle.tarih)+' · uygulamada işaretli, Teksen’de açık'}; });
+      var isy=window.UygKapat.yazi(window.UygKapat.sayim(V.data.u.filter(function(u){ return sicil[u.sicil]; })));
+      kutu(g,{sayi:ugAcik.length,ad:'Açık uygunsuzluk',alt:ugGec+' tanesinin süresi geçmiş'+(isy?' · '+isy:''),ton:ugGec||ugAcik.some(function(x){ return x.u.elleKontrol; })?'uyari':'',tik:function(){ uygPenceresi(F,ugAcik,isaretli); }});
       b(belVar?belKotu:'–','Belgeler',belVar?'temel belge eksik veya yenilenmeli':'bilgi alınmamış',belKotu?'uyari':'',bel);
       b(null,'Eğitim',egtSorun?'kontrol gerekli':'uyarı yok',egtSorun?'uyari':'iyi',egt);
       b(gorevEksik,'Görevlendirme','eksik görev türü',gorevEksik?'uyari':'',gorev);
@@ -511,9 +522,33 @@
     if(!recs.length) ana.appendChild(E('p','bilgi','Bu şubeye bağlı Teksen kaydı yok; ziyaret, uygunsuzluk ve belge kutuları bu yüzden görünmüyor.'));
   }
 
+  /* Açık uygunsuzluklar ve elle kapalı işaretlenenler. Akkurtlar'da ve kayıt işlemleri kapalıyken yalnız görüntülenir. */
+  function uygPenceresi(F,acik,isaretli){
+    var yazar=yazilabilir(F);
+    function satir(x){
+      var u=x.u, ham=(V.data.uTeksen||[]).filter(function(y){ return y.id===u.id; })[0]||u;
+      var izin=yazar&&!K.akkurt(((V.lk.byRec[u.sicil]||{}).sube)||'');
+      satirEkle({b:x.b,a:x.a,tik:izin?function(){
+        window.UygKapat.formAc(UI,Object.assign({},ham,{elleKontrol:u.elleKontrol}),function(){ pen.close(); isaretYenile(); yonlendir(); },function(){ uygPenceresi(F,acik,isaretli); });
+      }:null});
+    }
+    pencereAc('Açık uygunsuzluk');
+    if(yazar&&(acik.length||isaretli.length)) penI.appendChild(E('p','not','Kapatma işareti koymak, değiştirmek veya kaldırmak için kayda dokunun.'));
+    if(!acik.length) penI.appendChild(E('p','bilgi','Kayıtlı açık uygunsuzluk yok.'));
+    acik.forEach(satir);
+    if(isaretli.length){ penI.appendChild(E('h3',null,'Sizin işaretinizle kapalı ('+isaretli.length+')')); isaretli.forEach(satir); }
+    penI.scrollTop=0;
+  }
+  /* İşaret değişince Teksen verisi yeniden okunmadan sayılar güncellenir */
+  function isaretYenile(){
+    if(!V) return;
+    window.UygKapat.uygula(V);
+    OZ=H.ozet(V.data,V.lk,H.today()); UY={}; OZ.rows.forEach(function(m){ UY[m.f.sicil]=m; });
+  }
+
   /* Personel sayfasının kullandığı ortak ekran parçaları */
   var UI={E:E,sayfa:sayfa,izgara:izgara,kutu:kutu,islem:islem,firma:firma,firmaAd:firmaAd,birimler:birimler,panoAdres:panoAdres,
-    veri:function(){ return V; },pencere:function(b){ pencereAc(b); return penI; },kapat:function(){ pen.close(); },yenileSonra:function(){ pen.addEventListener('close',function(){ yukle(); },{once:true}); },yenile:function(){ yukle(); },ciz:function(){ yonlendir(); }};
+    veri:function(){ return V; },pencere:function(b){ pencereAc(b); return penI; },kapat:function(){ pen.close(); },yenileSonra:function(){ pen.addEventListener('close',function(){ yukle(); },{once:true}); },yenile:function(){ yukle(); },ciz:function(){ yonlendir(); },isaretYenile:isaretYenile};
 
   function coz(x){ try{ return decodeURIComponent(x||''); }catch(e){ return ''; } }
   function yonlendir(){

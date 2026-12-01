@@ -48,7 +48,9 @@ window.Veri=(function(){
     try{ P=json('isg-evrakp-v1')||{}; }catch(e){ hata.push('Personel listesi okunamadı.'); }
     var firmalar=((FM&&Array.isArray(FM.list))?FM.list:[]).filter(function(f){ return f&&!bosFirma(f)&&!f.draft; });
     return teksen().catch(function(){ hata.push('Teksen verisi okunamadı.'); return {f:[],h:[],u:[],d:[],meta:[]}; }).then(function(data){
-      return {firmalar:firmalar, kisiler:P, data:data, lk:baglantilar(firmalar,data), hata:hata};
+      var v={firmalar:firmalar, kisiler:P, data:data, lk:baglantilar(firmalar,data), hata:hata};
+      window.UygKapat.uygula(v); /* elle kapatma işaretleri yalnız okunan kopyaya uygulanır */
+      return v;
     });
   }
   return {oku:oku,teksen:teksen};

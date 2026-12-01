@@ -122,15 +122,17 @@ window.Hazirlik=(function(){
 
     var bilgi=[v&&v.last?'Son Teksen ziyareti '+H.vTr(v.last):'Teksen’de geçmiş ziyaret kaydı yok'];
     if(r.calisan) bilgi.push('çalışan: '+r.calisan);
+    var isy=window.UygKapat.yazi(ortak.i[sicil]||{elle:0,kontrol:0});
+    if(isy) bilgi.push('uygunsuzluk: '+isy);
     var say={}; BOLUM.forEach(function(b){ say[b[0]]=M.filter(function(x){ return x.b===b[0]; }).length; });
     return {r:r,link:link,maddeler:M,say:say,bilgi:bilgi.join(' · '),zVar:!!ortak.z};
   }
 
   function hazirVeri(V,bugun){
-    var o={f:{},d:{},u:{},v:{},s:{},z:null}, tum={f:V.data.f,h:V.data.h,u:V.data.u,d:V.data.d};
+    var o={f:{},d:{},u:{},i:{},v:{},s:{},z:null}, tum={f:V.data.f,h:V.data.h,u:V.data.u,d:V.data.d};
     V.data.f.forEach(function(r){ o.f[r.sicil]=r; });
     V.data.d.forEach(function(x){ o.d[x.sicil]=x.docs; });
-    V.data.u.forEach(function(u){ if(u.state==='acik') (o.u[u.sicil]||(o.u[u.sicil]=[])).push(u); });
+    V.data.u.forEach(function(u){ if(u.state==='acik') (o.u[u.sicil]||(o.u[u.sicil]=[])).push(u); if(u.elle||u.elleKontrol){ var a=o.i[u.sicil]||(o.i[u.sicil]={elle:0,kontrol:0}); if(u.elle) a.elle++; else a.kontrol++; } });
     H.visitStats(tum,bugun).forEach(function(v){ o.v[v.f.sicil]=v; });
     H.staffStats(tum,bugun).forEach(function(s){ o.s[s.f.sicil]=s; });
     try{ o.z=window.Ziyaret.oku().list; }catch(e){ o.z=null; }

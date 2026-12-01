@@ -45,6 +45,9 @@ window.Karne=(function(){
     else if(sureli) o.uyg=hucre('ok',up.join(' · '));
     else if(!acik.varMi&&!s.persVar) o.uyg=hucre('bil','Hizmet ve uygunsuzluk kaydı yok');
     else o.uyg=hucre('ok','Açık uygunsuzluk yok');
+    var isy=window.UygKapat.yazi(window.UygKapat.sayim(acik.isaretli||[]));
+    /* Durum rengi değişmez; işaretler hücre yazısında ayrıca belirtilir */
+    if(isy) o.uyg.yazi+=' · '+isy;
 
     var eg=s.egitim;
     if(!eg) o.egitim=hucre('sorun','Eğitim kaydı yok',s.persVar?[]:['Hizmet kaydı da yok']);
@@ -87,7 +90,7 @@ window.Karne=(function(){
     var tum={f:V.data.f,h:V.data.h,u:V.data.u,d:V.data.d}, vM={}, sM={}, uM={}, dM={}, firmalar=[], pasifAtlanan=0;
     H.visitStats(tum,bugun).forEach(function(v){ vM[v.f.sicil]=v; });
     H.staffStats(tum,bugun).forEach(function(s){ sM[s.f.sicil]=s; });
-    V.data.u.forEach(function(u){ var g=uM[u.sicil]||(uM[u.sicil]={varMi:false,l:[]}); g.varMi=true; if(u.state==='acik') g.l.push(u); });
+    V.data.u.forEach(function(u){ var g=uM[u.sicil]||(uM[u.sicil]={varMi:false,l:[],isaretli:[]}); g.varMi=true; if(u.state==='acik') g.l.push(u); if(u.elle||u.elleKontrol) g.isaretli.push(u); });
     V.data.d.forEach(function(x){ dM[x.sicil]=x.docs; });
     function recAd(r){ return (r.ad||'(adsız)')+(r.sube?' · '+r.sube:''); }
     function akkurtKayit(r){ return akkurt(r.ad)||akkurt(r.sube)||bizim(r.sicil); }

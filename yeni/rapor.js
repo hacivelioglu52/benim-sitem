@@ -111,7 +111,7 @@ window.Rapor=(function(){
     if(secim.belge&&!BDURUM.some(function(k){ return bDurum[k[0]]; })) throw new Error('Belge durumunda en az bir durum seçin.');
     if((secim.belge||(secim.zaman&&zk.belge))&&!turler.length) throw new Error('En az bir belge türü seçin.');
     var d=secim.donem, irt=!!secim.irtibat, bil={}, say={};
-    L.forEach(function(x){ bil[x.sicil]=x; say[x.sicil]={h:0,hTarihsiz:0,u:0,uAcik:0,uKapali:0,uGec:0,dis:0,disGec:0,ts:0,tsAcik:0,silinen:0,belge:0,belgeBil:0,belgeYok:false,zGec:0,zYak:0,kisi:null}; });
+    L.forEach(function(x){ bil[x.sicil]=x; say[x.sicil]={h:0,hTarihsiz:0,u:0,uAcik:0,uKapali:0,uElle:0,disElle:0,uGec:0,dis:0,disGec:0,ts:0,tsAcik:0,silinen:0,belge:0,belgeBil:0,belgeYok:false,zGec:0,zYak:0,kisi:null}; });
     function icinde(g){ return !d||(g>=d.bas&&g<=d.son); }
     function adlar(s){ var x=bil[s]; return [x.ad,x.sube+(x.pasif?(x.sube?' ':'')+'(pasif/arşiv)':'')]; }
     function sirala(a,b){ return H.trd(a.k[0]+' '+a.k[1]).localeCompare(H.trd(b.k[0]+' '+b.k[1]),'tr')||String(b.t).localeCompare(String(a.t)); }
@@ -155,13 +155,13 @@ window.Rapor=(function(){
         if(u.state==='silindi'){ n.silinen++; return; }
         var g=T.gunOku(u.tespit), acik=u.state==='acik', gec=!!(acik&&u.termin&&u.termin<bugun);
         if((uDurum==='acik'&&!acik)||(uDurum==='kapali'&&acik)||(uDurum==='gec'&&!gec)||onemDisi[onemAdi(u.onem)]) return;
-        var sat=adlar(u.sicil).concat([g?H.vTr(g):(String(u.tespit||'').trim()||'yok'),temiz(u.tanim,irt),temiz(u.oneri,irt),u.onem||'',tarih(u.termin),acik?(gec?'Açık, termini geçmiş':'Açık'):'Kapalı',acik?'':tarih(u.kapatma),temiz(u.aciklama,irt)]);
+        var sat=adlar(u.sicil).concat([g?H.vTr(g):(String(u.tespit||'').trim()||'yok'),temiz(u.tanim,irt),temiz(u.oneri,irt),u.onem||'',tarih(u.termin),acik?(gec?'Açık, termini geçmiş':'Açık')+(u.elleKontrol?' (uygulamadaki işaret kontrol edilmeli)':''):(u.elle?'Uygulamada kapalı işaretlendi, Teksen’de açık':'Kapalı'),acik?'':tarih(u.kapatma)+(u.elle?' (uygulama işareti)':''),temiz(u.aciklama,irt)]);
         if(irt) sat.push(temiz(u.sorumlu,true));
         if(u.gorunmuyor&&acik) sat[7]+=' (son alımda görünmedi)';
         var o={k:adlar(u.sicil),t:g,s:sat};
         if(d&&!g){ tsz.push(o); n.ts++; if(acik) n.tsAcik++; }
-        else if(d&&!icinde(g)){ if(acik){ dis.push(o); n.dis++; if(gec) n.disGec++; } }
-        else { ic.push(o); n.u++; if(acik){ n.uAcik++; if(gec) n.uGec++; } else n.uKapali++; }
+        else if(d&&!icinde(g)){ if(acik){ dis.push(o); n.dis++; if(gec) n.disGec++; } else if(u.elle) n.disElle++; }
+        else { ic.push(o); n.u++; if(acik){ n.uAcik++; if(gec) n.uGec++; } else if(u.elle) n.uElle++; else n.uKapali++; }
       });
       ic.sort(sirala); dis.sort(sirala); tsz.sort(sirala);
     }
@@ -282,6 +282,8 @@ window.Rapor=(function(){
     }
     if(secim.uyg){
       genel.push([d?'Dönemde tespit edilen uygunsuzluk':'Uygunsuzluk (tümü)',top('u')],['— bunlardan açık',top('uAcik')],['— açıklardan termini geçmiş',top('uGec')],['— bunlardan kapalı',top('uKapali')]);
+      if(top('uElle')) genel.push(['— uygulamada kapalı işaretlenen (Teksen’de açık)',top('uElle')]);
+      if(top('disElle')) genel.push(['Dönem dışında tespit edilip uygulamada kapalı işaretlenen (listede yok; Teksen’de açık)',top('disElle')]);
       if(d){
         genel.push(['Dönem dışında tespit edilip hâlâ açık (ayrı)',top('dis')],['— bunlardan termini geçmiş',top('disGec')],['Tespit tarihi okunamayan (ayrı)',top('ts')],['— bunlardan açık',top('tsAcik')]);
         genel.push(['Rapordaki tüm açık uygunsuzluk (dönem içi + dönem dışı + tarihsiz)',top('uAcik')+top('dis')+top('tsAcik')]);
@@ -309,7 +311,7 @@ window.Rapor=(function(){
       function ek(ad,fn){ os.push(sut(ad,13)); al.push(fn); }
       if(secim.hizmet){ ek('Hizmet',function(n){ return n.h; }); if(top('hTarihsiz')) ek('Tarihsiz hizmet',function(n){ return n.hTarihsiz; }); }
       if(secim.uyg){
-        ek(d?'Dönemde tespit':'Uygunsuzluk',function(n){ return n.u; }); ek('Açık',function(n){ return n.uAcik; }); ek('Termini geçmiş',function(n){ return n.uGec; }); ek('Kapalı',function(n){ return n.uKapali; });
+        ek(d?'Dönemde tespit':'Uygunsuzluk',function(n){ return n.u; }); ek('Açık',function(n){ return n.uAcik; }); ek('Termini geçmiş',function(n){ return n.uGec; }); ek('Kapalı',function(n){ return n.uKapali; }); if(top('uElle')) ek('Uygulamada kapalı işaretli',function(n){ return n.uElle; });
         if(d){ ek('Dönem dışı açık',function(n){ return n.dis; }); ek('Tarihsiz',function(n){ return n.ts; }); }
       }
       if(secim.belge) ek('Eksik belge',function(n){ return n.belgeYok?'bilgi yok':n.belge; });
@@ -348,6 +350,7 @@ window.Rapor=(function(){
     if(secim.uyg){
       var uz=[]; if(uDurum!=='tum') uz.push({acik:'yalnız açık',kapali:'yalnız kapalı',gec:'yalnız termini geçmiş açık'}[uDurum]);
       var cik=Object.keys(onemDisi).filter(function(k){ return onemDisi[k]; }); if(cik.length) uz.push('şu önem dereceleri hariç: '+cik.join(', '));
+      if(top('uElle')||top('disElle')) notlar.push('“Uygulamada kapalı işaretlendi” kayıtları Teksen’de açık görünür; kapatma tarihi uygulamada elle yazılmıştır. Açık sayılarına girmez, Teksen’de kapanmış kayıtlardan ayrı sayılır.');
       if(uz.length) notlar.push('Uygunsuzluk süzgeci: '+uz.join('; ')+'. Uygunsuzluk sayıları bu süzgece göredir.');
     }
     if(secim.belge){
