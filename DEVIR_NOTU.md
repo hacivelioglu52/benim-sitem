@@ -728,3 +728,19 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Kararlar: TC rapor dışında; Akkurtlar rapor, karne, program, takvim ve kontrol takvimi dışında; Koton mağaza sayfalarına dokunulmaz; EK-2 sonraya; KVKK en sonda.
 - Çalışma kuralları: sade Türkçe; önce açıkla, onay al, sonra yap, sonra rapor ver; Kerem aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir; onay soruları mesaj sonunda numaralı; cevabı boş soru varsa o işe başlamadan sor; kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.
 - **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
+
+## Yeni sürüm 33: Eğitim katılım formu (01.12.2026 gece, Kerem "sen karar ver ve devam et" dedi)
+- Kerem öncelik sırası vermedi, seçimi asistana bıraktı. Seçim: eğitim bölümü. İnceleme bulgusu: iş kazası tutanağı, kaza araştırma, kök neden analizi, İSG tespit tutanağı, atama yazıları (acil durum destek, çalışan temsilcisi, risk ekibi, ekip listesi), engelli/gebe refakatçi atama yazıları sürüm 32'deki Form şablonlarında **zaten var** (kalan işlerin 2. ve 3. maddeleri büyük ölçüde karşılandı). DÖF formu eski uygulamada da yok.
+- Yapıldı: `yeni/katilim.js` (`#katilim`, yan menüde İşlemler altında "Eğitim katılım formu", ana sayfada kutu), `yeni/teksen-logo.png` (eski index.html'deki LOGO_TEKSEN'in aynısı; kutuyla kapatılır). 12 eğitim türü ve içerikleri ile PDF çizimi eski `p-katilim` kodundan aynen alındı (betikle; betik depoda değil). Eskide değişirse burada da değişmeli.
+- Fark: sınav / sertifika aktarımı, resimden okuma, kaşe-imza resmi yok (imza alanları boş). Şube personeli bu uygulamadaki kayıtlardan "Şube personelini al" ile gelir. Akkurtlar seçimde çıkmaz. Kayıt yazmaz; PDF yalnız cihaza iner. Kişi adları PDF'e yazılır (KVKK listesi 7. madde ile aynı nitelik).
+- Test (uydurma veri, yerel sunucu, 1300 ve 375 px): 20/20 (tür içeriği, firma/şube seçimi, Akkurtlar yok, 30 kişi 2 sayfa PDF, boş liste PDF, kayıtlar değişmedi, sayfa hatası yok); PDF sayfası gözle bakıldı. Gerçek veri ve gerçek telefon **denenmedi**.
+- Sürüm 33 ile sürüm 32 telefonda/bilgisayarda henüz doğrulanmadı.
+
+## Yeni sohbete devir (01.12.2026 gece, sürüm 33 sonrası) — buradan devam et
+(Önceki "buradan devam et" bölümlerinin yerine geçer. KVKK hatırlatma listesi aynen geçerli; sürüm 19 (7), 28 (8), 31 (9) maddeleri eklenir.)
+- Durum: `/yeni/` sürüm 33, eski uygulama v235.
+- Önce sorulacak: sürüm 32 ve 33 görünüyor mu; Evrak deposu (29 form, kendi evrakları) ve Eğitim katılım formu PDF'i telefonda çalışıyor mu.
+- Sıradaki (Kerem "sen karar ver" dedi): eğitimde kalanlar: sınav hazırla (eski `p-sinav`, soru bankası, firma/sertifika bağımlı), yıllık plan (eski `p-plan`, ~146 KB kod), sertifika; yeni iş kazası takibi ve DÖF (eski uygulamada DÖF yok). Her biri önce kısa plan. Koton raporu cumartesi 05.12 (belgeler gelince).
+- Kararlar: TC rapor dışında; Akkurtlar rapor, karne, program, takvim, kontrol takvimi ve katılım formu seçimi dışında; Koton mağaza sayfalarına dokunulmaz; kaşe görselleri koda eklenmez; EK-2 sonraya; KVKK en sonda.
+- Çalışma kuralları: sade Türkçe; önce açıkla, onay al, sonra yap, sonra rapor ver; Kerem aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir; onay soruları mesaj sonunda numaralı; cevabı boş soru varsa o işe başlamadan sor; kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.
+- **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
