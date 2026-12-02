@@ -6,8 +6,8 @@ window.TeksenPdf=(function(){
   function js(src){ return new Promise(function(ok,no){ var s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=function(){ no(new Error('PDF kütüphanesi açılamadı. İnternet bağlantısını kontrol edip yeniden deneyin.')); }; document.head.appendChild(s); }); }
   async function hazir(){
     if(!yuk.p) yuk.p=(async function(){
-      if(!window.PDFLib) await js('vendor/pdf-lib.min.js?v=39');
-      if(!window.fontkit) await js('vendor/fontkit.umd.min.js?v=39');
+      if(!window.PDFLib) await js('vendor/pdf-lib.min.js?v=40');
+      if(!window.fontkit) await js('vendor/fontkit.umd.min.js?v=40');
       var a=await fetch('fontlar/LiberationSans-Regular.ttf'), b=await fetch('fontlar/LiberationSans-Bold.ttf');
       if(!a.ok||!b.ok) throw new Error('Yazı tipi açılamadı.'); yuk.reg=await a.arrayBuffer(); yuk.bold=await b.arrayBuffer();
     })();
@@ -21,7 +21,7 @@ window.TeksenPdf=(function(){
       }); out.push(line);
     }); while(out.length&&out[out.length-1]==='') out.pop(); return out;
   }
-  async function doldur(bytes,sp,deg){
+  async function doldur(bytes,sp,deg,lst){
     await hazir(); var L=window.PDFLib, doc=await L.PDFDocument.load(bytes); doc.registerFontkit(window.fontkit);
     var f=await doc.embedFont(yuk.reg,{subset:true}), fb=await doc.embedFont(yuk.bold,{subset:true}), pg=doc.getPages(), siyah=L.rgb(0,0,0);
     (sp.kapat||[]).forEach(function(r){ var P=pg[r.p||0]; P.drawRectangle({x:r.x,y:P.getHeight()-r.y-r.h,width:r.w,height:r.h,color:L.rgb(1,1,1)}); });
@@ -41,7 +41,17 @@ window.TeksenPdf=(function(){
         P.drawText(v,{x:x,y:H-a.y,size:s,font:fn,color:siyah,maxWidth:undefined});
       }
     });
+    if(sp.liste&&lst){ var q=sp.liste, P0=pg[q.p||0], H0=P0.getHeight(), zs=q.s||10;
+      lst.kis.forEach(function(k,i){ var top=q.top+q.adim*i, base=H0-(top+q.adim*0.68), no=lst.ofs+i+1;
+        if(lst.ofs>0){ P0.drawRectangle({x:q.no[0]+1,y:H0-top-q.adim+2,width:q.no[1]-q.no[0]-2,height:q.adim-3,color:L.rgb(1,1,1)}); var ns=String(no), nw=f.widthOfTextAtSize(ns,zs); P0.drawText(ns,{x:q.no[0]+(q.no[1]-q.no[0]-nw)/2,y:base,size:zs,font:f,color:siyah}); }
+        [[k[0],q.ad],[k[1],q.gorev]].forEach(function(c){ var t=String(c[0]||'').trim(); if(!t) return; var z=zs; while(f.widthOfTextAtSize(t,z)>c[1][1]-6&&z>6) z-=0.5; P0.drawText(t,{x:c[1][0],y:base,size:z,font:f,color:siyah}); }); });
+    }
     return await doc.save();
   }
-  return {doldur:doldur,hazir:hazir};
+  async function listeli(bytes,sp,deg,kisiler){
+    await hazir(); var L=window.PDFLib, n=sp.liste.n, parca=Math.max(1,Math.ceil(kisiler.length/n)), son=await L.PDFDocument.create();
+    for(var i=0;i<parca;i++){ var b=await doldur(bytes,sp,deg,{kis:kisiler.slice(i*n,(i+1)*n),ofs:i*n}), d=await L.PDFDocument.load(b), cp=await son.copyPages(d,d.getPageIndices()); cp.forEach(function(x){ son.addPage(x); }); }
+    return await son.save();
+  }
+  return {doldur:doldur,listeli:listeli,hazir:hazir};
 })();

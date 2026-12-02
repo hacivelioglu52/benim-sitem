@@ -67,6 +67,7 @@ window.Katilim=(function(){
     var fKat=alan('Katılımcılar (her satır: Ad Soyad ; Görev)','area',''); fKat.rows=8; fKat.placeholder='Örn: AYŞE YILMAZ ; Satış Danışmanı';
     var lL=E('label'); var cL=document.createElement('input'); cL.type='checkbox'; cL.checked=true; cL.style.cssText='width:auto;margin-right:8px'; lL.appendChild(cL); lL.appendChild(document.createTextNode('Teksen OSGB logosunu kullan')); kap.appendChild(lL);
     var det=E('details'); det.appendChild(E('summary',null,'Form bilgileri (isteğe bağlı: belge no, revizyon)')); var di=['Döküman no','Revizyon no','Revizyon tarihi','Yayın tarihi'].map(function(a){ var l=E('label'); l.appendChild(E('span',null,a)); var i=document.createElement('input'); i.type='text'; l.appendChild(i); det.appendChild(l); return i; }); kap.appendChild(det);
+    var lF=E('label'); lF.appendChild(E('span',null,'Çıktı biçimi')); var sF=document.createElement('select'); [['0','Teksen formu (formmgz004.1: saat, süre, katılımcı sayısı)'],['1','Teksen formu (formmgz004.4)'],['g','Genel düzen (Teksen formu değil)']].forEach(function(o){ var op=E('option',null,o[1]); op.value=o[0]; sF.appendChild(op); }); lF.appendChild(sF); kap.appendChild(lF);
     var isl=E('div','islemler'); var bP=E('button','dugme','Şube personelini al'), bPdf=E('button','dugme ana','Katılım formu (PDF)'); bP.type=bPdf.type='button'; isl.appendChild(bP); isl.appendChild(bPdf); kap.appendChild(isl); kap.appendChild(durum);
     sT.addEventListener('change',function(){ var t=TYPES[sT.value]; fAd.value=t.n; fIc.value=t.c; });
     if(tur&&TYPES[tur]){ sT.value=tur; fAd.value=TYPES[tur].n; fIc.value=TYPES[tur].c; }
@@ -132,7 +133,19 @@ window.Katilim=(function(){
       var pages=[]; for(var i=0;i<cvs.length;i++) pages.push({wPt:595.32,hPt:841.92,jw:W,jh:H,jpeg:await PdfGen.toJpeg(cvs[i])});
       return PdfGen.pdfBlob(pages);
     }
-    bPdf.addEventListener('click',async function(){ try{ st('PDF hazırlanıyor…'); var blob=await build(); var ad=(fAd.value||'Egitim').replace(/[\\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim().slice(0,70)+' - Katılım Formu.pdf'; var u=URL.createObjectURL(blob), a=document.createElement('a'); a.href=u; a.download=ad; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); URL.revokeObjectURL(u); },4000); st(ad+' indiriliyor.','ok'); }catch(e){ st(e.message||'PDF hazırlanamadı.','bad'); } });
+    var TK=[{dosya:'ekler/formmgz004.1.pdf',liste:{p:0,top:421.7,adim:20.3,n:12,no:[16,46],ad:[50,186],gorev:[244,144],s:10},
+        alanlar:[['ad',158,142.8,118],['isy',158,164,118],['yer',158,186,118],['tarih',158,207.4,118],['saat',418,142.8,160],['sure',418,164,160],['say',418,186,160]],ic:{top:234.8,bot:368.1}},
+      {dosya:'ekler/formmgz004.4.pdf',liste:{p:0,top:451.7,adim:20.3,n:12,no:[16,46],ad:[50,186],gorev:[244,144],s:10},
+        alanlar:[['ad',158,142.5,118],['isy',158,163.3,118],['yer',158,184.2,118],['tarih',418,142.5,160],['sure',418,163.3,160],['say',418,184.2,160]],ic:{top:211.7,bot:398}}];
+    async function teksen(ix){
+      var t=TK[ix], ps=people(), v={ad:fAd.value,isy:fIsy.value,yer:fYer.value,tarih:fmtDate(fTar.value),saat:fSaat.value,sure:fSure.value,say:fSay.value.trim()||(ps.length?String(ps.length):'')};
+      var al=t.alanlar.map(function(a){ var o={k:a[0],p:0,x:a[1],y:a[2],w:a[3],s:10,min:6}; if(a[0]==='ad'||a[0]==='isy'){ o.s=8.5; o.ml=[a[2]-5.8,a[2]+3.4]; } return o; });
+      var nl=Math.floor((t.ic.bot-t.ic.top-3)/11.5); al.push({k:'ic',p:0,x:22,w:553,s:9,min:6,ml:Array.from({length:nl},function(_,i){ return Math.round((t.ic.top+10.5+11.5*i)*10)/10; })});
+      var r=await fetch(t.dosya+'?v=40'); if(!r.ok) throw new Error('Teksen formu dosyası açılamadı.'); var bytes=new Uint8Array(await r.arrayBuffer());
+      var deg=Object.assign({},v,{ic:fIc.value.replace(/^[•\-\s]+/gm,'• ')});
+      var out=await window.TeksenPdf.listeli(bytes,{liste:t.liste,alanlar:al},deg,ps); return new Blob([out],{type:'application/pdf'});
+    }
+    bPdf.addEventListener('click',async function(){ try{ st('PDF hazırlanıyor…'); var blob=sF.value==='g'?await build():await teksen(+sF.value); var ad=(fAd.value||'Egitim').replace(/[\\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim().slice(0,70)+' - Katılım Formu.pdf'; var u=URL.createObjectURL(blob), a=document.createElement('a'); a.href=u; a.download=ad; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); URL.revokeObjectURL(u); },4000); st(ad+' indiriliyor.','ok'); }catch(e){ st(e.message||'PDF hazırlanamadı.','bad'); } });
   }
   return {sayfa:sayfa};
 })();

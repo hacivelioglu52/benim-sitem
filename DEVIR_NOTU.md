@@ -765,3 +765,7 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Genel düzende kalanlar (Teksen kaynak PDF yok): risk ekibi atama, acil durum ekip listesi.
 - teksenpdf.js alan türleri: normal, `ml` (çok satır), `sec` (işaret X, değerin başına göre), `cv` (nokta örtüsü), `on` (ön ek), `bol` (| ile sütunlara böl), `tab` (satırlarda "Ad, telefon").
 - SIRADAKİ: (1) Eğitim katılım formu (katilim.js) Teksen biçiminde (004.1/004.4 Word dosyalarını PDF'e çevirip kaynak olarak eklemek gerekir), (2) Sınav hazırla (004.3 / 006.3), (3) işe dönüş formunda "Eğitimi veren" işaretleri, (4) Koton raporu cumartesi 05.12.
+
+## Yeni sürüm 40 – Eğitim katılım formu Teksen biçiminde
+- Eğitim katılım formu artık Teksen'in formmgz004.1 ve formmgz004.4 formları üzerine yazıyor (`yeni/ekler/*.pdf`, Word'den PDF'e çevrildi). 12 kişiden fazlası için sayfa çoğaltılır, sıra numaraları düzeltilir. "Çıktı biçimi" kutusundan genel (eski) düzen de seçilebilir.
+- SIRADAKİ: Sınav hazırla (004.3 / 006.3), işe dönüş "eğitimi veren" işaretleri, Koton raporu 05.12.
