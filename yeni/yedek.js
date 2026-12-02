@@ -4,7 +4,7 @@ window.Yedek=(function(){
   var BK=[['firms','isg-firms-v1'],['logo','isg-logo-v1'],['stamps','isg-kase-v2'],['risk','risk-olusturucu-v1'],['cert','cert-olusturucu-v1'],['log','isg-log-v1'],['ctr','isg-ctr-v2'],['qcustom','isg-qcustom-v1'],['defs','isg-defs-v1'],
     ['edp','isg-edp-v1','raw'],['evrak','isg-evrak-v1','raw'],['evrakp','isg-evrakp-v1','raw'],['evrakps','isg-evrakp-set-v1','raw'],['plan','isg-plan-v2','raw'],['hz','isg-hz-v1','raw'],['osgbfo','osgb-folders','raw'],['osgbfm','osgb-forms','raw'],
     /* Yalnız yeni uygulamanın kaydı: eski uygulama bunu yedeğe almaz, geri yüklerken de dokunmaz */
-    ['ziyaret','kigu-ziyaret-v1','raw'],['kontrol','kigu-kontrol-v1','raw'],['uygkapat','kigu-uygkapat-v1','raw']];
+    ['ziyaret','kigu-ziyaret-v1','raw'],['kontrol','kigu-kontrol-v1','raw'],['uygkapat','kigu-uygkapat-v1','raw'],['kaza','kigu-kaza-v1','raw']];
   var TAKIP={ad:'teksen-takip',tablo:{firms:'sicil',hizmet:'id',uyg:'id',docs:'sicil',meta:'k'}}, OSGB={ad:'teksen-osgb',tablo:{files:'id'}};
 
   /* Okuma: veri deposu yoksa oluşturulmaz */

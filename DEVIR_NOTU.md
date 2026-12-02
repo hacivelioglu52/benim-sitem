@@ -774,3 +774,8 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Yeni sayfa `#sinav` (`yeni/sinav.js`): Temel İSG (formmgz004.3) ve Acil Durum/Yangın (formmgz006.3) sınav kâğıtları, kişi başına bir sayfa; ad, soyad, görev, firma, yer, tarih forma yazılır. Sorular Teksen formundaki sorulardır (değişmez). PDF yalnız cihaza iner. Dosyalar `yeni/ekler/`.
 - Eski uygulamadaki soru bankalı/sertifikalı "Sınav hazırla" taşınmadı (Teksen formatı istendiği için).
 - SIRADAKİ: işe dönüş "eğitimi veren" işaretleri; Koton raporu cumartesi 05.12; kalan işler (yıllık plan, iş kazası takibi, DÖF, atama yazıları, personel eşitleme, Akkurtlar, KVKK en sonda).
+
+## Yeni sürüm 44 – İş kazası takibi ve DÖF
+- Kerem: uygulamayı yalnız iş güvenliği uzmanı kullanır (eğitimi veren = İGU varsayılan). Yıllık planı yeni uygulamaya TAŞI dedi (sıradaki iş). Teksen yıllık plan formunu sonra yükleyecek.
+- Yeni sayfa `#kaza` (`yeni/kaza.js`, kayıt anahtarı `kigu-kaza-v1`, yedeğe dahil): kaza kaydı, açık/kapandı, DÖF (nedenler, düzeltici faaliyet, sorumlu, termin). Her kayıttan tutanak, kaza araştırma, kök neden, işe dönüş formu tek tuşla açılır ve alanlar dolar (`Depo.onDoldur(id,harita)` + `#depo/sablon/<id>`). Ana sayfada kutu. İki cihaz eşitlemesi YOK (yalnız bu cihaz + yedek).
+- SIRADAKİ: yıllık planı (eski `p-plan`, index.html satır 3732–4138, anahtar `isg-plan-v2`, yedekte var) yeni uygulamaya taşımak; Koton raporu 05.12.
