@@ -1587,5 +1587,1189 @@
 ]
 }
 ]
+},
+"b-magaza": {
+"kaynaklar": [
+{
+"ad": "Teksen formu (formmgz001 Mağaza Tanıtım Bilgi Formu)",
+"dosya": "formmgz001",
+"alanlar": [
+{
+"k": "Marka",
+"p": 0,
+"x": 61.7,
+"y": 149.7,
+"w": 480,
+"s": 10.5
+},
+{
+"k": "Mağaza Kodu / Adı",
+"p": 0,
+"x": 130.4,
+"y": 173.0,
+"w": 440,
+"s": 10.5
+},
+{
+"k": "Şehir",
+"p": 0,
+"x": 56.4,
+"y": 196.2,
+"w": 480,
+"s": 10.5
+},
+{
+"k": "Çalışan Sayısı",
+"p": 0,
+"x": 105.7,
+"y": 219.5,
+"w": 470,
+"s": 10.5
+},
+{
+"k": "Mağaza Müdürü Adı/İletişim Bilgileri",
+"p": 0,
+"x": 219.1,
+"y": 242.7,
+"w": 350,
+"s": 10.5
+},
+{
+"k": "Mağaza Adres",
+"p": 0,
+"x": 106,
+"w": 466,
+"s": 9.5,
+"ml": [
+262,
+274.5,
+287
+]
+},
+{
+"k": "1. Yangın Tüpü var mı? Sayısı, Özellikleri nelerdir?",
+"p": 0,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+332.5,
+344.0,
+355.5
+]
+},
+{
+"k": "2. Yangın dolabı mevcut mu?",
+"p": 0,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+370.0,
+381.5
+]
+},
+{
+"k": "3. Yangın algılama sistemi var mı, aktif mi?",
+"p": 0,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+396.0,
+407.5,
+419.0
+]
+},
+{
+"k": "4. Yağmurlama (sprinkel) sistem var mı, aktif mi?",
+"p": 0,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+439.0,
+450.5,
+462.0
+]
+},
+{
+"k": "5. Elektrik odasında malzeme depolaması yapılıyor mu?",
+"p": 0,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+479.0,
+490.5,
+502.0
+]
+},
+{
+"k": "6. Asansör mevcut mu?",
+"p": 0,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+522.0,
+533.5,
+545.0
+]
+},
+{
+"k": "7. Yürüyen Merdiven mevcut mu?",
+"p": 0,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+565.0,
+576.5
+]
+},
+{
+"k": "8. Acil Çıkış Sayısı",
+"p": 0,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+591.0,
+602.5,
+614.0,
+625.5,
+637.0
+]
+},
+{
+"k": "9. Acil Çıkış Yönlendirme Armatürleri var mı?",
+"p": 0,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+656.0,
+667.5,
+679.0
+]
+},
+{
+"k": "10. Acil çıkış ve tahliye yolları uygun genişlikte ve açık mı?",
+"p": 0,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+694.0,
+705.5
+]
+},
+{
+"k": "11. Elektrik panolarının kapakları kapalı ve kilitli mi?",
+"p": 0,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+731.0,
+742.5,
+754.0,
+765.5
+]
+},
+{
+"k": "12. Elektrik panolarında otomatik gazlı söndürme sistemi (FM-200) sistemi var mı, çalışır durumda mı?",
+"p": 0,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+782.0,
+793.5,
+805.0,
+816.5
+]
+},
+{
+"k": "13. Mağazada sağlık ve güvenlik levhaları mevcut mu?",
+"p": 1,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+20.0,
+31.5,
+43.0
+]
+},
+{
+"k": "14. İlkyardım sertifikalı personel var mı? Sayısı nedir?",
+"p": 1,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+61.0,
+72.5,
+84.0
+]
+},
+{
+"k": "15. Çırak / Stajyer personel var mı? Varsa sayıları nedir? İSG eğitimleri verildi mi?",
+"p": 1,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+103.0,
+114.5,
+126.0
+]
+},
+{
+"k": "16. Taşeron çalışan (temizlik görevlisi, güvenlik vb.) var mı? Varsa firma adıyla beraber sayıları nedir? İSG eğitimleri verildi mi?",
+"p": 1,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+145.0,
+156.5,
+168.0,
+179.5
+]
+},
+{
+"k": "17. Gebe çalışan (hamile personel) var mı? Varsa sayıları nelerdir? İSG eğitimleri verildi mi?",
+"p": 1,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+198.0,
+209.5,
+221.0
+]
+},
+{
+"k": "18. Son 3 ay içerisinde iş kazası gerçekleşmiş mi?",
+"p": 1,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+240.0,
+251.5,
+263.0,
+274.5
+]
+},
+{
+"k": "19. Mağaza içerisinde takılıp düşme riski barındıran platform yada kot farkı olan alanlar mevcut mu?",
+"p": 1,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+291.0,
+302.5,
+314.0,
+325.5
+]
+},
+{
+"k": "20. İlkyardım dolabı var mı?",
+"p": 1,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+344.0,
+355.5
+]
+},
+{
+"k": "21. Kabin kapıları için “dikkat el sıkışma riski” etiketi mevcut mu?",
+"p": 1,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+378.0,
+389.5,
+401.0,
+412.5
+]
+},
+{
+"k": "22. Aynalarda (kabin içi, mağaza içi dahil tüm aynalar ve mağaza giriş vitrini) uyarıcı etiket mevcut mu? (“Aradığınız ürünü sizin için bulabiliriz / Mağazamız kamera sistemi ile incelenmektedir” etiketlerinin olması uygundur)",
+"p": 1,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+429.0,
+440.5,
+452.0,
+463.5,
+475.0,
+486.5,
+498.0
+]
+},
+{
+"k": "23. Merdiven kenarı duvarlarda tutamak var mı? Korkulukları sağlam ve uygun mu? Kaydırmazlığı sağlayan önlemler alınmış mı?",
+"p": 1,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+514.0,
+525.5,
+537.0,
+548.5,
+560.0
+]
+},
+{
+"k": "24. Mağazada seyyar merdiven mevcut mu?",
+"p": 1,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+577.0,
+588.5,
+600.0
+]
+},
+{
+"k": "25. Periyodik muayene kontrol etiketi mevcut mu?",
+"p": 1,
+"x": 302,
+"w": 274,
+"s": 9,
+"min": 6,
+"ml": [
+621.0,
+632.5,
+644.0
+]
+},
+{
+"k": "Kontrol eden - adı soyadı",
+"p": 1,
+"x": 118,
+"y": 718.4,
+"w": 200,
+"s": 9
+},
+{
+"k": "Onaylayan - adı soyadı",
+"p": 1,
+"x": 330,
+"y": 718.4,
+"w": 240,
+"s": 9
+},
+{
+"k": "Tarih",
+"p": 1,
+"x": 118,
+"y": 738.7,
+"w": 200,
+"s": 9
+},
+{
+"k": "Tarih",
+"p": 1,
+"x": 330,
+"y": 738.7,
+"w": 240,
+"s": 9
+}
+]
+}
+]
+},
+"b-saha": {
+"kaynaklar": [
+{
+"ad": "Teksen formu (formmgz003 Perakende Mağaza Saha Kontrol Formu)",
+"dosya": "formmgz003",
+"alanlar": [
+{
+"k": "Mağaza",
+"p": 0,
+"x": 64.5,
+"y": 160.2,
+"w": 500,
+"s": 10.5
+},
+{
+"k": "Mağaza Kodu",
+"p": 0,
+"x": 98.5,
+"y": 182.4,
+"w": 470,
+"s": 10.5
+},
+{
+"k": "Şehir",
+"p": 0,
+"x": 48.6,
+"y": 204.1,
+"w": 500,
+"s": 10.5
+},
+{
+"k": "Mağaza Yetkilisi ve İletişim Bilgileri",
+"p": 0,
+"x": 217.9,
+"y": 226.2,
+"w": 350,
+"s": 10.5
+},
+{
+"k": "1. Yangın söndürücüler sabitlenmeyen söndürücü var mi? Nerelerde?",
+"p": 0,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+314.0,
+325.5
+]
+},
+{
+"k": "2. Yangın söndürücüler basınç, pim, mühür, levha bakımından uygun mu?",
+"p": 0,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+351.0,
+362.5
+]
+},
+{
+"k": "3. Mağazalarda yağmurlama (sprinkler) sistemi var mı? Tüm alanları kapsıyor mu?",
+"p": 0,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+388.0,
+399.5
+]
+},
+{
+"k": "4. Yangın dolabı bulunuyor mu? Erişimi engellenmiş mi? (Önünde sabit, hareket etmeyen stand vb. istifleme var mı?)",
+"p": 0,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+425.0,
+436.5,
+448.0,
+459.5
+]
+},
+{
+"k": "5. Yangın dolabının içeriği uygun mu? (Makara sistemi ters mi? Hortumu gevşek mi?)",
+"p": 0,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+478.0,
+489.5
+]
+},
+{
+"k": "6. Yangın pompa dairesi uygun mu? (Aydınlatma, temizlik, talimat, pompa çalışma durumu, yangın kompartımanı özelliğinde mi?)",
+"p": 0,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+515.0,
+526.5,
+538.0,
+549.5
+]
+},
+{
+"k": "7. Algılama ve uyarı sistemleri gerekli tüm alanları kapsıyor mu?",
+"p": 0,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+568.0,
+579.5,
+591.0
+]
+},
+{
+"k": "8. Yangın algılama sistemi var mı, aktif mi?",
+"p": 0,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+608.0,
+619.5
+]
+},
+{
+"k": "9. Elektrik panolarında otomatik gazlı söndürme sistemi (FM-200) sistemi var mı, çalışır durumda mı?",
+"p": 0,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+643.0,
+654.5,
+666.0,
+677.5
+]
+},
+{
+"k": "10. Uyarı butonları işaretlenmiş mi? Görülebilir ve kolay erişilebilir durumda mı?",
+"p": 0,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+696.0,
+707.5
+]
+},
+{
+"k": "11. Acil durum aydınlatma sistemi var mı? (Asansör, yürüyen merdiven, pompa dairesi, pano odası, yangın dolaplarının bulunduğu alanda)",
+"p": 0,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+733.0,
+744.5,
+756.0,
+767.5,
+779.0,
+790.5
+]
+},
+{
+"k": "12. Acil kaçış yönlendirme levha ve armatürleri var mı? Mevzuata uygun mu? (Anlaşılır mı?, yanlış yönlendirme var mı?)",
+"p": 1,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+26.0,
+37.5,
+49.0,
+60.5
+]
+},
+{
+"k": "13. Acil Çıkış sayısı mevzuata uygun mu?",
+"p": 1,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+79.0,
+90.5
+]
+},
+{
+"k": "14. Acil çıkış kapıları, merdivenleri dışarıya açılıyor mu? Toplanma alanına engelsiz ulaşım var mı?",
+"p": 1,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+114.0,
+125.5,
+137.0,
+148.5
+]
+},
+{
+"k": "15. Acil çıkış ve tahliye yolları uygun genişlikte ve açık mı?",
+"p": 1,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+167.0,
+178.5
+]
+},
+{
+"k": "1. Asansörde kullanma talimatı var mı? Azami yolcu sayısı ve beyan yükü plakası var mı?",
+"p": 1,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+235.0,
+246.5
+]
+},
+{
+"k": "2. Asansörlerde kabin içerisinde kalan kişilerin kurtarılması için gerekli önlemler yeterli mi? (eğitimli personel, sesli iletişim vb)",
+"p": 1,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+272.0,
+283.5,
+295.0,
+306.5
+]
+},
+{
+"k": "3. Asansör kat geçişlerinde “YANGIN ve DEPREM SIRASINDA KULLANILMAZ” uyarısı var mı?",
+"p": 1,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+325.0,
+336.5,
+348.0,
+359.5
+]
+},
+{
+"k": "4. Asansörün muayene ve kontrol etiketi var mı? (Yeşil, mavi, kırmızı)",
+"p": 1,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+378.0,
+389.5
+]
+},
+{
+"k": "1. Mağazada elektrik odası var mı?",
+"p": 1,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+446.0,
+457.5,
+469.0
+]
+},
+{
+"k": "2. Var ise elektrik pano odasının kapısı yangına dayanıklı mı?",
+"p": 1,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+485.0,
+496.5,
+508.0
+]
+},
+{
+"k": "3. Elektrik pano odasının kapısında push bar mevcut mu?",
+"p": 1,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+525.0,
+536.5,
+548.0
+]
+},
+{
+"k": "4. Elektrik panolarının kapakları kapalı ve kilitli mi?",
+"p": 1,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+567.0,
+578.5,
+590.0
+]
+},
+{
+"k": "5. Elektrik panoları üzerinde gerekli uyarı ve ikazlar var mı?",
+"p": 1,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+607.0,
+618.5,
+630.0
+]
+},
+{
+"k": "6. Elektrik prizleri uygun mu? (Çocuk koruması veya kapağı var mı, sağlam mı? vs)",
+"p": 1,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+647.0,
+658.5,
+670.0
+]
+},
+{
+"k": "7. Pano önlerinde koruyucu yalıtkan paspas var mı?",
+"p": 1,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+689.0,
+700.5,
+712.0
+]
+},
+{
+"k": "8. Pano etrafında yanıcı malzeme bulunmaması için gerekli kontrol mevcut mu?",
+"p": 1,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+728.0,
+739.5,
+751.0
+]
+},
+{
+"k": "9. Elektrik pano odasında klima bulunmakta mı? Çalışıyor mu? (Çalışıp çalışmadığı mutlaka kontrol edilmeli)",
+"p": 1,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+770.0,
+781.5,
+793.0,
+804.5,
+816.0
+]
+},
+{
+"k": "1. Mağaza depo alanı içerisinde raflar devrilmeye karşı yere/duvara sabitlenmiş mi?",
+"p": 2,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+59.0,
+70.5
+]
+},
+{
+"k": "2. Malzeme istifleri devrilmeye karşı uygun yükseklikte mi?",
+"p": 2,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+96.0,
+107.5
+]
+},
+{
+"k": "3. Elektrik odasında malzeme depolaması yapılıyor mu?",
+"p": 2,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+133.0,
+144.5
+]
+},
+{
+"k": "1. İlkyardım yönetmeliği doğrultusunda yeterli ilkyardım personeli var mı? Eğitim belgesi var mı?",
+"p": 2,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+204.0,
+215.5,
+227.0,
+238.5
+]
+},
+{
+"k": "2. İlkyardım dolabı var mı? İlkyardım çantası / dolabı kontrolleri yapılıyor mu? Eksik malzeme var mı?",
+"p": 2,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+257.0,
+268.5,
+280.0,
+291.5
+]
+},
+{
+"k": "1. Pencereler açık olduklarında çalışanlar ve diğer kişiler için oluşacak tehlikeler engellenmiş mi?",
+"p": 2,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+344.0,
+355.5
+]
+},
+{
+"k": "2. Camlar ve aynalarda kırılma ve düşme tehlikesine karşı önlem alınmış mı?",
+"p": 2,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+381.0,
+392.5
+]
+},
+{
+"k": "3. Mağaza içerisinde tehlike yaratacak olağan dışı kesici/delici yüzeyler, keskin köşeli alanlar var mı? (Askı çapağı var mı?)",
+"p": 2,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+418.0,
+429.5,
+441.0,
+452.5
+]
+},
+{
+"k": "4. Vitrin ve giriş kapısında camlarda insanların çarpma ihtimaline karşı uyarıcı etiketler var mı?",
+"p": 2,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+474.0,
+485.5,
+497.0
+]
+},
+{
+"k": "1. Merdiven kenarı duvarlarda tutamak var mı?",
+"p": 2,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+548.0,
+559.5
+]
+},
+{
+"k": "2. Merdiven korkulukları sağlam ve uygun mu?",
+"p": 2,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+582.0,
+593.5
+]
+},
+{
+"k": "3. Merdivenlerde kaydırmazlığı sağlayan önlemler alınmış mı? (Bant…)",
+"p": 2,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+616.0,
+627.5
+]
+},
+{
+"k": "1. Mağaza içerisinde raflara erişmek için tabure ve sandalye kullanımı yapılıyor mu?",
+"p": 2,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+686.0,
+697.5,
+709.0
+]
+},
+{
+"k": "2. Kullanılan merdiven/ler güvenli mi? (Ayak takozları, gergi ipleri, kilitleri sağlam mı? EN 131 standardında mı? Çalışma yeri yüksekliğine uygun mu?)",
+"p": 2,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+728.0,
+739.5,
+751.0,
+762.5,
+774.0
+]
+},
+{
+"k": "1. Yürüyen merdivenlerde “Acil Durdurma Butonu” işaretlenmiş mi?",
+"p": 3,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+26.0,
+37.5,
+49.0
+]
+},
+{
+"k": "2. Yürüyen merdivenlerde “Güvenlik Uyarıları” var mı? (Resimli)",
+"p": 3,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+71.0,
+82.5
+]
+},
+{
+"k": "3. Yürüyen merdivenlerde giriş yönünde bebek arabası, alışveriş arabası ile binilmesini engelleyen bariyerler (delinatör) var mı? (Delinatör aynı zamanda sağlam ve güvenli mi?)",
+"p": 3,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+108.0,
+119.5,
+131.0,
+142.5,
+154.0,
+165.5,
+177.0
+]
+},
+{
+"k": "4. Yürüyen merdiven basamak ve küpeşte arasında boşluk engellenmiş mi? Sıkışmayı önlemek için fırça var mı? Sağlam mı?",
+"p": 3,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+193.0,
+204.5,
+216.0,
+227.5
+]
+},
+{
+"k": "5. Yürüyen merdiven trabzan yanı korkuluk seviyesi trabzandan yüksek seviyede mi?",
+"p": 3,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+246.0,
+257.5
+]
+},
+{
+"k": "6. Yürüyen merdivende dış küpeşteye tırmanmayı engelleyici aparat var mı? Yeterli mi?",
+"p": 3,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+283.0,
+294.5
+]
+},
+{
+"k": "7. Yürüyen merdiven kullanıcısının duvarlar, sütunlara çarpma/sıkışma riskine karşı deflektörler var mı?",
+"p": 3,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+320.0,
+331.5,
+343.0,
+354.5
+]
+},
+{
+"k": "1. Çalışanları iş tanımlarına göre ergonomiye uygunluk açısından değerlendiriniz",
+"p": 3,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+406.0,
+417.5
+]
+},
+{
+"k": "1. Çalışanları (yönetici, ekip arkadaşı, taşeron personel) değerlendiriniz",
+"p": 3,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+477.0,
+488.5
+]
+},
+{
+"k": "2. Uyku düzensizliği, gerginlik ve öfke, konsantrasyon bozukluğu, kaygı ve depresyon, panik ataklar, kendini suçlama, sosyal olarak geri çekilme, sigara ve alkol kullanımı, aşırı yemek yeme, bireysel hatalar ve iş kazaları başlıklarında değerlendirme",
+"p": 3,
+"x": 299,
+"w": 284,
+"s": 9,
+"min": 6,
+"ml": [
+514.0,
+525.5,
+537.0,
+548.5,
+560.0,
+571.5,
+583.0,
+594.5
+]
+},
+{
+"k": "Kontrol eden - adı soyadı",
+"p": 3,
+"x": 124,
+"y": 656,
+"w": 210,
+"s": 9
+},
+{
+"k": "Onaylayan - adı soyadı",
+"p": 3,
+"x": 344,
+"y": 656,
+"w": 238,
+"s": 9
+},
+{
+"k": "Tarih",
+"p": 3,
+"x": 124,
+"y": 676.4,
+"w": 210,
+"s": 9
+},
+{
+"k": "Tarih",
+"p": 3,
+"x": 344,
+"y": 676.4,
+"w": 238,
+"s": 9
+}
+]
+}
+]
 }
 }
