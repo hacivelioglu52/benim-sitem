@@ -769,3 +769,8 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 ## Yeni sürüm 40 – Eğitim katılım formu Teksen biçiminde
 - Eğitim katılım formu artık Teksen'in formmgz004.1 ve formmgz004.4 formları üzerine yazıyor (`yeni/ekler/*.pdf`, Word'den PDF'e çevrildi). 12 kişiden fazlası için sayfa çoğaltılır, sıra numaraları düzeltilir. "Çıktı biçimi" kutusundan genel (eski) düzen de seçilebilir.
 - SIRADAKİ: Sınav hazırla (004.3 / 006.3), işe dönüş "eğitimi veren" işaretleri, Koton raporu 05.12.
+
+## Yeni sürüm 41 – Sınav hazırla (Teksen sınav kâğıdı)
+- Yeni sayfa `#sinav` (`yeni/sinav.js`): Temel İSG (formmgz004.3) ve Acil Durum/Yangın (formmgz006.3) sınav kâğıtları, kişi başına bir sayfa; ad, soyad, görev, firma, yer, tarih forma yazılır. Sorular Teksen formundaki sorulardır (değişmez). PDF yalnız cihaza iner. Dosyalar `yeni/ekler/`.
+- Eski uygulamadaki soru bankalı/sertifikalı "Sınav hazırla" taşınmadı (Teksen formatı istendiği için).
+- SIRADAKİ: işe dönüş "eğitimi veren" işaretleri; Koton raporu cumartesi 05.12; kalan işler (yıllık plan, iş kazası takibi, DÖF, atama yazıları, personel eşitleme, Akkurtlar, KVKK en sonda).
