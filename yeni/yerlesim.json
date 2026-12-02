@@ -1064,5 +1064,528 @@
 ]
 }
 ]
+},
+"b-talimat": {
+"kaynaklar": [
+{
+"ad": "Teksen formu (formmgz004.2 İSG Talimatı)",
+"dosya": "formmgz004\\.2",
+"alanlar": [
+{
+"k": "Çalışanın adı soyadı",
+"p": 0,
+"x": 365,
+"y": 824.5,
+"w": 140,
+"s": 8.5,
+"al": "c"
+}
+]
+}
+]
+},
+"b-puantaj": {
+"kaynaklar": [
+{
+"ad": "Teksen formu (formmgz002 İGU & İH Puantaj)",
+"dosya": "formmgz002",
+"alanlar": [
+{
+"k": "İGU / İH (hangisi)",
+"p": 0,
+"x": 0,
+"y": 0,
+"w": 10,
+"s": 8,
+"sec": {
+"igu": [
+96.2,
+197
+],
+"ih": [
+156.6,
+197
+]
+}
+},
+{
+"k": "Adı Soyadı",
+"p": 0,
+"x": 270,
+"y": 197,
+"w": 100,
+"s": 10
+},
+{
+"k": "Marka Adı",
+"p": 0,
+"x": 446,
+"y": 197,
+"w": 112,
+"s": 10
+},
+{
+"k": "Ziyaret Tarihi",
+"p": 0,
+"x": 50,
+"y": 283,
+"w": 108,
+"s": 10
+},
+{
+"k": "Şube Adı",
+"p": 0,
+"x": 205,
+"y": 283,
+"w": 165,
+"s": 10
+},
+{
+"k": "Şube Yetkilisinin Adı Soyadı",
+"p": 0,
+"x": 382,
+"y": 283,
+"w": 175,
+"s": 10
+}
+]
+}
+]
+},
+"b-faaliyet": {
+"kaynaklar": [
+{
+"ad": "Teksen formu (Faaliyet Kontrol Listesi / İGU)",
+"dosya": "[Ff]aaliyet",
+"alanlar": [
+{
+"k": "1. Ziyaret Tarihi",
+"p": 0,
+"x": 252,
+"y": 88.5,
+"w": 108,
+"s": 9,
+"al": "c"
+},
+{
+"k": "2. Ziyaret Tarihi",
+"p": 0,
+"x": 360,
+"y": 88.5,
+"w": 108,
+"s": 9,
+"al": "c"
+},
+{
+"k": "3. Ziyaret Tarihi",
+"p": 0,
+"x": 469,
+"y": 88.5,
+"w": 108,
+"s": 9,
+"al": "c"
+},
+{
+"k": "Firma / Mağaza",
+"p": 0,
+"x": 18,
+"y": 712,
+"w": 234,
+"s": 9,
+"al": "c"
+},
+{
+"k": "İGU Ad Soyad",
+"p": 0,
+"x": 254,
+"y": 708.5,
+"w": 104,
+"s": 8.5,
+"al": "c"
+},
+{
+"k": "İGU Ad Soyad",
+"p": 0,
+"x": 362,
+"y": 708.5,
+"w": 104,
+"s": 8.5,
+"al": "c"
+},
+{
+"k": "İGU Ad Soyad",
+"p": 0,
+"x": 471,
+"y": 708.5,
+"w": 104,
+"s": 8.5,
+"al": "c"
+},
+{
+"k": "1. Mağaza tanıtım formu",
+"p": 0,
+"x": 0,
+"y": 126.8,
+"w": 100,
+"s": 8,
+"bol": [
+256
+]
+},
+{
+"k": "2. Puantaj",
+"p": 0,
+"x": 0,
+"y": 142.4,
+"w": 100,
+"s": 8,
+"bol": [
+256
+]
+},
+{
+"k": "3. Saha kontrol formu",
+"p": 0,
+"x": 0,
+"y": 158.1,
+"w": 100,
+"s": 8,
+"bol": [
+256
+]
+},
+{
+"k": "4. Temel İSG eğitimi verilmesi / alan kişi sayısı / alamayan kişi sayısı",
+"p": 0,
+"x": 0,
+"y": 182,
+"w": 100,
+"s": 8,
+"bol": [
+256
+]
+},
+{
+"k": "5. İSG talimatı (her çalışan için ayrı ayrı)",
+"p": 0,
+"x": 0,
+"y": 207.5,
+"w": 100,
+"s": 8,
+"bol": [
+256
+]
+},
+{
+"k": "6. Temel İSG sınavı",
+"p": 0,
+"x": 0,
+"y": 223.1,
+"w": 100,
+"s": 8,
+"bol": [
+256
+]
+},
+{
+"k": "7. Çalışanların temel eğitim sertifikası",
+"p": 0,
+"x": 0,
+"y": 241.1,
+"w": 100,
+"s": 8,
+"bol": [
+256
+]
+},
+{
+"k": "8. Acil durum ekipleri oluşturulma",
+"p": 0,
+"x": 0,
+"y": 258.9,
+"w": 100,
+"s": 8,
+"bol": [
+256
+]
+},
+{
+"k": "9. Acil durum ekibi ve yangın eğitimi / alan kişi sayısı / alamayan kişi sayısı",
+"p": 0,
+"x": 0,
+"y": 281.5,
+"w": 100,
+"s": 8,
+"bol": [
+256
+]
+},
+{
+"k": "10. Acil durum ekibi ve yangın eğitim sınavı",
+"p": 0,
+"x": 0,
+"y": 308.2,
+"w": 100,
+"s": 8,
+"bol": [
+256
+]
+},
+{
+"k": "11. Çalışanlara ayrıca yapılan eğitim sertifikası",
+"p": 0,
+"x": 0,
+"y": 326,
+"w": 100,
+"s": 8,
+"bol": [
+256
+]
+},
+{
+"k": "12. Çalışan temsilcisi belirleme",
+"p": 0,
+"x": 0,
+"y": 343.9,
+"w": 100,
+"s": 8,
+"bol": [
+256
+]
+},
+{
+"k": "13. Çalışan temsilcisi eğitimi",
+"p": 0,
+"x": 0,
+"y": 361.7,
+"w": 100,
+"s": 8,
+"bol": [
+256
+]
+},
+{
+"k": "14. Majör kusur varsa İSG tespit tutanağı",
+"p": 0,
+"x": 0,
+"y": 379.6,
+"w": 100,
+"s": 8,
+"bol": [
+256
+]
+},
+{
+"k": "15. İSG tespit ve öneri defteri",
+"p": 0,
+"x": 0,
+"y": 397.4,
+"w": 100,
+"s": 8,
+"bol": [
+256
+]
+},
+{
+"k": "16. Yıllık çalışma planı",
+"p": 0,
+"x": 0,
+"y": 415.3,
+"w": 100,
+"s": 8,
+"bol": [
+364
+]
+},
+{
+"k": "17. Eğitim planı",
+"p": 0,
+"x": 0,
+"y": 433.1,
+"w": 100,
+"s": 8,
+"bol": [
+364
+]
+},
+{
+"k": "18. Risk değerlendirmesi",
+"p": 0,
+"x": 0,
+"y": 451,
+"w": 100,
+"s": 8,
+"bol": [
+364
+]
+},
+{
+"k": "19. Risk değerlendirmesinin imzalarının tamamlanması",
+"p": 0,
+"x": 0,
+"y": 473,
+"w": 100,
+"s": 8,
+"bol": [
+364
+]
+},
+{
+"k": "20. Acil durum planı",
+"p": 0,
+"x": 0,
+"y": 496.5,
+"w": 100,
+"s": 8,
+"bol": [
+364
+]
+},
+{
+"k": "21. Acil durum krokisi",
+"p": 0,
+"x": 0,
+"y": 512.2,
+"w": 100,
+"s": 8,
+"bol": [
+473
+]
+},
+{
+"k": "22. Tatbikat",
+"p": 0,
+"x": 0,
+"y": 527.2,
+"w": 100,
+"s": 8,
+"bol": [
+473
+]
+},
+{
+"k": "23. Faaliyet kontrol listesi",
+"p": 0,
+"x": 0,
+"y": 541.8,
+"w": 100,
+"s": 8,
+"bol": [
+256
+]
+}
+]
+}
+]
+},
+"b-destek": {
+"kaynaklar": [
+{
+"ad": "Teksen formu (formmgz006.1 Destek Elemanı Atama Formu)",
+"dosya": "formmgz006\\.1",
+"alanlar": [
+{
+"k": "Firma adı",
+"p": 0,
+"x": 182.6,
+"y": 64.0,
+"w": 191.0,
+"s": 11,
+"cv": [
+180.1,
+53.3,
+194.5,
+15.0
+],
+"al": "c",
+"b": 1
+},
+{
+"k": "Firma adı",
+"p": 0,
+"x": 36.0,
+"y": 165.8,
+"w": 434.7,
+"s": 11,
+"cv": [
+33.5,
+157.8,
+438.2,
+12.0
+],
+"b": 1
+},
+{
+"k": "Destek Elemanı (Koruma) - ad soyad, cep telefonu",
+"p": 0,
+"x": 0,
+"y": 0,
+"w": 0,
+"s": 9.5,
+"tab": {
+"ys": [
+302.5,
+327.5
+],
+"x1": 170,
+"w1": 94,
+"x2": 274
+}
+},
+{
+"k": "Destek Elemanı (Kurtarma ekibi) - ad soyad, cep telefonu",
+"p": 0,
+"x": 0,
+"y": 0,
+"w": 0,
+"s": 9.5,
+"tab": {
+"ys": [
+352.5,
+379.5
+],
+"x1": 170,
+"w1": 94,
+"x2": 274
+}
+},
+{
+"k": "Destek Elemanı (Yangınla Mücadele, Söndürme) - ad soyad, cep telefonu",
+"p": 0,
+"x": 0,
+"y": 0,
+"w": 0,
+"s": 9.5,
+"tab": {
+"ys": [
+405.5,
+431.5
+],
+"x1": 170,
+"w1": 94,
+"x2": 274
+}
+},
+{
+"k": "Destek Elemanı (İlkyardım) - ad soyad, cep telefonu",
+"p": 0,
+"x": 0,
+"y": 0,
+"w": 0,
+"s": 9.5,
+"tab": {
+"ys": [
+459.5,
+484.5,
+509.5
+],
+"x1": 170,
+"w1": 94,
+"x2": 274
+}
+}
+]
+}
+]
 }
 }

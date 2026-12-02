@@ -755,7 +755,7 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 
 ## Yeni sürüm 36 – Teksen biçimi (devam)
 - Doldurulan çıktı artık Teksen'in orijinal PDF'i üzerine yazılıyor (pdf-lib + Liberation Sans). Dosyalar: `yeni/teksenpdf.js`, `yeni/yerlesim.json`, `yeni/vendor/`, `yeni/fontlar/`.
-- Teksen biçimi hazır şablonlar: kaza tutanağı, refakatçi (engelli/gebe), temsilci atama + eğitim, tespit tutanağı, kök neden, işe dönüş eğitimi, teslim tutanağı (7+ şablon). "Çıktı biçimi" seçicisinde Teksen formu ve "Genel düzen" seçilebilir.
+- Teksen biçimi hazır şablonlar: kaza tutanağı, refakatçi (engelli/gebe), temsilci atama + eğitim, tespit tutanağı, kök neden, işe dönüş eğitimi, teslim tutanağı (12 şablon: + talimat, puantaj, faaliyet listesi, destek elemanı). "Çıktı biçimi" seçicisinde Teksen formu ve "Genel düzen" seçilebilir.
 - Yerleşim üretici betikleri (`yerlesim_uret.py`, `yerlesim_ek.py`) depoda YOK, sandbox'ta; yerlesim.json elle de düzenlenebilir.
 - Sıra: kalan şablonlar (destek, talimat, puantaj, faaliyet, mağaza, saha, kaza araştırma, işbaşı + çok biçim), sonra eğitim katılım formu ve "Sınav hazırla" (004.3 / 006.3 formatı) Teksen formatında.
 - Risk ekibi ve acil durum ekip listesi için Teksen kaynak PDF yok; genel düzen kalır.
