@@ -759,3 +759,9 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Yerleşim üretici betikleri (`yerlesim_uret.py`, `yerlesim_ek.py`) depoda YOK, sandbox'ta; yerlesim.json elle de düzenlenebilir.
 - Sıra: kalan şablonlar (destek, talimat, puantaj, faaliyet, mağaza, saha, kaza araştırma, işbaşı + çok biçim), sonra eğitim katılım formu ve "Sınav hazırla" (004.3 / 006.3 formatı) Teksen formatında.
 - Risk ekibi ve acil durum ekip listesi için Teksen kaynak PDF yok; genel düzen kalır.
+
+## Yeni sürüm 39 – Teksen biçimi (hazır şablonlar tamam)
+- Teksen biçimi artık şu şablonların hepsinde var: kaza tutanağı, refakatçi (engelli/gebe), temsilci atama + eğitim, tespit, kök neden, işe dönüş, teslim, talimat, puantaj, faaliyet listesi, destek elemanı, mağaza tanıtım (2 sayfa), saha kontrol (4 sayfa), kaza araştırma raporu (2 sayfa), işbaşı eğitimi (2 farklı Teksen biçimi seçilebilir).
+- Genel düzende kalanlar (Teksen kaynak PDF yok): risk ekibi atama, acil durum ekip listesi.
+- teksenpdf.js alan türleri: normal, `ml` (çok satır), `sec` (işaret X, değerin başına göre), `cv` (nokta örtüsü), `on` (ön ek), `bol` (| ile sütunlara böl), `tab` (satırlarda "Ad, telefon").
+- SIRADAKİ: (1) Eğitim katılım formu (katilim.js) Teksen biçiminde (004.1/004.4 Word dosyalarını PDF'e çevirip kaynak olarak eklemek gerekir), (2) Sınav hazırla (004.3 / 006.3), (3) işe dönüş formunda "Eğitimi veren" işaretleri, (4) Koton raporu cumartesi 05.12.

@@ -2771,5 +2771,552 @@
 ]
 }
 ]
+},
+"b-arast": {
+"kaynaklar": [
+{
+"ad": "Teksen formu (Kaza Araştırma Raporu)",
+"dosya": "Kaza Araştırma Raporu\\.pdf",
+"alanlar": [
+{
+"k": "İşyerinin Adı / Unvanı",
+"p": 0,
+"x": 205,
+"y": 92,
+"w": 125,
+"s": 9.5
+},
+{
+"k": "Sicil No",
+"p": 0,
+"x": 205,
+"y": 123,
+"w": 125,
+"s": 9.5
+},
+{
+"k": "Adres",
+"p": 0,
+"x": 205,
+"w": 125,
+"s": 9,
+"min": 6,
+"ml": [
+146,
+157,
+168
+]
+},
+{
+"k": "Kazanın meydana geldiği bölüm",
+"p": 0,
+"x": 205,
+"y": 184,
+"w": 125,
+"s": 9.5
+},
+{
+"k": "Kaza gününde işbaşı saati",
+"p": 0,
+"x": 205,
+"y": 202.5,
+"w": 125,
+"s": 9.5
+},
+{
+"k": "Kaza tarihi ve saati",
+"p": 0,
+"x": 444,
+"y": 202.5,
+"w": 120,
+"s": 9
+},
+{
+"k": "Çalışan işçi sayısı (Erkek / Kadın / Çocuk / Eski hükümlü / Özürlü / Stajyer)",
+"p": 0,
+"x": 340,
+"y": 105,
+"w": 225,
+"s": 8
+},
+{
+"k": "Kazazedenin Adı Soyadı",
+"p": 0,
+"x": 205,
+"y": 237,
+"w": 125,
+"s": 9.5
+},
+{
+"k": "Yaşı / Öğrenim Durumu",
+"p": 0,
+"x": 450,
+"y": 237,
+"w": 115,
+"s": 9
+},
+{
+"k": "İşe Giriş Tarihi",
+"p": 0,
+"x": 205,
+"y": 260.5,
+"w": 125,
+"s": 9.5
+},
+{
+"k": "Sigorta sicil No / T.C. kimlik numarası",
+"p": 0,
+"x": 450,
+"y": 260.5,
+"w": 115,
+"s": 9
+},
+{
+"k": "Esas İşi",
+"p": 0,
+"x": 205,
+"y": 283.5,
+"w": 125,
+"s": 9.5
+},
+{
+"k": "Görev Süresi",
+"p": 0,
+"x": 450,
+"y": 283.5,
+"w": 115,
+"s": 9
+},
+{
+"k": "İşyerindeki Görevi",
+"p": 0,
+"x": 205,
+"y": 302,
+"w": 125,
+"s": 9.5
+},
+{
+"k": "İSG Eğitimi almış mı? (Evet / Hayır)",
+"p": 0,
+"x": 0,
+"y": 0,
+"w": 10,
+"s": 8,
+"sec": {
+"evet": [
+467,
+301
+],
+"hayır": [
+521.5,
+301
+]
+}
+},
+{
+"k": "Mesleki Eğitim almış mı? (Evet / Hayır)",
+"p": 0,
+"x": 0,
+"y": 0,
+"w": 10,
+"s": 8,
+"sec": {
+"evet": [
+467,
+320
+],
+"hayır": [
+521.5,
+320
+]
+}
+},
+{
+"k": "Olay anında yürütülmekte olan genel faaliyet",
+"p": 0,
+"x": 205,
+"y": 353.5,
+"w": 360,
+"s": 9.5
+},
+{
+"k": "Kazazedenin yürütmekte olduğu özel faaliyet",
+"p": 0,
+"x": 205,
+"w": 360,
+"s": 9.5,
+"min": 6,
+"ml": [
+372,
+384
+]
+},
+{
+"k": "Özel faaliyet sırasında kullandığı araç ve gereç",
+"p": 0,
+"x": 205,
+"w": 360,
+"s": 9.5,
+"min": 6,
+"ml": [
+399,
+411
+]
+},
+{
+"k": "Yaralanmaya neden olan olay",
+"p": 0,
+"x": 205,
+"w": 360,
+"s": 9.5,
+"min": 6,
+"ml": [
+430,
+442
+]
+},
+{
+"k": "Yaralanmaya neden olan araç-gereç",
+"p": 0,
+"x": 205,
+"y": 462,
+"w": 360,
+"s": 9.5
+},
+{
+"k": "Kazadan sonra sigortalı ne yaptı?",
+"p": 0,
+"x": 205,
+"w": 360,
+"s": 9.5,
+"min": 6,
+"ml": [
+480,
+492
+]
+},
+{
+"k": "Kaza sonucu iş göremezliği",
+"p": 0,
+"x": 205,
+"y": 512.5,
+"w": 360,
+"s": 9.5
+},
+{
+"k": "Kazanın sonucu (ramak kala, maddi hasar, hafif yaralanma, geçici / sürekli iş göremezlik, meslek hastalığı, ölüm)",
+"p": 0,
+"x": 0,
+"y": 0,
+"w": 10,
+"s": 9,
+"sec": {
+"ramak": [
+179.5,
+566.4
+],
+"maddi": [
+179.5,
+587.9
+],
+"hafif": [
+179.5,
+609.3
+],
+"geçici": [
+179.5,
+630.6
+],
+"sürekli": [
+179.5,
+652.1
+],
+"meslek": [
+179.5,
+673.5
+],
+"ölüm": [
+179.5,
+694.9
+]
+}
+},
+{
+"k": "Kazanın türü (düşme, elektrik çarpması, malzeme düşmesi, çarpma, sıkışma, çökme, yanma, kesilme, kimyasal maruziyet, zehirlenme, diğer)",
+"p": 0,
+"x": 0,
+"y": 0,
+"w": 10,
+"s": 9,
+"sec": {
+"düşme": [
+360,
+566.4
+],
+"elektrik": [
+360,
+587.9
+],
+"malzeme": [
+360,
+609.3
+],
+"çarpma": [
+360,
+630.6
+],
+"sıkışma": [
+360,
+652.1
+],
+"çökme": [
+360,
+673.5
+],
+"yanma": [
+360,
+694.9
+],
+"kesilme": [
+553,
+566.4
+],
+"kimyasal": [
+553,
+587.9
+],
+"zehirlenme": [
+553,
+609.3
+],
+"boğulma": [
+553,
+630.6
+],
+"makinaya": [
+553,
+652.1
+],
+"acil": [
+553,
+673.5
+],
+"diğer": [
+553,
+694.9
+]
+}
+},
+{
+"k": "Tıbbi müdahale yapıldı mı? (Yapıldı / Daha sonra yapıldı) - İl, ilçe, tarih, saat, yapanın adı, adres",
+"p": 1,
+"x": 30,
+"w": 165,
+"s": 8,
+"min": 6,
+"ml": [
+205,
+215,
+225,
+235,
+245,
+255,
+265,
+275,
+285,
+295
+]
+},
+{
+"k": "Kaza / Olay sonucu iş göremez gün sayısı",
+"p": 1,
+"x": 205,
+"y": 345,
+"w": 360,
+"s": 9.5
+},
+{
+"k": "Kaza ve olayın tanımlanması|u",
+"p": 1,
+"x": 30,
+"w": 535,
+"s": 9.5,
+"min": 6,
+"ml": [
+402,
+413.5,
+425,
+436.5,
+448
+]
+},
+{
+"k": "Kazanın tekrarını engellemek için planlanan düzeltici-önleyici faaliyetler|u",
+"p": 1,
+"x": 30,
+"w": 535,
+"s": 9.5,
+"min": 6,
+"ml": [
+501.5,
+513,
+524.5,
+536
+]
+},
+{
+"k": "Kaza şahitleri (Adı Soyadı, T.C. No)",
+"p": 1,
+"x": 130,
+"y": 592,
+"w": 435,
+"s": 9.5
+},
+{
+"k": "Raporun düzenlenme tarihi",
+"p": 1,
+"x": 190,
+"y": 650,
+"w": 270,
+"s": 9.5
+}
+]
+}
+]
+},
+"b-isbasi": {
+"kaynaklar": [
+{
+"ad": "Teksen formu (İşbaşı Sağlık ve Güvenliği Eğitim Katılım Formu)",
+"dosya": "formmgz009\\.1.*\\.pdf",
+"alanlar": [
+{
+"k": "Eğitim alan personelin adı soyadı",
+"p": 0,
+"x": 217,
+"y": 263.8,
+"w": 300,
+"s": 10
+},
+{
+"k": "Eğitim tarihi",
+"p": 0,
+"x": 217,
+"y": 277,
+"w": 300,
+"s": 10
+},
+{
+"k": "Görevi",
+"p": 0,
+"x": 217,
+"y": 303.8,
+"w": 300,
+"s": 10
+},
+{
+"k": "Eğitim şekli (örgün / online)",
+"p": 0,
+"x": 217,
+"y": 317,
+"w": 300,
+"s": 10
+},
+{
+"k": "Eğitimi veren (ad soyad / kurum)",
+"p": 0,
+"x": 76,
+"w": 215,
+"s": 9.5,
+"min": 6,
+"ml": [
+650,
+662,
+674
+]
+},
+{
+"k": "Eğitim alan personelin adı soyadı",
+"p": 0,
+"x": 301,
+"w": 215,
+"s": 9.5,
+"min": 6,
+"ml": [
+650
+]
+}
+]
+},
+{
+"ad": "Teksen formu (İşbaşı ve Oryantasyon Eğitim Katılım Formu – genel)",
+"dosya": "Oryantasyon Eğitim Katılım Formu \\(genel\\)",
+"alanlar": [
+{
+"k": "Firma adı",
+"p": 0,
+"x": 198,
+"y": 143.5,
+"w": 362,
+"s": 10
+},
+{
+"k": "Eğitim yeri",
+"p": 0,
+"x": 198,
+"y": 191.5,
+"w": 362,
+"s": 10
+},
+{
+"k": "Eğitim tarihi",
+"p": 0,
+"x": 222.3,
+"y": 165.4,
+"w": 110.2,
+"s": 10.5,
+"cv": [
+219.8,
+154.7,
+113.7,
+15.0
+],
+"al": "c"
+},
+{
+"k": "Eğitim alan personelin adı soyadı",
+"p": 0,
+"x": 216,
+"y": 523.5,
+"w": 178,
+"s": 10
+},
+{
+"k": "T.C. No",
+"p": 0,
+"x": 216,
+"y": 545,
+"w": 178,
+"s": 10
+},
+{
+"k": "Görevi",
+"p": 0,
+"x": 216,
+"y": 563.5,
+"w": 178,
+"s": 10
+},
+{
+"k": "Eğitimi veren (ad soyad / kurum)",
+"p": 0,
+"x": 112,
+"y": 772,
+"w": 150,
+"s": 8.5
+}
+]
+}
+]
 }
 }
