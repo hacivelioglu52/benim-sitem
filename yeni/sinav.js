@@ -24,7 +24,7 @@ window.Sinav=(function(){
       fKat.value=L.map(function(x){ return x.ad+' ; '+(x.gorev||''); }).join('\n'); if(!fFirma.value.trim()) fFirma.value=UI.firmaAd(b.F); st(L.length+' kişi alındı. Kişi adları PDF\'e yazılır; PDF yalnız bu cihaza iner.','ok'); });
     function fmtDate(v){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||''); return m?m[3]+'.'+m[2]+'.'+m[1]:''; }
     function kisiler(){ return fKat.value.split(/\n+/).map(function(l){ return l.trim(); }).filter(Boolean).map(function(l){ var a=l.split(/[;\t]/), ad=(a[0]||'').trim().replace(/\s+/g,' '), p=ad.split(' '), so=p.length>1?p.pop():''; return {adi:p.join(' '),soyadi:so,gorev:(a.slice(1).join(' ')||'').trim()}; }); }
-    bPdf.addEventListener('click',async function(){ try{ st('PDF hazırlanıyor…'); var t=SN[+sT.value], r=await fetch(t[0]+'?v=46'); if(!r.ok) throw new Error('Sınav kâğıdı açılamadı.'); var bytes=new Uint8Array(await r.arrayBuffer());
+    bPdf.addEventListener('click',async function(){ try{ st('PDF hazırlanıyor…'); var t=SN[+sT.value], r=await fetch(t[0]+'?v=47'); if(!r.ok) throw new Error('Sınav kâğıdı açılamadı.'); var bytes=new Uint8Array(await r.arrayBuffer());
       var al=t[2].map(function(a){ return {k:a[0],p:0,x:a[1],y:a[2],w:a[0]==='yer'||a[0]==='tarih'?205:215,s:10,min:6}; });
       var K=kisiler(); if(!K.length) K=[{}]; await window.TeksenPdf.hazir(); var L=window.PDFLib, son=await L.PDFDocument.create();
       for(var i=0;i<K.length;i++){ var b=await window.TeksenPdf.doldur(bytes,{alanlar:al},{adi:K[i].adi||'',soyadi:K[i].soyadi||'',gorev:K[i].gorev||'',firma:fFirma.value,yer:fYer.value,tarih:fmtDate(fTar.value)}); var d=await L.PDFDocument.load(b), cp=await son.copyPages(d,d.getPageIndices()); cp.forEach(function(x){ son.addPage(x); }); }

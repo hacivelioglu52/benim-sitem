@@ -790,3 +790,7 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - `yeni/kaza-esit.js`: uygunsuzluk işareti eşitlemesiyle aynı düzen (aynı gizli depo ve parola, ayrı dosya `kaza.sifreli.json`, IndexedDB durum anahtarı `kaza`). Kayıt bazında üç yönlü birleştirme: yalnız bir cihaz değiştirdiyse o alınır, ikisi de değiştirdiyse son düzenleme (`g`) kalır. Silme = `silindi:1`. `esitle.js`'e bağlandı (durum satırı, sıfırlama, tur, uyarı).
 - Test (sahte depo, iki cihaz simülasyonu): yazma, alma, kapatma, silme, yeni kayıt: hepsi doğru. Gerçek GitHub deposunda henüz denenmedi: Kerem iki cihazda 'Eşitle' sayfasından kontrol etmeli.
 - SIRADAKİ: personel/firma eşitlemesi (önce KVKK hatırlatması), Akkurtlar RD/sertifika, atama yazıları kontrolü, KVKK en sonda, Koton raporu 05.12.
+
+## Yeni sürüm 47 – Risk (RD) ve sertifika eski uygulamada kalıyor
+- Karar (Kerem "sen karar ver, formatı bozmadan devam et" dedi): Risk (RD) ve Sertifika (İSG) taşınmadı. Gerekçe: eski index.html'de ana betik (≈1400 satır) içine karışık, ortak durum kullanıyor ve 2,4 MB arka plan görseli (`__BG`) gerekiyor; aynen taşımak biçimi bozma riski taşır. Eski uygulama çalışıyor; yeni uygulamanın ana sayfasında "Risk değerlendirme ve sertifika (eski uygulama)" kutusu eski uygulamayı açar.
+- SIRADAKİ: Koton raporu 05.12 (belgeler gelince); KVKK en sonda; personel/firma eşitlemesi KVKK kararından sonra. Kerem'in yapacakları: iki cihazda eşitleme denemesi, atama yazıları ve Teksen formlarını gerçek verilerle deneme, Teksen yıllık plan formu karşılaştırması.

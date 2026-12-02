@@ -169,6 +169,7 @@
     kutu(g,{ad:'Firma karnesi',alt:'firmaların durumu yan yana',href:'#karne'});
     [['Eğitim','katılım formu, sınav, rehber ve afiş']].forEach(function(x){ kutu(g,{ad:x[0],alt:'Hazırlanıyor · '+x[1],ton:'bekliyor'}); });
     kutu(g,{ad:'Yıllık plan',alt:'yıllık eğitim ve çalışma planı (PDF, Word, Excel)',href:'#plan'});
+    kutu(g,{ad:'Risk değerlendirme ve sertifika (eski uygulama)',alt:'Kerem Sertifika açılır; üstteki "Risk (RD)" ve "Sertifika (İSG)" sekmeleri',href:'../'});
     kutu(g,{ad:'Raporlar',alt:'PDF, Excel veya Word raporu al',href:'#raporlar'});
     var gec=!sonYedek()||Date.now()-sonYedek()>=7*864e5;
     kutu(g,{ad:'Ayarlar ve yedek',alt:yedekYazi(),ton:gec?'uyari':'',href:'#ayarlar'});
