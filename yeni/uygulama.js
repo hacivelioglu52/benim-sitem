@@ -167,6 +167,7 @@
     kutu(g,{ad:'Sınav hazırla',alt:'Teksen sınav kâğıdı; kişi başına bir sayfa',href:'#sinav'});
     kutu(g,{ad:'Firma karnesi',alt:'firmaların durumu yan yana',href:'#karne'});
     [['Eğitim','katılım formu, sınav, rehber ve afiş']].forEach(function(x){ kutu(g,{ad:x[0],alt:'Hazırlanıyor · '+x[1],ton:'bekliyor'}); });
+    kutu(g,{ad:'Yıllık plan (eski uygulama)',alt:'Kerem Sertifika açılır; üstteki "Yıllık plan" sekmesini seçin',href:'../'});
     kutu(g,{ad:'Raporlar',alt:'PDF, Excel veya Word raporu al',href:'#raporlar'});
     var gec=!sonYedek()||Date.now()-sonYedek()>=7*864e5;
     kutu(g,{ad:'Ayarlar ve yedek',alt:yedekYazi(),ton:gec?'uyari':'',href:'#ayarlar'});
