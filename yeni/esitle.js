@@ -33,6 +33,7 @@ window.Esitle=(function(){
     L.push(['Bu açılışta son hata',iz.hata?tamSaat(iz.hata.t)+' · adım: '+iz.hata.adim+' · '+iz.hata.m:'yok']);
     L.push(['Kontrol takvimi eşitlemesi',window.KontrolEsit.durumYazi()]);
     L.push(['Uygunsuzluk işareti eşitlemesi',window.UygKapatEsit.durumYazi()]);
+    L.push(['İş kazası kayıtları eşitlemesi',window.KazaEsit.durumYazi()]);
     if(window.TeksenEsit.acik()) L.push(['Teksen eşitlemesi',window.TeksenEsit.durumYazi()]);
     return L;
   }
@@ -58,7 +59,7 @@ window.Esitle=(function(){
   }
   async function ayarOku(){ return (await depo('readonly',function(s){ return s.get('ayar'); }))||null; }
   function ayarYaz(a){ return depo('readwrite',function(s){ return s.put(a); }); }
-  function ayarSil(){ return depo('readwrite',function(s){ return s.delete('ayar'); }).then(function(){ return window.TeksenEsit.sifirla(); }).then(function(){ return window.KontrolEsit.sifirla(); }).then(function(){ return window.UygKapatEsit.sifirla(); }); }
+  function ayarSil(){ return depo('readwrite',function(s){ return s.delete('ayar'); }).then(function(){ return window.TeksenEsit.sifirla(); }).then(function(){ return window.KontrolEsit.sifirla(); }).then(function(){ return window.UygKapatEsit.sifirla(); }).then(function(){ return window.KazaEsit.sifirla(); }); }
 
   /* ---- Şifreleme ---- */
   function b64(u){ var s=''; for(var i=0;i<u.length;i+=32768) s+=String.fromCharCode.apply(null,u.subarray(i,i+32768)); return btoa(s); }
@@ -268,7 +269,7 @@ window.Esitle=(function(){
       var gecersiz=false;
       return tur().then(function(){ hata=''; iz.sonuc={t:Date.now(),y:bilgiNotu?'gelen değişiklik, imleç yazı kutusunda olduğu için bekletildi':'ziyaret eşitlemesi tamamlandı'}; },
         function(e){ hata=e&&e.message||String(e); gecersiz=!!(e&&e.kurulum); iz.hata={t:Date.now(),adim:iz.adim,m:hata}; iz.sonuc={t:Date.now(),y:'ziyaret eşitlemesi hata verdi'}; })
-        .then(ayarOku).then(function(a){ if(!a) return; if(gecersiz){ window.KontrolEsit.atla(); window.UygKapatEsit.atla(); return window.TeksenEsit.atla(); } adim('kontrol takvimi eşitleniyor'); return window.KontrolEsit.tur(a).then(ayarOku).then(function(c){ if(!c) return null; adim('uygunsuzluk işaretleri eşitleniyor'); return window.UygKapatEsit.tur(c).then(ayarOku); }).then(function(b){ if(!b) return; adim('Teksen eşitlemesi yapılıyor'); return window.TeksenEsit.tur(b); }); });
+        .then(ayarOku).then(function(a){ if(!a) return; if(gecersiz){ window.KontrolEsit.atla(); window.UygKapatEsit.atla(); window.KazaEsit.atla(); return window.TeksenEsit.atla(); } adim('kontrol takvimi eşitleniyor'); return window.KontrolEsit.tur(a).then(ayarOku).then(function(c){ if(!c) return null; adim('uygunsuzluk işaretleri eşitleniyor'); return window.UygKapatEsit.tur(c).then(ayarOku); }).then(function(c2){ if(!c2) return null; adim('iş kazası kayıtları eşitleniyor'); return window.KazaEsit.tur(c2).then(ayarOku); }).then(function(b){ if(!b) return; adim('Teksen eşitlemesi yapılıyor'); return window.TeksenEsit.tur(b); }); });
     });
     calisiyor=is.catch(function(e){ hata=e&&e.message||String(e); iz.hata={t:Date.now(),adim:iz.adim,m:hata}; }).then(function(){
       adim(''); calisiyor=null; durumCiz(); window.TeksenEsit.ekran(); anaYenile(); if(tekrar){ tekrar=false; tetikle(1000); }
@@ -279,7 +280,7 @@ window.Esitle=(function(){
   /* Ana sayfadaki "onayınız bekliyor / eşitleme sorunu" kutuları güncel kalsın */
   var uyariImza='';
   function anaYenile(){
-    var i=[!!hata,window.KontrolEsit.hataVar(),window.UygKapatEsit.hataVar(),window.TeksenEsit.hataVar(),window.TeksenEsit.soruVar()].join(); if(i===uyariImza) return; uyariImza=i;
+    var i=[!!hata,window.KontrolEsit.hataVar(),window.UygKapatEsit.hataVar(),window.KazaEsit.hataVar(),window.TeksenEsit.hataVar(),window.TeksenEsit.soruVar()].join(); if(i===uyariImza) return; uyariImza=i;
     if(/^#(ana)?$/.test(location.hash||'#')&&!document.getElementById('pencere').open&&!yaziyor()) UI.ciz();
   }
   function tetikle(ms){ if(!cfg) return; clearTimeout(bekleyen); bekleyen=setTimeout(simdi,ms); }
@@ -377,6 +378,7 @@ window.Esitle=(function(){
     if(basladi) return; basladi=true; UI=U;
     window.KontrolEsit.bagla({depo:depo,istek:istek,ghHata:ghHata,depoDenetle:depoDenetle,zarf:zarf,b64:b64,ub64:ub64,yerler:yerler,esle:esle,saat:saat,yaziyor:yaziyor,ayarVar:function(){ return ayarOku().then(function(a){ return !!a; }); },UI:function(){ return UI; }});
     window.UygKapatEsit.bagla({depo:depo,istek:istek,ghHata:ghHata,depoDenetle:depoDenetle,zarf:zarf,b64:b64,ub64:ub64,saat:saat,yaziyor:yaziyor,ayarVar:function(){ return ayarOku().then(function(a){ return !!a; }); },UI:function(){ return UI; }});
+    window.KazaEsit.bagla({depo:depo,istek:istek,ghHata:ghHata,depoDenetle:depoDenetle,zarf:zarf,b64:b64,ub64:ub64,saat:saat,yaziyor:yaziyor,ayarVar:function(){ return ayarOku().then(function(a){ return !!a; }); },UI:function(){ return UI; }});
     window.TeksenEsit.bagla({depo:depo,istek:istek,ghHata:ghHata,depoDenetle:depoDenetle,zarf:zarf,b64:b64,ub64:ub64,yerler:yerler,esle:esle,saat:saat,yaziyor:yaziyor,tetikle:tetikle,simdi:simdi,kilitle:kilitle,
       bekle:function(){ return calisiyor||Promise.resolve(); },ayarVar:function(){ return ayarOku().then(function(a){ return !!a; }); },UI:function(){ return UI; }});
     window.addEventListener('online',function(){ tetikle(500); });
@@ -386,6 +388,6 @@ window.Esitle=(function(){
     setInterval(function(){ if(!document.hidden&&!calisiyor&&!bekleyen) simdi(); },120000);
     ayarOku().then(function(a){ cfg=a; window.KontrolEsit.kur(a); durumCiz(); if(a){ if(location.hash.indexOf('#esitle')===0||/^#(ziyaret|ana)?$/.test(location.hash||'#')) UI.ciz(); simdi(); } },function(){});
   }
-  return {baslat:baslat,sayfa:sayfa,degisti:function(){ tetikle(10000); },simdi:simdi,durumYazi:durumYazi,hataVar:function(){ return !!hata||window.TeksenEsit.hataVar()||window.KontrolEsit.hataVar()||window.UygKapatEsit.hataVar(); },yerler:yerler,ziyaretNotu:ziyaretNotu,
+  return {baslat:baslat,sayfa:sayfa,degisti:function(){ tetikle(10000); },simdi:simdi,durumYazi:durumYazi,hataVar:function(){ return !!hata||window.TeksenEsit.hataVar()||window.KontrolEsit.hataVar()||window.UygKapatEsit.hataVar()||window.KazaEsit.hataVar(); },yerler:yerler,ziyaretNotu:ziyaretNotu,
     _test:{birKayit:birKayit,imza:imza,esle:esle,yerler:yerler}};
 })();

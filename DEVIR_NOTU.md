@@ -785,3 +785,8 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Test: egt/cal × PDF/Word/Excel + resmî form PDF indirildi, hata yok (betikler depoda değil).
 - Yıllık plan Teksen formu: Kerem sonra yükleyecek (kontrol etmedi); resmî form planı seçeneği var, aynı mı kontrol edilecek.
 - SIRADAKİ: Koton raporu cumartesi 05.12; personel/firma eşitlemesi (önce KVKK hatırlatması); Akkurtlar RD/sertifika; atama yazıları kontrolü; KVKK en sonda; kaza kayıtları için iki cihaz eşitlemesi (şimdilik yok).
+
+## Yeni sürüm 46 – İş kazası kayıtları iki cihazda eşitlenir
+- `yeni/kaza-esit.js`: uygunsuzluk işareti eşitlemesiyle aynı düzen (aynı gizli depo ve parola, ayrı dosya `kaza.sifreli.json`, IndexedDB durum anahtarı `kaza`). Kayıt bazında üç yönlü birleştirme: yalnız bir cihaz değiştirdiyse o alınır, ikisi de değiştirdiyse son düzenleme (`g`) kalır. Silme = `silindi:1`. `esitle.js`'e bağlandı (durum satırı, sıfırlama, tur, uyarı).
+- Test (sahte depo, iki cihaz simülasyonu): yazma, alma, kapatma, silme, yeni kayıt: hepsi doğru. Gerçek GitHub deposunda henüz denenmedi: Kerem iki cihazda 'Eşitle' sayfasından kontrol etmeli.
+- SIRADAKİ: personel/firma eşitlemesi (önce KVKK hatırlatması), Akkurtlar RD/sertifika, atama yazıları kontrolü, KVKK en sonda, Koton raporu 05.12.

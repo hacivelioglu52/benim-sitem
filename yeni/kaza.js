@@ -3,7 +3,7 @@ window.Kaza=(function(){
   var ANAHTAR='kigu-kaza-v1', SONUC=['Ramak kala','Maddi hasar','Hafif yaralanma','Geçici iş göremezlik','Sürekli iş göremezlik','Meslek hastalığı','Ölüm'];
   function coz(ham){ var o=null; try{ o=ham?JSON.parse(ham):null; }catch(e){} if(!o||!Array.isArray(o.list)) o={v:1,list:[]}; return o; }
   function oku(){ return coz(localStorage.getItem(ANAHTAR)); }
-  function yaz(o){ try{ localStorage.setItem(ANAHTAR,JSON.stringify(o)); }catch(e){ throw new Error('Kaydedilemedi: tarayıcının veri alanı dolu olabilir.'); } }
+  function yaz(o){ try{ localStorage.setItem(ANAHTAR,JSON.stringify(o)); }catch(e){ throw new Error('Kaydedilemedi: tarayıcının veri alanı dolu olabilir.'); } if(window.Esitle) window.Esitle.degisti(); }
   function bugun(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
   function tr(v){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||''); return m?m[3]+'.'+m[2]+'.'+m[1]:(v||''); }
   function acik(k){ return !k.silindi&&k.durum!=='kapali'; }
