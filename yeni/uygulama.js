@@ -168,7 +168,7 @@
     kutu(g,{ad:'Sınav hazırla',alt:'Teksen sınav kâğıdı; kişi başına bir sayfa',href:'#sinav'});
     kutu(g,{ad:'Firma karnesi',alt:'firmaların durumu yan yana',href:'#karne'});
     [['Eğitim','katılım formu, sınav, rehber ve afiş']].forEach(function(x){ kutu(g,{ad:x[0],alt:'Hazırlanıyor · '+x[1],ton:'bekliyor'}); });
-    kutu(g,{ad:'Yıllık plan (eski uygulama)',alt:'Kerem Sertifika açılır; üstteki "Yıllık plan" sekmesini seçin',href:'../'});
+    kutu(g,{ad:'Yıllık plan',alt:'yıllık eğitim ve çalışma planı (PDF, Word, Excel)',href:'#plan'});
     kutu(g,{ad:'Raporlar',alt:'PDF, Excel veya Word raporu al',href:'#raporlar'});
     var gec=!sonYedek()||Date.now()-sonYedek()>=7*864e5;
     kutu(g,{ad:'Ayarlar ve yedek',alt:yedekYazi(),ton:gec?'uyari':'',href:'#ayarlar'});
@@ -559,7 +559,7 @@
   function yonlendir(){
     if(!V) return; if(pen.open) pen.close();
     var p=location.hash.slice(1).split('/'), s=p[0]||'ana';
-    if(s==='firmalar') firmalarSayfa(); else if(s==='firma') firmaSayfa(coz(p[1])); else if(s==='pano') panoSayfa(coz(p[1]),coz(p[2])); else if(s==='personel') window.Personel.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='bugun') bugunSayfa(); else if(s==='ayarlar') ayarSayfa(); else if(s==='depo') window.Depo.sayfa(UI); else if(s==='katilim') window.Katilim.sayfa(UI,coz(p[1])); else if(s==='sinav') window.Sinav.sayfa(UI); else if(s==='kaza') window.Kaza.sayfa(UI); else if(s==='evrak') window.Evrak.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='karne') window.Karne.sayfa(UI); else if(s==='kontrol') window.Kontrol.sayfa(UI); else if(s==='program') window.Program.sayfa(UI); else if(s==='takvim') window.Hazirlik.sayfa(UI); else if(s==='raporlar') window.Rapor.sayfa(UI); else if(s==='ziyaret') window.Ziyaret.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='esitle') window.Esitle.sayfa(UI); else if(s==='zform') window.Ziyaret.formSayfa(UI,coz(p[1])); else anaSayfa();
+    if(s==='firmalar') firmalarSayfa(); else if(s==='firma') firmaSayfa(coz(p[1])); else if(s==='pano') panoSayfa(coz(p[1]),coz(p[2])); else if(s==='personel') window.Personel.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='bugun') bugunSayfa(); else if(s==='ayarlar') ayarSayfa(); else if(s==='depo') window.Depo.sayfa(UI); else if(s==='katilim') window.Katilim.sayfa(UI,coz(p[1])); else if(s==='sinav') window.Sinav.sayfa(UI); else if(s==='kaza') window.Kaza.sayfa(UI); else if(s==='plan') window.Plan.sayfa(UI); else if(s==='evrak') window.Evrak.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='karne') window.Karne.sayfa(UI); else if(s==='kontrol') window.Kontrol.sayfa(UI); else if(s==='program') window.Program.sayfa(UI); else if(s==='takvim') window.Hazirlik.sayfa(UI); else if(s==='raporlar') window.Rapor.sayfa(UI); else if(s==='ziyaret') window.Ziyaret.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='esitle') window.Esitle.sayfa(UI); else if(s==='zform') window.Ziyaret.formSayfa(UI,coz(p[1])); else anaSayfa();
     document.querySelectorAll('[data-sekme]').forEach(function(a){ var on=a.getAttribute('data-sekme')===(s==='firma'||s==='pano'?'firmalar':(s==='firmalar'||s==='bugun'||s==='personel'?s:'ana')); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
     var m={firma:'firmalar',pano:'firmalar',zform:'ziyaret'}[s]||s; if(!document.querySelector('[data-menu="'+m.replace(/\W/g,'')+'"]')) m='ana';
     document.querySelectorAll('[data-menu]').forEach(function(a){ if(a.getAttribute('data-menu')===m) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });

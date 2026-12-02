@@ -779,3 +779,9 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Kerem: uygulamayı yalnız iş güvenliği uzmanı kullanır (eğitimi veren = İGU varsayılan). Yıllık planı yeni uygulamaya TAŞI dedi (sıradaki iş). Teksen yıllık plan formunu sonra yükleyecek.
 - Yeni sayfa `#kaza` (`yeni/kaza.js`, kayıt anahtarı `kigu-kaza-v1`, yedeğe dahil): kaza kaydı, açık/kapandı, DÖF (nedenler, düzeltici faaliyet, sorumlu, termin). Her kayıttan tutanak, kaza araştırma, kök neden, işe dönüş formu tek tuşla açılır ve alanlar dolar (`Depo.onDoldur(id,harita)` + `#depo/sablon/<id>`). Ana sayfada kutu. İki cihaz eşitlemesi YOK (yalnız bu cihaz + yedek).
 - SIRADAKİ: yıllık planı (eski `p-plan`, index.html satır 3732–4138, anahtar `isg-plan-v2`, yedekte var) yeni uygulamaya taşımak; Koton raporu 05.12.
+
+## Yeni sürüm 45 – Yıllık plan yeni uygulamada
+- `#plan` sayfası (`yeni/plan.js`): eski uygulamadaki "Yıllık plan" sekmesinin kodu (index.html 3732–4138) aynen taşındı; ortak seçici (`__pick`) ve PDF yardımcıları (toJpeg/pdfBlob) kopyalandı; `setStatus` ve `offer` yeniden yazıldı (durum satırı + anchor indirme). Kayıt anahtarı eski uygulamayla ortak: `isg-plan-v2` (firma başına ayar), firmalar `isg-firms-v1`. Eski uygulamada plan kodu değişirse burada da değişmeli. Plan şablonu "Resmî form planı" = Teksen resmî eğitim planı formu (yalnız PDF).
+- Test: egt/cal × PDF/Word/Excel + resmî form PDF indirildi, hata yok (betikler depoda değil).
+- Yıllık plan Teksen formu: Kerem sonra yükleyecek (kontrol etmedi); resmî form planı seçeneği var, aynı mı kontrol edilecek.
+- SIRADAKİ: Koton raporu cumartesi 05.12; personel/firma eşitlemesi (önce KVKK hatırlatması); Akkurtlar RD/sertifika; atama yazıları kontrolü; KVKK en sonda; kaza kayıtları için iki cihaz eşitlemesi (şimdilik yok).

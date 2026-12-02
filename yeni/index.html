@@ -53,6 +53,13 @@ footer a{color:var(--ana)}
 #depo .field{display:block;margin-top:10px}
 #depo .field span{display:block;font-weight:600;margin-bottom:4px}
 #depo [hidden]{display:none!important}
+.fdlg{--line:var(--cizgi);--bg:#fff;--ink:var(--yazi);--surface:#f7f8fa;--accent:var(--ana);--muted:var(--soluk);border:1px solid var(--cizgi);border-radius:12px;padding:0;width:min(920px,96vw);max-height:92vh;background:#fff;color:var(--yazi)}
+.fdlg[open]{display:flex;flex-direction:column}.fdlg::backdrop{background:rgba(0,0,0,.5)}
+.fdlg-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--cizgi);background:#f7f8fa}
+.fdlg .btn{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--cizgi);background:#fff;cursor:pointer}.fdlg .btn.primary{background:var(--ana);border-color:var(--ana);color:#fff}.fdlg .btn.quiet{color:var(--soluk)}
+.fdlg input[type=text],.fdlg input[type=search]{font:inherit;padding:10px;border:1px solid var(--cizgi);border-radius:10px}
+.pk{width:min(520px,96vw);height:fit-content!important;max-height:88vh!important}.pk-body{padding:12px 14px;overflow:auto;max-height:calc(92vh - 70px)}.pk-row{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font:inherit;color:inherit;cursor:pointer;margin-bottom:6px}.pk-row.on{border-color:var(--accent);background:#fff}.pk-row input{width:20px;height:20px;flex:none;pointer-events:none}.pk-t{display:flex;flex-direction:column;min-width:0}.pk-t small{color:var(--muted);font-size:12px}.pk-all{font-weight:700}.pk-grp{font-weight:700;font-size:13px;color:var(--muted);margin:12px 2px 6px}.pk-crow{display:flex;gap:8px}.pk-crow input{flex:1;min-width:0}
+
 dialog{width:min(640px,94vw);max-height:86vh;padding:0;border:1px solid var(--cizgi);border-radius:14px;color:var(--yazi)}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:rgba(0,0,0,.45)}
@@ -275,6 +282,7 @@ a.prog-satir b{color:var(--ana)}
   <a href="#katilim" data-menu="katilim"><span>Eğitim katılım formu</span></a>
   <a href="#sinav" data-menu="sinav"><span>Sınav hazırla</span></a>
   <a href="#kaza" data-menu="kaza"><span>İş kazası takibi</span></a>
+  <a href="#plan" data-menu="plan"><span>Yıllık plan</span></a>
   <p>Sistem</p>
   <a href="#esitle" data-menu="esitle"><span>İki cihaz eşitleme</span><span class="isaret" id="menu-uyari" role="img" hidden>!</span></a>
   <a href="#ayarlar" data-menu="ayarlar"><span>Ayarlar ve yedek</span></a>
@@ -294,33 +302,34 @@ a.prog-satir b{color:var(--ana)}
   <div class="pencere-ust"><h2 id="pencere-baslik"></h2><button type="button" id="pencere-kapat">Kapat</button></div>
   <div id="pencere-icerik"></div>
 </dialog>
-<script src="hesap.js?v=44"></script>
-<script src="veri.js?v=44"></script>
-<script src="uygkapat.js?v=44"></script>
-<script src="kayit.js?v=44"></script>
-<script src="yedek.js?v=44"></script>
-<script src="personel.js?v=44"></script>
-<script src="teksen.js?v=44"></script>
-<script src="jszip.min.js?v=44"></script>
-<script src="rapor.js?v=44"></script>
-<script src="pdfindir.js?v=44"></script>
-<script src="evrak.js?v=44"></script>
-<script src="depo.js?v=44"></script>
-<script src="teksenpdf.js?v=44"></script>
-<script src="katilim.js?v=44"></script>
-<script src="sinav.js?v=44"></script>
-<script src="kaza.js?v=44"></script>
-<script src="ziyaret.js?v=44"></script>
-<script src="kontrol.js?v=44"></script>
-<script src="esitle.js?v=44"></script>
-<script src="teksen-esit.js?v=44"></script>
-<script src="kontrol-esit.js?v=44"></script>
-<script src="uygkapat-esit.js?v=44"></script>
-<script src="karne.js?v=44"></script>
-<script src="planal.js?v=44"></script>
-<script src="program.js?v=44"></script>
-<script src="hazirlik.js?v=44"></script>
-<script src="uygulama.js?v=44"></script>
+<script src="hesap.js?v=45"></script>
+<script src="veri.js?v=45"></script>
+<script src="uygkapat.js?v=45"></script>
+<script src="kayit.js?v=45"></script>
+<script src="yedek.js?v=45"></script>
+<script src="personel.js?v=45"></script>
+<script src="teksen.js?v=45"></script>
+<script src="jszip.min.js?v=45"></script>
+<script src="rapor.js?v=45"></script>
+<script src="pdfindir.js?v=45"></script>
+<script src="evrak.js?v=45"></script>
+<script src="depo.js?v=45"></script>
+<script src="teksenpdf.js?v=45"></script>
+<script src="katilim.js?v=45"></script>
+<script src="sinav.js?v=45"></script>
+<script src="kaza.js?v=45"></script>
+<script src="plan.js?v=45"></script>
+<script src="ziyaret.js?v=45"></script>
+<script src="kontrol.js?v=45"></script>
+<script src="esitle.js?v=45"></script>
+<script src="teksen-esit.js?v=45"></script>
+<script src="kontrol-esit.js?v=45"></script>
+<script src="uygkapat-esit.js?v=45"></script>
+<script src="karne.js?v=45"></script>
+<script src="planal.js?v=45"></script>
+<script src="program.js?v=45"></script>
+<script src="hazirlik.js?v=45"></script>
+<script src="uygulama.js?v=45"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(r){
