@@ -736,11 +736,19 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Test (uydurma veri, yerel sunucu, 1300 ve 375 px): 20/20 (tür içeriği, firma/şube seçimi, Akkurtlar yok, 30 kişi 2 sayfa PDF, boş liste PDF, kayıtlar değişmedi, sayfa hatası yok); PDF sayfası gözle bakıldı. Gerçek veri ve gerçek telefon **denenmedi**.
 - Sürüm 33 ile sürüm 32 telefonda/bilgisayarda henüz doğrulanmadı.
 
-## Yeni sohbete devir (01.12.2026 gece, sürüm 33 sonrası) — buradan devam et
+## Yeni sürüm 34: Hazır formlarda "Doldur" ve sistemden doldurma (02.12.2026 sabah, Kerem isteği)
+- Kerem (sürüm 33 görünüyor dedi): Evrak deposunda "Aç / indir" otomatik indiriyor; formlar sistem üzerinden doldurulup çıktı alınabilsin. 2. madde bittikten sonra sıradaki iş seçimi asistana bırakıldı.
+- Yapıldı: 29 hazır formdan 27'sinde "Doldur" düğmesi: ilgili Form şablonuna (19 şablon) veya Eğitim katılım formuna (`#katilim/<tür>`: isbasi, temel, acil) gider. Karşılığı olmayanlar: Temel İSG ve Acil Durum **sınav soruları** (2 dosya; "Doldurulabilir karşılığı yok" yazar). Eşleme tablosu `depo.js` içinde `ESLE` (dosya adındaki formmgz numarasına göre).
+- Form şablonları sekmesinde "Sistemden doldur" paneli: firma/şube seçilince firma, mağaza, şehir, adres, sicil, çalışan sayısı; kişi seçilince ad ve görev alanları kayıttan gelir. **T.C. no, telefon, imza doldurulmaz.** Puantajdaki "Adı Soyadı" (İGU) kişiyle doldurulmaz. Akkurtlar listede yok. Kayıt yazılmaz. Etiketlere göre eşleme `K.deger` içinde; yeni şablon etiketi eklenirse oraya da bakılmalı.
+- Not: `depo.js` artık elle de değiştirildi (yalnız betikle yeniden üretilemez). Şehir ve adres alanları Teksen kaydında varsa gelir; testte Teksen verisi olmadığı için denenmedi (firma, şube, çalışan sayısı, kişi adı/görev denendi).
+- Test (uydurma veri, 1300 ve 375 px): yeni 30/30; eski testler (v32 ve v33) aynen geçiyor ("şablon sayısı 25" eşiği testin eski hatası). Gerçek cihaz ve gerçek Teksen verisi denenmedi.
+- Sıradaki: sınav hazırla (iki "karşılığı yok" dosya bunun için), sonra yıllık plan, iş kazası takibi, DÖF. Koton raporu 05.12 cumartesi.
+
+## Yeni sohbete devir (01.12.2026 gece, sürüm 34 sonrası) — buradan devam et
 (Önceki "buradan devam et" bölümlerinin yerine geçer. KVKK hatırlatma listesi aynen geçerli; sürüm 19 (7), 28 (8), 31 (9) maddeleri eklenir.)
-- Durum: `/yeni/` sürüm 33, eski uygulama v235.
-- Önce sorulacak: sürüm 32 ve 33 görünüyor mu; Evrak deposu (29 form, kendi evrakları) ve Eğitim katılım formu PDF'i telefonda çalışıyor mu.
-- Sıradaki (Kerem "sen karar ver" dedi): eğitimde kalanlar: sınav hazırla (eski `p-sinav`, soru bankası, firma/sertifika bağımlı), yıllık plan (eski `p-plan`, ~146 KB kod), sertifika; yeni iş kazası takibi ve DÖF (eski uygulamada DÖF yok). Her biri önce kısa plan. Koton raporu cumartesi 05.12 (belgeler gelince).
+- Durum: `/yeni/` sürüm 34, eski uygulama v235.
+- Önce sorulacak: sürüm 34 görünüyor mu; hazır formda Doldur ve Sistemden doldur çalışıyor mu; Evrak deposu (29 form, kendi evrakları) ve Eğitim katılım formu PDF'i telefonda çalışıyor mu.
+- Sıradaki (Kerem "sen karar ver" dedi): sınav hazırla (eski `p-sinav`, soru bankası, firma/sertifika bağımlı), yıllık plan (eski `p-plan`, ~146 KB kod), sertifika; yeni iş kazası takibi ve DÖF (eski uygulamada DÖF yok). Her biri önce kısa plan. Koton raporu cumartesi 05.12 (belgeler gelince).
 - Kararlar: TC rapor dışında; Akkurtlar rapor, karne, program, takvim, kontrol takvimi ve katılım formu seçimi dışında; Koton mağaza sayfalarına dokunulmaz; kaşe görselleri koda eklenmez; EK-2 sonraya; KVKK en sonda.
 - Çalışma kuralları: sade Türkçe; önce açıkla, onay al, sonra yap, sonra rapor ver; Kerem aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir; onay soruları mesaj sonunda numaralı; cevabı boş soru varsa o işe başlamadan sor; kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.
 - **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.

@@ -50,7 +50,7 @@ window.Katilim=(function(){
     };
   var TUR=[['isbasi','İşbaşı oryantasyon eğitimi'],['alarm','Alarm iğnesi ve ürün güvenlik alarmı eğitimi'],['tahliye','Mağaza acil durum ve tahliye planı eğitimi'],['isaret','Güvenlik işaretleri ve levhalar eğitimi'],['bolge','Reyon, kasa ve depo güvenliği eğitimi'],['elektrik','Elektrik güvenliği eğitimi'],['ilkyardim','İlk yardım eğitimi'],['merdiven','Seyyar merdiven ve yüksekte çalışma eğitimi'],['ergonomi','Ergonomi ve ayakta çalışma eğitimi'],['temel','Temel İSG eğitimi'],['acil','Acil durum ekibi ve yangın eğitimi'],['bos','Boş form']];
   function akkurt(ad){ return /AKKURT/i.test(ad||''); }
-  function sayfa(UI){
+  function sayfa(UI,tur){
     var E=UI.E, ana=document.getElementById('ana'), V=UI.veri();
     UI.sayfa('Eğitim katılım formu','Eğitim türünü seçin; adı ve içeriği hazır gelir, isterseniz değiştirin. Katılımcıları her satıra bir kişi (Ad Soyad ; Görev) yazın ya da şube personelinden alın. Çıktı PDF olarak bu cihaza iner; kayıt değişmez.');
     var kap=E('div','form'); kap.id='katilim'; ana.appendChild(kap);
@@ -69,6 +69,7 @@ window.Katilim=(function(){
     var det=E('details'); det.appendChild(E('summary',null,'Form bilgileri (isteğe bağlı: belge no, revizyon)')); var di=['Döküman no','Revizyon no','Revizyon tarihi','Yayın tarihi'].map(function(a){ var l=E('label'); l.appendChild(E('span',null,a)); var i=document.createElement('input'); i.type='text'; l.appendChild(i); det.appendChild(l); return i; }); kap.appendChild(det);
     var isl=E('div','islemler'); var bP=E('button','dugme','Şube personelini al'), bPdf=E('button','dugme ana','Katılım formu (PDF)'); bP.type=bPdf.type='button'; isl.appendChild(bP); isl.appendChild(bPdf); kap.appendChild(isl); kap.appendChild(durum);
     sT.addEventListener('change',function(){ var t=TYPES[sT.value]; fAd.value=t.n; fIc.value=t.c; });
+    if(tur&&TYPES[tur]){ sT.value=tur; fAd.value=TYPES[tur].n; fIc.value=TYPES[tur].c; }
     sB.addEventListener('change',function(){ var b=birimler[+sB.value]; if(b&&!fIsy.value.trim()) fIsy.value=UI.firmaAd(b.F); });
     bP.addEventListener('click',function(){ var b=birimler[+sB.value]; if(!b){ st('Önce firma / şube seçin.','bad'); return; }
       var L=(V.kisiler[b.u.fid+'|'+b.u.sube]||[]).slice().sort(function(x,y){ return String(x.ad).localeCompare(String(y.ad),'tr'); }).filter(function(x){ return x.ad; });

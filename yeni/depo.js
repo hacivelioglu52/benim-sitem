@@ -5,10 +5,14 @@ window.Depo=(function(){
   var K={d:null,f:null,liste:null,yuklendi:false,hata:false,durum:null};
   K.yukle=function(){
     if(K.p) return K.p;
-    K.p=fetch('formlar.json?v=33').then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); }).then(function(a){ K.liste=a; K.yuklendi=true; })
+    K.p=fetch('formlar.json?v=34').then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); }).then(function(a){ K.liste=a; K.yuklendi=true; })
       .catch(function(){ K.liste=[]; K.hata=true; K.yuklendi=true; K.p=null; });
     return K.p;
   };
+  /* Hazır form dosya adı -> doldurulabilir şablon (s) veya Eğitim katılım formu türü (k). Sınav soruları için henüz karşılık yok. */
+  var ESLE=[[/^Faaliyet Kontrol/i,'b-faaliyet'],[/formmgz001/i,'b-magaza'],[/formmgz002/i,'b-puantaj'],[/formmgz003/i,'b-saha'],[/formmgz004\.2/i,'b-talimat'],[/formmgz004\.3|formmgz006\.3|Sınav Soruları/i,null],[/formmgz004\.1.*Temel/i,null,'temel'],[/formmgz004\.[14]/i,null,'isbasi'],[/formmgz005\.1/i,'b-temsatama'],[/formmgz005\.2/i,'b-temseg'],[/formmgz006\.1/i,'b-destek'],[/formmgz006\.2/i,null,'acil'],[/formmgz007/i,'b-tespit'],[/formmgz008\.1/i,'b-refe'],[/formmgz008\.2/i,'b-gebe'],[/formmgz008\.3|Kaza Sonrası Eğitim/i,'b-donus'],[/formmgz008\.4|Kaza Tutana/i,'b-kaza'],[/formmgz008\.5/i,'b-kok'],[/Kaza Araştırma/i,'b-arast'],[/Teslim Tutanağı/i,'b-teslim'],[/formmgz009|İşbaşı Eğitim Katılım|İşbaşı ve Oryantasyon|Oryantasyon - İşbaşı/i,'b-isbasi']];
+  K.esle=function(ad){ for(var i=0;i<ESLE.length;i++){ if(ESLE[i][0].test(ad)){ return ESLE[i][1]?{s:ESLE[i][1]}:(ESLE[i][2]?{k:ESLE[i][2]}:null); } } return null; };
+  K.git=function(m){ if(m.k){ location.hash='#katilim/'+m.k; return; } if(K.sec) K.sec(1); K.sablon(m.s); try{ window.scrollTo(0,0); }catch(e){} };
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
   function setStatus(m,k){ if(!K.durum) return; K.durum.textContent=m||''; K.durum.className='not'+(k==='bad'?' hata':''); }
   function toJpeg(canvas) {
@@ -82,7 +86,7 @@ window.Depo=(function(){
     var armed=null;
     function render(){ list.textContent='';
       if(curF===HAZIR){ if(!K.yuklendi){ info.textContent='Hazır formlar yükleniyor…'; K.yukle().then(render); return; } var rl=readyList().filter(function(x){ return !q||x.n.toLocaleLowerCase('tr').indexOf(q)>=0; }); info.textContent=K.hata?'Hazır formlar açılamadı. İnternet bağlantısını kontrol edip sayfayı yenileyin.':(rl.length?rl.length+' hazır form':'Aramaya uygun form yok.');
-        rl.forEach(function(x){ var r=row(x.n,size(Math.round(x.b.length*0.75))); var bo=el('button','btn','Aç / indir'); bo.type='button'; bo.addEventListener('click',function(){ offer(x.n,b64blob(x.b,x.m)); }); r.appendChild(bo); list.appendChild(r); }); return; }
+        rl.forEach(function(x){ var r=row(x.n,size(Math.round(x.b.length*0.75))); var bo=el('button','btn','Aç / indir'); bo.type='button'; bo.addEventListener('click',function(){ offer(x.n,b64blob(x.b,x.m)); }); var mp=K.esle(x.n); if(mp){ var bf=el('button','btn primary','Doldur'); bf.type='button'; bf.addEventListener('click',function(){ K.git(mp); }); r.appendChild(bf); } else { r.appendChild(el('span','hint','Doldurulabilir karşılığı yok')); } r.appendChild(bo); list.appendChild(r); }); return; }
       tx('readonly',function(s){ return s.getAll(); }).then(function(all){ all=(all||[]).filter(function(x){ return x.folder===curF && (!q||x.name.toLocaleLowerCase('tr').indexOf(q)>=0); }).sort(function(a,b){ return a.name.localeCompare(b.name,'tr'); });
       info.textContent=all.length?all.length+' evrak':(q?'Aramaya uygun evrak yok.':'Bu klasörde evrak yok. “Bu klasöre evrak ekle” ile ekleyin.');
       all.forEach(function(x){ var r=row(x.name,size(x.size)+' · '+x.date);
@@ -137,6 +141,9 @@ window.Depo=(function(){
           G.r.forEach(addRow); var ab=el('button','btn quiet sm','+ Satır ekle'); ab.type='button'; ab.addEventListener('click',function(){ addRow(null); }); fill.appendChild(ab); inputs.push(st); return; }
         var w=el('label','field'); w.appendChild(el('span',null,f.l)); var i=document.createElement(f.long?'textarea':'input'); if(f.long) i.rows=f.def?8:4; else i.type='text'; i.value=f.def||(/^(tarih|tespit tarihi|eğitim tarihi|raporun düzenlenme tarihi)$/i.test(f.l)?today:(cf&&/^(firma|firma adı|firma \/ işyeri adı|işyeri unvanı|firma \/ mağaza adı)$/i.test(f.l)?(cf.name||''):'')); i.style.width='100%'; w.appendChild(i); fill.appendChild(w); inputs.push(i); }); }
     function pick2(){ var id=tSel.value; var b=BUILT.filter(function(f){ return f.id===id; })[0]; isB=!!b; cur=b||forms.filter(function(f){ return f.id===id; })[0]||null; tCopy.hidden=!isB||cur.fields.some(function(f){ return f.g; }); edit.hidden=true; if(cur&&!isB){ eN.value=cur.name; eF.value=cur.fields.map(function(f){ return (f.h?'#':'')+f.l+(f.long?' (uzun)':''); }).join('\n'); edit.hidden=false; } showFill(); }
+    var _sf=showFill; showFill=function(){ _sf(); try{ K.uygula(cur,inputs); }catch(e){} };
+    K.sablon=function(id){ tSel.value=id; pick2(); };
+    K.yenile=function(){ if(cur) K.uygula(cur,inputs); };
     tSel.addEventListener('change',pick2);
     tNew.addEventListener('click',function(){ cur=null; isB=false; tSel.value=''; tCopy.hidden=true; eN.value=''; eF.value=''; edit.hidden=false; showFill(); eN.focus(); });
     tCopy.addEventListener('click',function(){ if(!cur||!isB) return; var c={id:uid2(),name:cur.name+' (kopya)',fields:cur.fields.map(function(f){ return {l:f.l,long:f.long,def:f.def,h:f.h}; })}; forms.push(c); sj('osgb-forms',forms); cur=c; isB=false; fillT(); pick2(); setStatus('Kopya oluşturuldu; alanları düzenleyebilirsiniz.','ok'); });
@@ -173,6 +180,43 @@ window.Depo=(function(){
     fillT(); showFill();
   })();
   }
+  /* Form şablonlarını sistemdeki kayıtlardan doldurma: firma/şube (ünvan, şehir, adres, sicil, çalışan sayısı) ve isteğe bağlı kişi (ad, görev).
+     T.C. kimlik no, telefon, imza hiçbir zaman doldurulmaz. Akkurtlar listede çıkmaz. Hiçbir kayıt yazılmaz. */
+  K.bilgi=null; K.kisi=null;
+  var TRK=function(s){ return String(s||'').toLocaleLowerCase('tr').replace(/\s+/g,' ').trim(); };
+  K.deger=function(id,etiket){
+    var l=TRK(etiket), b=K.bilgi, k=K.kisi, v='';
+    if(b){
+      if(/^(firma|firma adı|firma \/ işyeri adı|işyeri unvanı|çalıştığı firma adı|işyerinin adı \/ unvanı|işyerinin adı|marka|marka adı)$/.test(l)) v=b.firma;
+      else if(/^(mağaza \/ firma adı|firma \/ mağaza|firma \/ mağaza adı)$/.test(l)) v=b.firma+(b.sube?' - '+b.sube:'');
+      else if(/^(mağaza|mağaza adı|şube adı|mağaza kodu \/ adı|olayın gerçekleştiği şube)$/.test(l)) v=b.sube||b.firma;
+      else if(l==='şehir') v=b.il; else if(/^(mağaza adres|adres|kazanın olduğu yer adresi)$/.test(l)) v=b.adres;
+      else if(/^(sicil no|kurum sicil no)$/.test(l)) v=b.sicil; else if(l==='çalışan sayısı') v=b.calisan;
+    }
+    if(!v&&k&&id!=='b-puantaj'){
+      if(/^(adı soyadı|çalışanın adı soyadı|çalışan adı soyadı|personel adı soyadı|eğitim alan personelin adı soyadı|eğitime katılanın adı soyadı|iş kazası geçiren personel isim \/ soyisim|kazazedenin adı soyadı|kaza geçiren işçinin adı soyadı - tc)$/.test(l)) v=k.ad;
+      else if(/^(görevi|personel görevi|görevi \/ unvanı)$/.test(l)) v=k.gorev;
+    }
+    return v?String(v):'';
+  };
+  K.uygula=function(cur,inputs){ if(!cur||(!K.bilgi&&!K.kisi)) return; cur.fields.forEach(function(f,ix){ var i=inputs[ix]; if(!i||i.g||f.h) return; var v=K.deger(cur.id,f.l); if(v) i.value=v; }); };
+  K.panel=function(UI){
+    var E=UI.E, V=UI.veri(), ak=function(a){ return /AKKURT/i.test(a||''); }, bizim=window.Teksen.akkurtSiciller(V.firmalar,{firms:V.data.f,meta:V.data.meta}), br=[];
+    V.firmalar.filter(function(f){ return !f.pasif&&!f.arsiv&&!ak(f.name); }).forEach(function(F){ UI.birimler(F).forEach(function(u){ if(u.recs.some(function(r){ return ak(r.ad)||ak(r.sube)||bizim(r.sicil); })) return; br.push({F:F,u:u,ad:UI.firmaAd(F)+(u.sube?' · '+u.sube:'')}); }); });
+    br.sort(function(a,b){ return a.ad.localeCompare(b.ad,'tr'); });
+    var box=E('div','panel'); box.appendChild(E('h2',null,'Sistemden doldur')); box.appendChild(E('p','hint','Firma / şube ve isterseniz kişi seçin; şablondaki firma, mağaza, şehir, adres, sicil, çalışan sayısı, ad ve görev alanları sistemdeki kayıttan gelir. T.C. no, telefon ve imza doldurulmaz. Sonra düzeltebilirsiniz.'));
+    var sB=document.createElement('select'), o0=E('option',null,'Firma / şube seçilmedi'); o0.value=''; sB.appendChild(o0); br.forEach(function(x,i){ var o=E('option',null,x.ad); o.value=String(i); sB.appendChild(o); });
+    var sK=document.createElement('select'), k0=E('option',null,'Kişi seçilmedi'); k0.value=''; sK.appendChild(k0);
+    var row=E('div','row-actions'); row.appendChild(sB); row.appendChild(sK); box.appendChild(row);
+    var kl=[];
+    sB.addEventListener('change',function(){ var x=br[+sB.value]; sK.textContent=''; sK.appendChild(k0); K.kisi=null; kl=[];
+      if(!x||sB.value===''){ K.bilgi=null; K.yenile(); return; }
+      var rec=x.u.recs[0]||{}, L=(V.kisiler[x.u.fid+'|'+x.u.sube]||[]).filter(function(p){ return p.ad; }).slice().sort(function(a,b){ return String(a.ad).localeCompare(String(b.ad),'tr'); }); kl=L;
+      K.bilgi={firma:UI.firmaAd(x.F),sube:x.u.sube||'',il:rec.il||'',adres:rec.adres||'',sicil:rec.sicil||'',calisan:L.length||rec.calisan||''};
+      L.forEach(function(p,i){ var o=E('option',null,p.ad+(p.gorev?' · '+p.gorev:'')); o.value=String(i); sK.appendChild(o); }); K.yenile(); });
+    sK.addEventListener('change',function(){ K.kisi=sK.value===''?null:{ad:kl[+sK.value].ad,gorev:kl[+sK.value].gorev||''}; K.yenile(); });
+    K.f.insertBefore(box,K.f.firstChild);
+  };
   function sayfa(UI){
     UI.sayfa('Evrak deposu','Hazır Teksen OSGB formları, kendi evraklarınız ve doldurulabilir form şablonları. Kendi evrakları bu cihazda durur; internete veya depoya yüklenmez.');
     var ana=document.getElementById('ana'), kap=el('div'); kap.id='depo'; ana.appendChild(kap);
@@ -181,7 +225,7 @@ window.Depo=(function(){
     K.d=el('div'); K.f=el('div'); K.f.hidden=true; kap.appendChild(K.d); kap.appendChild(K.f);
     function sec(i){ K.d.hidden=i!==0; K.f.hidden=i!==1; b1.className='dugme'+(i===0?' ana':''); b2.className='dugme'+(i===1?' ana':''); }
     b1.addEventListener('click',function(){ sec(0); }); b2.addEventListener('click',function(){ sec(1); });
-    kur();
+    K.sec=sec; kur(); K.panel(UI);
     if(location.hash.indexOf('#depo/sablon')===0) sec(1);
   }
   return {sayfa:sayfa};
