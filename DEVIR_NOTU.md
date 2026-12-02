@@ -752,3 +752,10 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Kararlar: TC rapor dışında; Akkurtlar rapor, karne, program, takvim, kontrol takvimi ve katılım formu seçimi dışında; Koton mağaza sayfalarına dokunulmaz; kaşe görselleri koda eklenmez; EK-2 sonraya; KVKK en sonda.
 - Çalışma kuralları: sade Türkçe; önce açıkla, onay al, sonra yap, sonra rapor ver; Kerem aksini söyleyene kadar yapılacak işlere asistan karar verir, Kerem onay verir; onay soruları mesaj sonunda numaralı; cevabı boş soru varsa o işe başlamadan sor; kişisel bilgi içeren dosya depoya veya kütüphaneye konmaz.
 - **Yeni sohbet kuralı (Kerem):** sohbet uzarsa 1) DEVIR_NOTU.md güncellenip GitHub'a yüklenir; 2) yeni sohbete yazılacak mesaj, bu kural da eklenerek, tek kutuda hazırlanır; 3) asistan yeni sohbeti kendisi açamıyorsa söyler, Kerem açar.
+
+## Yeni sürüm 36 – Teksen biçimi (devam)
+- Doldurulan çıktı artık Teksen'in orijinal PDF'i üzerine yazılıyor (pdf-lib + Liberation Sans). Dosyalar: `yeni/teksenpdf.js`, `yeni/yerlesim.json`, `yeni/vendor/`, `yeni/fontlar/`.
+- Teksen biçimi hazır şablonlar: kaza tutanağı, refakatçi (engelli/gebe), temsilci atama + eğitim, tespit tutanağı, kök neden, işe dönüş eğitimi, teslim tutanağı (7+ şablon). "Çıktı biçimi" seçicisinde Teksen formu ve "Genel düzen" seçilebilir.
+- Yerleşim üretici betikleri (`yerlesim_uret.py`, `yerlesim_ek.py`) depoda YOK, sandbox'ta; yerlesim.json elle de düzenlenebilir.
+- Sıra: kalan şablonlar (destek, talimat, puantaj, faaliyet, mağaza, saha, kaza araştırma, işbaşı + çok biçim), sonra eğitim katılım formu ve "Sınav hazırla" (004.3 / 006.3 formatı) Teksen formatında.
+- Risk ekibi ve acil durum ekip listesi için Teksen kaynak PDF yok; genel düzen kalır.
