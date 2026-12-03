@@ -141,7 +141,7 @@ window.Katilim=(function(){
       var t=TK[ix], ps=people(), v={ad:fAd.value,isy:fIsy.value,yer:fYer.value,tarih:fmtDate(fTar.value),saat:fSaat.value,sure:fSure.value,say:fSay.value.trim()||(ps.length?String(ps.length):'')};
       var al=t.alanlar.map(function(a){ var o={k:a[0],p:0,x:a[1],y:a[2],w:a[3],s:10,min:6}; if(a[0]==='ad'||a[0]==='isy'){ o.s=8.5; o.ml=[a[2]-5.8,a[2]+3.4]; } return o; });
       var nl=Math.floor((t.ic.bot-t.ic.top-3)/11.5); al.push({k:'ic',p:0,x:22,w:553,s:9,min:6,ml:Array.from({length:nl},function(_,i){ return Math.round((t.ic.top+10.5+11.5*i)*10)/10; })});
-      var r=await fetch(t.dosya+'?v=49'); if(!r.ok) throw new Error('Teksen formu dosyası açılamadı.'); var bytes=new Uint8Array(await r.arrayBuffer());
+      var r=await fetch(t.dosya+'?v=50'); if(!r.ok) throw new Error('Teksen formu dosyası açılamadı.'); var bytes=new Uint8Array(await r.arrayBuffer());
       var deg=Object.assign({},v,{ic:fIc.value.replace(/^[•\-\s]+/gm,'• ')});
       var out=await window.TeksenPdf.listeli(bytes,{liste:t.liste,alanlar:al},deg,ps); return new Blob([out],{type:'application/pdf'});
     }

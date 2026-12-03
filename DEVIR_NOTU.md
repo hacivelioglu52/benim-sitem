@@ -804,3 +804,7 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 ## Yeni sürüm 49 – Acil durum rehberi ve Görsel afiş yeni uygulamada
 - Aynı yöntemle (`Eski.sayfa`) `#acilrehber` ve `#afis` eklendi; menü ve ana sayfa kutuları var. Test: test11.py (4 sayfa açılıyor, hata yok).
 - SIRADAKİ: Koton raporu 05.12; KVKK en sonda.
+
+## Yeni sürüm 50 – Resimden yazıya yeni uygulamada
+- `#ocr` eklendi (Eski.sayfa yöntemi). Eski uygulamadaki Risk, Sertifika, Acil rehber, Afiş, Resimden yazıya artık yeni uygulamadan açılıyor.
+- SIRADAKİ: Koton raporu cumartesi 05.12 (Kerem onayladı); KVKK en sonda.

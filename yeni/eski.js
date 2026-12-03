@@ -3,7 +3,7 @@
 window.Eski=(function(){
   function sayfa(UI,sekme){
     var E=UI.E, ana=document.getElementById('ana');
-    var ad={cert:'Sertifika (İSG)',risk:'Risk değerlendirme (RD)',acilrehber:'Acil durum rehberi',afis:'Görsel afiş'}[sekme]||sekme;
+    var ad={cert:'Sertifika (İSG)',risk:'Risk değerlendirme (RD)',acilrehber:'Acil durum rehberi',afis:'Görsel afiş',ocr:'Resimden yazıya'}[sekme]||sekme;
     UI.sayfa(ad,'Bu bölüm eski uygulamadaki biçimiyle çalışır; firma ve kaşe/imza ortaktır. Belgeler Teksen/Akkurtlar örneklerinden üretilir.');
     var durum=E('p','not'); durum.textContent='Yükleniyor…'; ana.appendChild(durum);
     var f=document.createElement('iframe'); f.title=ad; f.src='../index.html?gom='+sekme+'&t='+Date.now();

@@ -5,7 +5,7 @@ window.Depo=(function(){
   var K={d:null,f:null,liste:null,yuklendi:false,hata:false,durum:null};
   K.yukle=function(){
     if(K.p) return K.p;
-    K.p=Promise.all([fetch('formlar.json?v=49').then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); }),fetch('yerlesim.json?v=49').then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; })]).then(function(a){ K.liste=a[0]; K.yer=a[1]||{}; K.yuklendi=true; if(K.fmt) K.fmt(); })
+    K.p=Promise.all([fetch('formlar.json?v=50').then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); }),fetch('yerlesim.json?v=50').then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; })]).then(function(a){ K.liste=a[0]; K.yer=a[1]||{}; K.yuklendi=true; if(K.fmt) K.fmt(); })
       .catch(function(){ K.liste=[]; K.hata=true; K.yuklendi=true; K.p=null; });
     return K.p;
   };
