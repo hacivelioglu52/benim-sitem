@@ -856,3 +856,8 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Yapıldı: `uygulama.js` anaSayfa(), `index.html` CSS (`.ana-grup`, `.ana-oge`). Hiçbir sayfa silinmedi; yan menü aynı. Yedek 7 günü geçtiyse "Bugün" içinde "Yedek alın" uyarısı; KVKK ve eşitleme sorunu işaretleri "Rapor ve sistem" başlığında uyarı renginde. Kayıt ve eşitleme kodu değişmedi.
 - Test (uydurma veri, yerel sunucu, 1300 ve 375 px): 108/108. 23 sayfa açılıyor, yatay taşma ve konsol hatası yok, ana sayfadaki her bağlantı bilinen bir sayfaya gidiyor, yan menüdeki her sayfaya ana sayfadan ulaşılıyor. Teksen verisi yüklü haliyle ana sayfa ve gerçek cihaz **denenmedi**. Betik depoda değil.
 - Koton: Kerem "yap" demeden başlanmaz; form mağazaya göre değişiyor (Word, Excel, PDF); belgeler 05.12.
+
+## Yeni sürüm 60 – "Teksen'de görünmeyen" listesi (03.12.2026, Kerem onayıyla)
+- Ana sayfadaki ve Firmalar sayfasındaki "Teksen'de görünmeyen" kutusuna dokununca tek liste açılır: firmalar ("Firma · hiçbir birimi Teksen'de görünmüyor") ve şubeler ("Firma › Şube"); satıra dokununca firma sayfası veya şube panosu açılır. Hesap kuralı (`gorunmeyen()`) değişmedi: Akkurtlar, pasif, arşiv hariç; Teksen verisi yok/kısmi ise açıklama yazar. Kayıtlara dokunulmadı.
+- Test (uydurma veri, yerel sunucu, 1300 ve 375 px): 20/20 yeni, 108/108 sürüm 59 gezintisi. Gerçek veri ve gerçek cihaz **denenmedi**. Betikler depoda değil.
+- Koton: Kerem "yap" demeden başlanmaz; form mağazaya göre değişiyor; belgeler 05.12.

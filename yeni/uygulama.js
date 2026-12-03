@@ -96,6 +96,14 @@
   pen.addEventListener('cancel',function(e){ if(yukleniyor) e.preventDefault(); });
 
   function panoAdres(fid,sb){ return '#pano/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sb||''); }
+  function gmPencere(){
+    var gm=gorunmeyen(), sat=[];
+    if(gm.yok){ ac("Teksen'de görünmeyen",[{b:'Liste çıkarılamadı',a:gm.yok}]); return; }
+    gm.firmalar.forEach(function(F){ sat.push({b:F.name,a:"Firma · hiçbir birimi Teksen'de görünmüyor",href:'#firma/'+encodeURIComponent(F.id)}); });
+    gm.subeler.forEach(function(x){ sat.push({b:x.F.name+' › '+x.sube,a:"Şube · Teksen'de görünmüyor",href:panoAdres(x.F.id,x.sube)}); });
+    ac("Teksen'de görünmeyen",sat,"Teksen'de görünmeyen firma veya şube yok.");
+    if(sat.length) penI.insertBefore(E('p','not','Bu kayıtlara bağlı Teksen kaydı bulunamadı. Hiçbir şey silinmez; arşive almak için Firmalar sayfasını kullanın.'),penI.firstChild);
+  }
   function recSatir(m){ var l=V.lk.byRec[m.f.sicil]; return {b:recAd(m.f), a:(m.why.join(' · ')||'uyarı yok'), href:l?panoAdres(l.fid,l.sube):null}; }
 
   function veriYok(){
@@ -163,7 +171,7 @@
     else{
       var dolu=kategoriler().filter(function(x){ return x.sayi; });
       dolu.forEach(function(x){ kutu(g,{sayi:x.sayi,ad:x.ad,alt:'firma/şube',ton:'uyari',tik:x.tik}); });
-      var GM=gorunmeyen(); if(GM.firmalar.length||GM.subeler.length) kutu(g,{sayi:GM.firmalar.length+GM.subeler.length,ad:"Teksen'de görünmeyen",alt:GM.firmalar.length+' firma · '+GM.subeler.length+' şube',ton:'uyari',href:'#firmalar'});
+      var GM=gorunmeyen(); if(GM.firmalar.length||GM.subeler.length) kutu(g,{sayi:GM.firmalar.length+GM.subeler.length,ad:"Teksen'de görünmeyen",alt:GM.firmalar.length+' firma · '+GM.subeler.length+' şube',ton:'uyari',tik:gmPencere});
       kutu(g,{ad:'Tüm uyarılar',alt:dolu.length?'öncelikli liste':'uyarı yok',ton:dolu.length?'':'iyi',href:'#bugun'});
     }
     if(window.Esitle.hataVar()) kutu(g,{ad:'Eşitleme sorunu',alt:'bazı kayıtlar diğer cihaza geçmiyor',ton:'uyari',href:'#esitle'});
@@ -444,7 +452,7 @@
       var d=izgara(); d.classList.add('dokum');
       kutu(d,{sayi:T,ad:'Toplam firma',alt:akt+' aktif · '+pas+' pasif · '+ark+' arşiv'});
       kutu(d,{sayi:sbT,ad:'Aktif şube',alt:(sbP?sbP+' pasif şube · ':'')+'şubesiz firmalar hariç'});
-      kutu(d,{sayi:gm.yok?'—':gmN,ad:"Teksen'de görünmeyen",alt:gm.yok||(gm.firmalar.length+' firma · '+gm.subeler.length+' şube'),ton:gmN?'uyari':''});
+      kutu(d,{sayi:gm.yok?'—':gmN,ad:"Teksen'de görünmeyen",alt:gm.yok||(gm.firmalar.length+' firma · '+gm.subeler.length+' şube'),ton:gmN?'uyari':'',tik:gmPencere});
     })();
     var q=E('input','ara'); q.type='search'; q.placeholder='Firma veya şube ara'; q.setAttribute('aria-label','Firma veya şube ara'); q.value=ARA; ana.appendChild(q);
     var pasifN=V.firmalar.filter(function(f){ return f.pasif; }).length+V.firmalar.reduce(function(t,f){ return t+Object.keys(f.sbp||{}).length; },0);
