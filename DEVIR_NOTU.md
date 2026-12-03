@@ -866,3 +866,8 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - "Teksen'de görünmeyen" listesinde her satırda olası neden yazar (`gmNeden`, `uygulama.js`): SGK sicil no kayıtlı değil / kayıtlı SGK no Teksen verisinde yok / SGK no Teksen'de var ama başka yere bağlı; ayrıca ad benzerliği olan bağlanmamış Teksen kaydı varsa adı ve sicili. Yalnız okuma; tahmindir; kayıt değişmedi.
 - Test (uydurma veri, 1300 ve 375 px): 22/22 (benzer adlı kayıt durumu dahil) ve 108/108 sayfa gezintisi. Gerçek veri denenmedi.
 - Kerem sürüm 60 listesini gerçek veride denedi: beklenen firmalar çıktı. Sıradaki işi asistan seçecek, Kerem onaylayacak; Koton'a "yap" denmeden başlanmaz (belgeler 05.12, form mağazaya göre değişiyor).
+
+## Yeni sürüm 62 – Sol menü kapanır gruplar (03.12.2026, Kerem onayıyla)
+- Bilgisayardaki sol menüde "Ziyaret ve kontrol", "Firma ve personel", "Evrak", "Rapor ve sistem" kapanır gruplar (`<details>`); Ana sayfa ve Bugün üstte açık. Açılışta kapalı; içinde bulunulan sayfanın grubu kendiliğinden açılır. Eşitleme/onay uyarısı işareti grup kapalıyken başlığın yanında görünür. Sayfa/bağlantı silinmedi; telefon düzeni değişmedi. Kerem menüden çıkarılacak sayfa istemedi.
+- Test (uydurma veri, 1000/1300/1920 px): 27/27 yeni, 108/108 sayfa gezintisi. Gerçek cihazda denenmedi.
+- Koton: Kerem cumartesi (05.12) "yap" diyecek; o zamana kadar başlanmaz.
