@@ -888,3 +888,7 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Kod: `yerlesim.json` (`b-acilekip`, `b-riskekip`, seçenek adı "Standart biçim (hazır PDF)"); `teksenpdf.js` tablo (`grid`) ve `son` desteği; `depo.js` kaynak `url`'den okunur, tablo alanlarının değerleri çıktıya geçer. Risk ekibinde TC varsa "Ad / TC" birlikte yazılır; TC otomatik doldurulmaz.
 - Eski "Acil Durum Ekip Listesi" şablonu duruyor; yeni EK-1 ile yan yana (Kerem'e sorulacak: eskisi kalsın mı).
 - Test (uydurma veri, 1300 px): iki PDF üretildi ve gözle kontrol edildi, fazla satır uyarısı çıktı; 108/108 sayfa gezintisi, 12/12 depo. Gerçek cihazda ve gerçek veride denenmedi.
+
+## Yeni sürüm 65 – Ekip listesi şablonlarının adları (03.12.2026, Kerem onayıyla)
+- Kerem: iki şablon da kalsın, adları farklı olsun. Adlar: "Acil Durum Ekip Listesi (genel düzen)" (eski, `b-ekiplist`) ve "Acil Durum Ekipleri EK-1 (renkli tablolar)" (yeni, `b-acilekip`). Kerem iki PDF'te şu an sorun görmedi.
+- Test: adlar seçicide görünüyor; 108/108 sayfa gezintisi. Sıradaki iş seçimi asistanda; Koton'a Kerem cumartesi (05.12) "yap" deyince başlanır.
