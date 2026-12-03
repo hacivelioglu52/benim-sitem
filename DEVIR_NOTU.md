@@ -794,3 +794,9 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 ## Yeni sürüm 47 – Risk (RD) ve sertifika eski uygulamada kalıyor
 - Karar (Kerem "sen karar ver, formatı bozmadan devam et" dedi): Risk (RD) ve Sertifika (İSG) taşınmadı. Gerekçe: eski index.html'de ana betik (≈1400 satır) içine karışık, ortak durum kullanıyor ve 2,4 MB arka plan görseli (`__BG`) gerekiyor; aynen taşımak biçimi bozma riski taşır. Eski uygulama çalışıyor; yeni uygulamanın ana sayfasında "Risk değerlendirme ve sertifika (eski uygulama)" kutusu eski uygulamayı açar.
 - SIRADAKİ: Koton raporu 05.12 (belgeler gelince); KVKK en sonda; personel/firma eşitlemesi KVKK kararından sonra. Kerem'in yapacakları: iki cihazda eşitleme denemesi, atama yazıları ve Teksen formlarını gerçek verilerle deneme, Teksen yıllık plan formu karşılaştırması.
+
+## Yeni sürüm 48 – Risk (RD) ve Sertifika (İSG) yeni uygulamada
+- Kerem "buraya da taşı" dedi. Yöntem: `yeni/eski.js` (`window.Eski.sayfa(UI,'risk'|'cert')`) eski uygulamayı aynı adreste (`../index.html`) bir çerçevede açar; üst başlık ve sekme çubuğunu gizler, ilgili sekmeyi açar. Böylece biçim birebir aynı kalır; firma, kaşe/imza, logo ve ayarlar aynı tarayıcı kaydını kullandığı için ortaktır. Kod kopyalanmadı (2,4 MB arka plan görseli tekrar yüklenmedi).
+- Rotalar: `#risk`, `#sertifika`; menü ve ana sayfa kutuları eklendi. Test: test11.py (iki sayfa açılıyor, sekme çubuğu gizli, hata yok).
+- Not: eski uygulama dosyası değişirse bu iki bölüm de değişir; eski `index.html` silinmemeli.
+- SIRADAKİ: Koton raporu 05.12; KVKK en sonda.
