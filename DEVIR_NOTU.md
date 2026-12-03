@@ -815,3 +815,6 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 
 ## Yeni sürüm 52 – Evrak kutuları tek grupta
 - Ana sayfa ve yan menü aynı 5 gruba ayrıldı: Günlük/Bugün · Ziyaret ve kontrol (kaza dahil) · Firma ve personel · **Evrak** (evrak durumu, deposu, katılım, sınav, sertifika, yıllık plan, risk, rehber, afiş, resimden yazıya) · Rapor ve sistem. "Evrak" kutusu "Evrak durumu" oldu. Telefonda (390 px) ana sayfa gözden geçirildi.
+
+## Yeni sürüm 53 – "Kayıt işlemleri kapalı" kutusu sadeleşti
+- Kutu kısaltıldı (tek cümle + "Önce yedek al" / "Kayıtları başlat") ve yalnız ana sayfa, firmalar, firma, pano, personel sayfalarında görünür; evrak, risk, plan, kaza vb. sayfalarda görünmez. Test: test13.py.

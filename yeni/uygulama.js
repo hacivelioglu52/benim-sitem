@@ -34,12 +34,12 @@
     if(yol&&yol.length){ var n=E('nav','yol'); yol.forEach(function(y){ var a=E('a',null,'‹ '+y[0]); a.href=y[1]; n.appendChild(a); }); ana.appendChild(n); }
     ana.appendChild(E('h1',null,baslik)); ana.appendChild(E('p','aciklama',aciklama));
     V.hata.forEach(function(h){ ana.appendChild(E('p','bilgi uyari',h)); });
-    if(!K.onayli()) onayKutusu();
+    if(!K.onayli()&&/^#?(ana|firmalar|firma|pano|personel)?(\/|$)/.test(location.hash)) onayKutusu();
   }
   function onayKutusu(){
     var d=E('div','bilgi uyari');
-    d.appendChild(E('p',null,'Kayıt işlemleri kapalı. Açılınca Teksen’deki eksik firma ve şubeler otomatik kaydedilir, elle kayıt da yapabilirsiniz. Önce: (1) eski uygulamayı yenileyin ve altta “Sürüm 235” yazdığını görün, (2) aşağıdaki düğmeyle ya da eski uygulamadan yedek indirin, (3) eski uygulamanın açık diğer sekmelerini kapatın.'));
-    var b=E('button','dugme ana','Yedek aldım, kayıtları başlat'); b.type='button'; b.addEventListener('click',function(){ try{ K.onayla(); yukle(); }catch(e){ alert(e.message||e); } }); var y=E('button','dugme','Önce yedek al'); y.type='button'; y.addEventListener('click',yedekPenceresi); var s=E('div','islemler'); s.appendChild(y); s.appendChild(b); d.appendChild(s); ana.appendChild(d);
+    d.appendChild(E('p',null,'Kayıt işlemleri kapalı. Başlamak için önce yedek alın, sonra “Kayıtları başlat”a basın.'));
+    var b=E('button','dugme ana','Kayıtları başlat'); b.type='button'; b.addEventListener('click',function(){ try{ K.onayla(); yukle(); }catch(e){ alert(e.message||e); } }); var y=E('button','dugme','Önce yedek al'); y.type='button'; y.addEventListener('click',yedekPenceresi); var s=E('div','islemler'); s.appendChild(y); s.appendChild(b); d.appendChild(s); ana.appendChild(d);
   }
   function islem(ad,fn){ var b=E('button','dugme ana',ad); b.type='button'; b.addEventListener('click',fn); var s=ana.querySelector('.islemler'); if(!s){ s=E('div','islemler'); ana.insertBefore(s,ana.querySelector('.aciklama').nextSibling); } s.appendChild(b); }
   /* alanlar: [{k,ad,deger,tur,kilit,not}] ; kaydet(değerler) hata fırlatırsa pencerede gösterilir */
