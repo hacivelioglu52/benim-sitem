@@ -27,6 +27,14 @@ h1{font-size:22px;margin:4px 0 2px;overflow-wrap:anywhere}
 .kutular{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .kutu{display:flex;flex-direction:column;gap:3px;min-height:92px;padding:12px;background:var(--yuzey);border:1px solid var(--cizgi);border-left:4px solid var(--cizgi);border-radius:12px;color:inherit;text-decoration:none;text-align:left;font:inherit}
 a.kutu,button.kutu{cursor:pointer}
+.ana-gruplar{display:flex;flex-direction:column;gap:8px}
+.ana-grup>summary{padding:12px;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:10px;font-weight:600;cursor:pointer}
+.ana-liste{display:flex;flex-direction:column;gap:2px;padding:6px 0 2px}
+.ana-oge{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:10px 12px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.ana-oge:hover{background:var(--yuzey)}
+.ana-oge span{font-size:13px;color:var(--soluk)}
+.ana-oge.uyari b{color:var(--uyari)}
+@media(min-width:760px){.ana-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}}
 .kutu.uyari{border-left-color:var(--uyari)}
 .kutu.iyi{border-left-color:var(--iyi)}
 .kutu .sayi{font-size:28px;font-weight:700;line-height:1.1}
@@ -307,42 +315,42 @@ a.prog-satir b{color:var(--ana)}
 <div id="bekleyen-not" role="status" hidden>Diğer cihazdan yeni not geldi, bekliyor. Almak için yazı kutusunun dışında boş bir yere dokunun.</div>
 <footer>
   Şube adı değiştirme, toplu silme ve Teksen verisi silme işlemleri <a href="../index.html">eski uygulamada</a> yapılır.<br>
-  <span id="appver">Yeni sürüm 58 · 03.12.2026</span><span id="cevrimdisi"></span><span id="esitdurum"></span>
+  <span id="appver">Yeni sürüm 59 · 03.12.2026</span><span id="cevrimdisi"></span><span id="esitdurum"></span>
 </footer>
 <dialog id="pencere" aria-labelledby="pencere-baslik">
   <div class="pencere-ust"><h2 id="pencere-baslik"></h2><button type="button" id="pencere-kapat">Kapat</button></div>
   <div id="pencere-icerik"></div>
 </dialog>
-<script src="hesap.js?v=58"></script>
-<script src="veri.js?v=58"></script>
-<script src="uygkapat.js?v=58"></script>
-<script src="kayit.js?v=58"></script>
-<script src="yedek.js?v=58"></script>
-<script src="personel.js?v=58"></script>
-<script src="teksen.js?v=58"></script>
-<script src="jszip.min.js?v=58"></script>
-<script src="rapor.js?v=58"></script>
-<script src="pdfindir.js?v=58"></script>
-<script src="evrak.js?v=58"></script>
-<script src="depo.js?v=58"></script>
-<script src="teksenpdf.js?v=58"></script>
-<script src="katilim.js?v=58"></script>
-<script src="sinav.js?v=58"></script>
-<script src="kaza.js?v=58"></script>
-<script src="plan.js?v=58"></script>
-<script src="eski.js?v=58"></script>
-<script src="ziyaret.js?v=58"></script>
-<script src="kontrol.js?v=58"></script>
-<script src="esitle.js?v=58"></script>
-<script src="teksen-esit.js?v=58"></script>
-<script src="kontrol-esit.js?v=58"></script>
-<script src="uygkapat-esit.js?v=58"></script>
-<script src="kaza-esit.js?v=58"></script>
-<script src="karne.js?v=58"></script>
-<script src="planal.js?v=58"></script>
-<script src="program.js?v=58"></script>
-<script src="hazirlik.js?v=58"></script>
-<script src="uygulama.js?v=58"></script>
+<script src="hesap.js?v=59"></script>
+<script src="veri.js?v=59"></script>
+<script src="uygkapat.js?v=59"></script>
+<script src="kayit.js?v=59"></script>
+<script src="yedek.js?v=59"></script>
+<script src="personel.js?v=59"></script>
+<script src="teksen.js?v=59"></script>
+<script src="jszip.min.js?v=59"></script>
+<script src="rapor.js?v=59"></script>
+<script src="pdfindir.js?v=59"></script>
+<script src="evrak.js?v=59"></script>
+<script src="depo.js?v=59"></script>
+<script src="teksenpdf.js?v=59"></script>
+<script src="katilim.js?v=59"></script>
+<script src="sinav.js?v=59"></script>
+<script src="kaza.js?v=59"></script>
+<script src="plan.js?v=59"></script>
+<script src="eski.js?v=59"></script>
+<script src="ziyaret.js?v=59"></script>
+<script src="kontrol.js?v=59"></script>
+<script src="esitle.js?v=59"></script>
+<script src="teksen-esit.js?v=59"></script>
+<script src="kontrol-esit.js?v=59"></script>
+<script src="uygkapat-esit.js?v=59"></script>
+<script src="kaza-esit.js?v=59"></script>
+<script src="karne.js?v=59"></script>
+<script src="planal.js?v=59"></script>
+<script src="program.js?v=59"></script>
+<script src="hazirlik.js?v=59"></script>
+<script src="uygulama.js?v=59"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(r){

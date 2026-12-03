@@ -850,3 +850,9 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Kerem: Koton formu mağazaya göre **değişiyor**; Word, Excel ve PDF türlerinin hepsi var. Henüz asistana verilmedi.
 - **Koton işine Kerem "yap" demeden başlanmaz** (ne inceleme, ne plan, ne kod). Belgeler 05.12'de hazır olacak.
 - Form mağazaya göre değiştiği için "tek şablon" varsayımı geçersiz; başlangıçta her form tipi ayrı incelenmeli.
+
+## Yeni sürüm 59 – Ana sayfa sadeleşti (03.12.2026, Kerem onayıyla)
+- Kerem: ana sayfada çok düğme var; sistemi kontrol et, eksik/fazla düğmeleri düzenle. Onayladı: "Sık kullanılanlar" 6 kutu (Ziyaret takvimi, Ziyaret, Firmalar, Teksen verisi al, Evrak deposu, Raporlar) + 4 kapalı başlık "Diğer işlemler" (Ziyaret ve kontrol; Firma ve personel; Evrak; Rapor ve sistem).
+- Yapıldı: `uygulama.js` anaSayfa(), `index.html` CSS (`.ana-grup`, `.ana-oge`). Hiçbir sayfa silinmedi; yan menü aynı. Yedek 7 günü geçtiyse "Bugün" içinde "Yedek alın" uyarısı; KVKK ve eşitleme sorunu işaretleri "Rapor ve sistem" başlığında uyarı renginde. Kayıt ve eşitleme kodu değişmedi.
+- Test (uydurma veri, yerel sunucu, 1300 ve 375 px): 108/108. 23 sayfa açılıyor, yatay taşma ve konsol hatası yok, ana sayfadaki her bağlantı bilinen bir sayfaya gidiyor, yan menüdeki her sayfaya ana sayfadan ulaşılıyor. Teksen verisi yüklü haliyle ana sayfa ve gerçek cihaz **denenmedi**. Betik depoda değil.
+- Koton: Kerem "yap" demeden başlanmaz; form mağazaya göre değişiyor (Word, Excel, PDF); belgeler 05.12.

@@ -168,34 +168,48 @@
     }
     if(window.Esitle.hataVar()) kutu(g,{ad:'Eşitleme sorunu',alt:'bazı kayıtlar diğer cihaza geçmiyor',ton:'uyari',href:'#esitle'});
     if(window.TeksenEsit.soruVar()) kutu(g,{ad:'Teksen eşitlemesi',alt:'onayınız bekliyor',ton:'uyari',href:'#esitle'});
-    g=bolum('Ziyaret ve kontrol');
+    var yedekGec=!sonYedek()||Date.now()-sonYedek()>=7*864e5;
+    if(yedekGec) kutu(g,{ad:'Yedek alın',alt:yedekYazi(),ton:'uyari',href:'#ayarlar'});
+    g=bolum('Sık kullanılanlar');
     kutu(g,{ad:'Ziyaret takvimi',alt:window.Hazirlik.durumYazi(V)+' · hazırlık listesi',href:'#takvim'});
     kutu(g,{ad:'Ziyaret',alt:window.Ziyaret.durumYazi(),href:'#ziyaret'});
-    kutu(g,{ad:'Ziyaret programı',alt:'gecikenler ve sıradaki ziyaretler',href:'#program'});
-    kutu(g,{ad:'Kontrol ve ölçüm takvimi',alt:window.Kontrol.durumYazi(V),href:'#kontrol'});
-    kutu(g,{ad:'İş kazası takibi',alt:window.Kaza.durumYazi()+' · kaza formları ve DÖF',href:'#kaza'});
-    g=bolum('Firma ve personel');
     var nF=V.firmalar.filter(function(f){ return !f.pasif; }).length;
     kutu(g,{ad:'Firmalar',alt:nF+' firma · şubeler ve panolar',href:'#firmalar'});
-    kutu(g,{ad:'Personel',alt:window.Personel.say(UI)+' kişi · eğitim durumları',href:'#personel'});
-    kutu(g,{ad:'Firma karnesi',alt:'firmaların durumu yan yana',href:'#karne'});
     kutu(g,{ad:'Teksen verisi al',alt:sonTeksen(),tik:teksenPenceresi});
-    g=bolum('Evrak');
-    kutu(g,{ad:'Evrak durumu',alt:'firma belgelerinin durumu',href:'#evrak'});
     kutu(g,{ad:'Evrak deposu',alt:'hazır formlar, kendi evraklarınız, form şablonları',href:'#depo'});
-    kutu(g,{ad:'Eğitim katılım formu',alt:'PDF; şube personelinden isim alınabilir',href:'#katilim'});
-    kutu(g,{ad:'Sınav hazırla',alt:'Teksen sınav kâğıdı; kişi başına bir sayfa',href:'#sinav'});
-    kutu(g,{ad:'Sertifika (İSG)',alt:'Temel İSG eğitim belgesi',href:'#sertifika'});
-    kutu(g,{ad:'Yıllık plan',alt:'yıllık eğitim ve çalışma planı (PDF, Word, Excel)',href:'#plan'});
-    kutu(g,{ad:'Risk değerlendirme (RD)',alt:'araç ve iş yeri risk belgeleri',href:'#risk'});
-    kutu(g,{ad:'Acil durum rehberi',alt:'ne yapılır, nasıl yapılır',href:'#acilrehber'});
-    kutu(g,{ad:'Görsel afiş',alt:'resimli bilgilendirme afişi',href:'#afis'});
-    kutu(g,{ad:'Resimden yazıya',alt:'fotoğraftan metin çıkarma',href:'#ocr'});
-    g=bolum('Rapor ve sistem');
     kutu(g,{ad:'Raporlar',alt:'PDF, Excel veya Word raporu al',href:'#raporlar'});
-    var gec=!sonYedek()||Date.now()-sonYedek()>=7*864e5;
-    kutu(g,{ad:'Ayarlar ve yedek',alt:yedekYazi(),ton:gec?'uyari':'',href:'#ayarlar'});
-    kvkkKutusu(g);
+    ana.appendChild(E('h2',null,'Diğer işlemler'));
+    var gr=E('div','ana-gruplar'); ana.appendChild(gr);
+    function grup(ad,ogeler){
+      var d=E('details','ana-grup'); d.appendChild(E('summary',null,ad));
+      var l=E('div','ana-liste'); d.appendChild(l);
+      ogeler.forEach(function(o){
+        var x=E(o.href?'a':'button','ana-oge'+(o.ton?' '+o.ton:'')); if(o.href) x.href=o.href; else{ x.type='button'; x.addEventListener('click',o.tik); }
+        x.appendChild(E('b',null,o.ad)); if(o.alt) x.appendChild(E('span',null,o.alt)); l.appendChild(x);
+      });
+      gr.appendChild(d);
+    }
+    grup('Ziyaret ve kontrol',[
+      {ad:'Ziyaret programı',alt:'gecikenler ve sıradaki ziyaretler',href:'#program'},
+      {ad:'Kontrol ve ölçüm takvimi',alt:window.Kontrol.durumYazi(V),href:'#kontrol'},
+      {ad:'İş kazası takibi',alt:window.Kaza.durumYazi()+' · kaza formları ve DÖF',href:'#kaza'}]);
+    grup('Firma ve personel',[
+      {ad:'Personel',alt:window.Personel.say(UI)+' kişi · eğitim durumları',href:'#personel'},
+      {ad:'Firma karnesi',alt:'firmaların durumu yan yana',href:'#karne'}]);
+    grup('Evrak',[
+      {ad:'Evrak durumu',alt:'firma belgelerinin durumu',href:'#evrak'},
+      {ad:'Eğitim katılım formu',alt:'PDF; şube personelinden isim alınabilir',href:'#katilim'},
+      {ad:'Sınav hazırla',alt:'Teksen sınav kâğıdı; kişi başına bir sayfa',href:'#sinav'},
+      {ad:'Sertifika (İSG)',alt:'Temel İSG eğitim belgesi',href:'#sertifika'},
+      {ad:'Yıllık plan',alt:'yıllık eğitim ve çalışma planı (PDF, Word, Excel)',href:'#plan'},
+      {ad:'Risk değerlendirme (RD)',alt:'araç ve iş yeri risk belgeleri',href:'#risk'},
+      {ad:'Acil durum rehberi',alt:'ne yapılır, nasıl yapılır',href:'#acilrehber'},
+      {ad:'Görsel afiş',alt:'resimli bilgilendirme afişi',href:'#afis'},
+      {ad:'Resimden yazıya',alt:'fotoğraftan metin çıkarma',href:'#ocr'}]);
+    grup('Rapor ve sistem',[
+      {ad:'Ayarlar ve yedek',alt:yedekYazi(),ton:yedekGec?'uyari':'',href:'#ayarlar'},
+      {ad:'İki cihaz eşitleme',alt:window.Esitle.durumYazi(),ton:window.Esitle.hataVar()?'uyari':'',href:'#esitle'},
+      {ad:'KVKK hatırlatması',alt:'sorular sonuçlanmadı',ton:'uyari',tik:kvkkPenceresi}]);
   }
 
   /* ---- KVKK hatırlatması (yalnız bilgi; kayıt tutmaz) ---- */
