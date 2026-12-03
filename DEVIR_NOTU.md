@@ -845,3 +845,8 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Kerem: Koton belgeleri cumartesi (05.12) hazır olacak. Teksen'deki güncel Koton uygunsuzlukları uygulamaya **alındı** (Kerem'in beyanı; asistan sayıları görmedi).
 - Hâlâ cevapsız: Koton'un istediği hazır rapor formu (şablon) var mı, elde mi, dosya türü ne. Cevap gelmeden Koton için kod yazılmaz.
 - Belgeler ve form gelince: önce form başlıklarının incelenmesi ve plan, onay; sonra doldurma.
+
+## Ek (03.12.2026, 12.55): Koton formu ve başlama kuralı — son "buradan devam et" bölümüyle birlikte geçerli
+- Kerem: Koton formu mağazaya göre **değişiyor**; Word, Excel ve PDF türlerinin hepsi var. Henüz asistana verilmedi.
+- **Koton işine Kerem "yap" demeden başlanmaz** (ne inceleme, ne plan, ne kod). Belgeler 05.12'de hazır olacak.
+- Form mağazaya göre değiştiği için "tek şablon" varsayımı geçersiz; başlangıçta her form tipi ayrı incelenmeli.
