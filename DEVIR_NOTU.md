@@ -826,3 +826,8 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 
 ## Yeni sürüm 55 – Yeni sürüm bildirimi
 - Sayfa açıldıktan 4 sn sonra `index.html` ağdan kontrol edilir; sürüm yazısı farklıysa altta "Yeni sürüm var (Yeni sürüm NN) · Yenile" düğmesi çıkar. Kendiliğinden yenilemez (açık form bozulmasın).
+
+## Yeni sürüm 56 – Genel denetim
+- 24 sayfa × 2 ekran boyutu (1300 ve 375 px) gezildi (test15.py): betik hatası ve yatay taşma yok. test2/3/4/7/10 geçti.
+- Düzeltilenler: ayarlar sayfasındaki boş "Diğer ayarlar – Hazırlanıyor" kutusu kaldırıldı; sw.js önbellek listesindeki yinelenen teksenpdf kaydı temizlendi (eski yerleşim bozulmadan).
+- Doğrulanamayanlar (gerçek veri gerekir): iki cihaz eşitlemesi, form çıktıları, İpekyol kayıtları.
