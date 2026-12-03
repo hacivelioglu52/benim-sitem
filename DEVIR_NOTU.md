@@ -840,3 +840,8 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 
 ## Yeni sürüm 58 – Firmalar sayfasında toplam döküm
 - Firmalar sayfasının üstüne üç kutu: Toplam firma (aktif/pasif/arşiv), Aktif şube (pasif şube sayısı), Teksen'de görünmeyen (firma+şube). Eve Mağazacılık'taki iki kart Kerem'in kararıyla Teksen'deki gibi ayrı kalır. "deneme pc" kaydı Teksen'de yok; v57 kuralıyla "görünmeyen" sayılır ve arşive alınabilir.
+
+## Ek (03.12.2026): Koton cevapları — yukarıdaki son "buradan devam et" bölümüyle birlikte geçerli
+- Kerem: Koton belgeleri cumartesi (05.12) hazır olacak. Teksen'deki güncel Koton uygunsuzlukları uygulamaya **alındı** (Kerem'in beyanı; asistan sayıları görmedi).
+- Hâlâ cevapsız: Koton'un istediği hazır rapor formu (şablon) var mı, elde mi, dosya türü ne. Cevap gelmeden Koton için kod yazılmaz.
+- Belgeler ve form gelince: önce form başlıklarının incelenmesi ve plan, onay; sonra doldurma.
