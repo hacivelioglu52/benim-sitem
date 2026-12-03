@@ -808,3 +808,7 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 ## Yeni sürüm 50 – Resimden yazıya yeni uygulamada
 - `#ocr` eklendi (Eski.sayfa yöntemi). Eski uygulamadaki Risk, Sertifika, Acil rehber, Afiş, Resimden yazıya artık yeni uygulamadan açılıyor.
 - SIRADAKİ: Koton raporu cumartesi 05.12 (Kerem onayladı); KVKK en sonda.
+
+## Yeni sürüm 51 – Ana sayfa gruplandı, sürüm yazısı düzeldi
+- Ana sayfa 5 gruba ayrıldı: Bugün · Ziyaret ve kontrol · Firma ve personel · Eğitim ve evrak hazırlama · Rapor ve sistem. "Hazırlanıyor" yer tutucu kutusu kaldırıldı.
+- Sürüm yazısı `yeni/index.html` içindeki `#appver` metninde elle yazılıdır ("Yeni sürüm NN · tarih"); v35'te takılı kalmıştı. HER SÜRÜMDE `sed` ile `?v=` ve `kigu-v` yanında bu yazı da güncellenmeli.
