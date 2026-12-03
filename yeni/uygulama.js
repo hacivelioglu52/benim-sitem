@@ -423,6 +423,15 @@
   /* ---- Firmalar ---- */
   function firmalarSayfa(){
     sayfa('Firmalar','Bir firmaya dokunarak şubelerini görün.');
+    (function(){ /* toplam döküm */
+      var T=V.firmalar.length, ark=V.firmalar.filter(function(f){ return f.arsiv; }).length, pas=V.firmalar.filter(function(f){ return f.pasif&&!f.arsiv; }).length, akt=T-ark-pas;
+      var sbT=0, sbP=0; V.firmalar.forEach(function(f){ if(f.pasif) return; (f.sb||[]).forEach(function(n){ if(n){ if(f.sbp&&f.sbp[n]) sbP++; else sbT++; } }); });
+      var gm=gorunmeyen(), gmN=gm.firmalar.length+gm.subeler.length;
+      var d=izgara(); d.classList.add('dokum');
+      kutu(d,{sayi:T,ad:'Toplam firma',alt:akt+' aktif · '+pas+' pasif · '+ark+' arşiv'});
+      kutu(d,{sayi:sbT,ad:'Aktif şube',alt:(sbP?sbP+' pasif şube · ':'')+'şubesiz firmalar hariç'});
+      kutu(d,{sayi:gm.yok?'—':gmN,ad:"Teksen'de görünmeyen",alt:gm.yok||(gm.firmalar.length+' firma · '+gm.subeler.length+' şube'),ton:gmN?'uyari':''});
+    })();
     var q=E('input','ara'); q.type='search'; q.placeholder='Firma veya şube ara'; q.setAttribute('aria-label','Firma veya şube ara'); q.value=ARA; ana.appendChild(q);
     var pasifN=V.firmalar.filter(function(f){ return f.pasif; }).length+V.firmalar.reduce(function(t,f){ return t+Object.keys(f.sbp||{}).length; },0);
     if(pasifN){ var l=E('label','secim'), cb=E('input'); cb.type='checkbox'; cb.checked=PASIF; cb.addEventListener('change',function(){ PASIF=cb.checked; firmalarSayfa(); }); l.appendChild(cb); l.appendChild(document.createTextNode(' Pasif / arşiv olanları da göster ('+pasifN+')')); ana.appendChild(l); }

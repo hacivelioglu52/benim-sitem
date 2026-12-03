@@ -837,3 +837,6 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Karar: `gorunmeyen()` (uygulama.js): firma düzeyinde hiçbir birimine Teksen kaydı bağlı olmayan firmalar + Teksen'de bulunan firmaların bağlı kaydı olmayan şubeleri. Akkurtlar hariç (Teksen'de yoktur); Teksen verisi yoksa ya da son alım kısmiyse hesaplanmaz. Kartlar turuncu "Teksen'de görünmüyor"; ana sayfada "Teksen'de görünmeyen" kutusu; Firmalar sayfasında "Teksen'de görünmeyenleri arşive al" düğmesi (onaylı kayıt modunda, onay sorusuyla; firma → arşiv, şube → pasif). Hiçbir şey silinmez; "Pasif / arşiv olanları göster" ile geri açılır. Silme yapılmadı.
 - Test: test16.py (1 firma + 2 şube bulundu, Akkurtlar etkilenmedi, kayıt silinmedi).
 - İpekyol (5 kart): ayrı firma kayıtları, aynı Teksen ünvanını taşıdıkları için aynı başlığı gösteriyordu; çift kayıt değil.
+
+## Yeni sürüm 58 – Firmalar sayfasında toplam döküm
+- Firmalar sayfasının üstüne üç kutu: Toplam firma (aktif/pasif/arşiv), Aktif şube (pasif şube sayısı), Teksen'de görünmeyen (firma+şube). Eve Mağazacılık'taki iki kart Kerem'in kararıyla Teksen'deki gibi ayrı kalır. "deneme pc" kaydı Teksen'de yok; v57 kuralıyla "görünmeyen" sayılır ve arşive alınabilir.
