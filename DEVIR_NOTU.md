@@ -800,3 +800,7 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Rotalar: `#risk`, `#sertifika`; menü ve ana sayfa kutuları eklendi. Test: test11.py (iki sayfa açılıyor, sekme çubuğu gizli, hata yok).
 - Not: eski uygulama dosyası değişirse bu iki bölüm de değişir; eski `index.html` silinmemeli.
 - SIRADAKİ: Koton raporu 05.12; KVKK en sonda.
+
+## Yeni sürüm 49 – Acil durum rehberi ve Görsel afiş yeni uygulamada
+- Aynı yöntemle (`Eski.sayfa`) `#acilrehber` ve `#afis` eklendi; menü ve ana sayfa kutuları var. Test: test11.py (4 sayfa açılıyor, hata yok).
+- SIRADAKİ: Koton raporu 05.12; KVKK en sonda.
