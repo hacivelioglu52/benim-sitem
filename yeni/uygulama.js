@@ -162,10 +162,10 @@
     var nF=V.firmalar.filter(function(f){ return !f.pasif; }).length;
     kutu(g,{ad:'Firmalar',alt:nF+' firma · şubeler ve panolar',href:'#firmalar'});
     kutu(g,{ad:'Personel',alt:window.Personel.say(UI)+' kişi · eğitim durumları',href:'#personel'});
-    kutu(g,{ad:'Evrak',alt:'firma belgelerinin durumu',href:'#evrak'});
     kutu(g,{ad:'Firma karnesi',alt:'firmaların durumu yan yana',href:'#karne'});
     kutu(g,{ad:'Teksen verisi al',alt:sonTeksen(),tik:teksenPenceresi});
-    g=bolum('Eğitim ve evrak hazırlama');
+    g=bolum('Evrak');
+    kutu(g,{ad:'Evrak durumu',alt:'firma belgelerinin durumu',href:'#evrak'});
     kutu(g,{ad:'Evrak deposu',alt:'hazır formlar, kendi evraklarınız, form şablonları',href:'#depo'});
     kutu(g,{ad:'Eğitim katılım formu',alt:'PDF; şube personelinden isim alınabilir',href:'#katilim'});
     kutu(g,{ad:'Sınav hazırla',alt:'Teksen sınav kâğıdı; kişi başına bir sayfa',href:'#sinav'});

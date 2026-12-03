@@ -812,3 +812,6 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 ## Yeni sürüm 51 – Ana sayfa gruplandı, sürüm yazısı düzeldi
 - Ana sayfa 5 gruba ayrıldı: Bugün · Ziyaret ve kontrol · Firma ve personel · Eğitim ve evrak hazırlama · Rapor ve sistem. "Hazırlanıyor" yer tutucu kutusu kaldırıldı.
 - Sürüm yazısı `yeni/index.html` içindeki `#appver` metninde elle yazılıdır ("Yeni sürüm NN · tarih"); v35'te takılı kalmıştı. HER SÜRÜMDE `sed` ile `?v=` ve `kigu-v` yanında bu yazı da güncellenmeli.
+
+## Yeni sürüm 52 – Evrak kutuları tek grupta
+- Ana sayfa ve yan menü aynı 5 gruba ayrıldı: Günlük/Bugün · Ziyaret ve kontrol (kaza dahil) · Firma ve personel · **Evrak** (evrak durumu, deposu, katılım, sınav, sertifika, yıllık plan, risk, rehber, afiş, resimden yazıya) · Rapor ve sistem. "Evrak" kutusu "Evrak durumu" oldu. Telefonda (390 px) ana sayfa gözden geçirildi.

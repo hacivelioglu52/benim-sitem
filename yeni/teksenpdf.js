@@ -6,8 +6,8 @@ window.TeksenPdf=(function(){
   function js(src){ return new Promise(function(ok,no){ var s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=function(){ no(new Error('PDF kütüphanesi açılamadı. İnternet bağlantısını kontrol edip yeniden deneyin.')); }; document.head.appendChild(s); }); }
   async function hazir(){
     if(!yuk.p) yuk.p=(async function(){
-      if(!window.PDFLib) await js('vendor/pdf-lib.min.js?v=51');
-      if(!window.fontkit) await js('vendor/fontkit.umd.min.js?v=51');
+      if(!window.PDFLib) await js('vendor/pdf-lib.min.js?v=52');
+      if(!window.fontkit) await js('vendor/fontkit.umd.min.js?v=52');
       var a=await fetch('fontlar/LiberationSans-Regular.ttf'), b=await fetch('fontlar/LiberationSans-Bold.ttf');
       if(!a.ok||!b.ok) throw new Error('Yazı tipi açılamadı.'); yuk.reg=await a.arrayBuffer(); yuk.bold=await b.arrayBuffer();
     })();
