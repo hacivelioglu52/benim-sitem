@@ -823,3 +823,6 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Kerem şablon verdi (geri oku, ilerleme çubuğu, tek görev, alan altı hata, sabit alt düğme) ve "sen karar ver" dedi. Uygulananlar: (1) ana sayfa dışındaki her sayfada "‹ Ana sayfa" geri bağlantısı (`UI.sayfa` içinde); (2) katılım formu, sınav ve kaza formunda ana düğmeler ekranın altında sabit (`.islemler.alt`, başparmak erişimi); (3) kaza formunda eksik alanın hemen altında turuncu uyarı (`.alan-uyari`) ve zorunlu alanlar (firma/şube, ad, tarih) tamamlanana kadar Kaydet pasif.
 - Bilerek yapılmayanlar: yan menü kaldırılmadı, sayfalar tek göreve bölünmedi, ilerleme çubuğu eklenmedi (uygulama adımlı sihirbaz değil; ilk kurulumda gerekirse eklenir).
 - Test: test14.py (telefon genişliğinde geri oku, alt çubuk, pasif Kaydet).
+
+## Yeni sürüm 55 – Yeni sürüm bildirimi
+- Sayfa açıldıktan 4 sn sonra `index.html` ağdan kontrol edilir; sürüm yazısı farklıysa altta "Yeni sürüm var (Yeni sürüm NN) · Yenile" düğmesi çıkar. Kendiliğinden yenilemez (açık form bozulmasın).
