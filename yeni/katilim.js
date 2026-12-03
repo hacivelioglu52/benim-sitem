@@ -68,7 +68,7 @@ window.Katilim=(function(){
     var lL=E('label'); var cL=document.createElement('input'); cL.type='checkbox'; cL.checked=true; cL.style.cssText='width:auto;margin-right:8px'; lL.appendChild(cL); lL.appendChild(document.createTextNode('Teksen OSGB logosunu kullan')); kap.appendChild(lL);
     var det=E('details'); det.appendChild(E('summary',null,'Form bilgileri (isteğe bağlı: belge no, revizyon)')); var di=['Döküman no','Revizyon no','Revizyon tarihi','Yayın tarihi'].map(function(a){ var l=E('label'); l.appendChild(E('span',null,a)); var i=document.createElement('input'); i.type='text'; l.appendChild(i); det.appendChild(l); return i; }); kap.appendChild(det);
     var lF=E('label'); lF.appendChild(E('span',null,'Çıktı biçimi')); var sF=document.createElement('select'); [['0','Teksen formu (formmgz004.1: saat, süre, katılımcı sayısı)'],['1','Teksen formu (formmgz004.4)'],['g','Genel düzen (Teksen formu değil)']].forEach(function(o){ var op=E('option',null,o[1]); op.value=o[0]; sF.appendChild(op); }); lF.appendChild(sF); kap.appendChild(lF);
-    var isl=E('div','islemler'); var bP=E('button','dugme','Şube personelini al'), bPdf=E('button','dugme ana','Katılım formu (PDF)'); bP.type=bPdf.type='button'; isl.appendChild(bP); isl.appendChild(bPdf); kap.appendChild(isl); kap.appendChild(durum);
+    var isl=E('div','islemler alt'); var bP=E('button','dugme','Şube personelini al'), bPdf=E('button','dugme ana','Katılım formu (PDF)'); bP.type=bPdf.type='button'; isl.appendChild(bP); isl.appendChild(bPdf); kap.appendChild(isl); kap.appendChild(durum);
     sT.addEventListener('change',function(){ var t=TYPES[sT.value]; fAd.value=t.n; fIc.value=t.c; });
     if(tur&&TYPES[tur]){ sT.value=tur; fAd.value=TYPES[tur].n; fIc.value=TYPES[tur].c; }
     sB.addEventListener('change',function(){ var b=birimler[+sB.value]; if(b&&!fIsy.value.trim()) fIsy.value=UI.firmaAd(b.F); });
@@ -141,7 +141,7 @@ window.Katilim=(function(){
       var t=TK[ix], ps=people(), v={ad:fAd.value,isy:fIsy.value,yer:fYer.value,tarih:fmtDate(fTar.value),saat:fSaat.value,sure:fSure.value,say:fSay.value.trim()||(ps.length?String(ps.length):'')};
       var al=t.alanlar.map(function(a){ var o={k:a[0],p:0,x:a[1],y:a[2],w:a[3],s:10,min:6}; if(a[0]==='ad'||a[0]==='isy'){ o.s=8.5; o.ml=[a[2]-5.8,a[2]+3.4]; } return o; });
       var nl=Math.floor((t.ic.bot-t.ic.top-3)/11.5); al.push({k:'ic',p:0,x:22,w:553,s:9,min:6,ml:Array.from({length:nl},function(_,i){ return Math.round((t.ic.top+10.5+11.5*i)*10)/10; })});
-      var r=await fetch(t.dosya+'?v=53'); if(!r.ok) throw new Error('Teksen formu dosyası açılamadı.'); var bytes=new Uint8Array(await r.arrayBuffer());
+      var r=await fetch(t.dosya+'?v=54'); if(!r.ok) throw new Error('Teksen formu dosyası açılamadı.'); var bytes=new Uint8Array(await r.arrayBuffer());
       var deg=Object.assign({},v,{ic:fIc.value.replace(/^[•\-\s]+/gm,'• ')});
       var out=await window.TeksenPdf.listeli(bytes,{liste:t.liste,alanlar:al},deg,ps); return new Blob([out],{type:'application/pdf'});
     }

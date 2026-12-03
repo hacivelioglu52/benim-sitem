@@ -54,8 +54,16 @@ window.Kaza=(function(){
       var nd=k.nedenler||[]; for(var n=0;n<5;n++) alan((n+1)+'. neden (neden-sonuç)','n'+n,'text',nd[n]);
       alan('Olayın gerçek nedeni / nedenleri','gercek','area',k.gercek,3); alan('Düzeltici-önleyici faaliyetler (planlanan)','dof','area',k.dof,3); alan('Gerçekleştirilen faaliyetler','yapilan','area',k.yapilan,3);
       alan('DÖF sorumlusu','sorumlu','text',k.sorumlu); alan('DÖF termin tarihi','termin','date',k.termin);
-      var is=E('div','islemler'), bK=E('button','dugme ana','Kaydet'), bV=E('button','dugme','Vazgeç'); bK.type=bV.type='button'; is.appendChild(bK); is.appendChild(bV); P.appendChild(is);
+      var is=E('div','islemler alt'), bK=E('button','dugme ana','Kaydet'), bV=E('button','dugme','Vazgeç'); bK.type=bV.type='button'; is.appendChild(bK); is.appendChild(bV); P.appendChild(is);
       bV.addEventListener('click',function(){ form.hidden=true; });
+      /* anlık uyarı: eksik alanın hemen altında; zorunlu alanlar tamamlanana kadar Kaydet pasif */
+      function altUyari(i,m){ var l=i.parentNode, u=l.querySelector('.alan-uyari'); if(!u){ u=E('small','alan-uyari'); l.appendChild(u); } u.textContent=m; }
+      function dogrula(){ var tam=true;
+        if(!birimler[+sB.value]){ tam=false; altUyari(sB,'Firma / şube seçin.'); } else altUyari(sB,'');
+        if(!A.ad.value.trim()){ tam=false; altUyari(A.ad,'Kazazedenin adını yazın.'); } else altUyari(A.ad,'');
+        if(!A.tarih.value){ tam=false; altUyari(A.tarih,'Kaza tarihini seçin.'); } else altUyari(A.tarih,'');
+        bK.disabled=!tam; return tam; }
+      [sB,A.ad,A.tarih].forEach(function(i){ i.addEventListener('input',dogrula); i.addEventListener('change',dogrula); }); sK.addEventListener('change',dogrula); dogrula();
       bK.addEventListener('click',function(){ var b=birimler[+sB.value]; if(!b){ st('Önce firma / şube seçin.','bad'); return; } if(!A.ad.value.trim()){ st('Kazazedenin adını yazın.','bad'); return; } if(!A.tarih.value){ st('Kaza tarihini seçin.','bad'); return; }
         var O=oku(), r=O.list.filter(function(x){ return x.id===k.id; })[0]; if(!r){ r={id:'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),durum:'acik',olusturma:Date.now()}; O.list.push(r); }
         r.fid=b.F.id; r.firmaAd=UI.firmaAd(b.F); r.sube=b.u.sube||''; ['ad','gorev','tarih','saat','bolum','konu','olay','gun','gercek','dof','yapilan','sorumlu','termin'].forEach(function(a){ r[a]=A[a].value.trim(); }); r.sonuc=sS.value; r.nedenler=[0,1,2,3,4].map(function(i){ return A['n'+i].value.trim(); }); r.g=Date.now();

@@ -818,3 +818,8 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 
 ## Yeni sürüm 53 – "Kayıt işlemleri kapalı" kutusu sadeleşti
 - Kutu kısaltıldı (tek cümle + "Önce yedek al" / "Kayıtları başlat") ve yalnız ana sayfa, firmalar, firma, pano, personel sayfalarında görünür; evrak, risk, plan, kaza vb. sayfalarda görünmez. Test: test13.py.
+
+## Yeni sürüm 54 – Kullanım rahatlığı (geri oku, sabit alt çubuk, alan uyarısı)
+- Kerem şablon verdi (geri oku, ilerleme çubuğu, tek görev, alan altı hata, sabit alt düğme) ve "sen karar ver" dedi. Uygulananlar: (1) ana sayfa dışındaki her sayfada "‹ Ana sayfa" geri bağlantısı (`UI.sayfa` içinde); (2) katılım formu, sınav ve kaza formunda ana düğmeler ekranın altında sabit (`.islemler.alt`, başparmak erişimi); (3) kaza formunda eksik alanın hemen altında turuncu uyarı (`.alan-uyari`) ve zorunlu alanlar (firma/şube, ad, tarih) tamamlanana kadar Kaydet pasif.
+- Bilerek yapılmayanlar: yan menü kaldırılmadı, sayfalar tek göreve bölünmedi, ilerleme çubuğu eklenmedi (uygulama adımlı sihirbaz değil; ilk kurulumda gerekirse eklenir).
+- Test: test14.py (telefon genişliğinde geri oku, alt çubuk, pasif Kaydet).
