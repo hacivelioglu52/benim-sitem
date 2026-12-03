@@ -96,13 +96,26 @@
   pen.addEventListener('cancel',function(e){ if(yukleniyor) e.preventDefault(); });
 
   function panoAdres(fid,sb){ return '#pano/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sb||''); }
+  /* Görünmeyen yer için olası neden: yalnız kayıtlardan okunur, hiçbir şey değiştirilmez */
+  function gmNeden(F,sube){
+    var rakam=function(x){ return String(x==null?'':x).replace(/\D/g,''); };
+    var sgk=sube?rakam(F.sbi&&F.sbi[sube]&&F.sbi[sube].sgk):rakam(F.info&&F.info.sgk);
+    var tum=V.data.f, n=[];
+    if(!sgk||sgk.length<5) n.push('SGK sicil no kayıtlı değil');
+    else if(!tum.some(function(r){ return rakam(r.sicil)===sgk; })) n.push('kayıtlı SGK no ('+sgk+") Teksen verisinde yok");
+    else n.push('SGK no Teksen verisinde var ama başka yere bağlı');
+    var ad=sade(sube?F.name+' '+sube:F.name).replace(/[^a-z0-9]/g,'');
+    var benzer=(V.lk.unmatched||[]).filter(function(r){ var x=sade((r.ad||'')+' '+(r.sube||'')).replace(/[^a-z0-9]/g,''); return ad.length>=5&&x.length>=5&&(x.indexOf(ad)>=0||ad.indexOf(x)>=0); }).slice(0,2);
+    if(benzer.length) n.push('benzer adlı bağlanmamış Teksen kaydı: '+benzer.map(function(r){ return recAd(r)+' ('+r.sicil+')'; }).join('; '));
+    return n.join(' · ');
+  }
   function gmPencere(){
     var gm=gorunmeyen(), sat=[];
     if(gm.yok){ ac("Teksen'de görünmeyen",[{b:'Liste çıkarılamadı',a:gm.yok}]); return; }
-    gm.firmalar.forEach(function(F){ sat.push({b:F.name,a:"Firma · hiçbir birimi Teksen'de görünmüyor",href:'#firma/'+encodeURIComponent(F.id)}); });
-    gm.subeler.forEach(function(x){ sat.push({b:x.F.name+' › '+x.sube,a:"Şube · Teksen'de görünmüyor",href:panoAdres(x.F.id,x.sube)}); });
+    gm.firmalar.forEach(function(F){ sat.push({b:F.name,a:"Firma · hiçbir birimi Teksen'de görünmüyor · "+gmNeden(F,''),href:'#firma/'+encodeURIComponent(F.id)}); });
+    gm.subeler.forEach(function(x){ sat.push({b:x.F.name+' › '+x.sube,a:"Şube · Teksen'de görünmüyor · "+gmNeden(x.F,x.sube),href:panoAdres(x.F.id,x.sube)}); });
     ac("Teksen'de görünmeyen",sat,"Teksen'de görünmeyen firma veya şube yok.");
-    if(sat.length) penI.insertBefore(E('p','not','Bu kayıtlara bağlı Teksen kaydı bulunamadı. Hiçbir şey silinmez; arşive almak için Firmalar sayfasını kullanın.'),penI.firstChild);
+    if(sat.length) penI.insertBefore(E('p','not','Nedenler yalnız kayıtlardan çıkarılan tahmindir. Hiçbir şey silinmez; arşive almak için Firmalar sayfasını kullanın.'),penI.firstChild);
   }
   function recSatir(m){ var l=V.lk.byRec[m.f.sicil]; return {b:recAd(m.f), a:(m.why.join(' · ')||'uyarı yok'), href:l?panoAdres(l.fid,l.sube):null}; }
 

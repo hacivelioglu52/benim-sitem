@@ -861,3 +861,8 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Ana sayfadaki ve Firmalar sayfasındaki "Teksen'de görünmeyen" kutusuna dokununca tek liste açılır: firmalar ("Firma · hiçbir birimi Teksen'de görünmüyor") ve şubeler ("Firma › Şube"); satıra dokununca firma sayfası veya şube panosu açılır. Hesap kuralı (`gorunmeyen()`) değişmedi: Akkurtlar, pasif, arşiv hariç; Teksen verisi yok/kısmi ise açıklama yazar. Kayıtlara dokunulmadı.
 - Test (uydurma veri, yerel sunucu, 1300 ve 375 px): 20/20 yeni, 108/108 sürüm 59 gezintisi. Gerçek veri ve gerçek cihaz **denenmedi**. Betikler depoda değil.
 - Koton: Kerem "yap" demeden başlanmaz; form mağazaya göre değişiyor; belgeler 05.12.
+
+## Yeni sürüm 61 – Görünmeyen listesinde olası neden (03.12.2026, Kerem onayıyla)
+- "Teksen'de görünmeyen" listesinde her satırda olası neden yazar (`gmNeden`, `uygulama.js`): SGK sicil no kayıtlı değil / kayıtlı SGK no Teksen verisinde yok / SGK no Teksen'de var ama başka yere bağlı; ayrıca ad benzerliği olan bağlanmamış Teksen kaydı varsa adı ve sicili. Yalnız okuma; tahmindir; kayıt değişmedi.
+- Test (uydurma veri, 1300 ve 375 px): 22/22 (benzer adlı kayıt durumu dahil) ve 108/108 sayfa gezintisi. Gerçek veri denenmedi.
+- Kerem sürüm 60 listesini gerçek veride denedi: beklenen firmalar çıktı. Sıradaki işi asistan seçecek, Kerem onaylayacak; Koton'a "yap" denmeden başlanmaz (belgeler 05.12, form mağazaya göre değişiyor).
