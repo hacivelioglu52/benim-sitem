@@ -871,3 +871,12 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Bilgisayardaki sol menüde "Ziyaret ve kontrol", "Firma ve personel", "Evrak", "Rapor ve sistem" kapanır gruplar (`<details>`); Ana sayfa ve Bugün üstte açık. Açılışta kapalı; içinde bulunulan sayfanın grubu kendiliğinden açılır. Eşitleme/onay uyarısı işareti grup kapalıyken başlığın yanında görünür. Sayfa/bağlantı silinmedi; telefon düzeni değişmedi. Kerem menüden çıkarılacak sayfa istemedi.
 - Test (uydurma veri, 1000/1300/1920 px): 27/27 yeni, 108/108 sayfa gezintisi. Gerçek cihazda denenmedi.
 - Koton: Kerem cumartesi (05.12) "yap" diyecek; o zamana kadar başlanmaz.
+
+## Yeni sürüm 63 – Sınav soruları satırlarına "Sınav hazırla" (03.12.2026, Kerem onayıyla)
+- Evrak deposu / Hazır formlar: "Sınav Soruları" iki dosyasında (004.3, 006.3) "Doldurulabilir karşılığı yok" yerine "Sınav hazırla" düğmesi `#sinav` sayfasına gider (`depo.js` ESLE 4. alan, `K.git` `h`). 27 satırda "Doldur", 2 satırda "Sınav hazırla".
+- Test (uydurma veri, 1300 ve 375 px): 12/12; 108/108 sayfa gezintisi. Gerçek cihazda denenmedi.
+- Kerem'in cevabı: "depodaki formların biçimi" sorusuna yönelikti; Teksen biçimi olmayan iki şablon (risk ekibi atama, acil durum ekip listesi) için örnek vereceğini söyledi. Acil durum ekip listesi örneği (fotoğraf, sohbette; **depoya konmadı**: imza, kaşe ve firma bilgisi içerir) geldi.
+
+### Acil durum ekip listesi (EK-1) örneği: PLAN ONAY BEKLİYOR, kod yazılmadı
+- Örnek düzen (yalnız yapı): üstte başlık kutusu (sol logo, ortada "İş Sağlığı ve Güvenliği Acil Durum Planı", sağda Hazırlanma Tarihi / Geçerlilik Tarihi / Revize Tarihi / Revize No); "EK-1"; "1. ACİL DURUM EKİPLERİ"; beş renkli tablo: A Genel Koordinasyon (mavi), B Yangın Güvenlik ve Söndürme (turuncu-kırmızı), C İlk Yardım (yeşil), D Tahliye ve Kurtarma (sarı), E Koruma (koyu mavi); sütunlar Adı Soyadı, Ekipteki Görevi, İşyerindeki Görevi, İrtibat No, İmza; her tabloda Başkan / Başkan Yrd. / Üye satırları; altta dört imza yeri (İş Güvenliği Uzmanı, İşyeri Hekimi, Çalışan Temsilcisi, İşveren Vekili); sayfa altı yazısı ve "Sayfa x / y". Örnekte A tablosunun ilk satırı "Mağaza Müdürü" ile önceden dolu.
+- Öneri: mevcut `b-ekiplist` yerine/yanına bu düzende yeni şablon; tarih ve revize alanları elle (geçerlilik süresi otomatik hesaplanmaz); firma logosu seçmeli; imza/kaşe görseli eklenmez. Kişiler "Sistemden doldur" ile gelir (T.C. no, telefon, imza doldurulmaz).
