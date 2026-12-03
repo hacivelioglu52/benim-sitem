@@ -17,6 +17,20 @@
     if(ads.length>1){ var on=ads.map(function(x){ var i=x.lastIndexOf(' - '); return i>0?x.slice(0,i):x; }); if(on.every(function(x){ return x===on[0]; })&&on[0]) return on[0]; }
     return ads.slice().sort(function(a,b){ return a.length-b.length; })[0]||F.name||'(adsız firma)';
   }
+  /* Teksen'de görünmeyen firma ve şubeler (Akkurtlar Teksen'de olmadığı için sayılmaz; kısmi alımda hesaplanmaz) */
+  function gorunmeyen(){
+    var o={firmalar:[],subeler:[],yok:''};
+    if(!V.data.f.length){ o.yok='Teksen verisi alınmamış.'; return o; }
+    var son=V.data.meta.filter(function(m){ return m.k==='son'; })[0];
+    if(son&&son.R&&son.R.kismi){ o.yok='Son Teksen alımı kısmi; eksik görünenler güvenilir değil.'; return o; }
+    V.firmalar.forEach(function(F){
+      if(F.pasif||F.arsiv||K.akkurt(F.name)) return;
+      var b=birimler(F), tum=b.every(function(u){ return !u.recs.length; });
+      if(tum){ o.firmalar.push(F); return; }
+      (F.sb||[]).forEach(function(n){ if(!n||(F.sbp&&F.sbp[n])) return; var u=b.filter(function(x){ return x.sube===n; })[0]; if(u&&!u.recs.length) o.subeler.push({F:F,sube:n}); });
+    });
+    return o;
+  }
   function birimler(F){
     var out=[], gor={};
     function ekle(sube,ad){ var key=F.id+'|'+sube; gor[key]=1; out.push({fid:F.id,sube:sube,ad:ad,recs:V.lk.byUnit[key]||[]}); }
@@ -149,6 +163,7 @@
     else{
       var dolu=kategoriler().filter(function(x){ return x.sayi; });
       dolu.forEach(function(x){ kutu(g,{sayi:x.sayi,ad:x.ad,alt:'firma/şube',ton:'uyari',tik:x.tik}); });
+      var GM=gorunmeyen(); if(GM.firmalar.length||GM.subeler.length) kutu(g,{sayi:GM.firmalar.length+GM.subeler.length,ad:"Teksen'de görünmeyen",alt:GM.firmalar.length+' firma · '+GM.subeler.length+' şube',ton:'uyari',href:'#firmalar'});
       kutu(g,{ad:'Tüm uyarılar',alt:dolu.length?'öncelikli liste':'uyarı yok',ton:dolu.length?'':'iyi',href:'#bugun'});
     }
     if(window.Esitle.hataVar()) kutu(g,{ad:'Eşitleme sorunu',alt:'bazı kayıtlar diğer cihaza geçmiyor',ton:'uyari',href:'#esitle'});
@@ -413,6 +428,13 @@
     if(pasifN){ var l=E('label','secim'), cb=E('input'); cb.type='checkbox'; cb.checked=PASIF; cb.addEventListener('change',function(){ PASIF=cb.checked; firmalarSayfa(); }); l.appendChild(cb); l.appendChild(document.createTextNode(' Pasif / arşiv olanları da göster ('+pasifN+')')); ana.appendChild(l); }
     if(K.onayli()) islem('+ Firma ekle',function(){ form('Firma ekle',[{k:'ad',ad:'Firma adı'}].concat(bilgiAlan()),function(v){ return '#firma/'+encodeURIComponent(K.firmaEkle(v)); }); });
     if(K.onayli()) islem('Silinenler',silinenYerlerPenceresi);
+    var GM=gorunmeyen();
+    if(GM.firmalar.length||GM.subeler.length){
+      var gy=E('p','bilgi uyari',"Teksen'de görünmeyen "+GM.firmalar.length+' firma ve '+GM.subeler.length+' şube var (kartlarda turuncu). Silinmez; arşive alınınca listeden kalkar, istediğiniz zaman geri açılır.'); ana.appendChild(gy);
+      if(K.onayli()) islem("Teksen'de görünmeyenleri arşive al",function(){
+        if(!confirm(GM.firmalar.length+' firma arşive, '+GM.subeler.length+' şube pasife alınsın mı? Kayıtlar silinmez, geri açılabilir.')) return;
+        uygula(function(){ GM.firmalar.forEach(function(F){ K.firmaDurum(F.id,'arsiv'); }); GM.subeler.forEach(function(x){ K.subeDurum(x.F.id,x.sube,true); }); }); });
+    } else if(GM.yok) ana.appendChild(E('p','not',GM.yok));
     var g=izgara();
     function ciz(){
       g.textContent=''; var s=sade(ARA).trim();
@@ -422,7 +444,7 @@
       list.forEach(function(x){
         var recs=[]; x.b.forEach(function(u){ recs=recs.concat(u.recs); }); var w=uyariSay(recs);
         var sb=x.b.filter(function(u){ return u.sube; }).length;
-        kutu(g,{ad:x.ad,alt:(sb?sb+' şube':'şubesiz')+' · '+(!recs.length?'Teksen kaydı eşleşmedi':(w?w+' uyarı':'uyarı yok'))+(x.f.arsiv?' · arşiv':x.f.pasif?' · pasif':'')+(x.f.name&&duz(x.f.name)!==duz(x.ad)?' · kayıtlı ad: '+x.f.name:''),ton:w?'uyari':'',href:'#firma/'+encodeURIComponent(x.f.id)});
+        kutu(g,{ad:x.ad,alt:(sb?sb+' şube':'şubesiz')+' · '+(!recs.length?(K.akkurt(x.f.name)?'Teksen kaydı yok (Akkurtlar)':'Teksen\'de görünmüyor'):(w?w+' uyarı':'uyarı yok'))+(x.f.arsiv?' · arşiv':x.f.pasif?' · pasif':'')+(x.f.name&&duz(x.f.name)!==duz(x.ad)?' · kayıtlı ad: '+x.f.name:''),ton:(w||(!recs.length&&!K.akkurt(x.f.name)&&!x.f.pasif))?'uyari':'',href:'#firma/'+encodeURIComponent(x.f.id)});
       });
       if(!list.length) g.appendChild(E('p','bilgi',V.firmalar.length?'Aramaya uyan firma yok.':'Bu tarayıcıda kayıtlı firma yok. Bu sayfayı eski uygulamayla aynı adresten ve aynı tarayıcıda açın.'));
     }
@@ -472,7 +494,7 @@
     (F.sb||[]).forEach(function(n){ if(F.sbp&&F.sbp[n]&&!liste.some(function(u){ return u.sube===n; })) liste.push({fid:F.id,sube:n,ad:n,recs:V.lk.byUnit[F.id+'|'+n]||[]}); });
     liste.forEach(function(u){
       var w=uyariSay(u.recs), n=kisiler(u.fid,u.sube).length, adres=u.recs[0]&&u.recs[0].adres;
-      kutu(g,{ad:u.ad,alt:(u.sube&&F.sbp&&F.sbp[u.sube]?'pasif · ':'')+(!u.recs.length?'Teksen kaydı yok':(w?w+' uyarı':'uyarı yok'))+' · '+n+' kişi'+(adres?' · '+adres:''),ton:w?'uyari':'',href:panoAdres(u.fid,u.sube)});
+      kutu(g,{ad:u.ad,alt:(u.sube&&F.sbp&&F.sbp[u.sube]?'pasif · ':'')+(!u.recs.length?(u.sube&&!K.akkurt(F.name)?'Teksen\'de görünmüyor':'Teksen kaydı yok'):(w?w+' uyarı':'uyarı yok'))+' · '+n+' kişi'+(adres?' · '+adres:''),ton:(w||(!u.recs.length&&u.sube&&!K.akkurt(F.name)&&!(F.sbp&&F.sbp[u.sube])))?'uyari':'',href:panoAdres(u.fid,u.sube)});
     });
   }
 

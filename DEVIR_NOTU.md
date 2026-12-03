@@ -831,3 +831,9 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - 24 sayfa × 2 ekran boyutu (1300 ve 375 px) gezildi (test15.py): betik hatası ve yatay taşma yok. test2/3/4/7/10 geçti.
 - Düzeltilenler: ayarlar sayfasındaki boş "Diğer ayarlar – Hazırlanıyor" kutusu kaldırıldı; sw.js önbellek listesindeki yinelenen teksenpdf kaydı temizlendi (eski yerleşim bozulmadan).
 - Doğrulanamayanlar (gerçek veri gerekir): iki cihaz eşitlemesi, form çıktıları, İpekyol kayıtları.
+
+## Yeni sürüm 57 – Teksen'de görünmeyenler
+- Kerem: firma adları Teksen sayfalarındaki gibi görünsün (kartlarda Teksen ünvanı; kayıtlı ad notu kalır — kayıtlı adı başlık yapma denemesi geri alındı). Teksen'de görünmeyenler uyarı alsın; arşive öncelik, "sen karar ver".
+- Karar: `gorunmeyen()` (uygulama.js): firma düzeyinde hiçbir birimine Teksen kaydı bağlı olmayan firmalar + Teksen'de bulunan firmaların bağlı kaydı olmayan şubeleri. Akkurtlar hariç (Teksen'de yoktur); Teksen verisi yoksa ya da son alım kısmiyse hesaplanmaz. Kartlar turuncu "Teksen'de görünmüyor"; ana sayfada "Teksen'de görünmeyen" kutusu; Firmalar sayfasında "Teksen'de görünmeyenleri arşive al" düğmesi (onaylı kayıt modunda, onay sorusuyla; firma → arşiv, şube → pasif). Hiçbir şey silinmez; "Pasif / arşiv olanları göster" ile geri açılır. Silme yapılmadı.
+- Test: test16.py (1 firma + 2 şube bulundu, Akkurtlar etkilenmedi, kayıt silinmedi).
+- İpekyol (5 kart): ayrı firma kayıtları, aynı Teksen ünvanını taşıdıkları için aynı başlığı gösteriyordu; çift kayıt değil.
