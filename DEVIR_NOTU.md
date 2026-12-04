@@ -935,3 +935,8 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 ## Sürüm 72 (04.12.2026)
 - Kerem bilgisayarda v71'i denedi: telefonda silinen DENEME TELEFON, bilgisayarda "Diğer cihazda silinmiş, bu cihazda hâlâ duran 1 kayıt" olarak göründü (silme işareti çalışıyor; silmeyi henüz onaylamadı).
 - Cihaz farkı alt yazısı düzeltildi (silme artık var); sayfa altı yazısı kısaldı.
+
+## Cihaz eşitleme sonucu (04.12.2026 07:52) — buradan devam et
+- Kerem silme işaretini denedi: "Bu kayıtları burada da sil" çalıştı, iki cihazda "Fark yok", silinen firma "Silinenler"de görünüyor. Ekleme + silme eşitlemesi (v69–v72) gerçek verilerle doğrulandı.
+- Kararlar (Kerem "sen karar ver" dedi): "diğerinin değerini al" (görev/SGK/adres değişikliği) Koton'dan SONRA yapılacak. Koton yıl sonu raporuna Kerem "yap" deyince başlanacak (belgeler cumartesi 05.12 hazır; mağaza başına form farklı; Word/Excel/PDF; önce her form türüne ayrı bakılır).
+- Kalan: DENEME PC firması bilgisayarda duruyor (telefonda yok; sorun değil, istenirse bilgisayarda silinir); sonraki iş kuyruğu: eğitim, planlar, tutanaklar, iş kazası, DÖF; atama yazıları ve tahliyede refakat; Akkurtlar işleri; KVKK soruları en son. Gerçek cihaz kontrolleri: Teksen gerçek alım, dosya kütüphanesi okuma testi.
