@@ -181,15 +181,15 @@
     var q=E('input','ara'); q.type='search'; q.placeholder='Ara: firma, şube, kişi, form, sayfa'; q.setAttribute('aria-label','Genel arama'); ana.appendChild(q);
     var sn=E('div','ara-sonuc'); ana.appendChild(sn); var sira=0;
     var SAYFA=[['Ziyaret takvimi','#takvim'],['Ziyaret','#ziyaret'],['Firmalar','#firmalar'],['Personel','#personel'],['Firma karnesi','#karne'],['Evrak deposu','#depo'],['Form şablonları','#depo'],['Eğitim katılım formu','#katilim'],['Sınav hazırla','#sinav'],['Çalışma planı','#plan'],['İş kazası','#kaza'],['Kontrol ve ölçümler','#kontrol'],['Raporlar','#raporlar'],['Eşitleme','#esitle'],['Cihaz farkı','#fark'],['Ayarlar ve yedek','#ayarlar']];
-    function satir(t,alt,h){ var a=E('a','ara-satir'); a.href=h; a.appendChild(E('b',null,t)); if(alt) a.appendChild(E('small',null,alt)); sn.appendChild(a); }
+    function satir(t,alt,h,on){ var a=E('a','ara-satir'); a.href=h; if(on) a.addEventListener('click',function(){ window.AraOn={s:on,q:t}; }); a.appendChild(E('b',null,t)); if(alt) a.appendChild(E('small',null,alt)); sn.appendChild(a); }
     q.addEventListener('input',function(){
       var s=sade(q.value).trim(), my=++sira; sn.textContent=''; if(s.length<2) return;
       var n=0, MAX=8;
       V.firmalar.forEach(function(f){ if(n>=MAX) return; var ad=firmaAd(f); var hit=sade(ad+' '+(f.name||'')).indexOf(s)>=0; if(hit){ n++; satir(ad,'Firma'+(f.arsiv?' · arşiv':f.pasif?' · pasif':''),'#firma/'+encodeURIComponent(f.id)); }
         else (f.sb||[]).some(function(b){ if(b&&sade(b).indexOf(s)>=0&&n<MAX){ n++; satir(b,'Şube · '+ad,'#pano/'+encodeURIComponent(f.id)+'/'+encodeURIComponent(b)); return true; } return false; }); });
-      var k=0; Object.keys(V.kisiler||{}).forEach(function(key){ (V.kisiler[key]||[]).forEach(function(p){ if(k<MAX&&p&&sade(p.ad||'').indexOf(s)>=0){ k++; var fid=key.split('|')[0], F=firma(fid); satir(p.ad,'Kişi · '+(F?firmaAd(F):'')+(p.gorev?' · '+p.gorev:''),'#personel'); } }); });
+      var k=0; Object.keys(V.kisiler||{}).forEach(function(key){ (V.kisiler[key]||[]).forEach(function(p){ if(k<MAX&&p&&sade(p.ad||'').indexOf(s)>=0){ k++; var fid=key.split('|')[0], F=firma(fid); satir(p.ad,'Kişi · '+(F?firmaAd(F):'')+(p.gorev?' · '+p.gorev:''),'#personel','personel'); } }); });
       SAYFA.forEach(function(x){ if(sade(x[0]).indexOf(s)>=0) satir(x[0],'Sayfa',x[1]); });
-      window.Depo.ara(q.value.trim().toLocaleLowerCase('tr')).then(function(l){ if(my!==sira) return; l.slice(0,8).forEach(function(nm){ satir(nm,'Hazır form · Evrak deposunda','#depo'); }); if(!sn.firstChild) sn.appendChild(E('p','not','Sonuç yok.')); });
+      window.Depo.ara(q.value.trim().toLocaleLowerCase('tr')).then(function(l){ if(my!==sira) return; l.slice(0,8).forEach(function(nm){ satir(nm,'Hazır form · Evrak deposunda','#depo','depo'); }); if(!sn.firstChild) sn.appendChild(E('p','not','Sonuç yok.')); });
     });
   }
   function anaSayfa(){

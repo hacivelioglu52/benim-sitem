@@ -200,7 +200,7 @@ window.Personel=(function(){
       var k=U.kutu(ozet,{sayi:n,ad:x[1],ton:x[0]&&n?'uyari':'',tik:function(){ SUZ=x[0]; SINIR=60; U.ciz(); }}); k.setAttribute('aria-pressed',SUZ===x[0]?'true':'false');
     });
     U.kutu(ozet,{ad:'Silinenler',alt:'geri alma',tik:function(){ silinenlerAc(U); }});
-    var q=E('input','ara'); q.type='search'; q.placeholder='Ad, görev, firma veya şube ara'; q.setAttribute('aria-label',q.placeholder); q.value=ARA; ana().appendChild(q);
+    if(window.AraOn&&window.AraOn.s==='personel'){ ARA=window.AraOn.q; window.AraOn=null; } var q=E('input','ara'); q.type='search'; q.placeholder='Ad, görev, firma veya şube ara'; q.setAttribute('aria-label',q.placeholder); q.value=ARA; ana().appendChild(q);
     var sonuc=E('p','not'); ana().appendChild(sonuc); var g=U.izgara(), daha=E('button','dugme','Daha fazla göster'); daha.type='button'; ana().appendChild(daha);
     function listele(){
       g.textContent=''; var s=sade(ARA).trim().split(/\s+/);

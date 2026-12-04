@@ -908,3 +908,8 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Katılım formu: içerik ve katılımcı kutuları küçüldü.
 - Ana sayfa: genel arama (firma, şube, kişi, hazır form adı, sayfa adı); yalnız okur. Kişi/form sonucu ilgili sayfayı açar (kişi ve form adı önceden doldurulmaz).
 - Bekleyenler: Kerem'in "Cihaz farkı" sonucu → eşitleme tasarımı; Koton yalnız "yap" denince; Depo gerçek cihazda kontrol.
+
+## Sürüm 68 (04.12.2026)
+- Depo hazır formlar 4 açılır gruba ayrıldı: Eğitim/katılım/sınav (15), Atama yazıları (4), İş kazası (4), Mağaza/saha/diğer (6). Arama yapılınca gruplar açık gelir.
+- Ana sayfa aramasında kişi veya form sonucuna dokununca Personel / Depo sayfasının arama kutusu o adla dolu açılır (window.AraOn ile tek seferlik aktarım).
+- Kerem v67'yi kullandı, sorun görmedi. Bekleyenler: Cihaz farkı sonucu; Koton yalnız "yap" denince.
