@@ -913,3 +913,10 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Depo hazır formlar 4 açılır gruba ayrıldı: Eğitim/katılım/sınav (15), Atama yazıları (4), İş kazası (4), Mağaza/saha/diğer (6). Arama yapılınca gruplar açık gelir.
 - Ana sayfa aramasında kişi veya form sonucuna dokununca Personel / Depo sayfasının arama kutusu o adla dolu açılır (window.AraOn ile tek seferlik aktarım).
 - Kerem v67'yi kullandı, sorun görmedi. Bekleyenler: Cihaz farkı sonucu; Koton yalnız "yap" denince.
+
+## Sürüm 69 (04.12.2026) — "Eksikleri bu cihaza ekle" (yalnız ekleyen birleştirme)
+- Kerem'in Cihaz farkı sonucu (04.12 07:17–07:23): telefon 54 firma/152 şube/2 kişi; bilgisayar 36 firma/79 şube/8 kişi. Telefonda 19 firma bilgisayarda yok, bilgisayarda 1 deneme firması telefonda yok; kişiler çoğunlukla bilgisayarda.
+- Cihaz farkı sayfasına "Eksikleri bu cihaza ekle" eklendi (fark-esit.js: eksikSay, ekle). Yalnız EKLER: diğer cihazda olup burada olmayan firma, şube, kişi (ada göre; i/ı farkı yok sayılır). Var olan kayıt değişmez, silme yok, üzerine yazma yok. Kayıtlar Kayit modülünden geçer.
+- Şartlar: "Yedek aldım" onayı + bu cihazda son 24 saatte yedek (isg-lastbk); confirm penceresi; Akkurtlar özetten ve eklemeden dışarıda; T.C./engel/gebelik taşınmaz. SGK kabul edilmezse kayıt SGK'sız eklenir ve ekranda bildirilir.
+- Özete artık SGK no, adres (firma/şube) ve kişinin işe giriş tarihi de giriyor (KVKK metni güncellendi). Her iki cihazda v69 açılıp "Karşılaştır"a yeniden basılmalı ki yeni özet gitsin.
+- Henüz yapılmayan: silme işaretleri, değişiklik günlüğü (sürekli eşitleme). Önce bu tek seferlik birleştirme denenecek.

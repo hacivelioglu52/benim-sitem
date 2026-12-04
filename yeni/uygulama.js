@@ -247,7 +247,7 @@
     grup('Rapor ve sistem',[
       {ad:'Ayarlar ve yedek',alt:yedekYazi(),ton:yedekGec?'uyari':'',href:'#ayarlar'},
       {ad:'İki cihaz eşitleme',alt:window.Esitle.durumYazi(),ton:window.Esitle.hataVar()?'uyari':'',href:'#esitle'},
-      {ad:'Cihaz farkı',alt:'iki cihazdaki firma ve personel adlarını karşılaştır',href:'#fark'},
+      {ad:'Cihaz farkı',alt:'iki cihazı karşılaştır, eksikleri ekle',href:'#fark'},
       {ad:'KVKK hatırlatması',alt:'sorular sonuçlanmadı',ton:'uyari',tik:kvkkPenceresi}]);
   }
 
@@ -259,7 +259,7 @@
       {b:'İmzalı evrak ve onay',a:'Personelden veya imza yetkilisinden ayrıca istenecek. Metin henüz hazırlanmadı. İmza yetkilisinin imzası kişinin kendi onayının yerine sayılmamalı. İmzalı onayın yurt dışına aktarımı tek başına çözdüğü varsayılmamalı.'},
       {b:'Engel ve gebelik bilgisi',a:'Sağlık verisidir. Konu netleşmeden gerçek bilgi girmemeniz önerilir. Tanı ve sağlık raporu tutulmaz.'},
       {b:'TC kimlik no',a:'İsteğe bağlıdır; girilirse yedek dosyasında bulunur.'},
-      {b:'Eşitleme',a:'Ziyaret kayıtları, kontrol takvimi, uygunsuzluk kapatma işaretleri ve açıldıysa Teksen verisi (irtibat ve hizmet kayıtlarındaki kişi bilgileri dahil) yurt dışındaki sunucuya şifreli gider. “Cihaz farkı” sayfasında Karşılaştır’a bastığınızda firma, şube, kişi adı soyadı ve görevi de şifreli özet olarak gider (T.C. no, engel, gebelik ve eğitim bilgisi gitmez).'},
+      {b:'Eşitleme',a:'Ziyaret kayıtları, kontrol takvimi, uygunsuzluk kapatma işaretleri ve açıldıysa Teksen verisi (irtibat ve hizmet kayıtlarındaki kişi bilgileri dahil) yurt dışındaki sunucuya şifreli gider. “Cihaz farkı” sayfasında Karşılaştır’a bastığınızda firma, şube, SGK no, adres, kişi adı soyadı, görevi ve işe giriş tarihi de şifreli özet olarak gider (T.C. no, engel, gebelik ve eğitim bilgisi gitmez).'},
       {b:'Ziyaret, kontrol ve uygunsuzluk kapatma notları',a:'Nota ad soyad veya sağlık bilgisi yazmamanız önerilir.'},
       {b:'Yedek dosyaları',a:'Kişisel bilgi içerir; güvenli yerde saklayın.'},
       {b:'Raporlar',a:'“Kişi adları” veya irtibat seçilirse rapor kişisel bilgi içerir. İndirilen veya yazdırılan raporu yalnız yetkili kişilerle paylaşın.'}

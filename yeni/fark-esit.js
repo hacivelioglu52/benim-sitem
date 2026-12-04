@@ -1,11 +1,13 @@
-/* Cihaz farkı (yalnız okuma): bu cihazdaki firma, şube ve personel adlarının özeti ile diğer cihazınkini karşılaştırır.
-   Hiçbir firma, şube veya personel kaydı DEĞİŞTİRİLMEZ. Özete yalnız adlar girer: firma, şube, kişi adı soyadı ve görevi.
+/* Cihaz farkı: bu cihazdaki firma, şube ve personelin özeti ile diğer cihazınkini karşılaştırır.
+   Karşılaştırma hiçbir kaydı değiştirmez. "Eksikleri bu cihaza ekle" (v69) yalnız EKLER: diğer cihazda olup burada olmayan firma, şube ve kişi (ada göre eşleşme).
+   Var olan hiçbir kayıt değiştirilmez veya silinmez; bu cihazda son 24 saatte yedek alınmış olmalıdır; Akkurtlar dışarıda tutulur.
+   Özete girenler: firma adı, SGK no ve adres (firma/şube), şube adı, kişi adı soyadı, görevi ve işe giriş tarihi.
    T.C. kimlik no, engel, gebelik, eğitim ve ziyaret bilgisi özete girmez. Özet ziyaretlerle aynı gizli depoya, aynı parolayla şifreli yazılır (fark.sifreli.json).
    Her cihaz yalnız kendi özetini yazar; kayıt bazında birleştirme yapılmaz. */
 window.FarkEsit=(function(){
   var DOSYA='fark.sifreli.json', CIHAZ='kigu-fark-cihaz', ORT=null;
 
-  function norm(s){ return String(s==null?'':s).replace(/\s+/g,' ').trim().toLocaleLowerCase('tr-TR'); }
+  function norm(s){ return String(s==null?'':s).replace(/\s+/g,' ').trim().toLocaleLowerCase('tr-TR').replace(/ı/g,'i').replace(/i̇/g,'i'); }
   function bos(s){ return String(s==null?'':s).replace(/\s+/g,' ').trim(); }
   function cihazKodu(){ try{ var k=localStorage.getItem(CIHAZ); if(!k){ k='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,8); localStorage.setItem(CIHAZ,k); } return k; }catch(e){ return 'c-gecici'; } }
 
@@ -15,13 +17,15 @@ window.FarkEsit=(function(){
     try{ FM=JSON.parse(localStorage.getItem('isg-firms-v1')||'null'); }catch(e){ throw new Error('Firma listesi okunamadı.'); }
     try{ P=JSON.parse(localStorage.getItem('isg-evrakp-v1')||'{}')||{}; }catch(e){ throw new Error('Personel listesi okunamadı.'); }
     var liste=(FM&&Array.isArray(FM.list)?FM.list:[]).filter(function(f){ return f&&f.name&&!f.draft; });
+    liste=liste.filter(function(f){ return !/AKKURT/i.test(f.name); });
     return liste.map(function(f){
       var kisiler=[];
       Object.keys(P).forEach(function(key){
         var i=key.indexOf('|'); if(key.slice(0,i)!==f.id) return;
-        var sube=key.slice(i+1); (P[key]||[]).forEach(function(k){ if(k&&k.ad) kisiler.push({sube:bos(sube),ad:bos(k.ad),gorev:bos(k.gorev)}); });
+        var sube=key.slice(i+1); (P[key]||[]).forEach(function(k){ if(k&&k.ad) kisiler.push({sube:bos(sube),ad:bos(k.ad),gorev:bos(k.gorev),giris:bos(k.giris)}); });
       });
-      return {ad:bos(f.name),subeler:(f.sb||[]).map(bos),kisiler:kisiler};
+      var sbi={}; (f.sb||[]).forEach(function(b){ var x=(f.sbi||{})[b]||{}; sbi[bos(b)]={sgk:bos(x.sgk),adr:bos(x.adr)}; });
+      return {ad:bos(f.name),subeler:(f.sb||[]).map(bos),kisiler:kisiler,info:{sgk:bos((f.info||{}).sgk),adr:bos((f.info||{}).adr)},sbi:sbi};
     });
   }
 
@@ -77,12 +81,49 @@ window.FarkEsit=(function(){
     });
     return r;
   }
+
+  /* Diğer cihazdaki eksikleri bu cihaza EKLER. Var olan kayıt değişmez, hiçbir şey silinmez. Kayıtlar Kayit modülünden geçer. */
+  function eksikSay(yerel,uzak){
+    var A=harita(yerel), B=harita(uzak), r={firma:0,sube:0,kisi:0};
+    Object.keys(B).forEach(function(k){ if(/akkurt/i.test(B[k].ad)) return; var a=A[k]; if(!a) r.firma++;
+      Object.keys(B[k].s).forEach(function(x){ if(!a||!a.s[x]) r.sube++; });
+      Object.keys(B[k].p).forEach(function(x){ var p=B[k].p[x]; if(p.sube&&(!a||!a.s[norm(p.sube)])) return; if(!a||!a.p[x]) r.kisi++; }); });
+    return r;
+  }
+  function ekle(yerel,uzak){
+    var K=window.Kayit; if(!K||!K.onayli()) throw new Error('Önce sayfanın üstündeki “Yedek aldım, kayıtları başlat” adımını tamamlayın.');
+    var t=0; try{ t=parseInt(localStorage.getItem('isg-lastbk')||'0',10)||0; }catch(e){}
+    if(!t||Date.now()-t>864e5) throw new Error('Bu cihazda son 24 saatte yedek alınmamış. Önce Ayarlar sayfasından yedek alın.');
+    var A=harita(yerel), say={firma:0,sube:0,kisi:0}, atlanan=[];
+    /* SGK no bu cihazda kabul edilmezse (çok kısa, başka yerde kullanılıyor) kayıt SGK'sız eklenir ve bildirilir */
+    function sgkIle(fn,sgk,ad){ try{ return fn(sgk||''); }catch(e){ if(sgk&&/sgk|sicil/i.test(e&&e.message||'')){ var r=fn(''); atlanan.push(ad+': SGK no eklenmedi ('+(e.message||e)+')'); return r; } throw e; } }
+    var yerelFirma={}; try{ (JSON.parse(localStorage.getItem('isg-firms-v1')||'{}').list||[]).forEach(function(f){ if(f&&f.name) yerelFirma[norm(f.name)]=f.id; }); }catch(e){ throw new Error('Firma listesi okunamadı.'); }
+    (uzak||[]).forEach(function(F){
+      var k=norm(F.ad); if(!k||/AKKURT/i.test(F.ad)) return; var fid=yerelFirma[k];
+      try{
+        if(!fid){ fid=sgkIle(function(g){ return K.firmaEkle({ad:F.ad,sgk:g,adr:(F.info||{}).adr||''}); },(F.info||{}).sgk,F.ad); yerelFirma[k]=fid; say.firma++; }
+      }catch(e){ atlanan.push(F.ad+': '+(e&&e.message||e)); return; }
+      var var_=A[k]||{s:{},p:{}};
+      var subeler={}; (F.subeler||[]).forEach(function(b){ if(norm(b)) subeler[norm(b)]=b; }); (F.kisiler||[]).forEach(function(p){ if(norm(p.sube)) subeler[norm(p.sube)]=p.sube; });
+      var yerelSube={}; try{ var cur=JSON.parse(localStorage.getItem('isg-firms-v1')||'{}').list.filter(function(f){ return f.id===fid; })[0]; ((cur&&cur.sb)||[]).forEach(function(b){ yerelSube[norm(b)]=b; }); }catch(e){}
+      Object.keys(subeler).forEach(function(sk){
+        if(yerelSube[sk]) return;
+        var x=((F.sbi||{})[subeler[sk]])||{};
+        try{ sgkIle(function(g){ return K.subeEkle(fid,{ad:subeler[sk],sgk:g,adr:x.adr||''}); },x.sgk,F.ad+' › '+subeler[sk]); yerelSube[sk]=subeler[sk].toLocaleUpperCase('tr-TR'); say.sube++; }catch(e){ atlanan.push(F.ad+' › '+subeler[sk]+': '+(e&&e.message||e)); }
+      });
+      var gruplar={}; (F.kisiler||[]).forEach(function(p){ if(var_.p[norm(p.sube)+'|'+norm(p.ad)]) return; var sk=norm(p.sube); if(sk&&!yerelSube[sk]) return; var key=sk?yerelSube[sk]:''; (gruplar[key]=gruplar[key]||[]).push({ad:p.ad,gorev:p.gorev,giris:p.giris}); });
+      Object.keys(gruplar).forEach(function(sb){
+        try{ var o=K.topluEkle(fid,sb,gruplar[sb]); say.kisi+=o.eklenen; }catch(e){ atlanan.push(F.ad+(sb?' › '+sb:'')+' kişileri: '+(e&&e.message||e)); }
+      });
+    });
+    return {say:say,atlanan:atlanan};
+  }
   function say(L){ var s=0,p=0; (L||[]).forEach(function(f){ s+=(f.subeler||[]).length; p+=(f.kisiler||[]).length; }); return (L||[]).length+' firma · '+s+' şube · '+p+' kişi'; }
 
   function sayfa(U){
     var E=U.E, ana=document.getElementById('ana');
-    U.sayfa('Cihaz farkı','İki cihazdaki firma, şube ve personel adlarını karşılaştırır. Hiçbir kaydı değiştirmez.',[['İki cihaz eşitleme','#esitle']]);
-    ana.appendChild(E('p','not','Karşılaştırmaya yalnız adlar girer: firma, şube, kişi adı soyadı ve görevi. T.C. no, engel, gebelik ve eğitim bilgisi girmez. Önce bir cihazda, sonra diğerinde “Karşılaştır”a basın; ilk cihazda bir kez daha basın.'));
+    U.sayfa('Cihaz farkı','İki cihazdaki firma, şube ve personeli karşılaştırır. Karşılaştırma kayıt değiştirmez; isterseniz eksikleri ekleyebilirsiniz (silme ve üzerine yazma yok).',[['İki cihaz eşitleme','#esitle']]);
+    ana.appendChild(E('p','not','Karşılaştırmaya girenler: firma, şube, SGK no ve adres, kişi adı soyadı, görevi ve işe giriş tarihi. T.C. no, engel, gebelik ve eğitim bilgisi girmez. Önce bir cihazda, sonra diğerinde “Karşılaştır”a basın; ilk cihazda bir kez daha basın.'));
     var durum=E('p','durum'); durum.setAttribute('role','status'); var sonuc=E('div');
     var b=E('button','dugme ana','Karşılaştır'); b.type='button';
     b.addEventListener('click',function(){
@@ -95,6 +136,16 @@ window.FarkEsit=(function(){
         if(!s.diger){ sonuc.appendChild(E('p','bilgi','Diğer cihaz henüz özetini göndermedi. Diğer cihazda bu sayfayı açıp “Karşılaştır”a basın; sonra buraya dönüp yeniden basın.')); return; }
         var r=karsilastir(s.benim,s.diger.firmalar), fark=r.firmaBurada.length+r.firmaDiger.length+r.subeBurada.length+r.subeDiger.length+r.kisiBurada.length+r.kisiDiger.length+r.gorev.length;
         sonuc.appendChild(E('p','bilgi','Diğer cihaz: '+say(s.diger.firmalar)+' (özet saati: '+new Date(s.diger.t).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'). Özet o saatteki halidir; diğer cihazda sonradan yapılan değişiklikler görünmez.'));
+        var es=eksikSay(s.benim,s.diger.firmalar);
+        if(es.firma+es.sube+es.kisi){
+          var ek=E('div','bilgi'); ek.appendChild(E('p',null,'Diğer cihazda olup bu cihazda olmayan: '+es.firma+' firma, '+es.sube+' şube, '+es.kisi+' kişi. Bunları bu cihaza ekleyebilirsiniz. Var olan hiçbir kayıt değişmez, hiçbir şey silinmez; T.C. no, engel ve gebelik bilgisi taşınmaz.'));
+          var be=E('button','dugme ana','Eksikleri bu cihaza ekle'); be.type='button'; ek.appendChild(be); var sd=E('p','durum'); sd.setAttribute('role','status'); ek.appendChild(sd); sonuc.appendChild(ek);
+          be.addEventListener('click',function(){
+            if(!confirm(es.firma+' firma, '+es.sube+' şube ve '+es.kisi+' kişi bu cihaza eklenecek.\nVar olan kayıtlar değişmez. Bu cihazın yedeğini aldınız mı?')) return;
+            try{ var o=ekle(s.benim,s.diger.firmalar); be.disabled=true; sd.className='durum'; sd.textContent='Eklendi: '+o.say.firma+' firma, '+o.say.sube+' şube, '+o.say.kisi+' kişi.'+(o.atlanan.length?' Atlanan '+o.atlanan.length+': '+o.atlanan.slice(0,5).join(' | ')+(o.atlanan.length>5?' …':''):'')+' Sonucu görmek için “Karşılaştır”a yeniden basın.'; }
+            catch(e){ sd.className='durum hata'; sd.textContent=e&&e.message||String(e); }
+          });
+        }
         if(!fark){ sonuc.appendChild(E('p','bilgi','Fark yok: iki cihazdaki adlar aynı.')); return; }
         [['Yalnız bu cihazdaki firmalar',r.firmaBurada],['Yalnız diğer cihazdaki firmalar',r.firmaDiger],['Ortak firmada yalnız bu cihazdaki şubeler',r.subeBurada],['Ortak firmada yalnız diğer cihazdaki şubeler',r.subeDiger],
          ['Yalnız bu cihazdaki kişiler',r.kisiBurada],['Yalnız diğer cihazdaki kişiler',r.kisiDiger],['Görevi farklı olan kişiler',r.gorev]].forEach(function(x){
@@ -104,5 +155,5 @@ window.FarkEsit=(function(){
     });
     ana.appendChild(b); ana.appendChild(durum); ana.appendChild(sonuc);
   }
-  return {bagla:function(o){ ORT=o; },sayfa:sayfa,_test:{karsilastir:karsilastir,ozet:ozet,norm:norm}};
+  return {bagla:function(o){ ORT=o; },sayfa:sayfa,_test:{karsilastir:karsilastir,ozet:ozet,norm:norm,ekle:ekle}};
 })();
