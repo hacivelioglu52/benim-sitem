@@ -920,3 +920,6 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Şartlar: "Yedek aldım" onayı + bu cihazda son 24 saatte yedek (isg-lastbk); confirm penceresi; Akkurtlar özetten ve eklemeden dışarıda; T.C./engel/gebelik taşınmaz. SGK kabul edilmezse kayıt SGK'sız eklenir ve ekranda bildirilir.
 - Özete artık SGK no, adres (firma/şube) ve kişinin işe giriş tarihi de giriyor (KVKK metni güncellendi). Her iki cihazda v69 açılıp "Karşılaştır"a yeniden basılmalı ki yeni özet gitsin.
 - Henüz yapılmayan: silme işaretleri, değişiklik günlüğü (sürekli eşitleme). Önce bu tek seferlik birleştirme denenecek.
+
+## Sürüm 70 (04.12.2026)
+- "Eksikleri bu cihaza ekle": yedek yoksa Ayarlar'a yönlendirmek yerine aynı yerde "Yedeği şimdi indir" düğmesi çıkar (Yedek.indir, isg-lastbk güncellenir); sonra düğmeye yeniden basılır. Kerem'in isteği.

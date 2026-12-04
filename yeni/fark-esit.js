@@ -93,7 +93,7 @@ window.FarkEsit=(function(){
   function ekle(yerel,uzak){
     var K=window.Kayit; if(!K||!K.onayli()) throw new Error('Önce sayfanın üstündeki “Yedek aldım, kayıtları başlat” adımını tamamlayın.');
     var t=0; try{ t=parseInt(localStorage.getItem('isg-lastbk')||'0',10)||0; }catch(e){}
-    if(!t||Date.now()-t>864e5) throw new Error('Bu cihazda son 24 saatte yedek alınmamış. Önce Ayarlar sayfasından yedek alın.');
+    if(!t||Date.now()-t>864e5){ var ye=new Error('Bu cihazda son 24 saatte yedek alınmamış. Aşağıdaki düğmeyle yedeği şimdi indirin, sonra yeniden “Eksikleri bu cihaza ekle”ye basın.'); ye.yedek=true; throw ye; }
     var A=harita(yerel), say={firma:0,sube:0,kisi:0}, atlanan=[];
     /* SGK no bu cihazda kabul edilmezse (çok kısa, başka yerde kullanılıyor) kayıt SGK'sız eklenir ve bildirilir */
     function sgkIle(fn,sgk,ad){ try{ return fn(sgk||''); }catch(e){ if(sgk&&/sgk|sicil/i.test(e&&e.message||'')){ var r=fn(''); atlanan.push(ad+': SGK no eklenmedi ('+(e.message||e)+')'); return r; } throw e; } }
@@ -143,7 +143,9 @@ window.FarkEsit=(function(){
           be.addEventListener('click',function(){
             if(!confirm(es.firma+' firma, '+es.sube+' şube ve '+es.kisi+' kişi bu cihaza eklenecek.\nVar olan kayıtlar değişmez. Bu cihazın yedeğini aldınız mı?')) return;
             try{ var o=ekle(s.benim,s.diger.firmalar); be.disabled=true; sd.className='durum'; sd.textContent='Eklendi: '+o.say.firma+' firma, '+o.say.sube+' şube, '+o.say.kisi+' kişi.'+(o.atlanan.length?' Atlanan '+o.atlanan.length+': '+o.atlanan.slice(0,5).join(' | ')+(o.atlanan.length>5?' …':''):'')+' Sonucu görmek için “Karşılaştır”a yeniden basın.'; }
-            catch(e){ sd.className='durum hata'; sd.textContent=e&&e.message||String(e); }
+            catch(e){ sd.className='durum hata'; sd.textContent=e&&e.message||String(e);
+              if(e&&e.yedek&&window.Yedek){ var by=E('button','dugme','Yedeği şimdi indir'); by.type='button'; sd.appendChild(document.createElement('br')); sd.appendChild(by);
+                by.addEventListener('click',function(){ by.disabled=true; window.Yedek.indir().then(function(r){ sd.className='durum'; sd.textContent='Yedek indirildi: '+r.ad+' ('+r.ozet+'). İndirilenler klasöründe olduğunu kontrol edin, sonra yeniden “Eksikleri bu cihaza ekle”ye basın.'; },function(x){ by.disabled=false; sd.className='durum hata'; sd.textContent=x&&x.message||String(x); }); }); } }
           });
         }
         if(!fark){ sonuc.appendChild(E('p','bilgi','Fark yok: iki cihazdaki adlar aynı.')); return; }
