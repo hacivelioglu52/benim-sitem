@@ -973,3 +973,6 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Kerem'in denemeleri (onayladı): "Diğerini al"; atama yazıları ve refakatçi; Teksen gerçek alım; dosya kütüphanesi (Kerem `isg-kutuphane`'ye `aaaa - Yıllık Çalışma Planı - 2026.pdf` koyacak; asistan yalnız okur); yeni değerlendirme raporu gerçek veride.
 - Kerem değerlendirme raporu için yeni örnekler verecek. Eski ve yeni uygulama ortak kayıtla kalacak (asistan kararı).
 - Çalışma ve yeni sohbet kuralları geçerli.
+
+### Ek (04.12.2026, 23.27)
+- Kerem "sen karar ver" dedi. Asistanın kararı: önce Koton (Kerem "yap" deyince; her form türünden birer örnek sohbete eklenecek; kişi bilgisi içeren dosya depoya/kütüphaneye konmaz). Değerlendirme raporunun yeni örnekleri Koton'dan sonra. Sohbet uzadığı için yeni sohbete geçilmesi önerildi.
