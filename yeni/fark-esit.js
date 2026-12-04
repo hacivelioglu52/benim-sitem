@@ -181,7 +181,7 @@ window.FarkEsit=(function(){
   }
   function sayfa(U){
     var E=U.E, ana=document.getElementById('ana');
-    U.sayfa('Cihaz farkı','İki cihazdaki firma, şube ve personeli karşılaştırır. Karşılaştırma kayıt değiştirmez; isterseniz eksikleri ekleyebilirsiniz (silme ve üzerine yazma yok).',[['İki cihaz eşitleme','#esitle']]);
+    U.sayfa('Cihaz farkı','İki cihazdaki firma, şube ve personeli karşılaştırır. Karşılaştırma kayıt değiştirmez. İsterseniz diğer cihazdaki eksikleri ekleyebilir veya diğer cihazda silinenleri burada da silebilirsiniz; her ikisi için önce liste gösterilir. Var olan bilgi üzerine yazılmaz.',[['İki cihaz eşitleme','#esitle']]);
     ana.appendChild(E('p','not','Karşılaştırmaya girenler: firma, şube, SGK no ve adres, kişi adı soyadı, görevi ve işe giriş tarihi. T.C. no, engel, gebelik ve eğitim bilgisi girmez. Önce bir cihazda, sonra diğerinde “Karşılaştır”a basın; ilk cihazda bir kez daha basın.'));
     var durum=E('p','durum'); durum.setAttribute('role','status'); var sonuc=E('div');
     var b=E('button','dugme ana','Karşılaştır'); b.type='button';

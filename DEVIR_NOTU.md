@@ -931,3 +931,7 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - "Eksikleri ekle" bu cihazda silinmiş (30 gün) kayıtları diğer cihazdan geri EKLEMEZ (engel).
 - Bilinen sınır: silme işareti 30 gün; diğer cihazda silinip burada yeniden kullanılan kayıt, silme onayında görülmeli (uyarı yazısı var). Firma silinince kişileri depoda kalır ama görünmez (uygulamanın mevcut davranışı).
 - Sıradaki: değişiklik (görev/SGK/adres) için satır satır "diğerinin değerini al"; Koton yarın (Kerem "yap" derse).
+
+## Sürüm 72 (04.12.2026)
+- Kerem bilgisayarda v71'i denedi: telefonda silinen DENEME TELEFON, bilgisayarda "Diğer cihazda silinmiş, bu cihazda hâlâ duran 1 kayıt" olarak göründü (silme işareti çalışıyor; silmeyi henüz onaylamadı).
+- Cihaz farkı alt yazısı düzeltildi (silme artık var); sayfa altı yazısı kısaldı.
