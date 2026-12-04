@@ -197,7 +197,7 @@ window.Depo=(function(){
   }
   /* Form şablonlarını sistemdeki kayıtlardan doldurma: firma/şube (ünvan, şehir, adres, sicil, çalışan sayısı) ve isteğe bağlı kişi (ad, görev).
      T.C. kimlik no, telefon, imza hiçbir zaman doldurulmaz. Akkurtlar listede çıkmaz. Hiçbir kayıt yazılmaz. */
-  K.bilgi=null; K.kisi=null;
+  K.bilgi=null; K.kisi=null; K.ref=null;
   var TRK=function(s){ return String(s||'').toLocaleLowerCase('tr').replace(/\s+/g,' ').trim(); };
   K.deger=function(id,etiket){
     var l=TRK(etiket), b=K.bilgi, k=K.kisi, v='';
@@ -212,24 +212,29 @@ window.Depo=(function(){
       if(/^(adı soyadı|çalışanın adı soyadı|çalışan adı soyadı|personel adı soyadı|eğitim alan personelin adı soyadı|eğitime katılanın adı soyadı|iş kazası geçiren personel isim \/ soyisim|kazazedenin adı soyadı|kaza geçiren işçinin adı soyadı - tc)$/.test(l)) v=k.ad;
       else if(/^(görevi|personel görevi|görevi \/ unvanı)$/.test(l)) v=k.gorev;
     }
+    if(!v&&K.ref){ if(l==='refakatçi adı soyadı') v=K.ref.ad; else if(l==='refakatçi görevi') v=K.ref.gorev; }
     return v?String(v):'';
   };
-  K.uygula=function(cur,inputs){ if(!cur||(!K.bilgi&&!K.kisi)) return; cur.fields.forEach(function(f,ix){ var i=inputs[ix]; if(!i||i.g||f.h) return; var v=K.deger(cur.id,f.l); if(v) i.value=v; }); };
+  K.uygula=function(cur,inputs){ if(!cur||(!K.bilgi&&!K.kisi&&!K.ref)) return; cur.fields.forEach(function(f,ix){ var i=inputs[ix]; if(!i||i.g||f.h) return; var v=K.deger(cur.id,f.l); if(v) i.value=v; }); };
   K.panel=function(UI){
     var E=UI.E, V=UI.veri(), ak=function(a){ return /AKKURT/i.test(a||''); }, bizim=window.Teksen.akkurtSiciller(V.firmalar,{firms:V.data.f,meta:V.data.meta}), br=[];
     V.firmalar.filter(function(f){ return !f.pasif&&!f.arsiv&&!ak(f.name); }).forEach(function(F){ UI.birimler(F).forEach(function(u){ if(u.recs.some(function(r){ return ak(r.ad)||ak(r.sube)||bizim(r.sicil); })) return; br.push({F:F,u:u,ad:UI.firmaAd(F)+(u.sube?' · '+u.sube:'')}); }); });
     br.sort(function(a,b){ return a.ad.localeCompare(b.ad,'tr'); });
-    var box=E('div','panel'); box.appendChild(E('h2',null,'Sistemden doldur')); box.appendChild(E('p','hint','Firma / şube ve isterseniz kişi seçin; şablondaki firma, mağaza, şehir, adres, sicil, çalışan sayısı, ad ve görev alanları sistemdeki kayıttan gelir. T.C. no, telefon ve imza doldurulmaz. Sonra düzeltebilirsiniz.'));
+    var box=E('div','panel'); box.appendChild(E('h2',null,'Sistemden doldur')); box.appendChild(E('p','hint','Firma / şube ve isterseniz kişi seçin; şablondaki firma, mağaza, şehir, adres, sicil, çalışan sayısı, ad ve görev alanları sistemdeki kayıttan gelir; refakatçi atama yazılarında refakatçiyi de buradan seçersiniz. T.C. no, engel, gebelik, telefon ve imza doldurulmaz; onları siz yazarsınız. Sonra düzeltebilirsiniz.'));
     var sB=document.createElement('select'), o0=E('option',null,'Firma / şube seçilmedi'); o0.value=''; sB.appendChild(o0); br.forEach(function(x,i){ var o=E('option',null,x.ad); o.value=String(i); sB.appendChild(o); });
     var sK=document.createElement('select'), k0=E('option',null,'Kişi seçilmedi'); k0.value=''; sK.appendChild(k0);
-    var row=E('div','row-actions'); row.appendChild(sB); row.appendChild(sK); box.appendChild(row);
+    var sR=document.createElement('select'), r0=E('option',null,'Refakatçi seçilmedi (yalnız refakatçi atama yazılarında)'); r0.value=''; sR.appendChild(r0); sR.setAttribute('aria-label','Refakatçi');
+    var row=E('div','row-actions'); row.appendChild(sB); row.appendChild(sK); row.appendChild(sR); box.appendChild(row);
+    var uy=E('p','hint',''); uy.hidden=true; box.appendChild(uy);
+    function ayniKisi(){ var a=sK.value===''?null:kl[+sK.value], r=sR.value===''?null:kl[+sR.value]; var ayni=!!(a&&r&&TRK(a.ad)===TRK(r.ad)); uy.hidden=!ayni; uy.textContent=ayni?'Personel ile refakatçi aynı kişi olamaz; farklı bir refakatçi seçin.':''; return ayni; }
     var kl=[];
-    sB.addEventListener('change',function(){ var x=br[+sB.value]; sK.textContent=''; sK.appendChild(k0); K.kisi=null; kl=[];
+    sB.addEventListener('change',function(){ var x=br[+sB.value]; sK.textContent=''; sK.appendChild(k0); sR.textContent=''; sR.appendChild(r0); K.kisi=null; K.ref=null; kl=[]; ayniKisi();
       if(!x||sB.value===''){ K.bilgi=null; K.yenile(); return; }
       var rec=x.u.recs[0]||{}, L=(V.kisiler[x.u.fid+'|'+x.u.sube]||[]).filter(function(p){ return p.ad; }).slice().sort(function(a,b){ return String(a.ad).localeCompare(String(b.ad),'tr'); }); kl=L;
       K.bilgi={firma:UI.firmaAd(x.F),sube:x.u.sube||'',il:rec.il||'',adres:rec.adres||'',sicil:rec.sicil||'',calisan:L.length||rec.calisan||''};
-      L.forEach(function(p,i){ var o=E('option',null,p.ad+(p.gorev?' · '+p.gorev:'')); o.value=String(i); sK.appendChild(o); }); K.yenile(); });
-    sK.addEventListener('change',function(){ K.kisi=sK.value===''?null:{ad:kl[+sK.value].ad,gorev:kl[+sK.value].gorev||''}; K.yenile(); });
+      L.forEach(function(p,i){ var t=p.ad+(p.gorev?' · '+p.gorev:''), o=E('option',null,t), o2=E('option',null,t); o.value=o2.value=String(i); sK.appendChild(o); sR.appendChild(o2); }); K.yenile(); });
+    sK.addEventListener('change',function(){ K.kisi=sK.value===''?null:{ad:kl[+sK.value].ad,gorev:kl[+sK.value].gorev||''}; ayniKisi(); K.yenile(); });
+    sR.addEventListener('change',function(){ K.ref=(sR.value===''||ayniKisi())?null:{ad:kl[+sR.value].ad,gorev:kl[+sR.value].gorev||''}; K.yenile(); });
     K.f.insertBefore(box,K.f.firstChild);
   };
   function sayfa(UI){

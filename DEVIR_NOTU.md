@@ -948,3 +948,7 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 ## Kararlar (04.12.2026 08:00, Kerem cevapladı)
 - Tahliyede refakat = engelli/gebe personele tahliyede refakat. İşyerlerinde Acil Durumlar Yönetmeliği (tahliye maddesi, 2021 değişikliğiyle) bunun için tedbir istiyor; acil durum planında belirtilir. Mevcut iki atama yazısı (formmgz008.1 engelli, 008.2 gebe) yeterli; ayrı tahliye refakat LİSTESİ yapılmayacak (Kerem: "sen karar ver"). Kalan küçük iş: atama yazılarında personel ve refakatçiyi listeden seçtirip ad/görevi doldurma (Kerem'e soruldu, cevap bekliyor).
 - "Akkurtlar işleri" = firmaya özel risk değerlendirmesi ve sertifika için kullanılıyor. Bu sayfalar yeni uygulamada eski biçimiyle zaten çalışıyor (eski.js). "Onaysız dokunma" kuralı gereği iş kuyruktan çıkarıldı; eksik görülürse Kerem bildirir.
+
+## Sürüm 73 (04.12.2026)
+- Depo > Form şablonları > "Sistemden doldur": üçüncü seçim "Refakatçi" eklendi. Engelli/gebe refakatçi atama yazılarında (008.1, 008.2) personel ve refakatçinin adı, görevi listeden gelir; personel ile refakatçi aynı kişi seçilirse uyarı çıkar. Engel durumu, gebelik süresi, T.C., telefon, imza doldurulmaz (KVKK). Hiçbir şey yazılmaz, yalnız okunur. Sahte veriyle test edildi.
+- Kerem'in isteği: "her uygulama bağımsız olsun" (eski ve yeni uygulama). Aynı adreste ortak localStorage kullandıkları için teknik olarak bağımsız değiller; Kerem'e açıklanıp onay isteniyor, yapılmadı.
