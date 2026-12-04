@@ -532,13 +532,17 @@ window.Rapor=(function(){
     function tablo(b){
       var top=b.sutunlar.reduce(function(a,c){ return a+c.gen; },0), gen=b.sutunlar.map(function(c){ return Math.floor(GEN*c.gen/Math.max(top,100)); });
       var boy=b.sutunlar.length>8?14:17;
-      function satir(h,bas){ return '<w:tr>'+(bas?'<w:trPr><w:tblHeader/></w:trPr>':'')+h.map(function(v,j){ return '<w:tc><w:tcPr><w:tcW w:w="'+gen[j]+'" w:type="dxa"/>'+(bas?'<w:shd w:val="clear" w:color="auto" w:fill="DCE6F8"/>':'')+'</w:tcPr>'+p(String(v==null?'':v),{boy:boy,kalin:bas,ara:0})+'</w:tc>'; }).join('')+'</w:tr>'; }
+      function satir(h,bas){ return '<w:tr>'+(bas?'<w:trPr><w:tblHeader/></w:trPr>':'')+h.map(function(v,j){ return '<w:tc><w:tcPr><w:tcW w:w="'+gen[j]+'" w:type="dxa"/>'+(bas?'<w:shd w:val="clear" w:color="auto" w:fill="DCE6F8"/>':'')+'</w:tcPr>'+String(v==null?'':v).split(/\r?\n/).map(function(m){ return p(m,{boy:boy,kalin:bas,ara:0}); }).join('')+'</w:tc>'; }).join('')+'</w:tr>'; }
       var kenar=['top','left','bottom','right','insideH','insideV'].map(function(k){ return '<w:'+k+' w:val="single" w:sz="4" w:space="0" w:color="9AA4B5"/>'; }).join('');
       return '<w:tbl><w:tblPr><w:tblW w:w="'+gen.reduce(function(a,c){ return a+c; },0)+'" w:type="dxa"/><w:tblBorders>'+kenar+'</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="60" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+gen.map(function(g){ return '<w:gridCol w:w="'+g+'"/>'; }).join('')+'</w:tblGrid>'+satir(b.sutunlar.map(function(c){ return c.ad; }),true)+b.satirlar.map(function(r){ return satir(r,false); }).join('')+'</w:tbl>';
     }
     function bolumYaz(b,stil){ return p(b.ad+(b.kisa==='Özet'?'':' ('+b.satirlar.length+' satır)'),{stil:stil})+(b.satirlar.length?tablo(b):p(b.bos,{boy:18})); }
     var govde=p(R.baslik,{stil:'Title'})+R.notlar.map(function(n){ return p(n,{boy:18,ara:20}); }).join('')+R.bolumler.map(function(b){ return bolumYaz(b,'Heading1'); }).join('')
       +(R.parcalar||[]).map(function(pr){ return p(pr.ad,{stil:'Heading1',yeniSayfa:R.yeniSayfa})+pr.bolumler.map(function(b){ return bolumYaz(b,'Heading2'); }).join(''); }).join('');
+    if(R.imzalar&&R.imzalar.length){
+      var ig=Math.floor(GEN/R.imzalar.length);
+      govde+=p('',{ara:120})+'<w:tbl><w:tblPr><w:tblW w:w="'+ig*R.imzalar.length+'" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>'+R.imzalar.map(function(){ return '<w:gridCol w:w="'+ig+'"/>'; }).join('')+'</w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr>'+R.imzalar.map(function(i){ return '<w:tc><w:tcPr><w:tcW w:w="'+ig+'" w:type="dxa"/></w:tcPr>'+p(i[0],{kalin:true,boy:20,ara:20})+p(i[1]||'',{boy:18,ara:20})+p('İmza',{boy:18,ara:600})+'</w:tc>'; }).join('')+'</w:tr></w:tbl>'+p('',{ara:0});
+    }
     var W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
     zip.file('[Content_Types].xml',turler([['/word/document.xml','wordprocessingml.document.main'],['/word/styles.xml','wordprocessingml.styles']]));
     zip.file('_rels/.rels',iliskiler([['officeDocument','word/document.xml']]));

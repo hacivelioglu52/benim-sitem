@@ -958,3 +958,18 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Şartlar: yedek onayı + son 24 saatte yedek (aynı sayfada indirme düğmesi); Akkurtlar değişmez; diğer cihazda boş olan değer alınmaz (boşaltma yok); yalnız o alan değişir (T.C., eğitimler korunur); değişiklik Kayit.firmaDuzenle/subeDuzenle/kisiYaz'dan geçer. İlk 40 fark görünür.
 - Sahte veriyle test edildi (3 alan alındı, T.C. korundu, Akkurtlar atlandı). Gerçek cihazda Kerem deneyecek.
 - Koton hariç kalan iş bitti. Kalanlar: Koton (Kerem "yap" deyince, belgeler Cumartesi 05.12), KVKK soruları (en son), Kerem'in gerçek cihaz kontrolleri.
+
+## Sürüm 75 (04.12.2026) — yıllık değerlendirme raporu ve eğitim planı sütunları
+- Kerem yıllık çalışma/eğitim planı ve değerlendirme raporu örnekleri verdi (sohbette; **depoya konmadı**: firma ve kişi bilgisi içerir). "Yönetmeliğe uygun hazırla, yine örnek vereceğim." Onayladı: yeni sayfa (A); eğitim planı sütunları (asistan karar verdi: yapıldı); sağlık satırları boş kalsın, hekimden bilgi gelirse kullanıcı ayrıca girebilsin.
+- Yeni: `yeni/degerlendirme.js`, `#degerlendirme` "Yıllık değerlendirme raporu" (Evrak grubu). EK-2 düzeni: 11 hazır satır + ek satırlar, üç imza yeri; PDF ve Word. Kayıtlardan öneri (Teksen risk/acil durum dosya tarihi, kontrol takvimi, kişi eğitim tarihleri, tatbikat, ziyaret, kaza sayısı; ad aktarılmaz). "Sonuç ve yorum" hiç doldurulmaz. 3–9 satırları yalnız "Hekimden gelen bilgiler" bölümünden girilir. T.C. biçiminde sayı varsa çıktı verilmez. Akkurtlar, pasif, arşiv yok.
+- Kayıt: `kigu-deger-v1` (yalnız bu cihaz + yedek; geri yüklemede birleştirilir). İki cihaz eşitlemesi YOK.
+- `pdfindir.js` ve `rapor.js word`: isteğe bağlı `imzalar`; Word hücrelerinde satır sonu. `plan.js`: yeni planlarda "Yer, Katılımcılar, Hedef" sütunları açık (daha önce kaydedilmiş planlar değişmez).
+- Yönetmelik kontrolü: eğitim yönetmeliği (RG 02.04.2026, 33212) md.11 yıllık programda konu, tarih, yer, süre, katılımcı, hedef/amaç ister (resmî olmayan kopyadan). EK-2 sütun ve satırları 27.12.2024 öncesi bir kopyadan alındı; mevzuat.gov.tr açılamadı — güncel resmî EK-2 ile karşılaştırılmalı.
+- KVKK hatırlatma listesine ek (10. madde): değerlendirme raporu bu cihazda ve yedekte durur; hekim bilgisi yalnız toplu yazılmalı.
+- Test (uydurma veri, yerel sunucu, 1300 ve 375 px): 29/29 (öneri, kayıt, yedek gidiş-dönüş, PDF/Word, plan çıktıları, 25 sayfa gezintisi); PDF ve Word gözle bakıldı. Gerçek veri ve gerçek cihaz **denenmedi**. Betikler depoda değil.
+
+## Buradan devam et (Sürüm 75, 04.12.2026 gece)
+- Sıradaki: Koton yıl sonu raporu — Kerem "yap" deyince (belgeler cumartesi 05.12; mağaza başına form farklı, Word/Excel/PDF; önce her form türüne ayrı bak). Koton'dan sonra KVKK soruları.
+- Kerem'in denemeleri (onayladı): "Diğerini al"; atama yazıları ve refakatçi; Teksen gerçek alım; dosya kütüphanesi (Kerem `isg-kutuphane`'ye `aaaa - Yıllık Çalışma Planı - 2026.pdf` koyacak; asistan yalnız okur); yeni değerlendirme raporu gerçek veride.
+- Kerem değerlendirme raporu için yeni örnekler verecek. Eski ve yeni uygulama ortak kayıtla kalacak (asistan kararı).
+- Çalışma ve yeni sohbet kuralları geçerli.

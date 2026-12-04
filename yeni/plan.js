@@ -188,7 +188,7 @@ window.Plan=(function(){
   var st=null, ov=null, fo=null;
   function FF(){ return fo||F(); }
   function fid(){ var f=F(); return f&&f.id||'x'; }
-  function cur(){ if(ov){ st=ov; return st; } var all=load(); st=all[fid()]; if(!st) st={type:'egt',scope:'ozet',year:String(new Date().getFullYear()),hz:'az',emp:'lt',xc:'0',vz:(F()&&F().vz)||'b',ps:'1',f:{},rows:{},rv:8}; if(st.rv!==8){ if(!st.ed) st.rows={}; st.rv=8; } if(!st.vz) st.vz='b'; if(!st.ps) st.ps='1'; if(!st.emp) st.emp='lt'; if(!st.xc) st.xc='0'; return st; }
+  function cur(){ if(ov){ st=ov; return st; } var all=load(); st=all[fid()]; if(!st) st={type:'egt',scope:'ozet',year:String(new Date().getFullYear()),hz:'az',emp:'lt',xc:'1',vz:(F()&&F().vz)||'b',ps:'1',f:{},rows:{},rv:8}; if(st.rv!==8){ if(!st.ed) st.rows={}; st.rv=8; } if(!st.vz) st.vz='b'; if(!st.ps) st.ps='1'; if(!st.emp) st.emp='lt'; if(!st.xc) st.xc='0'; return st; }
   function save(){ var all=load(); all[fid()]=st; lsSet(KEY,all); }
   function tok(s){ return String(s==null?'':s).replace(/\{(\w+)\}/g,function(x,k){ return TK[k]?TK[k][st.hz]:x; }); }
   function effM(r){ if(r.mu) return r.m; var m=r.vz?visits():((r.mh)?(r.mh[st.hz]||r.m):r.m); if(st.type==='egt'&&!r.g&&!r.vz&&(st.vz!=='a'||+st.ps>1)&&m.length<12) m=snap(m); if(!r.g&&!r.vz) m=clipS(m); return m; }

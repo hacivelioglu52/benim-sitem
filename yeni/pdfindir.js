@@ -95,6 +95,14 @@ window.PdfIndir=(function(){
       ekle({t:'cizgi',x:KENAR,y:y,w:EN}); y+=2;
       p.bolumler.forEach(function(b){ bolumYaz(b,10); });
     });
+    /* İmza yerleri (isteğe bağlı): yan yana, bölünmeden */
+    if(R.imzalar&&R.imzalar.length){
+      var w=EN/R.imzalar.length, L=R.imzalar.map(function(i){ return [bol(i[0],w-12,10,true),bol(i[1]||'',w-12,9,false),bol('İmza',w-12,9,false)]; });
+      var yuk=Math.max.apply(null,L.map(function(c){ return c[0].length*13+c[1].length*12+12; }))+40;
+      y+=14; if(y+yuk>ALT) yeni();
+      L.forEach(function(c,i){ var yy=y, x=KENAR+i*w+6; c.forEach(function(g,j){ g.forEach(function(s){ ekle({t:'yazi',x:x,y:yy,s:s,b:j?9:10,k:!j}); yy+=j?12:13; }); }); });
+      y+=yuk;
+    }
     return sayfalar;
   }
 
