@@ -899,3 +899,12 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Yapıldı (yalnız okuma): `yeni/fark-esit.js`, `#fark` "Cihaz farkı" (menü: Rapor ve sistem; ana sayfa: Diğer işlemler > Rapor ve sistem). "Karşılaştır" bu cihazın adlarını (firma, şube, kişi adı soyadı, görev) şifreli olarak gizli depoya `fark.sifreli.json` dosyasına yazar (her cihaz yalnız kendi girdisini), diğer cihazın son özetini okuyup farkı listeler. Hiçbir firma/şube/personel kaydı değişmez. T.C., engel, gebelik, eğitim, ziyaret özete girmez. Uygulamadaki KVKK metni güncellendi (madde: Eşitleme).
 - Test (uydurma veri, taklit GitHub, tek tarayıcıda iki cihaz taklidi): 14/14 (fark listeleri, büyük/küçük harf, görev farkı, kayıtlar değişmedi, özette T.C./engel yok, 409 yeniden deneme, kurulu değilse uyarı); 112/112 sayfa gezintisi; 27/27 menü. Gerçek GitHub, gerçek veri ve iki gerçek cihazda denenmedi.
 - Sıradaki: Kerem iki cihazda "Cihaz farkı"na basıp sonucu söyler (önce bir cihazda, sonra diğerinde, ilk cihazda tekrar). Sonuca göre eşitleme: değişiklik günlüğü (ekleme/düzenleme/silme, ad ile eşleşme, silme işaretli, ilk eşitleme önizlemeli, önce yedek, Akkurtlar hariç; eski uygulamadaki değişiklikler izlenmez). Sonra Koton ("yap" denince; belgeler 05.12).
+
+## Sürüm 67 (04.12.2026) — sayfa sadeleştirme ve genel arama
+- Karne: firma satırında 7 büyük kutu yerine 7 renkli nokta + "Dikkat: ..." yazısı; ilk 20 firma, "Daha fazla göster"; PDF/Yazdır/Excel tek "İndir / yazdır ▾" menüsünde (telefonda 16,6 → 4,7 ekran).
+- Depo (hazır formlar): "Doldur" tek ana düğme; "Boş formu aç / indir" her satırda "Diğer" altında.
+- Firmalar: ilk 24 kart, "Daha fazla göster".
+- Plan: PDF/Word/Excel tek "Planı indir ▾" menüsünde. (Ölçümdeki 138 düğme kapalı "Konuları ve ayları düzenle" bölümündeydi; gerçekte kapalı.)
+- Katılım formu: içerik ve katılımcı kutuları küçüldü.
+- Ana sayfa: genel arama (firma, şube, kişi, hazır form adı, sayfa adı); yalnız okur. Kişi/form sonucu ilgili sayfayı açar (kişi ve form adı önceden doldurulmaz).
+- Bekleyenler: Kerem'in "Cihaz farkı" sonucu → eşitleme tasarımı; Koton yalnız "yap" denince; Depo gerçek cihazda kontrol.

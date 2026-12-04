@@ -95,7 +95,7 @@ window.Depo=(function(){
     var armed=null;
     function render(){ list.textContent='';
       if(curF===HAZIR){ if(!K.yuklendi){ info.textContent='Hazır formlar yükleniyor…'; K.yukle().then(render); return; } var rl=readyList().filter(function(x){ return !q||x.n.toLocaleLowerCase('tr').indexOf(q)>=0; }); info.textContent=K.hata?'Hazır formlar açılamadı. İnternet bağlantısını kontrol edip sayfayı yenileyin.':(rl.length?rl.length+' hazır form':'Aramaya uygun form yok.');
-        rl.forEach(function(x){ var r=row(x.n,size(Math.round(x.b.length*0.75))); var bo=el('button','btn','Aç / indir'); bo.type='button'; bo.addEventListener('click',function(){ offer(x.n,b64blob(x.b,x.m)); }); var mp=K.esle(x.n); if(mp){ var bf=el('button','btn primary',mp.h?'Sınav hazırla':'Doldur'); bf.type='button'; bf.addEventListener('click',function(){ K.git(mp); }); r.appendChild(bf); } else { r.appendChild(el('span','hint','Doldurulabilir karşılığı yok')); } r.appendChild(bo); list.appendChild(r); }); return; }
+        rl.forEach(function(x){ var r=row(x.n,size(Math.round(x.b.length*0.75))); var bo=el('button','btn quiet','Boş formu aç / indir'); bo.type='button'; bo.addEventListener('click',function(){ offer(x.n,b64blob(x.b,x.m)); }); var mp=K.esle(x.n); if(mp){ var bf=el('button','btn primary',mp.h?'Sınav hazırla':'Doldur'); bf.type='button'; bf.addEventListener('click',function(){ K.git(mp); }); r.appendChild(bf); } else { r.appendChild(el('span','hint','Doldurulabilir karşılığı yok')); } var dg=el('details','satir-diger'); dg.appendChild(el('summary',null,'Diğer')); dg.appendChild(bo); r.appendChild(dg); list.appendChild(r); }); return; }
       tx('readonly',function(s){ return s.getAll(); }).then(function(all){ all=(all||[]).filter(function(x){ return x.folder===curF && (!q||x.name.toLocaleLowerCase('tr').indexOf(q)>=0); }).sort(function(a,b){ return a.name.localeCompare(b.name,'tr'); });
       info.textContent=all.length?all.length+' evrak':(q?'Aramaya uygun evrak yok.':'Bu klasörde evrak yok. “Bu klasöre evrak ekle” ile ekleyin.');
       all.forEach(function(x){ var r=row(x.name,size(x.size)+' · '+x.date);
@@ -242,5 +242,6 @@ window.Depo=(function(){
     if(location.hash.indexOf('#depo/sablon')===0){ sec(1); var hp=location.hash.split('/'); if(hp[2]) try{ K.sablon(decodeURIComponent(hp[2])); }catch(e){} }
   }
   K.onDoldur=function(id,map){ K.on={id:id,map:map}; };
-  return {sayfa:sayfa,onDoldur:K.onDoldur};
+  function ara(q){ return K.yukle().then(function(){ return (K.liste||[]).map(function(x){ return x.n; }).filter(function(n){ return n.toLocaleLowerCase('tr').indexOf(q)>=0; }); },function(){ return []; }); }
+  return {sayfa:sayfa,onDoldur:K.onDoldur,ara:ara};
 })();

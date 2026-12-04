@@ -176,9 +176,26 @@
   function sonTeksen(){ var s=V.data.meta.filter(function(m){ return m.k==='son'; })[0], t=s&&s.t?new Date(s.t):null; return t&&!isNaN(t)?'son alım '+t.toLocaleDateString('tr-TR')+(s.R&&s.R.kismi?' (kısmi)':''):'henüz veri alınmadı'; }
   function sonYedek(){ var t=0; try{ t=parseInt(localStorage.getItem('isg-lastbk')||'0',10)||0; }catch(e){} return t; }
   function yedekYazi(){ var t=sonYedek(); if(!t) return 'henüz yedek alınmadı'; var g=Math.floor((Date.now()-t)/864e5); return g<1?'son yedek bugün':'son yedek '+g+' gün önce'; }
+  /* Ana sayfadaki genel arama: firma, şube, kişi, form ve sayfa adı. Yalnız okur. */
+  function genelAra(){
+    var q=E('input','ara'); q.type='search'; q.placeholder='Ara: firma, şube, kişi, form, sayfa'; q.setAttribute('aria-label','Genel arama'); ana.appendChild(q);
+    var sn=E('div','ara-sonuc'); ana.appendChild(sn); var sira=0;
+    var SAYFA=[['Ziyaret takvimi','#takvim'],['Ziyaret','#ziyaret'],['Firmalar','#firmalar'],['Personel','#personel'],['Firma karnesi','#karne'],['Evrak deposu','#depo'],['Form şablonları','#depo'],['Eğitim katılım formu','#katilim'],['Sınav hazırla','#sinav'],['Çalışma planı','#plan'],['İş kazası','#kaza'],['Kontrol ve ölçümler','#kontrol'],['Raporlar','#raporlar'],['Eşitleme','#esitle'],['Cihaz farkı','#fark'],['Ayarlar ve yedek','#ayarlar']];
+    function satir(t,alt,h){ var a=E('a','ara-satir'); a.href=h; a.appendChild(E('b',null,t)); if(alt) a.appendChild(E('small',null,alt)); sn.appendChild(a); }
+    q.addEventListener('input',function(){
+      var s=sade(q.value).trim(), my=++sira; sn.textContent=''; if(s.length<2) return;
+      var n=0, MAX=8;
+      V.firmalar.forEach(function(f){ if(n>=MAX) return; var ad=firmaAd(f); var hit=sade(ad+' '+(f.name||'')).indexOf(s)>=0; if(hit){ n++; satir(ad,'Firma'+(f.arsiv?' · arşiv':f.pasif?' · pasif':''),'#firma/'+encodeURIComponent(f.id)); }
+        else (f.sb||[]).some(function(b){ if(b&&sade(b).indexOf(s)>=0&&n<MAX){ n++; satir(b,'Şube · '+ad,'#pano/'+encodeURIComponent(f.id)+'/'+encodeURIComponent(b)); return true; } return false; }); });
+      var k=0; Object.keys(V.kisiler||{}).forEach(function(key){ (V.kisiler[key]||[]).forEach(function(p){ if(k<MAX&&p&&sade(p.ad||'').indexOf(s)>=0){ k++; var fid=key.split('|')[0], F=firma(fid); satir(p.ad,'Kişi · '+(F?firmaAd(F):'')+(p.gorev?' · '+p.gorev:''),'#personel'); } }); });
+      SAYFA.forEach(function(x){ if(sade(x[0]).indexOf(s)>=0) satir(x[0],'Sayfa',x[1]); });
+      window.Depo.ara(q.value.trim().toLocaleLowerCase('tr')).then(function(l){ if(my!==sira) return; l.slice(0,8).forEach(function(nm){ satir(nm,'Hazır form · Evrak deposunda','#depo'); }); if(!sn.firstChild) sn.appendChild(E('p','not','Sonuç yok.')); });
+    });
+  }
   function anaSayfa(){
     sayfa('Ana sayfa','Günün uyarılarını görün, yapmak istediğiniz işi seçin.');
     if(V.eklenen) ana.appendChild(E('p','bilgi',V.eklenen+' Teksen kaydı firma/şube olarak kaydedildi.'));
+    genelAra();
     var g=bolum('Bugün');
     if(!V.data.f.length) g.appendChild(E('p','bilgi','Bu tarayıcıda kayıtlı Teksen verisi yok.'));
     else{
@@ -480,20 +497,21 @@
         if(!confirm(GM.firmalar.length+' firma arşive, '+GM.subeler.length+' şube pasife alınsın mı? Kayıtlar silinmez, geri açılabilir.')) return;
         uygula(function(){ GM.firmalar.forEach(function(F){ K.firmaDurum(F.id,'arsiv'); }); GM.subeler.forEach(function(x){ K.subeDurum(x.F.id,x.sube,true); }); }); });
     } else if(GM.yok) ana.appendChild(E('p','not',GM.yok));
-    var g=izgara();
+    var g=izgara(), FSIN=24, fdaha=E('button','dugme','Daha fazla göster'); fdaha.type='button'; fdaha.hidden=true; fdaha.addEventListener('click',function(){ FSIN+=24; ciz(); });
     function ciz(){
       g.textContent=''; var s=sade(ARA).trim();
       var list=V.firmalar.filter(function(f){ return PASIF||!f.pasif; }).map(function(f){ return {f:f,ad:firmaAd(f),b:birimler(f)}; })
         .filter(function(x){ return !s||sade(x.ad+' '+(x.f.name||'')+' '+x.b.map(function(u){ return u.ad+' '+u.recs.map(recAd).join(' '); }).join(' ')).indexOf(s)>=0; })
         .sort(function(a,b){ return a.ad.localeCompare(b.ad,'tr'); });
-      list.forEach(function(x){
+      fdaha.hidden=list.length<=FSIN; if(fdaha.parentNode!==ana) ana.appendChild(fdaha);
+      list.slice(0,FSIN).forEach(function(x){
         var recs=[]; x.b.forEach(function(u){ recs=recs.concat(u.recs); }); var w=uyariSay(recs);
         var sb=x.b.filter(function(u){ return u.sube; }).length;
         kutu(g,{ad:x.ad,alt:(sb?sb+' şube':'şubesiz')+' · '+(!recs.length?(K.akkurt(x.f.name)?'Teksen kaydı yok (Akkurtlar)':'Teksen\'de görünmüyor'):(w?w+' uyarı':'uyarı yok'))+(x.f.arsiv?' · arşiv':x.f.pasif?' · pasif':'')+(x.f.name&&duz(x.f.name)!==duz(x.ad)?' · kayıtlı ad: '+x.f.name:''),ton:(w||(!recs.length&&!K.akkurt(x.f.name)&&!x.f.pasif))?'uyari':'',href:'#firma/'+encodeURIComponent(x.f.id)});
       });
       if(!list.length) g.appendChild(E('p','bilgi',V.firmalar.length?'Aramaya uyan firma yok.':'Bu tarayıcıda kayıtlı firma yok. Bu sayfayı eski uygulamayla aynı adresten ve aynı tarayıcıda açın.'));
     }
-    q.addEventListener('input',function(){ ARA=q.value; ciz(); }); ciz();
+    q.addEventListener('input',function(){ ARA=q.value; FSIN=24; ciz(); }); ciz();
   }
 
   /* O yerdeki SGK numarasıyla eşleşen bir Teksen kaydı var mı? */

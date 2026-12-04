@@ -8,7 +8,7 @@ window.Karne=(function(){
   var DURUM=[['sorun','Sorun var','e-eksik'],['yak','Yaklaşıyor','e-yak'],['bil','Bilinmiyor / kontrol','e-kontrol'],['ok','Sorun görünmüyor','e-uygun']];
   var SIRA={sorun:0,yak:1,bil:2,ok:3};
   var TEKSEN_YOK='Teksen kaydı yok';
-  var SEC={ara:'',konu:'',durum:'',acik:{}}, ADIM=50;
+  var SEC={ara:'',konu:'',durum:'',acik:{}}, ADIM=20;
 
   function akkurt(ad){ return /AKKURT/i.test(ad||''); }
   function durumBilgi(k){ return DURUM[SIRA[k]]; }
@@ -181,8 +181,9 @@ window.Karne=(function(){
     var ck=E('div','bilgi cikti'); ana.appendChild(ck);
     var al_=E('label','secim kutucuk'), ac_=E('input'); ac_.type='checkbox'; ac_.checked=!!SEC.ayrinti; al_.appendChild(ac_); al_.appendChild(document.createTextNode(' Ayrıntı tablosunu da ekle')); ck.appendChild(al_);
     ac_.addEventListener('change',function(){ SEC.ayrinti=ac_.checked; });
-    var cd=E('div','islemler'); ck.appendChild(cd);
-    function dugme(ad,id){ var b=E('button','dugme ana',ad); b.type='button'; b.id=id; cd.appendChild(b); return b; }
+    var mn=E('details','indir-menu'); mn.appendChild(E('summary','dugme ana','İndir / yazdır ▾')); ck.appendChild(mn);
+    var cd=E('div','indir-liste'); mn.appendChild(cd);
+    function dugme(ad,id){ var b=E('button','dugme',ad); b.type='button'; b.id=id; b.addEventListener('click',function(){ mn.open=false; }); cd.appendChild(b); return b; }
     var bI=dugme('PDF indir','karne-pdfindir'), bP=dugme('Yazdır / PDF','karne-pdf'), bE=dugme('Excel indir','karne-excel');
     var cdurum=E('p','durum'); cdurum.setAttribute('role','status'); ck.appendChild(cdurum);
     ck.appendChild(E('p','not','Ekranda süzülen firmaların tamamı alınır.'));
@@ -230,7 +231,9 @@ window.Karne=(function(){
       var ad=E('span','karne-ad'); ad.appendChild(E('b',null,F.ad));
       ad.appendChild(E('small',null,DURUM.filter(function(d){ return F.say[d[0]]; }).map(function(d){ return d[1]+': '+F.say[d[0]]+' konu'; }).join(' · ')+(F.birimler.length>1?' · '+F.birimler.length+' şube/birim':'')));
       b.appendChild(ad);
-      var g=E('span','karne-alanlar'); KONU.forEach(function(k){ g.appendChild(konuKutusu(k,F.konu[k[0]])); }); b.appendChild(g);
+      var g=E('span','karne-noktalar'); g.setAttribute('aria-hidden','true'); KONU.forEach(function(k){ var n=E('i','karne-nokta '+durumBilgi(F.konu[k[0]].d)[2]); n.title=k[1]; g.appendChild(n); }); b.appendChild(g);
+      var dik=KONU.filter(function(k){ return F.konu[k[0]].d!=='ok'; }).map(function(k){ return k[1]; });
+      if(dik.length) ad.appendChild(E('small',null,'Dikkat: '+dik.join(', ')));
       function boya(){ var a=!!SEC.acik[F.id]; b.setAttribute('aria-expanded',a?'true':'false'); ic.hidden=!a; ic.textContent=''; if(a) ayrinti(F,ic); }
       b.addEventListener('click',function(){ if(SEC.acik[F.id]) delete SEC.acik[F.id]; else SEC.acik[F.id]=true; boya(); });
       s.appendChild(b); s.appendChild(ic); boya(); return s;
