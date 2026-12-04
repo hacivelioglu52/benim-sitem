@@ -923,3 +923,11 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 
 ## Sürüm 70 (04.12.2026)
 - "Eksikleri bu cihaza ekle": yedek yoksa Ayarlar'a yönlendirmek yerine aynı yerde "Yedeği şimdi indir" düğmesi çıkar (Yedek.indir, isg-lastbk güncellenir); sonra düğmeye yeniden basılır. Kerem'in isteği.
+
+## Sürüm 71 (04.12.2026) — silme işaretleri
+- Kerem'in sonucu: v69/v70 ile "Eksikleri ekle" yapıldı; iki cihazda "Fark yok" göründü (telefonda DENEME PC yok, bilgisayarda iki deneme firması var diye bildirdi; tutarsızlık, yeniden Karşılaştır ile doğrulanacak).
+- Özete `silinen` listesi eklendi (Kayit çöp kutusu, 30 gün: kişi, şube, firma adları; Akkurtlar yok). Yeni: fark-esit.js silinenOzet, silinecekler, sil, engel.
+- "Bu kayıtları burada da sil": diğer cihazda silinmiş ve burada duran kayıtlar listelenir; onay + yedek (son 24 saat, aynı sayfada indirme düğmesi) şartıyla Kayit.kisiSil/yerSil ile (geri alınabilir) silinir. Önce kişi, sonra şube, sonra firma. Teksen kaydı bağlı olan atlanır ve bildirilir.
+- "Eksikleri ekle" bu cihazda silinmiş (30 gün) kayıtları diğer cihazdan geri EKLEMEZ (engel).
+- Bilinen sınır: silme işareti 30 gün; diğer cihazda silinip burada yeniden kullanılan kayıt, silme onayında görülmeli (uyarı yazısı var). Firma silinince kişileri depoda kalır ama görünmez (uygulamanın mevcut davranışı).
+- Sıradaki: değişiklik (görev/SGK/adres) için satır satır "diğerinin değerini al"; Koton yarın (Kerem "yap" derse).
