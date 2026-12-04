@@ -172,6 +172,37 @@ window.FarkEsit=(function(){
     }
     return {say:say,atlanan:atlanan};
   }
+
+  /* ---- Değerleri farklı olanlar: ada göre eşleşen kayıtlarda iki cihazdaki görev, işe giriş, SGK no ve adres farkı.
+     Zaman bilgisi olmadığı için hangisinin yeni olduğu bilinmez; her satırda siz seçersiniz. Diğer cihazda boş olan değer alınmaz (boşaltma yok). ---- */
+  function degisenler(yerel,uzak){
+    var A={}, out=[]; (yerel||[]).forEach(function(f){ A[norm(f.ad)]=f; });
+    (uzak||[]).forEach(function(G){
+      var k=norm(G.ad); if(!k||/AKKURT/i.test(G.ad)) return; var F=A[k]; if(!F) return;
+      [['sgk','SGK no'],['adr','Adres']].forEach(function(a){ var d=bos((G.info||{})[a[0]]), b=bos((F.info||{})[a[0]]); if(d&&norm(d)!==norm(b)) out.push({tur:'firma',alan:a[0],ad:a[1],firma:F.ad,sube:'',kisi:'',burada:b,diger:d}); });
+      var sb={}; (F.subeler||[]).forEach(function(x){ sb[norm(x)]=x; });
+      Object.keys(G.sbi||{}).forEach(function(x){ var yn=sb[norm(x)]; if(!yn) return; var fg=(F.sbi||{})[yn]||{}, dg=G.sbi[x]||{};
+        [['sgk','SGK no'],['adr','Adres']].forEach(function(a){ var d=bos(dg[a[0]]), b=bos(fg[a[0]]); if(d&&norm(d)!==norm(b)) out.push({tur:'sube',alan:a[0],ad:a[1],firma:F.ad,sube:yn,kisi:'',burada:b,diger:d}); }); });
+      var kp={}; (F.kisiler||[]).forEach(function(p){ kp[norm(p.sube)+'|'+norm(p.ad)]=p; });
+      (G.kisiler||[]).forEach(function(q){ var p=kp[norm(q.sube)+'|'+norm(q.ad)]; if(!p) return;
+        [['gorev','Görev'],['giris','İşe giriş']].forEach(function(a){ var d=bos(q[a[0]]), b=bos(p[a[0]]); if(d&&norm(d)!==norm(b)) out.push({tur:'kisi',alan:a[0],ad:a[1],firma:F.ad,sube:p.sube||'',kisi:p.ad,burada:b,diger:d}); }); });
+    });
+    return out;
+  }
+  function degerYazi(x){ return (x.tur==='kisi'?x.kisi+' · ':x.tur==='sube'?x.sube+' · ':'')+x.firma+' — '+x.ad; }
+  /* Tek satırı bu cihaza uygular. Yalnız o alan değişir, öteki bilgiler (T.C., eğitimler vb.) korunur. */
+  function degerAl(x){
+    var K=window.Kayit; if(!K||!K.onayli()) throw new Error('Önce sayfanın üstündeki “Yedek aldım, kayıtları başlat” adımını tamamlayın.');
+    yedekDenetle();
+    var lf=(JSON.parse(localStorage.getItem('isg-firms-v1')||'{}').list||[]).filter(function(f){ return f&&norm(f.name)===norm(x.firma); })[0];
+    if(!lf) throw new Error('Firma bu cihazda bulunamadı.'); if(/AKKURT/i.test(lf.name)) throw new Error('Akkurtlar değiştirilmez.');
+    if(x.tur==='firma'){ var i=lf.info||{}; K.firmaDuzenle(lf.id,{ad:lf.name,sgk:x.alan==='sgk'?x.diger:(i.sgk||''),adr:x.alan==='adr'?x.diger:(i.adr||'')}); return; }
+    var sb=(lf.sb||[]).filter(function(b){ return norm(b)===norm(x.sube); })[0];
+    if(x.tur==='sube'){ if(!sb) throw new Error('Şube bulunamadı.'); var j=(lf.sbi||{})[sb]||{}; K.subeDuzenle(lf.id,sb,{sgk:x.alan==='sgk'?x.diger:(j.sgk||''),adr:x.alan==='adr'?x.diger:(j.adr||'')}); return; }
+    var P=JSON.parse(localStorage.getItem('isg-evrakp-v1')||'{}'), k=(P[lf.id+'|'+(sb||'')]||[]).filter(function(p){ return norm(p.ad)===norm(x.kisi); })[0];
+    if(!k) throw new Error('Kişi bulunamadı.');
+    K.kisiYaz(lf.id,sb||'',k.id,{ad:k.ad,gorev:x.alan==='gorev'?x.diger:(k.gorev||''),giris:x.alan==='giris'?x.diger:(k.giris||'')});
+  }
   function say(L){ var s=0,p=0; (L||[]).forEach(function(f){ s+=(f.subeler||[]).length; p+=(f.kisiler||[]).length; }); return (L||[]).length+' firma · '+s+' şube · '+p+' kişi'; }
 
   function yedekDugmesi(sd,e){
@@ -216,6 +247,16 @@ window.FarkEsit=(function(){
             bs.disabled=true; sil(sl).then(function(o){ ss.className='durum'; ss.textContent='Silindi: '+o.say.firma+' firma, '+o.say.sube+' şube, '+o.say.kisi+' kişi.'+(o.atlanan.length?' Silinemeyen '+o.atlanan.length+': '+o.atlanan.slice(0,4).join(' | ')+(o.atlanan.length>4?' …':''):'')+' Sonucu görmek için “Karşılaştır”a yeniden basın.'; },function(e){ bs.disabled=false; ss.className='durum hata'; ss.textContent=e&&e.message||String(e); yedekDugmesi(ss,e); });
           });
         }
+        var dg=degisenler(s.benim,s.diger.firmalar);
+        if(dg.length){
+          var dk=E('div','bilgi'); dk.appendChild(E('p',null,'İki cihazda değeri farklı olan '+dg.length+' bilgi var (ada göre eşleşen kayıtlar). Hangisinin yeni olduğu bilinmediği için her satırda siz seçersiniz; “Diğerini al” bu cihazdaki değeri diğer cihazdakiyle değiştirir.'));
+          dg.slice(0,40).forEach(function(x){ var sat=E('div','satir-fark'); sat.appendChild(E('b',null,degerYazi(x))); sat.appendChild(E('div',null,'Bu cihaz: '+(x.burada||'(boş)'))); sat.appendChild(E('div',null,'Diğer cihaz: '+x.diger));
+            var bd=E('button','dugme','Diğerini al'); bd.type='button'; var sd2=E('span','durum'); sd2.setAttribute('role','status'); sat.appendChild(bd); sat.appendChild(sd2);
+            bd.addEventListener('click',function(){ if(!confirm(degerYazi(x)+'\nBu cihazdaki değer: '+(x.burada||'(boş)')+'\nYeni değer: '+x.diger+'\nDeğiştirilsin mi? (Yedek aldınız mı?)')) return; try{ degerAl(x); bd.disabled=true; sd2.className='durum'; sd2.textContent=' Alındı.'; }catch(e){ sd2.className='durum hata'; sd2.textContent=' '+(e&&e.message||String(e)); yedekDugmesi(sd2,e); } });
+            dk.appendChild(sat); });
+          if(dg.length>40) dk.appendChild(E('p','not','… ve '+(dg.length-40)+' tane daha; ilk 40 görünüyor. Birkaçını alıp “Karşılaştır”a yeniden basın.'));
+          sonuc.appendChild(dk);
+        }
         if(!fark){ sonuc.appendChild(E('p','bilgi','Fark yok: iki cihazdaki adlar aynı.')); return; }
         [['Yalnız bu cihazdaki firmalar',r.firmaBurada],['Yalnız diğer cihazdaki firmalar',r.firmaDiger],['Ortak firmada yalnız bu cihazdaki şubeler',r.subeBurada],['Ortak firmada yalnız diğer cihazdaki şubeler',r.subeDiger],
          ['Yalnız bu cihazdaki kişiler',r.kisiBurada],['Yalnız diğer cihazdaki kişiler',r.kisiDiger],['Görevi farklı olan kişiler',r.gorev]].forEach(function(x){
@@ -225,5 +266,5 @@ window.FarkEsit=(function(){
     });
     ana.appendChild(b); ana.appendChild(durum); ana.appendChild(sonuc);
   }
-  return {bagla:function(o){ ORT=o; },sayfa:sayfa,_test:{karsilastir:karsilastir,ozet:ozet,norm:norm,ekle:ekle,silinenOzet:silinenOzet,silinecekler:silinecekler,sil:sil}};
+  return {bagla:function(o){ ORT=o; },sayfa:sayfa,_test:{karsilastir:karsilastir,ozet:ozet,norm:norm,ekle:ekle,silinenOzet:silinenOzet,degisenler:degisenler,degerAl:degerAl,silinecekler:silinecekler,sil:sil}};
 })();

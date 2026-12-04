@@ -952,3 +952,9 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 ## Sürüm 73 (04.12.2026)
 - Depo > Form şablonları > "Sistemden doldur": üçüncü seçim "Refakatçi" eklendi. Engelli/gebe refakatçi atama yazılarında (008.1, 008.2) personel ve refakatçinin adı, görevi listeden gelir; personel ile refakatçi aynı kişi seçilirse uyarı çıkar. Engel durumu, gebelik süresi, T.C., telefon, imza doldurulmaz (KVKK). Hiçbir şey yazılmaz, yalnız okunur. Sahte veriyle test edildi.
 - Kerem'in isteği: "her uygulama bağımsız olsun" (eski ve yeni uygulama). Aynı adreste ortak localStorage kullandıkları için teknik olarak bağımsız değiller; Kerem'e açıklanıp onay isteniyor, yapılmadı.
+
+## Sürüm 74 (04.12.2026) — "Diğerini al" (değişiklik eşitleme)
+- Cihaz farkı sayfasında, ada göre eşleşen kayıtlarda iki cihazdaki farklı değerler satır satır listelenir: kişinin görevi ve işe giriş tarihi, firma/şube SGK no ve adresi (fark-esit.js: degisenler, degerAl). Zaman bilgisi olmadığı için hangisinin yeni olduğu bilinmez; her satırda "Diğerini al" ile Kerem seçer, confirm penceresi gösterilir.
+- Şartlar: yedek onayı + son 24 saatte yedek (aynı sayfada indirme düğmesi); Akkurtlar değişmez; diğer cihazda boş olan değer alınmaz (boşaltma yok); yalnız o alan değişir (T.C., eğitimler korunur); değişiklik Kayit.firmaDuzenle/subeDuzenle/kisiYaz'dan geçer. İlk 40 fark görünür.
+- Sahte veriyle test edildi (3 alan alındı, T.C. korundu, Akkurtlar atlandı). Gerçek cihazda Kerem deneyecek.
+- Koton hariç kalan iş bitti. Kalanlar: Koton (Kerem "yap" deyince, belgeler Cumartesi 05.12), KVKK soruları (en son), Kerem'in gerçek cihaz kontrolleri.
