@@ -50,6 +50,7 @@ window.Degerlendirme=(function(){
     var kisi=0; yer.birim.forEach(function(u){ kisi+=((V.kisiler||{})[u.fid+'|'+u.sube]||[]).length; });
     var teksenSay=0; recs.forEach(function(r){ teksenSay+=parseInt(r.calisan,10)||0; });
     var bilgi={unvan:UI.firmaAd(F)+(tek&&yer.sube?' - '+yer.sube:''),sgk:tek?String(rec.sicil||inf.sgk||''):'',adres:tek?String(rec.adres||inf.adres||''):'',tehlike:ayni?(TEHLIKE[thl[0]]||thl[0]):'',toplam:String(teksenSay||kisi||''),tarih:yil+'-12-31'};
+    if(tek&&window.Ortak){ var ob=window.Ortak.al(F.id,yer.sube); [['uzman','igu'],['isveren','isveren'],['hekim','hekim'],['erkek','erkek'],['kadin','kadin']].forEach(function(x){ if(ob[x[1]]) bilgi[x[0]]=ob[x[1]]; }); }
     return {id:yer.id+'|'+yil,fid:F.id,sube:yer.sube,yil:yil,bilgi:bilgi,satir:{},hekim:{},ek:[]};
   }
 

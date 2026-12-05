@@ -128,8 +128,10 @@ window.Koton=(function(){
   function kayit(o,sicil){ var k=rakam(sicil); return o.yer[k]||{a:{},kontrol:{}}; }
   function etkin(V,m,o,yil){
     var T=teksenden(V,m,yil), y=kayit(o,m.sicil), tb=tabloBul(o,m.sicil), a={};
+    var lk=V.lk.byRec[m.sicil], ob=lk?window.Ortak.al(lk.fid,lk.sube):{};
     var oto={magaza:m.ad,sgk:String(m.sicil),adres:m.r.adres||'',toplam:m.r.calisan?String(m.r.calisan):'',uTespit:String(T.uyg.tespit),uKapali:String(T.uyg.kapali),uDevam:String(T.uyg.devam),
-      igu:(tb&&tb.igu)||'',kontrolMetin:(tb&&tb.yorum)||''};
+      kadin:ob.kadin||'',erkek:ob.erkek||'',alan:ob.alan||'',temsilci:ob.temsilci||'',isveren:ob.isveren||'',hekim:ob.hekim||'',
+      igu:ob.igu||(tb&&tb.igu)||'',kontrolMetin:(tb&&tb.yorum)||''};
     for(var i=0;i<6;i++){ var e=T.egitim[i]||{}; oto['eTarih'+i]=e.tarih||''; oto['eKonu'+i]=e.konu||''; oto['eKisi'+i]=e.kisi||''; }
     Object.keys(oto).forEach(function(k){ a[k]=oto[k]; }); Object.keys(y.a||{}).forEach(function(k){ a[k]=y.a[k]; });
     var kontrol={};
@@ -334,6 +336,8 @@ window.Koton=(function(){
 
       if(m&&SEC.mod==='kontrol'){ sec.parentNode.hidden=true; Array.prototype.forEach.call(kok.children,function(c){ c.hidden=true; }); sonKontrol(m); return; }
 
+      var ol_=E('div','islemler'); kok.appendChild(ol_); dugme(ol_,'Ortak bilgiler: uzman, hekim, işveren vekili',function(){ var l=m&&V.lk.byRec[m.sicil]; location.hash=l?window.Ortak.adres(l.fid,l.sube):'#ortak'; });
+
       var liste_=katlanir('4. Onay ve indirme',!m); liste_.d.setAttribute('data-bolum','indirme'); kok.appendChild(liste_.d);
       (function(yer){
         var g=oku(), kutular=[], satirlar=E('div'), say=0;
@@ -470,7 +474,7 @@ window.Koton=(function(){
         dosyaCiz();
 
         var g=bolum('Mağaza bilgileri ve imza adları',false);
-        g.appendChild(E('p','not','Mağaza, sicil, adres ve toplam çalışan Teksen’den gelir.'));
+        g.appendChild(E('p','not','Mağaza, sicil, adres ve toplam çalışan Teksen’den; imza adları, kadın ve erkek sayısı ve alan “Şube ortak bilgileri”nden gelir. Burada elle yazdığınız değer önceliklidir.'));
         [['magaza','Mağaza'],['sgk','SGK sicil numarası'],['adres','İşletme adresi'],['kadin','Kadın çalışan sayısı'],['erkek','Erkek çalışan sayısı'],['toplam','Toplam çalışan sayısı'],['alan','Toplam alan (m²)'],['temsilci','Çalışan temsilcisi'],['isveren','Hazırlayan: işveren vekili (bölge müdürü)'],['igu','Hazırlayan: iş güvenliği uzmanı'],['hekim','Hazırlayan: işyeri hekimi']].forEach(function(x){ alan(g,x[0],x[1]); });
         secim(g,'iguGorus','İş güvenliği uzmanı işveren vekiliyle yüz yüze görüştü mü?',[['E','Evet'],['H','Hayır']]); secim(g,'ihGorus','İşyeri hekimi işveren vekiliyle yüz yüze görüştü mü?',[['E','Evet'],['H','Hayır']]);
 
