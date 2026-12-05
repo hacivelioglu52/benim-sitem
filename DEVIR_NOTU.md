@@ -995,3 +995,9 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 **Test:** uydurma Teksen verisi + Kerem'in boş formu ve tablosu (yalnız oturumda); indirme, zip, kalıcılık, T.C. engeli, yedek→boş cihaz, 375 px. LibreOffice ile görüldü; **gerçek Excel'de ve gerçek Teksen verisiyle denenmedi.**
 **Kerem'in yapacağı:** İstiklal'de dene. Tabloda İstiklal için termografik ve yangın koruma "Kapsam dışı" ama uygun raporları var (29712, 25517) — düzelt. Yorum metnindeki "iş emri açıldı" ifadesi doğrulanmadı (giderme belgesi yok). Eğitim konusu Teksen'den gelmiyor. Elektrik ve topraklama kusurları açık.
 **Sıradaki:** yıllık değerlendirme raporu, yıllık plan, risk/acil durum belgeleri (Teksen önceliği).
+
+## Sürüm 77 (05.12.2026) — Koton: otomatik taslak, son kontrol ve onay, seçili indirme
+- Kerem onayladı: otomatik doldurma; forma ekstra açıklama yazılmaması; "Genel değerlendirme ve ilave açıklamalar" taslağı; son kontrol ve onay (boş alanla onay serbest, uyarıyla); onaylayan adı yalnız uygulamada; tek tek veya seçili mağazaları toplu indirme.
+- `yeni/koton.js`: genel not taslağı kayıtlardan (eğitim tarihi, uygunsuzluk sayıları, uygun olmayan kontroller, 2027 öncelikleri; sağlık yok). Periyodik açıklamaya yalnız giderilme tarihi yazılmış kusur satırı eklenir. "Son kontrol" ekranı (boş alanlar işaretli). Onaysız Excel inmez; formdaki bilgi veya boş form değişirse onay düşer. "4. Onay ve indirme" listesi.
+- Test (uydurma Teksen ve tablo verisi, gerçek boş form yalnız oturumda): onaysız indirme kapalı, onay düşmesi, tek ve seçili indirme, 375 px, konsol hatası yok; Excel LibreOffice ile gözle bakıldı. **Gerçek Teksen verisi, gerçek Excel ve gerçek cihaz denenmedi.**
+- Sıradaki: Kerem Koton'u deneyecek, sorunlar düzeltilecek. Sonra Koton dışı yıllık değerlendirme raporunun otomatik doldurulması (onaylı), yıllık plan, risk ve acil durum belgeleri.

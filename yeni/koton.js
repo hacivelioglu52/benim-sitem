@@ -12,7 +12,7 @@ window.Koton=(function(){
   var DURUM={U:'Uygun',UD:'Uygun değil',KD:'Kapsam dışı'};
   var OLCUM=['Aydınlatma ölçümü','Termal konfor ölçümü','Gürültü ölçümü','Toz ölçümü','İç ortam hava kalitesi ölçümü','Diğer ortam ölçümleri'];
   var BELGE=[['risk','Risk değerlendirmesi',['risk_analizi_dosya']],['adp','Acil durum eylem planı',['acil_durum_dosya']],['plan','Yıllık eğitim ve çalışma planları',['egitim_plani_dosya','calisma_plani_dosya']],['kroki','Acil durum tahliye krokisi',[]]];
-  var SEC={sicil:'',yil:'2026'};
+  var SEC={sicil:'',yil:'2026',mod:'',secili:{}};
 
   /* ---- kayıt ---- */
   function nesne(x){ return !!x&&typeof x==='object'&&!Array.isArray(x); }
@@ -134,16 +134,77 @@ window.Koton=(function(){
     Object.keys(oto).forEach(function(k){ a[k]=oto[k]; }); Object.keys(y.a||{}).forEach(function(k){ a[k]=y.a[k]; });
     var kontrol={};
     KALEM.forEach(function(x){ var e=(y.kontrol||{})[x[0]]||{}, t=tb&&tb.d[x[0]]||''; kontrol[x[0]]={durum:e.durum!==undefined?e.durum:t,tablo:t,elle:e.durum!==undefined,tarih:e.tarih||'',no:e.no||'',gider:e.gider||'',belge:e.belge||''}; });
-    return {a:a,oto:oto,kontrol:kontrol,T:T,tablo:tb};
+    oto.genel=genelTaslak(a,kontrol); if(!y.a||y.a.genel===undefined) a.genel=oto.genel;
+    return {a:a,oto:oto,kontrol:kontrol,T:T,tablo:tb,onay:y.onay||null};
+  }
+  /* Genel değerlendirme taslağı: yalnız formdaki kayıtlı bilgilerden; sağlık bilgisi yazılmaz, kullanıcı değiştirebilir */
+  function kisaAd(x){ return x[1].replace(/\s*\(.*\)$/,''); }
+  function genelTaslak(a,kontrol){
+    var s=[], y=SEC.yil, t=[], acik=[], giderilen=[], oncelik=[];
+    for(var i=0;i<6;i++){ var d=String(a['eTarih'+i]||'').trim(); if(d&&t.indexOf(d)<0) t.push(d); }
+    if(t.length) s.push(y+' yılında '+t.join(', ')+(t.length>1?' tarihlerinde':' tarihinde')+' İSG eğitimi verilmiştir.');
+    var n=parseInt(a.uTespit,10), k=parseInt(a.uKapali,10), dv=parseInt(a.uDevam,10);
+    if(n>0&&k>=0&&dv>=0) s.push(y+' yılında tespit edilen '+n+' uygunsuzluğun '+(k===n&&!dv?'tamamı kapatılmıştır.':k+' tanesi kapatılmış, '+dv+' tanesi devam etmektedir.'));
+    KALEM.forEach(function(x){ var c=kontrol[x[0]]; if(c.durum==='UD') (c.gider?giderilen:acik).push(kisaAd(x)); });
+    if(giderilen.length) s.push('Periyodik kontrollerde tespit edilen kusurları giderilenler: '+giderilen.join(', ')+'.');
+    if(acik.length) s.push('Periyodik kontrollerde uygun bulunmayanlar: '+acik.join(', ')+'.');
+    if(dv>0) oncelik.push('devam eden uygunsuzlukların kapatılması');
+    if(acik.length) oncelik.push('uygun bulunmayan tesisat ve ekipmanlardaki kusurların giderilip kontrolün yenilenmesi');
+    if(oncelik.length) s.push((+y+1)+' yılı öncelikleri: '+oncelik.join('; ')+'.');
+    return s.join('\n');
   }
   function digerDurum(k){ var l=['termo','ups','diger'].map(function(x){ return k[x].durum; }).filter(Boolean); if(l.indexOf('UD')>=0) return 'UD'; if(l.indexOf('U')>=0) return 'U'; return l.length?'KD':''; }
-  /* Rapor metni: elle yazılmadıysa tablodaki yorum; kusur giderme notları her zaman sona eklenir */
+  /* Forma yazılan metin: yorum ve yalnız giderilme tarihi yazılmış kusurlar. Uyarılar forma yazılmaz, ekranda gösterilir. */
   function kontrolMetni(E){
     var s=[E.a.kontrolMetin||''];
-    KALEM.forEach(function(x){ var k=E.kontrol[x[0]]; if(k.durum==='UD'){ s.push(x[1]+': UYGUN DEĞİL'+(k.no?' ('+k.no+(k.tarih?', '+k.tarih:'')+')':k.tarih?' ('+k.tarih+')':'')+'. '+(k.gider?'Giderilme tarihi: '+k.gider+(k.belge?'; '+k.belge:'; belge yazılmadı')+'.':'Giderildiğine dair kayıt yok.')); } });
+    KALEM.forEach(function(x){ var k=E.kontrol[x[0]]; if(k.durum==='UD'&&k.gider) s.push(kisaAd(x)+(k.no?' ('+k.no+')':'')+': giderilme tarihi '+k.gider+(k.belge?', '+k.belge:'')+'.'); });
     return s.filter(Boolean).join('\n');
   }
   function tcVar(o){ return /(^|[^\d])[1-9]\d{10}($|[^\d])/.test(Object.keys(o).map(function(k){ return String(o[k]); }).join(' \n ')); }
+
+  function tcDenetle(X){ var t=Object.assign({},X.a,{_k:kontrolMetni(X)}); delete t.sgk; return tcVar(t); }
+
+  /* ---- son kontrol ve onay ---- */
+  /* Formda boş kalacak alanlar (Sağlık bölümü hariç) */
+  function eksikler(X){
+    var a=X.a, l=[];
+    function bak(k,ad){ if(!String(a[k]||'').trim()) l.push({k:k,ad:ad}); }
+    [['magaza','Mağaza'],['sgk','SGK sicil no'],['adres','İşletme adresi'],['kadin','Kadın çalışan sayısı'],['erkek','Erkek çalışan sayısı'],['toplam','Toplam çalışan sayısı'],['alan','Toplam alan'],['temsilci','Çalışan temsilcisi'],['isveren','İşveren vekili'],['igu','İş güvenliği uzmanı'],['hekim','İşyeri hekimi'],['iguGorus','Uzman görüşmesi'],['ihGorus','Hekim görüşmesi']].forEach(function(x){ bak(x[0],x[1]); });
+    BELGE.forEach(function(b){ bak('var_'+b[0],b[1]+': fiziki nüsha'); bak('imza_'+b[0],b[1]+': imzalar'); });
+    var egitim=false;
+    for(var i=0;i<6;i++) if(['eTarih','eKonu','eKisi'].some(function(p){ return String(a[p+i]||'').trim(); })){ egitim=true; bak('eTarih'+i,(i+1)+'. eğitim tarihi'); bak('eKonu'+i,(i+1)+'. eğitim konusu'); bak('eKisi'+i,(i+1)+'. eğitim kişi sayısı'); }
+    if(!egitim) l.push({k:'eTarih0',ad:'Eğitim bilgisi'});
+    bak('uTespit','Tespit edilen uygunsuzluk'); bak('uKapali','Kapatılan uygunsuzluk'); bak('uDevam','Devam eden uygunsuzluk');
+    bak('kazaSayi','İş kazası sayısı'); if(parseInt(a.kazaSayi,10)>0) bak('kazaAksiyon','Kaza sonrası aksiyonlar'); bak('ramak','Ramak kala');
+    bak('hij1','Su sebili'); bak('hij2','WC, mutfak ve yaşam alanları'); bak('hij3','Müşteri alanı');
+    var as=X.kontrol.asansor; if(as.durum!=='KD'){ if(!String(a.asTarih||as.tarih||'').trim()) l.push({k:'asTarih',ad:'Asansör kontrol tarihi'}); bak('asRenk','Asansör etiket rengi'); }
+    KALEM.slice(0,8).forEach(function(x){ if(!X.kontrol[x[0]].durum) l.push({k:'k_'+x[0],ad:kisaAd(x)}); });
+    if(!digerDurum(X.kontrol)) l.push({k:'k_diger',ad:'Diğer ekipman ve tesisatlar'});
+    if(!kontrolMetni(X).trim()) l.push({k:'kontrolMetin',ad:'Periyodik kontrol açıklaması'});
+    OLCUM.forEach(function(ad,i){ bak('olcum'+i,ad); }); bak('olcumMetin','Ortam ölçümü açıklaması'); bak('genel','Genel değerlendirme');
+    return l;
+  }
+  function uyarilar(X){
+    var l=[], U=X.T.uyg, acik=KALEM.filter(function(x){ var k=X.kontrol[x[0]]; return k.durum==='UD'&&!k.gider; });
+    if(acik.length) l.push('Giderilme tarihi yazılmamış uygun olmayan kontrol: '+acik.map(kisaAd).join(', ')+'.');
+    if(acik.length&&/iş emri|aksiyon al/i.test(kontrolMetni(X))) l.push('Açıklamada iş emri veya aksiyondan söz ediliyor. Belgesi yoksa metni düzeltin.');
+    if(U.onceAcik) l.push('Önceki yıllardan hâlâ açık '+U.onceAcik+' uygunsuzluk var; sayılara girmedi.');
+    if(U.tarihsiz) l.push('Tespit tarihi okunamayan '+U.tarihsiz+' uygunsuzluk sayılara girmedi.');
+    if(U.isaretli) l.push('Uygulamada kapatıldı işaretli ama Teksen’de açık: '+U.isaretli+'.');
+    if(X.T.egitim.length>6) l.push(X.T.egitim.length+' eğitim tarihi var; formda 6 satır bulunduğu için ilk 6 tarih alındı.');
+    if(kontrolMetni(X).length>900||String(X.a.genel||'').length>1500) l.push('Metin uzun; Excel’de kutuya sığdığını kontrol edin.');
+    return l;
+  }
+  /* Onay, onaylanan içeriğin izine bağlıdır: formdaki herhangi bir bilgi (elle, Teksen veya tablo) değişirse onay düşer */
+  function formIzi(X,sablon){
+    var p=[SEC.yil,sablon?sablon.name+':'+sablon.size:''];
+    Object.keys(X.a).sort().forEach(function(k){ var v=String(X.a[k]||'').trim(); if(v) p.push(k+'='+v); });
+    KALEM.forEach(function(x){ var k=X.kontrol[x[0]]; p.push([x[0],k.durum,k.tarih,k.no,k.gider,k.belge].join('|')); });
+    var s=p.join('\n'), h=2166136261; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); }
+    return (h>>>0).toString(16)+'-'+s.length;
+  }
+  function onayDurumu(X,sablon){ return !X.onay?'bekliyor':X.onay.iz===formIzi(X,sablon)?'onayli':'dustu'; }
+  function onayYazisi(X,sablon){ var d=onayDurumu(X,sablon); return d==='onayli'?'Onaylı: '+X.onay.ad+', '+new Date(X.onay.t).toLocaleDateString('tr-TR'):d==='dustu'?'Bilgiler değişti, yeniden onay gerekli':'Onay bekliyor'; }
 
   /* ---- Koton formunu doldurma ---- */
   var KONTROL_HUCRE=[['A4','Mağaza'],['A6','SGK'],['B18','Risk'],['B31','Tespit'],['C67','Elektrik'],['C75','Diğer'],['C84','Aydınlatma'],['A97','GENEL']];
@@ -228,7 +289,7 @@ window.Koton=(function(){
     var E=UI.E, V=UI.veri(), ana=document.getElementById('ana');
     UI.sayfa('Koton yıl sonu raporu','Teksen verisi ve yüklediğiniz periyodik kontrol sonuçlarıyla Koton’un Excel formunu doldurur.');
     var kok=E('div','form'); ana.appendChild(kok);
-    kok.appendChild(E('p','bilgi','Koton’un talimatı: Formun başlıkları değiştirilmez. Sağlık bölümünü hekim ayrıca doldurur; uygulama oraya yazmaz. Her mağaza için ayrı rapor, Aralık sonuna kadar: Excel’i kontrol edin, kaşe ve imza atıp tarayın, bölge müdürünün imzası için mağazada bırakın, sonra Koton’un yazılım sistemindeki “Yıllık Değerlendirme Raporu” bölümüne ekleyin.'));
+    kok.appendChild(E('p','bilgi','Koton’un talimatı: Formun başlıkları değiştirilmez. Sağlık bölümünü hekim ayrıca doldurur; uygulama oraya yazmaz. Her mağaza için ayrı rapor, Aralık sonuna kadar: uygulamada son kontrolü yapıp onaylayın, Excel’i indirin, kaşe ve imza atıp tarayın, bölge müdürünün imzası için mağazada bırakın, sonra Koton’un yazılım sistemindeki “Yıllık Değerlendirme Raporu” bölümüne ekleyin.'));
     var o; try{ o=oku(); }catch(e){ kok.appendChild(E('p','bilgi uyari',e.message)); return; }
     var durum=E('p','not'); durum.setAttribute('role','status');
     function st(t,hata){ durum.textContent=t||''; durum.className=hata?'bilgi uyari':'not'; }
@@ -258,19 +319,121 @@ window.Koton=(function(){
       kok.appendChild(E('h2',null,'3. Mağaza'));
       if(!M.length){ kok.appendChild(E('p','bilgi uyari','Bu tarayıcıda Koton’a ait Teksen kaydı yok. Önce “Teksen verisi al” işlemini yapın.')); kok.appendChild(durum); return; }
       var sec=document.createElement('select'); var bos=E('option',null,'Mağaza seçin ('+M.length+')'); bos.value=''; sec.appendChild(bos); M.forEach(function(m){ var op=E('option',null,m.ad); op.value=m.sicil; sec.appendChild(op); }); sec.value=SEC.sicil; if(sec.selectedIndex<0){ sec.selectedIndex=0; SEC.sicil=''; }
-      etiketli(kok,'Mağaza',sec); sec.addEventListener('change',function(){ SEC.sicil=sec.value; UI.ciz(); });
+      etiketli(kok,'Mağaza',sec); sec.addEventListener('change',function(){ SEC.sicil=sec.value; SEC.mod=''; UI.ciz(); });
       var m=M.filter(function(x){ return x.sicil===SEC.sicil; })[0];
 
-      var toplu=E('div','islemler');
-      var tb=dugme(toplu,'Tüm mağazaların formunu indir (zip)',function(){
-        if(!sablon){ st('Önce Koton’un boş formunu seçin.',true); return; }
-        tb.disabled=true; st('Hazırlanıyor…');
-        (async function(){ var z=new window.JSZip(), g=oku(), atlanan=[], adlar={}; for(var i=0;i<M.length;i++){ var X=etkin(V,M[i],g,SEC.yil); X.a.kontrolMetin=X.a.kontrolMetin||''; if(tcVar(X.a)||tcVar(kayit(g,M[i].sicil).kontrol||{})||/(^|[^\d])[1-9]\d{10}($|[^\d])/.test(kontrolMetni(X))){ atlanan.push(M[i].ad); continue; } var ad=dosyaAdi(X.a); if(adlar[ad]) ad+=' '+(++adlar[ad]); else adlar[ad]=1; z.file(ad+'.xlsx',await doldur(await sablon.blob.arrayBuffer(),X,'uint8array')); }
-          indir(await z.generateAsync({type:'blob'}),'KOTON '+SEC.yil+' Yil Sonu Raporlari.zip'); st('İndirildi.'+(atlanan.length?' T.C. no gibi sayı bulunduğu için atlananlar: '+atlanan.join(', '):' Her formu açıp boş alanları kontrol edin.'),!!atlanan.length); })().catch(function(e){ st('Hazırlanamadı: '+(e&&e.message||e),true); }).then(function(){ tb.disabled=false; });
-      });
-      kok.appendChild(toplu);
+      /* tek mağaza indirme: yalnız onaylı içerik */
+      async function uret(m,tur){
+        var X=etkin(V,m,oku(),SEC.yil);
+        if(!sablon) throw new Error('Önce Koton’un boş formunu seçin (1. adım).');
+        if(onayDurumu(X,sablon)!=='onayli') throw new Error(m.ad+': onay yok veya bilgiler onaydan sonra değişti.');
+        if(tcDenetle(X)) throw new Error(m.ad+': T.C. kimlik no gibi görünen bir sayı var.');
+        return {ad:dosyaAdi(X.a),veri:await doldur(await sablon.blob.arrayBuffer(),X,tur)};
+      }
+      function tekIndir(m,b){ b.disabled=true; st('Hazırlanıyor…'); uret(m).then(function(r){ indir(r.veri,r.ad+'.xlsx'); st('İndirildi.'); }).catch(function(e){ st(e&&e.message||String(e),true); }).then(function(){ b.disabled=false; }); }
+
+      if(m&&SEC.mod==='kontrol'){ sec.parentNode.hidden=true; Array.prototype.forEach.call(kok.children,function(c){ c.hidden=true; }); sonKontrol(m); return; }
+
+      var liste_=katlanir('4. Onay ve indirme',!m); liste_.d.setAttribute('data-bolum','indirme'); kok.appendChild(liste_.d);
+      (function(yer){
+        var g=oku(), kutular=[], satirlar=E('div'), say=0;
+        var ust=E('div','islemler'); yer.appendChild(ust); yer.appendChild(satirlar);
+        M.forEach(function(x){
+          var X=etkin(V,x,g,SEC.yil), onayli=!!sablon&&onayDurumu(X,sablon)==='onayli';
+          var d=E('div','satir-fark'), l=E('label'), c=document.createElement('input'); c.type='checkbox'; c.disabled=!onayli; c.checked=onayli&&!!SEC.secili[x.sicil]; c.value=x.sicil; c.style.width='auto'; c.style.marginRight='8px';
+          l.appendChild(c); l.appendChild(document.createTextNode(x.ad)); d.appendChild(l); d.appendChild(E('div','not',onayYazisi(X,sablon)));
+          c.addEventListener('change',function(){ SEC.secili[x.sicil]=c.checked; });
+          dugme(d,'Son kontrol',function(){ SEC.sicil=x.sicil; SEC.mod='kontrol'; UI.ciz(); window.scrollTo(0,0); });
+          if(onayli){ say++; var ib=dugme(d,'İndir',function(){ tekIndir(x,ib); }); kutular.push(c); }
+          satirlar.appendChild(d);
+        });
+        yer.insertBefore(E('p','not',M.length+' mağazanın '+say+' tanesi onaylı. Yalnız onaylı mağazalar indirilebilir.'),ust);
+        function isaretHepsi(v){ kutular.forEach(function(c){ c.checked=v; SEC.secili[c.value]=v; }); }
+        dugme(ust,'Onaylıların hepsini seç',function(){ isaretHepsi(true); });
+        dugme(ust,'Seçimi kaldır',function(){ isaretHepsi(false); });
+        var zb=dugme(ust,'Seçili mağazaları indir (zip)',function(){
+          var l=M.filter(function(x){ return kutular.some(function(c){ return c.checked&&c.value===x.sicil; }); });
+          if(!l.length){ st('Önce listeden onaylı mağaza seçin.',true); return; }
+          zb.disabled=true; st('Hazırlanıyor…');
+          (async function(){ var z=new window.JSZip(), adlar={}; for(var i=0;i<l.length;i++){ var r=await uret(l[i],'uint8array'), ad=r.ad; if(adlar[ad]) ad+=' '+(++adlar[ad]); else adlar[ad]=1; z.file(ad+'.xlsx',r.veri); }
+            indir(await z.generateAsync({type:'blob'}),'KOTON '+SEC.yil+' Yil Sonu Raporlari.zip'); st(l.length+' mağazanın raporu indirildi.'); })().catch(function(e){ st('Hazırlanamadı: '+(e&&e.message||e),true); }).then(function(){ zb.disabled=false; });
+        },'dugme ana');
+      })(liste_.ic);
       if(!m){ kok.appendChild(durum); return; }
       magazaCiz(m);
+
+      function sonKontrol(m){
+        var g0=oku(), X=etkin(V,m,g0,SEC.yil), alanlar={}, kap=E('div','form'); kap.id='sonkontrol'; kok.appendChild(kap);
+        function degistir(fn){ try{ var g=oku(), k=rakam(m.sicil), y=g.yer[k]||(g.yer[k]={a:{},kontrol:{}}); y.a=y.a||{}; y.kontrol=y.kontrol||{}; fn(y); y.t=Date.now(); yazHepsi(g); X=etkin(V,m,g,SEC.yil); st('Kaydedildi.'); tazele(); }catch(e){ st(e.message,true); } }
+        function koy(yer,k,ad,el){ etiketli(yer,ad,el); alanlar[k]={el:el,ad:ad,yazi:el.parentNode.firstChild}; return el; }
+        function alan(yer,k,ad,cok){ var i=document.createElement(cok?'textarea':'input'); if(cok) i.rows=cok; else i.type='text'; i.value=X.a[k]||''; i.autocomplete='off'; i.setAttribute('data-alan',k); i.addEventListener('input',function(){ degistir(function(y){ if(X.oto[k]!==undefined&&i.value===X.oto[k]) delete y.a[k]; else y.a[k]=i.value; }); }); return koy(yer,k,ad,i); }
+        function liste2(sec,deger){ var s=document.createElement('select'); [['','— boş —']].concat(sec).forEach(function(x){ var op=E('option',null,x[1]); op.value=x[0]; s.appendChild(op); }); s.value=deger||''; return s; }
+        function secim(yer,k,ad,sec){ var s=liste2(sec,X.a[k]); s.setAttribute('data-alan',k); s.addEventListener('change',function(){ degistir(function(y){ y.a[k]=s.value; }); }); koy(yer,k,ad,s); }
+        function kontrolSec(yer,x){
+          var k=X.kontrol[x[0]], s=liste2([['U','Uygun'],['UD','Uygun değil'],['KD','Kapsam dışı']],k.durum); s.setAttribute('data-k',x[0]); koy(yer,'k_'+x[0],kisaAd(x),s);
+          var ek=E('div','alt-iki'); yer.appendChild(ek); ek.hidden=k.durum!=='UD';
+          [['gider','Giderilme tarihi'],['belge','Giderme belgesi']].forEach(function(f){ var i=document.createElement('input'); i.type='text'; i.value=k[f[0]]; i.autocomplete='off'; i.setAttribute('data-'+f[0],x[0]); etiketli(ek,kisaAd(x)+': '+f[1],i); i.addEventListener('input',function(){ degistir(function(y){ (y.kontrol[x[0]]||(y.kontrol[x[0]]={}))[f[0]]=i.value; }); }); });
+          s.addEventListener('change',function(){ ek.hidden=s.value!=='UD'; degistir(function(y){ (y.kontrol[x[0]]||(y.kontrol[x[0]]={})).durum=s.value; }); });
+        }
+        function bas(t){ kap.appendChild(E('h3',null,t)); }
+        var EH=[['E','Evet'],['H','Hayır']], UYS=[['U','Uygun'],['UD','Uygun değil']];
+        dugme(kap,'← Mağaza sayfasına dön',function(){ SEC.mod=''; UI.ciz(); });
+        kap.appendChild(E('h2',null,'Son kontrol: '+m.ad));
+        var ozet=E('div'); kap.appendChild(ozet);
+        bas('Mağaza bilgileri');
+        [['magaza','Mağaza'],['sgk','SGK sicil numarası'],['adres','İşletme adresi'],['kadin','Kadın çalışan sayısı'],['erkek','Erkek çalışan sayısı'],['toplam','Toplam çalışan sayısı'],['alan','Toplam alan (m²)'],['temsilci','Çalışan temsilcisi']].forEach(function(x){ alan(kap,x[0],x[1]); });
+        secim(kap,'iguGorus','Uzman işveren vekiliyle yüz yüze görüştü mü?',EH); secim(kap,'ihGorus','Hekim işveren vekiliyle yüz yüze görüştü mü?',EH);
+        alan(kap,'isveren','Hazırlayan: işveren vekili'); alan(kap,'igu','Hazırlayan: iş güvenliği uzmanı'); alan(kap,'hekim','Hazırlayan: işyeri hekimi');
+        bas('İSG dokümanları');
+        BELGE.forEach(function(b){ secim(kap,'var_'+b[0],b[1]+': fiziki nüsha',[['V','Var'],['Y','Yok']]); secim(kap,'imza_'+b[0],b[1]+': imzalar',[['T','Tamamlandı'],['N','Tamamlanmadı']]); });
+        bas('Eğitim');
+        for(var i=0;i<6;i++){ var d=E('div','alt-iki'); kap.appendChild(d); alan(d,'eTarih'+i,(i+1)+'. tarih'); alan(d,'eKonu'+i,(i+1)+'. konu'); alan(d,'eKisi'+i,(i+1)+'. kişi sayısı'); }
+        bas('Uygunsuzluk, iş kazası, ramak kala');
+        alan(kap,'uTespit','Tespit edilen uygunsuzluk'); alan(kap,'uKapali','Kapatılan'); alan(kap,'uDevam','Devam eden');
+        alan(kap,'kazaSayi','İş kazası sayısı'); alan(kap,'kazaAksiyon','Kaza sonrası alınan aksiyonlar (ad yazmayın)',3); alan(kap,'ramak','Ramak kala olayları ve iyileştirmeler',3);
+        bas('Hijyen ve asansör');
+        secim(kap,'hij1','Su sebili',UYS); secim(kap,'hij2','WC, mutfak ve yaşam alanları',UYS); secim(kap,'hij3','Müşteri alanı',UYS); alan(kap,'hijAciklama','Hijyen açıklaması',2);
+        alan(kap,'asTarih','Asansör periyodik kontrol tarihi'); if(!X.a.asTarih) alanlar.asTarih.el.value=X.kontrol.asansor.tarih;
+        secim(kap,'asRenk','Asansör etiket rengi',[['Yeşil','Yeşil (kusursuz)'],['Mavi','Mavi (hafif kusurlu)'],['Sarı','Sarı (kusurlu)'],['Kırmızı','Kırmızı (güvensiz)'],['Kapsam Dışı','Kapsam dışı']]);
+        kontrolSec(kap,KALEM[11]);
+        bas('Periyodik kontroller');
+        KALEM.slice(0,8).forEach(function(x){ kontrolSec(kap,x); });
+        var diger=E('p','not'); alanlar.k_diger={el:diger,ad:'',yazi:diger}; kap.appendChild(diger);
+        KALEM.slice(8,11).forEach(function(x){ kontrolSec(kap,x); delete alanlar['k_'+x[0]]; });
+        alan(kap,'kontrolMetin','Periyodik kontrol uygunsuzlukları ve iyileştirmeler',6);
+        bas('Ortam ölçümleri');
+        OLCUM.forEach(function(ad,i){ secim(kap,'olcum'+i,ad,UYS); });
+        alan(kap,'olcumMetin','Ölçüm uygunsuzlukları ve iyileştirmeler',4);
+        bas('Genel değerlendirme ve ilave açıklamalar');
+        var gn=alan(kap,'genel','Forma yazılacak not (taslak kayıtlardan gelir; düzeltebilirsiniz)',8);
+        dugme(kap,'Otomatik taslağa dön',function(){ degistir(function(y){ delete y.a.genel; }); gn.value=X.a.genel||''; });
+        kap.appendChild(E('p','not','Sağlık bölümü boş bırakılır; hekim doldurur.'));
+
+        bas('Onay');
+        var eksikYazi=E('p'), onayYazi=E('p','not'); kap.appendChild(eksikYazi);
+        var ad=document.createElement('input'); ad.type='text'; ad.value=g0.onaylayan||(X.onay&&X.onay.ad)||''; ad.autocomplete='off'; ad.setAttribute('data-onaylayan','1'); etiketli(kap,'Onaylayan (adınız soyadınız; forma yazılmaz)',ad);
+        kap.appendChild(onayYazi);
+        var is=E('div','islemler alt'); kap.appendChild(is); kap.appendChild(durum); durum.hidden=false;
+        dugme(is,'Kontrol ettim, onaylıyorum',function(){
+          if(!sablon){ st('Önce Koton’un boş formunu seçin (mağaza sayfasında 1. adım).',true); return; }
+          if(!ad.value.trim()){ st('Onaylayan adını yazın.',true); ad.focus(); return; }
+          if(tcDenetle(X)||tcVar({a:ad.value})){ st('T.C. kimlik no gibi görünen bir sayı var. Silip yeniden deneyin.',true); return; }
+          var n=eksikler(X).length; if(n&&!confirm(n+' alan boş kalacak. Yine de onaylıyor musunuz?')) return;
+          try{ var g=oku(), k=rakam(m.sicil), y=g.yer[k]||(g.yer[k]={a:{},kontrol:{}}); y.onay={ad:ad.value.trim(),t:Date.now(),iz:formIzi(X,sablon)}; y.t=Date.now(); g.onaylayan=y.onay.ad; yazHepsi(g); X=etkin(V,m,g,SEC.yil); tazele(); st('Onaylandı. Excel’i indirebilirsiniz.'); }catch(e){ st(e.message,true); }
+        });
+        var ib=dugme(is,'Excel indir',function(){ tekIndir(m,ib); },'dugme ana');
+        function tazele(){
+          var l=eksikler(X), bos={}; l.forEach(function(x){ bos[x.k]=1; });
+          Object.keys(alanlar).forEach(function(k){ var f=alanlar[k]; if(k==='k_diger') return; f.yazi.textContent=f.ad+(bos[k]?' — BOŞ':''); f.el.style.borderColor=bos[k]?'#c77700':''; f.el.style.borderWidth=bos[k]?'2px':''; });
+          diger.textContent='Diğer ekipman ve tesisatlar (aşağıdaki üç satırdan): '+(DURUM[digerDurum(X.kontrol)]||'BOŞ');
+          if(document.activeElement!==gn) gn.value=X.a.genel||'';
+          ozet.textContent=''; ozet.appendChild(E('p',l.length?'bilgi uyari':'bilgi',l.length?l.length+' alan boş: '+l.map(function(x){ return x.ad; }).join(', '):'Boş alan yok.'));
+          uyarilar(X).forEach(function(t){ ozet.appendChild(E('p','bilgi uyari',t)); });
+          eksikYazi.textContent=l.length?l.length+' alan boş (liste sayfanın başında).':'Boş alan yok.';
+          onayYazi.textContent=onayYazisi(X,sablon); ib.disabled=!sablon||onayDurumu(X,sablon)!=='onayli';
+        }
+        tazele();
+      }
 
       function magazaCiz(m){
         var X=etkin(V,m,oku(),SEC.yil);
@@ -331,17 +494,11 @@ window.Koton=(function(){
 
         var ol=bolum('Ortam ölçümleri ve genel değerlendirme',false);
         OLCUM.forEach(function(ad,i){ secim(ol,'olcum'+i,ad,UYS); });
-        alan(ol,'olcumMetin','Ölçüm uygunsuzlukları ve iyileştirmeler (ad ve T.C. yazmayın)',5); alan(ol,'genel','Genel değerlendirme ve 2027 öncelikleri',6);
+        alan(ol,'olcumMetin','Ölçüm uygunsuzlukları ve iyileştirmeler (ad ve T.C. yazmayın)',5); alan(ol,'genel','Genel değerlendirme ve ilave açıklamalar (taslak kayıtlardan gelir)',6);
 
         kok.appendChild(durum);
         var is=E('div','islemler alt');
-        var b=dugme(is,'Bu mağazanın Excel formunu indir',function(){
-          if(!sablon){ st('Önce Koton’un boş formunu seçin (1. adım).',true); return; }
-          var gun=etkin(V,m,oku(),SEC.yil), tum=Object.assign({},gun.a,{_k:kontrolMetni(gun)}); delete tum.sgk;
-          if(tcVar(tum)){ st('Raporda T.C. kimlik no gibi görünen bir sayı var. Silip yeniden deneyin.',true); return; }
-          b.disabled=true; st('Hazırlanıyor…');
-          sablon.blob.arrayBuffer().then(function(v){ return doldur(v,gun); }).then(function(blob){ indir(blob,dosyaAdi(gun.a)+'.xlsx'); st('İndirildi. İmzaya vermeden Excel’de açıp kontrol edin.'); }).catch(function(e){ st('Hazırlanamadı: '+(e&&e.message||e),true); }).then(function(){ b.disabled=false; });
-        },'dugme ana');
+        dugme(is,'Son kontrol ve onaya geç',function(){ SEC.mod='kontrol'; UI.ciz(); window.scrollTo(0,0); },'dugme ana');
         kok.appendChild(is);
       }
     }).catch(function(e){ kok.appendChild(E('p','bilgi uyari','Sayfa açılamadı: '+(e&&e.message||e))); });
