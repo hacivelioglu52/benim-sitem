@@ -213,5 +213,5 @@ window.Personel=(function(){
     function ana(){ return document.getElementById('ana'); }
   }
   function say(U){ return topla(U).filter(function(p){ return !p.pasif; }).length; }
-  return {sayfa:sayfa,say:say,ayristir:ayristir};
+  return {durum:durum,sayfa:sayfa,say:say,ayristir:ayristir};
 })();

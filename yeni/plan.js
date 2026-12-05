@@ -10,6 +10,8 @@ window.Plan=(function(){
     var FM; try{ FM=JSON.parse(localStorage.getItem('isg-firms-v1')||'null'); }catch(e){ FM=null; } if(!FM||!Array.isArray(FM.list)) FM={cur:'',list:[]};
     FM.list.forEach(function(f){ var o=document.createElement('option'); o.value=f.id; o.textContent=f.name||'(adsız firma)'; fsel.appendChild(o); });
     if(!FM.list.length){ root.appendChild(E('p','hint','Kayıtlı firma yok. Önce Firmalar sayfasından firma ekleyin veya yedeği geri yükleyin.')); return; }
+    /* Firmalar ekranından gelindiyse o firma ve plan türü seçili açılır (bir kez) */
+    var HD=window.Plan.hedef; window.Plan.hedef=null; if(HD&&FM.list.some(function(f){ return f.id===HD.fid; })) FM.cur=HD.fid;
     if(!FM.list.some(function(f){ return f.id===FM.cur; })) FM.cur=FM.list[0].id; fsel.value=FM.cur;
     fsel.addEventListener('change',function(){ FM.cur=fsel.value; });
     function F(){ return FM.list.filter(function(f){ return f.id===FM.cur; })[0]; }
@@ -258,7 +260,7 @@ window.Plan=(function(){
   function refresh(){ cur(); autoInfo(); fillSb(); sType.value=st.type; sPlan.value=st.lay==='ref'?'ref':(st.scope==='kap'?'ayr':'kisa'); if(typeof bXls!=='undefined'){ var isRef=st.lay==='ref'; bXls.disabled=bDoc.disabled=isRef; bXls.title=bDoc.title=isRef?'Resmî form planı yalnızca PDF olarak çıkar. Excel/Word için Plan şablonunu Kısa plan veya Ayrıntılı plan yapın.':''; if(refNote) refNote.hidden=!isRef; } drawRo(); sScope.value=st.scope; sHz.value=st.hz; sEmp.value=st.emp; sXc.value=st.xc; sVz.value=st.vz; sKas.value=st.ks||'0'; sPs.value=st.ps; sXc.parentNode.style.display=st.type==='egt'?'':'none';  fKt.parentNode.style.display=fKn.parentNode.style.display=(st.emp==='ge')?'':'none'; sYear.value=st.year; [fKod,fHaz,fYay,fRevN,fRevT,fUnv,fSube,fIsv,fSgk,fNace,fAdr,fKt,fKn].forEach(function(x){ x.value=st.f[x._key]||''; }); showLogo(); drawList();
     note.textContent=st.type==='egt'?('Planda yazacak not: '+HZC[st.hz][0]+' işyeri; '+HZC[st.hz][1]+' (Çalışanların İSG Eğitimlerinin Usul ve Esasları Hakkında Yönetmelik). Süre sütunu tehlike sınıfına göre otomatik gelir; konu ve ay seçimlerini İSG uzmanınız onaylamalıdır.'):'Konu, periyot ve yasal dayanakları işyerinize göre İSG uzmanınız onaylamalıdır.'; }
   var fs=document.getElementById('firm-sel'); if(fs) fs.addEventListener('change',function(){ setTimeout(refresh,0); });
-  refresh(); var tpb=document.getElementById('tab-plan'); if(tpb) tpb.addEventListener('click',function(){ setTimeout(refresh,0); });
+  refresh(); if(HD&&HD.tur&&sType.value!==HD.tur){ sType.value=HD.tur; sType.dispatchEvent(new Event('change')); } var tpb=document.getElementById('tab-plan'); if(tpb) tpb.addEventListener('click',function(){ setTimeout(refresh,0); });
   /* ---- ortak veri ---- */
   function meta(){ var f=FF()||{}, t=st.type==='egt'?'YILLIK EĞİTİM PLANI':'YILLIK ÇALIŞMA PLANI'; var firm=((st.f.unv||f.name||'')+(st.f.sube&&st.f.sube.trim()?' '+st.f.sube.trim():'')).toLocaleUpperCase('tr').replace(/\s+/g,' ').trim(); return {firm:firm, title:'İŞ SAĞLIĞI VE GÜVENLİĞİ '+(st.year||'')+' YILI '+t, th:st.type==='egt'?'EĞİTİM KONUSU':'İŞİN KONUSU', dh:st.type==='egt'?'SÜRE':'PERİYOT'}; }
   function ds(v){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||''); return m?m[3]+'.'+m[2]+'.'+m[1]:(v||''); }

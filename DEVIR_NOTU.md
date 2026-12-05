@@ -1013,3 +1013,22 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Ekran örneği Kerem'in sohbette gönderdiği görsel (depoda yok): yalnız kullanım mantığı için.
 - Bekleyen: Kerem'in Koton denemesi (gerçek veri); sonra yıllık değerlendirme raporunun otomatik doldurulması (onaylı), risk ve acil durum belgeleri.
 - Risk ve acil durum rehberi eski uygulamadan açılıyor; firma/şube seçili açılabilirliği kontrol edilmedi.
+
+## Sürüm 79 (05.12.2026) — Firma → Şube → Personel → Evraklar ekranı ve periyodik form alanı
+- Kerem'in isteği (05.12): yıllık değerlendirme planları firmaya göre değişir; diğer yıllık planlar gibi otomatik dolsun. Firma periyodik kontrol formu paylaşırsa formdan doldurulsun; paylaşmazsa açıklama cümlesi yazılsın. Şimdilik periyodik formu yalnız Koton paylaşıyor.
+- Onaylar (05.12 17.55): v79 "yap". Cümle onaylı: "Periyodik kontrol formu firma tarafından paylaşılmadığı için bu bölüm değerlendirilememiştir." Koton formunda yalnız periyodik kontrol açıklaması alanına yazılsın, son kontrolde silinebilsin. (Cümle v80'de uygulanacak.)
+- Yeni: `yeni/akis.js` (`#firmalar`, `#firmalar/fid`, `#firmalar/fid/sube`): bilgisayarda sütunlar (1240 px üstü 4, 1000–1239 px 2x2), telefonda sırayla; Tamam/Eksik; belge durumları Güncel/Yaklaşıyor/Dolmuş/Eksik (ayrıca Kontrol edin, Bilgi alınmamış); İSG Katip Var/Eksik. Belge satırı ilgili sayfayı açar (plan: firma ve plan türü seçili; değerlendirme: firma/şube seçili; Koton mağazası: son kontrol). Risk ve acil durum rehberi firma seçili AÇILMAZ. Pano > Belgeler satırları da tıklanır. Eski firma ve pano sayfaları duruyor. Akkurtlar yalnız görüntüleme.
+- Yeni: `yeni/periyodik.js`: şube başına periyodik kontrol formu yükleme (PDF, Word, Excel, fotoğraf; 25 MB). IndexedDB `kigu-form`, yedeğe `formfiles` olarak girer, geri yüklemede eklenir; cihaz eşitlemesi YOK. İçi okunmaz.
+- Test (uydurma veri, yerel sunucu, 1366/1100/375 px): 64/64. Gerçek veri ve gerçek cihaz **denenmedi**. Betikler depoda değil.
+- Görülen eski davranış (v78'de de aynı, değiştirilmedi): Risk veya Acil durum rehberi sayfası açılınca eski uygulama kodu tüm firma kayıtlarına varsayılan alanlar ekliyor (Akkurtlar dahil).
+
+### v80 hazırlığı: örnek incelemesi (örnekler depoda YOK; kişi/firma bilgisi içerir, yeni sohbette Kerem yeniden eklemeli)
+- Periyodik raporlar: tek mağaza, tek laboratuvar, 16 PDF, hepsi yazısı seçilebilir. 1 iş hijyeni ölçüm raporu (13 sayfa) + 15 kontrol raporu: elektrik iç tesisat, AG topraklama, yangın algılama, termografik, UPS, jeneratör, yangından korunma, havalandırma, yürüyen merdiven (6), portatif tüp. Ortak alanlar: SGK sicil no, rapor no, rapor/kontrol tarihi, sonraki kontrol tarihi (bazılarında "-"), sonuç cümlesi (uygundur / uygun değildir). Uygun değil çıkanlar: jeneratör, yangından korunma, portatif tüp, 1 yürüyen merdiven.
+- Dikkat: UPS raporunda sicil 26 hane, diğerlerinde 23. Sonuç cümlesinin biçimi türe göre farklı; kalıp metindeki "uygun değildir" ifadeleri sonuç sanılmamalı. Kusur açıklamaları ayrıca ayrıştırılmalı. Okunanlar önce kullanıcıya gösterilecek, onaysız aktarılmayacak.
+- PDF yazısı okumak için uygulamaya kütüphane eklenmeli (pdf.js; `yeni/vendor`da yalnız pdf-lib var).
+- Yıllık değerlendirme örnekleri: çoğu EK-2 sütun düzeninde (üst bilgi ve ek sayfa farklarıyla; Word, Excel, PDF). Farklı olanlar: Koton "Yıl Sonu Özeti" (yapıldı), bir firmanın doküman kodlu Word formu, bir "madde eklenip çıkarılabilir" form, bir uzun metinli "Yıllık Değerlendirme Planı" Excel'i. Bir PDF taranmış (yazı yok). Ayrıca yıllık çalışma ve eğitim planı Excel örneği (2027) verildi.
+
+## Sıradaki (05.12.2026, v79 sonrası)
+- v80: periyodik formları okuma → kontrol ekranı → onayla yıllık değerlendirme raporu ve yıllık plana aktarma + "paylaşılmadı" cümlesi. Kerem onayı bekliyor.
+- v81: firmaya özel değerlendirme formları. Sonra: hazırlanmayan belgeler için Var/Yok + tarih + not; tatbikat planı taslağı.
+- Bekleyen: Kerem'in Koton ve v79 denemesi (gerçek veri). Çalışma ve yeni sohbet kuralları geçerli; sohbette en fazla 20 dosya eklenebiliyor.

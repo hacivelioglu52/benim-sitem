@@ -286,6 +286,8 @@ window.Koton=(function(){
   }
   function dosyaAdi(a){ return 'KOTON '+String(a.magaza||a.sgk).replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşü _-]+/g,' ').replace(/\s+/g,' ').trim()+' '+SEC.yil+' Yil Sonu Raporu'; }
 
+  function sec(sicil){ SEC.sicil=sicil; SEC.mod='kontrol'; }
+
   /* ---- ekran ---- */
   function sayfa(UI){
     var E=UI.E, V=UI.veri(), ana=document.getElementById('ana');
@@ -507,5 +509,5 @@ window.Koton=(function(){
       }
     }).catch(function(e){ kok.appendChild(E('p','bilgi uyari','Sayfa açılamadı: '+(e&&e.message||e))); });
   }
-  return {sayfa:sayfa,ANAHTAR:ANAHTAR,coz:coz,oku:oku,birlestir:birlestir,tabloOku:tabloOku,doldur:doldur,etkin:etkin,magazalar:magazalar,dosyalar:dosyalar,dosyaYaz:dosyaYaz};
+  return {sec:sec,sayfa:sayfa,ANAHTAR:ANAHTAR,coz:coz,oku:oku,birlestir:birlestir,tabloOku:tabloOku,doldur:doldur,etkin:etkin,magazalar:magazalar,dosyalar:dosyalar,dosyaYaz:dosyaYaz};
 })();

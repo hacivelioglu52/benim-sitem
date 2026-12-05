@@ -106,6 +106,7 @@ window.Degerlendirme=(function(){
   function dosyaAdi(r,uz){ return 'Yillik-degerlendirme-'+r.yil+'-'+String(r.bilgi.unvan||'firma').replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşü]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)+'.'+uz; }
 
   /* ---- Ekran ---- */
+  function sec(id){ SEC.yer=id; }
   function sayfa(UI){
     var E=UI.E, ana=document.getElementById('ana');
     UI.sayfa('Yıllık değerlendirme raporu','EK-2 düzeninde rapor. Yazdıklarınız bu cihazda saklanır ve yedeğe girer; iki cihaz arasında eşitlenmez.');
@@ -203,5 +204,5 @@ window.Degerlendirme=(function(){
     }
     ciz();
   }
-  return {sayfa:sayfa,ANAHTAR:ANAHTAR,coz:coz,oku:oku,birlestir:birlestir,yapi:yapi,oneriler:oneriler,yerler:yerler};
+  return {sec:sec,sayfa:sayfa,ANAHTAR:ANAHTAR,coz:coz,oku:oku,birlestir:birlestir,yapi:yapi,oneriler:oneriler,yerler:yerler};
 })();
