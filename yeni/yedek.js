@@ -4,8 +4,8 @@ window.Yedek=(function(){
   var BK=[['firms','isg-firms-v1'],['logo','isg-logo-v1'],['stamps','isg-kase-v2'],['risk','risk-olusturucu-v1'],['cert','cert-olusturucu-v1'],['log','isg-log-v1'],['ctr','isg-ctr-v2'],['qcustom','isg-qcustom-v1'],['defs','isg-defs-v1'],
     ['edp','isg-edp-v1','raw'],['evrak','isg-evrak-v1','raw'],['evrakp','isg-evrakp-v1','raw'],['evrakps','isg-evrakp-set-v1','raw'],['plan','isg-plan-v2','raw'],['hz','isg-hz-v1','raw'],['osgbfo','osgb-folders','raw'],['osgbfm','osgb-forms','raw'],
     /* Yalnız yeni uygulamanın kaydı: eski uygulama bunu yedeğe almaz, geri yüklerken de dokunmaz */
-    ['ziyaret','kigu-ziyaret-v1','raw'],['kontrol','kigu-kontrol-v1','raw'],['uygkapat','kigu-uygkapat-v1','raw'],['kaza','kigu-kaza-v1','raw'],['deger','kigu-deger-v1','raw']];
-  var TAKIP={ad:'teksen-takip',tablo:{firms:'sicil',hizmet:'id',uyg:'id',docs:'sicil',meta:'k'}}, OSGB={ad:'teksen-osgb',tablo:{files:'id'}};
+    ['ziyaret','kigu-ziyaret-v1','raw'],['kontrol','kigu-kontrol-v1','raw'],['uygkapat','kigu-uygkapat-v1','raw'],['kaza','kigu-kaza-v1','raw'],['deger','kigu-deger-v1','raw'],['koton','kigu-koton-v1','raw']];
+  var TAKIP={ad:'teksen-takip',tablo:{firms:'sicil',hizmet:'id',uyg:'id',docs:'sicil',meta:'k'}}, OSGB={ad:'teksen-osgb',tablo:{files:'id'}}, KOTON={ad:'kigu-koton',tablo:{dosya:'id'}};
 
   /* Okuma: veri deposu yoksa oluşturulmaz */
   function oku(db){
@@ -52,11 +52,13 @@ window.Yedek=(function(){
       var v; try{ v=JSON.parse(rw); }catch(e){ throw new Error('“'+k[1]+'” kaydı okunamadığı için yedek hazırlanamadı.'); } if(v!=null) o.data[k[0]]=v; });
     var f=await oku(OSGB);
     if(f&&f.files.length) o.osgbfiles=await Promise.all(f.files.map(async function(x){ return {id:x.id,folder:x.folder,name:x.name,type:x.type,size:x.size,date:x.date,b:await b64(x.blob)}; }));
+    var kd=await oku(KOTON);
+    if(kd&&kd.dosya.length) o.kotonfiles=await Promise.all(kd.dosya.map(async function(x){ return {id:x.id,tur:x.tur,sicil:x.sicil,name:x.name,type:x.type,size:x.size,date:x.date,b:await b64(x.blob)}; }));
     var t=await oku(TAKIP); if(t&&t.firms.length) o.takip=t;
     return o;
   }
   async function indir(){
-    var o=await hazirla(); if(!Object.keys(o.data).length&&!o.takip&&!o.osgbfiles) throw new Error('Bu tarayıcıda yedeklenecek kayıt yok.');
+    var o=await hazirla(); if(!Object.keys(o.data).length&&!o.takip&&!o.osgbfiles&&!o.kotonfiles) throw new Error('Bu tarayıcıda yedeklenecek kayıt yok.');
     var d=new Date(), p=function(n){ return (n<10?'0':'')+n; }, ad='kerem-sertifika-yedek-'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'.json';
     var u=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'})), a=document.createElement('a'); a.href=u; a.download=ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },60000);
     try{ localStorage.setItem('isg-lastbk',String(Date.now())); }catch(e){}
@@ -72,6 +74,8 @@ window.Yedek=(function(){
     if(o.data.kontrol){ try{ s.push(window.Kontrol.coz(o.data.kontrol).list.filter(function(k){ return !k.silindi; }).length+' kontrol/ölçüm kaydı'); }catch(e){} }
     if(o.data.uygkapat){ try{ s.push(window.UygKapat.coz(o.data.uygkapat).list.filter(function(k){ return !k.silindi; }).length+' uygunsuzluk işareti'); }catch(e){} }
     if(o.data.deger){ try{ s.push(window.Degerlendirme.coz(o.data.deger).list.length+' değerlendirme raporu'); }catch(e){} }
+    if(o.data.koton){ try{ s.push(Object.keys(window.Koton.coz(o.data.koton).yer).length+' Koton mağaza kaydı'); }catch(e){} }
+    if(o.kotonfiles) s.push(o.kotonfiles.length+' Koton dosyası');
     if(o.osgbfiles) s.push(o.osgbfiles.length+' OSGB dosyası');
     return s.join(', ')||'diğer ayarlar';
   }
@@ -90,6 +94,8 @@ window.Yedek=(function(){
     if(o.data.kontrol!=null){ try{ window.Kontrol.coz(o.data.kontrol); }catch(e){ bozuk(); } }
     if(o.data.uygkapat!=null){ try{ window.UygKapat.coz(o.data.uygkapat); }catch(e){ bozuk(); } }
     if(o.data.deger!=null){ try{ window.Degerlendirme.coz(o.data.deger); }catch(e){ bozuk(); } }
+    if(o.data.koton!=null){ try{ window.Koton.coz(o.data.koton); }catch(e){ bozuk(); } }
+    if(o.kotonfiles!=null){ if(!Array.isArray(o.kotonfiles)) bozuk(); o.kotonfiles.forEach(function(x){ if(!x||!x.id||typeof x.b!=='string') bozuk(); try{ atob(x.b); }catch(e){ bozuk(); } }); }
     if(o.takip!=null){ if(!nesne(o.takip)) bozuk(); Object.keys(TAKIP.tablo).forEach(function(n){ var a=o.takip[n]; if(!Array.isArray(a)||!a.every(function(x){ return nesne(x)&&x[TAKIP.tablo[n]]!=null; })) bozuk(); }); }
     if(o.osgbfiles!=null){ if(!Array.isArray(o.osgbfiles)) bozuk(); o.osgbfiles.forEach(function(x){ if(!x||!x.id||typeof x.b!=='string') bozuk(); try{ atob(x.b); }catch(e){ bozuk(); } }); }
     return o;
@@ -106,6 +112,7 @@ window.Yedek=(function(){
     isler.forEach(function(i){ if(i[0]===window.Kontrol.ANAHTAR) i[1]=window.Kontrol.birlestir(onceki[i[0]],i[1]); });
     isler.forEach(function(i){ if(i[0]===window.UygKapat.ANAHTAR) i[1]=window.UygKapat.birlestir(onceki[i[0]],i[1]); });
     isler.forEach(function(i){ if(i[0]===window.Degerlendirme.ANAHTAR) i[1]=window.Degerlendirme.birlestir(onceki[i[0]],i[1]); });
+    isler.forEach(function(i){ if(i[0]===window.Koton.ANAHTAR) i[1]=window.Koton.birlestir(onceki[i[0]],i[1]); });
     function geriAl(){
       /* önce yeni yazılanlar kaldırılır ki eskilere yer açılsın */
       Object.keys(onceki).forEach(function(k){ localStorage.removeItem(k); });
@@ -114,6 +121,8 @@ window.Yedek=(function(){
     try{
       isler.forEach(function(i){ localStorage.setItem(i[0],i[1]); });
       if(o.takip){ await yazDb(TAKIP,o.takip,true); takipYazildi=true; }
+      /* Koton dosyaları eklenir; bu cihazdakiler silinmez */
+      if(o.kotonfiles&&o.kotonfiles.length) await yazDb(KOTON,{dosya:o.kotonfiles.map(function(x){ return {id:x.id,tur:x.tur,sicil:x.sicil,name:x.name,type:x.type,size:x.size,date:x.date,blob:blobYap(x.b,x.type)}; })},false);
       if(o.osgbfiles&&o.osgbfiles.length) await yazDb(OSGB,{files:o.osgbfiles.map(function(x){ return {id:x.id,folder:x.folder,name:x.name,type:x.type,size:x.size,date:x.date,blob:blobYap(x.b,x.type)}; })},false);
     }catch(e){
       var tam=true;

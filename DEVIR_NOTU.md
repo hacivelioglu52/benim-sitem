@@ -983,3 +983,15 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Denenmedi: taranmış PDF, fotoğraf, Word, Excel okuma. "Dosya kütüphanesi okuma testi" bekleyenlerden çıkarıldı.
 - Koton: Kerem 05.12 00:25'te "evet. yarın" dedi. Henüz "yap" demedi ve örnek form eklemedi; başlanmadı.
 - Kalan denemeler: değerlendirme raporu (gerçek veri), atama yazıları ve refakatçi, "Diğerini al", Teksen gerçek alım.
+
+## Sürüm 76 planı (05.12.2026) — Koton yıl sonu raporu (Kerem onayı: "sadece Koton için hazırla ve başla")
+- Kerem: veriler "Teksen verisi al" ile gelenden; periyodik kontrol sonuçları için yükleme alanı (Excel, PDF, Word). Biçim: 2026 Değerlendirme Planı Excel'i, "Yıl Sonu Özeti (2)" sekmesi. Diğer firmaların biçimi farklı olabilir; yalnız Koton yapılacak.
+- Sonraki sıra (asistan kararı): yıllık değerlendirme raporu, yıllık plan, risk/acil durum ve diğer belgeler (Teksen'de belge kaydı var, içerik yok). E-posta taslağı istenmedi.
+- Koton belgeleri depoya veya kütüphaneye konmaz (şablon, periyodik tablo, raporlar cihazdan seçilir). Uygunsuzluklarda Teksen durumu esas.
+
+## Sürüm 76 yayında (05.12.2026) — Koton yıl sonu raporu
+**Koton'un talimat mesajı (05.12 12:37, özet):** formun başlıkları değiştirilmez; Excel ya da elle doldurulur; "Sağlık" bölümünü hekim ayrıca doldurur (EK-2 sayıları dahil hiçbir şey eklenmez); uzman kaşe-imza atıp tarar, işveren vekili (bölge müdürü) imzası için mağazada bırakılabilir; sonra yazılım sistemindeki "Yıllık Değerlendirme Raporu" bölümüne eklenir; **Aralık sonuna kadar, her mağaza ayrı**.
+**Yapılan:** `yeni/koton.js`, `#koton` (Evrak). Boş formu ve periyodik kontrol tablosunu cihazdan seçer; Koton mağazaları Teksen kayıtlarından (SGK eşleşmesi, 21+ hane); adres, çalışan, eğitim tarih/kişi, 2026 tespit/kapalı/devam (Teksen durumu) otomatik; elle seçimler yeni tabloyla ezilmez; kusur giderme tarihi/belge; mağazaya PDF/Word/Excel dosyası ekleme (içinden okunmaz); tek Excel veya tümü zip. "Yıl Sonu Özeti (2)" doldurulur, diğer sekme gizlenir; Sağlık hücrelerine yazılmaz. Kayıt `kigu-koton-v1` + IndexedDB `kigu-koton`; yedeğe girer, geri yüklemede birleştirilir; **cihaz eşitlemesi yok**.
+**Test:** uydurma Teksen verisi + Kerem'in boş formu ve tablosu (yalnız oturumda); indirme, zip, kalıcılık, T.C. engeli, yedek→boş cihaz, 375 px. LibreOffice ile görüldü; **gerçek Excel'de ve gerçek Teksen verisiyle denenmedi.**
+**Kerem'in yapacağı:** İstiklal'de dene. Tabloda İstiklal için termografik ve yangın koruma "Kapsam dışı" ama uygun raporları var (29712, 25517) — düzelt. Yorum metnindeki "iş emri açıldı" ifadesi doğrulanmadı (giderme belgesi yok). Eğitim konusu Teksen'den gelmiyor. Elektrik ve topraklama kusurları açık.
+**Sıradaki:** yıllık değerlendirme raporu, yıllık plan, risk/acil durum belgeleri (Teksen önceliği).
