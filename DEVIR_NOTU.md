@@ -976,3 +976,10 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 
 ### Ek (04.12.2026, 23.27)
 - Kerem "sen karar ver" dedi. Asistanın kararı: önce Koton (Kerem "yap" deyince; her form türünden birer örnek sohbete eklenecek; kişi bilgisi içeren dosya depoya/kütüphaneye konmaz). Değerlendirme raporunun yeni örnekleri Koton'dan sonra. Sohbet uzadığı için yeni sohbete geçilmesi önerildi.
+
+### Ek (05.12.2026 sabah) — dosya kütüphanesi okuma testi
+- Kerem `isg-kutuphane` (gizli) deposuna `aaaa - Yıllık Çalışma Planı - 2026.pdf` yükledi (05.12 00:15). Asistan yalnız okudu; o depoda değişiklik yapılmadı.
+- Sonuç: **başarılı**. 1 sayfa yatay A4; başlık, üst bilgiler, sütunlar (Faaliyet, Sorumlu, Açıklama, Ocak–Aralık), 14 faaliyet satırı ve Türkçe harfler doğru okundu. Ay kutuları boş. Kişi adı, T.C. no, telefon, imza, kaşe görülmedi (SGK no uydurma varsayıldı).
+- Denenmedi: taranmış PDF, fotoğraf, Word, Excel okuma. "Dosya kütüphanesi okuma testi" bekleyenlerden çıkarıldı.
+- Koton: Kerem 05.12 00:25'te "evet. yarın" dedi. Henüz "yap" demedi ve örnek form eklemedi; başlanmadı.
+- Kalan denemeler: değerlendirme raporu (gerçek veri), atama yazıları ve refakatçi, "Diğerini al", Teksen gerçek alım.
