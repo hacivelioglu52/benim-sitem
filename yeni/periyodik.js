@@ -28,7 +28,7 @@ window.Periyodik=(function(){
 
   /* ---- PDF okuma (kütüphane yalnız gerektiğinde yüklenir; dosya cihazdan çıkmaz) ---- */
   var PDF=null;
-  function pdfAl(){ if(!PDF) PDF=import(new URL('vendor/pdf.min.mjs?v=83',document.baseURI).href).then(function(p){ p.GlobalWorkerOptions.workerSrc=new URL('vendor/pdf.worker.min.mjs?v=83',document.baseURI).href; return p; }).catch(function(e){ PDF=null; throw new Error('PDF okuyucu yüklenemedi. İnternete bağlanıp yeniden deneyin.'); }); return PDF; }
+  function pdfAl(){ if(!PDF) PDF=import(new URL('vendor/pdf.min.mjs?v=84',document.baseURI).href).then(function(p){ p.GlobalWorkerOptions.workerSrc=new URL('vendor/pdf.worker.min.mjs?v=84',document.baseURI).href; return p; }).catch(function(e){ PDF=null; throw new Error('PDF okuyucu yüklenemedi. İnternete bağlanıp yeniden deneyin.'); }); return PDF; }
   async function pdfOku(blob){
     var p=await pdfAl(), is=p.getDocument({data:new Uint8Array(await blob.arrayBuffer()),isEvalSupported:false,verbosity:0});
     try{

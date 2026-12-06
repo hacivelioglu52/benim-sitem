@@ -1063,3 +1063,6 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Koton planı artık Teksen hizmet kayıtlarından kendiliğinden alıyor: iş kazası sayısı, ramak kala, çalışan temsilcisi (en son hizmet kaydı), hekim adı. Elle yazılan değer her zaman öncelikli.
 - Yer imi güncellendi: hekim adı `load_hekim` çağrısıyla alınır (telefon alınmaz). Eski yer imi çalışmaya devam eder, yalnız hekim gelmez. Yeni yer imi metni depoda tutulmaz; kullanıcıya sohbette verildi.
 - Kullanıcı: yer imini yenileyip Teksen verisini yeniden almalı, Koton Ümraniye planında temsilci/hekim/kaza/ramak alanlarını kontrol etmeli.
+
+## Sürüm 84 (06.12.2026)
+- Koton planı: onaylı rapordan gelmeyen kontrol kalemleri ve ortam ölçüm türleri için açıklamaya "Rapor paylaşılmadı: ..." yazılır. Teksen'de karşılığı olmayan alanları kullanıcı kendisi doldurur.
