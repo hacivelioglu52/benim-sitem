@@ -48,6 +48,7 @@ window.Teksen=(function(){
         if(!sic){ R.sicilsiz++; return; }
         var old=fM[sic]; R.firmaIslendi++; if(old) R.firmaGuncel++; else R.firmaYeni++;
         var rec=Object.assign({},old||{},{sicil:sic, ad:f.firmaadi||'', adres:f.adres||'', tehlike:f.tehlike||'', calisan:parseInt(f.calisan,10)||0, sure:parseInt(f.sure,10)||0, guncelleme:bugun});
+        if(e.hekim&&(e.hekim.ad||e.hekim.soyad)) rec.hekim={ad:String(e.hekim.ad||'').trim(),soyad:String(e.hekim.soyad||'').trim()};
         var row=rows[sic];
         if(row){ R.listeEsles++; rec.sube=row.sube; rec.il=row.il; rec.periyot=row.per; rec.periyotGun=periyot(row.per); if(row.sure&&!rec.sure) rec.sure=parseInt(row.sure,10)||0; if(opt.irtibat) rec.irtibat=row.irt; }
         else if(P.liste&&P.liste.length) R.listeEslesmeyen++;

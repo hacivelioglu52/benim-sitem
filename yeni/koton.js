@@ -114,6 +114,11 @@ window.Koton=(function(){
     var G=window.Teksen.gunOku, r=m.r, out={egitim:[],uyg:{tespit:0,kapali:0,devam:0,onceAcik:0,tarihsiz:0,isaretli:0},belge:{}};
     var eg={};
     V.data.h.forEach(function(h){ if(h.sicil!==r.sicil) return; var v=h.veri||{}, d=G(v.egitim_tarih); if(!d||d.slice(0,4)!==yil) return; var n=parseInt(v.egitimi_tamam_personel,10)||0; if(eg[d]===undefined||n>eg[d]) eg[d]=n; });
+    /* iş kazası, ramak kala, çalışan temsilcisi (en son hizmet kaydından), hekim (yer imi ile gelirse) */
+    var hs=V.data.h.filter(function(h){ return h.sicil===r.sicil; }).sort(function(x,y){ return String(y.tarih||'').localeCompare(String(x.tarih||'')); }), hy=hs.filter(function(h){ return String(h.tarih||'').slice(0,4)===yil; });
+    out.hizmetSay=hy.length; out.kaza=hy.filter(function(h){ return String((h.veri||{}).is_kazasi_var)==='1'; }).length;
+    out.ramakList=hy.filter(function(h){ return String((h.veri||{}).ramak_kala_var)==='1'; }).map(function(h){ return trTarih(G(h.tarih))+': '+String((h.veri||{}).ramak_kala_aciklama||'').trim(); });
+    out.temsilci=hs.length?String((hs[0].veri||{}).calisan_temsilcileri||'').trim():''; out.hekim=((r.hekim&&(r.hekim.ad||r.hekim.soyad))?[r.hekim.ad,r.hekim.soyad].join(' ').replace(/\s+/g,' ').trim():'');
     out.egitim=Object.keys(eg).sort().map(function(d){ return {tarih:trTarih(d),konu:'',kisi:eg[d]?String(eg[d]):''}; });
     var isaret={}; (V.data.u||[]).forEach(function(u){ if(u.elle) isaret[u.id]=1; });
     (V.data.uTeksen||V.data.u).forEach(function(u){
@@ -135,7 +140,7 @@ window.Koton=(function(){
     var lk=V.lk.byRec[m.sicil], ob=lk?window.Ortak.al(lk.fid,lk.sube):{};
     var R=raporOzeti(V,m), paylasilmadi=PR!==null&&EKLI!==null&&!tb&&!(R&&R.dosya)&&!EKLI[rakam(m.sicil)];
     var oto={magaza:m.ad,sgk:String(m.sicil),adres:m.r.adres||'',toplam:m.r.calisan?String(m.r.calisan):'',uTespit:String(T.uyg.tespit),uKapali:String(T.uyg.kapali),uDevam:String(T.uyg.devam),
-      kadin:ob.kadin||'',erkek:ob.erkek||'',alan:ob.alan||'',temsilci:ob.temsilci||'',isveren:ob.isveren||'',hekim:ob.hekim||'',
+      kadin:ob.kadin||'',erkek:ob.erkek||'',alan:ob.alan||'',temsilci:ob.temsilci||T.temsilci||'',isveren:ob.isveren||'',hekim:ob.hekim||T.hekim||'',kazaSayi:T.hizmetSay?String(T.kaza):'',ramak:T.ramakList.length?T.ramakList.join(' | '):(T.hizmetSay?'Hizmet kayıtlarına göre yıl içinde ramak kala bildirilmemiştir.':''),
       igu:ob.igu||(tb&&tb.igu)||'',kontrolMetin:raporMetni(R)||(tb&&tb.yorum)||(paylasilmadi?window.Periyodik.PAYLASILMADI:'')};
     for(var i=0;i<6;i++){ var e=T.egitim[i]||{}; oto['eTarih'+i]=e.tarih||''; oto['eKonu'+i]=e.konu||''; oto['eKisi'+i]=e.kisi||''; }
     Object.keys(oto).forEach(function(k){ a[k]=oto[k]; }); Object.keys(y.a||{}).forEach(function(k){ a[k]=y.a[k]; });

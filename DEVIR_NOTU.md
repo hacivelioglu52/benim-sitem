@@ -1057,3 +1057,9 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Yeni `belge.js` (`kigu-belge-v1`): Firma→Şube→Evraklar ekranında Teksen durumu Eksik/Dolmuş/Bilgi alınmamış/Kontrol edin olan belge satırının altında "Var / Yok notu ekle" (Var/Yok, tarih, not; T.C. engeli). **Teksen durumu ve sayaçlar değişmez**; not yalnız yanında "Elle not: …" olarak görünür. Boş seçince not silinir. Yedeğe girer (`belge`), geri yüklemede son değiştirilen kalır; cihaz eşitlemesi yok. Akkurtlar'da yalnız görüntülenir.
 - Test (uydurma): Excel iki biçimde indi/okundu; not ekleme, kalıcılık, yedekte `belge` anahtarı var; konsol hatası yok. **Gerçek veri ve cihaz denenmedi.** Sürüm 82.
 - Sıradaki: tatbikat planı taslağı (Kerem senaryo örneği verecek); Olay Değerlendirme Formu ve L.11 işleri (ayrı); Kerem'in v80–v82 denemeleri.
+
+
+## Sürüm 83 (06.12.2026)
+- Koton planı artık Teksen hizmet kayıtlarından kendiliğinden alıyor: iş kazası sayısı, ramak kala, çalışan temsilcisi (en son hizmet kaydı), hekim adı. Elle yazılan değer her zaman öncelikli.
+- Yer imi güncellendi: hekim adı `load_hekim` çağrısıyla alınır (telefon alınmaz). Eski yer imi çalışmaya devam eder, yalnız hekim gelmez. Yeni yer imi metni depoda tutulmaz; kullanıcıya sohbette verildi.
+- Kullanıcı: yer imini yenileyip Teksen verisini yeniden almalı, Koton Ümraniye planında temsilci/hekim/kaza/ramak alanlarını kontrol etmeli.
