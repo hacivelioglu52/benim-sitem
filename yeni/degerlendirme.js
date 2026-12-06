@@ -6,6 +6,28 @@ window.Degerlendirme=(function(){
   var H=window.Hesap, ANAHTAR='kigu-deger-v1';
   var STANDART=['Risk değerlendirmesi','Ortam ölçümleri','İşe giriş muayeneleri','Periyodik muayeneler','Radyolojik analizler','Biyolojik analizler','Toksikolojik analizler','Fizyolojik testler','Psikolojik testler','Eğitim çalışmaları','Diğer çalışmalar'];
   var SAGLIK=[3,4,5,6,7,8,9];
+  /* Biçimler: kullanıcı seçer. k = kayıtta saklanan anahtar (EK-2 standartta eski sayılar korunur), id = önerilerin hedef satırı */
+  var BICIM=[['ek2','EK-2 standart (11 satır)'],['genis','EK-2 genişletilmiş (acil durum, eğitim, kurul, ziyaret satırları de var)'],['kontrol','Gerçekleştirildi / Gerçekleştirilemedi formu (onay kutulu liste)']];
+  var IDLER=['risk','olcum','ise','per','rad','bio','tok','fiz','psi','egitim','diger'];
+  function satirTanim(l){ return l.map(function(x){ return {k:x[0],id:x[1],ad:x[2],saglik:!!x[3]}; }); }
+  var SATIRLAR={
+    ek2:STANDART.map(function(ad,i){ return {k:String(i+1),id:IDLER[i],ad:ad,saglik:SAGLIK.indexOf(i+1)>=0}; }),
+    genis:satirTanim([['g:risk','risk','Risk değerlendirmesi'],['g:riskekip','riskekip','Risk değerlendirme ekibi ataması ve eğitimi'],['g:adp','adp','Acil durum planı (tahliye planı dahil)'],['g:adekip','adekip','Acil durum ekipleri ataması ve eğitimi'],['g:tatbikat','tatbikat','Acil durum tatbikatı'],['g:olcum','olcum','Ortam ölçümleri'],
+      ['g:ise','ise','İşe giriş muayeneleri',1],['g:per','per','Periyodik sağlık muayeneleri',1],['g:rad','rad','Radyolojik analizler',1],['g:bio','bio','Biyolojik analizler',1],['g:fiz','fiz','Fizyolojik testler',1],
+      ['g:egitim','egitim','İSG eğitim çalışmaları'],['g:ilkyardim','ilkyardim','İlk yardım eğitimi'],['g:temsilci','temsilci','Çalışan temsilcisi ataması'],['g:kurul','kurul','İSG kurul toplantıları'],['g:ziyaret','ziyaret','İSG kontrolleri (işyeri ziyaretleri)']])
+  };
+  function satirlar(r){ return SATIRLAR[r.bicim]||SATIRLAR.ek2; }
+  /* Gerçekleştirildi / Gerçekleştirilemedi formu */
+  var KONTROL=[
+    ['A','İş sağlığı ve güvenliği kurulları ve planlar',[['yonerge','İSG iç yönergesinin hazırlanması'],['kurul','İSG kurul toplantılarının gerçekleştirilmesi'],['cplan','İSG yıllık çalışma planının yapılması'],['eplan','İSG yıllık eğitim planının yapılması']]],
+    ['B','Risk değerlendirmesi',[['rekip','Risk değerlendirme ekiplerinin güncellenmesi'],['reg','Risk değerlendirme ekiplerine eğitim verilip kayıt altına alınması'],['reksik','Risk değerlendirme raporunda belirlenen eksikliklerin termin süresi sonuna kadar tamamlanması'],['rtakip','Risk değerlendirme raporunun uygulanmasına ait takibin yapılması'],['rrev','Risk değerlendirme raporunun revizyon çalışmalarının yapılması'],['rbilgi','Risk değerlendirme sonuçlarına göre çalışanların bilgilendirilmesi'],['rgozet','Çalışma ortamı gözetimi ve aylık rapor hazırlanması']]],
+    ['C','Eğitim ve bilgilendirme',[['kkd','Kişisel koruyucu donanımların kullanımı ve bakımı eğitimlerinin verilmesi ve belgelendirilmesi'],['ozel','Özel politika gerektiren personelin eğitimlerinin verilmesi ve belgelendirilmesi'],['isbasi','İşbaşı (oryantasyon) eğitimlerinin verilmesi']]],
+    ['D','Acil durum planları',[['adp','Acil durum planının hazırlanması'],['adyen','Acil durum planının yenilenmesi'],['adbilgi','Acil durumlar hakkında çalışanların bilgilendirilmesi ve eğitimlerin planlanıp uygulanması'],['adekip','Acil durum ekiplerinin eğitimlerinin tamamlanması ve belgelendirilmesi'],['tahliye','Tahliye planlarının hazırlanarak uygun yerlere asılması'],['tatbikat','Tatbikatların planlanması ve yapılması']]],
+    ['E','Kayıt altına alınması ve bildirilmesi',[['ramak','Ramak kala kayıtlarının tutulması ve bildirimi'],['kaza','İş kazalarının bildirimi ve kayıt altına alınması'],['meslek','Meslek hastalıklarının bildirimi ve kayıt altına alınması'],['dosya','İSG basılı evrak ve dokümantasyonun sağlanması, dosyalama sisteminin oluşturulması']]],
+    ['F','Alınacak tedbirler, ölçümler ve periyodik kontroller',[['bina','İşyeri bina ve eklentilerinde alınacak sağlık ve güvenlik önlemlerinin alınması'],['plan','İşletme işlerinde İSG çalışmalarının planlanması'],['isaret','İşletme içinde Sağlık ve Güvenlik İşaretleri Yönetmeliğine uygun hale getirilmesi'],['yangintes','Yangın tesisatı, hortumlar, sprinkler, boru tesisatı kontrolleri'],['yangincihaz','Yangın söndürme cihazlarının kontrolleri'],['yangilgi','Yangın algılama ekipmanları kontrolleri'],['basincli','Basınçlı kap ve tesisatların kontrolü'],['paratoner','Yıldırımdan korunma (paratoner) sisteminin kontrolü'],['kazan','Buhar kazanı ve kompresör sisteminin kontrolü'],['makine','Makine ve tezgahların kontrolleri'],['tesisat','Tesisatların kontrolleri']]],
+    ['G','Talimatlar',[['ptalimat','Personel talimatları'],['mtalimat','Makine, cihaz kullanımı ile diğer talimatlar']]]];
+  /* onaylı periyodik raporu olan kalemler "gerçekleştirildi" önerilir (sonucun uygun olup olmadığı burada değerlendirilmez) */
+  var KONTROL_OTO={yangintes:['korunma'],yangincihaz:['tup'],yangilgi:['algilama'],paratoner:['paratoner'],tesisat:['elektrik','toprak']};
   var SUTUN=[['tarih','Tarih'],['yapan','Yapan kişi ve unvanı'],['tekrar','Tekrar sayısı'],['yontem','Kullanılan yöntem'],['sonuc','Sonuç ve yorum']];
   var BILGI=[['unvan','Unvanı'],['sgk','SGK sicil no'],['adres','Adresi'],['tel','Tel ve faks no'],['eposta','E-posta'],['iskolu','İşkolu'],['tehlike','Tehlike sınıfı'],['erkek','Erkek çalışan'],['kadin','Kadın çalışan'],['genc','Genç çalışan'],['cocuk','Çocuk çalışan'],['toplam','Toplam çalışan'],['tarih','Rapor tarihi','date'],['uzman','İş güvenliği uzmanı (adı soyadı)'],['isveren','İşveren / vekili (adı soyadı)'],['hekim','İşyeri hekimi (adı soyadı)']];
   var TEHLIKE={aztehlikeli:'Az tehlikeli',tehlikeli:'Tehlikeli',coktehlikeli:'Çok tehlikeli'};
@@ -51,7 +73,7 @@ window.Degerlendirme=(function(){
     var teksenSay=0; recs.forEach(function(r){ teksenSay+=parseInt(r.calisan,10)||0; });
     var bilgi={unvan:UI.firmaAd(F)+(tek&&yer.sube?' - '+yer.sube:''),sgk:tek?String(rec.sicil||inf.sgk||''):'',adres:tek?String(rec.adres||inf.adres||''):'',tehlike:ayni?(TEHLIKE[thl[0]]||thl[0]):'',toplam:String(teksenSay||kisi||''),tarih:yil+'-12-31'};
     if(tek&&window.Ortak){ var ob=window.Ortak.al(F.id,yer.sube); [['uzman','igu'],['isveren','isveren'],['hekim','hekim'],['erkek','erkek'],['kadin','kadin']].forEach(function(x){ if(ob[x[1]]) bilgi[x[0]]=ob[x[1]]; }); }
-    return {id:yer.id+'|'+yil,fid:F.id,sube:yer.sube,yil:yil,bilgi:bilgi,satir:{},hekim:{},ek:[]};
+    return {id:yer.id+'|'+yil,fid:F.id,sube:yer.sube,yil:yil,bicim:'ek2',kl:{},bilgi:bilgi,satir:{},hekim:{},ek:[]};
   }
 
   /* ---- Kayıtlardan öneri (yalnız okur; sonuç ve yorum önerilmez) ---- */
@@ -65,7 +87,7 @@ window.Degerlendirme=(function(){
       var R=window.Periyodik.ozet(PR,u.fid,u.sube||'',yil), ek=yer.birim.length>1&&u.sube?' ('+u.sube+')':'';
       Object.keys(R.kalem).sort().forEach(function(k){ var x=R.kalem[k];
         out.push({hedef:0,ad:'Periyodik kontrol raporu: '+window.PeriOku.TUR[k]+ek,tarih:x.tarih,tekrar:String(x.adet),yontem:x.no?'Rapor no: '+x.no:'',sonuc:x.durum==='U'?'Uygun':'Uygun değil'+(x.adet>1?' ('+x.uygunDegil+'/'+x.adet+')':'')+x.kusur.map(function(q){ return q.metin?': '+q.metin:''; }).join(''),kaynak:'Onayladığınız periyodik kontrol raporu'}); });
-      if(R.hijyen.length) out.push({hedef:2,ad:STANDART[1],tarih:tekil(R.hijyen.map(function(h){ return trT(h.tarih); })).join(', '),tekrar:String(R.hijyen.length),yontem:R.hijyen.map(function(h){ return (h.olcum||[]).join(', ')+(h.no?' (rapor no: '+h.no+')':''); }).join('; '),kaynak:'Onayladığınız iş hijyeni ölçüm raporu'});
+      if(R.hijyen.length) out.push({hedef:'olcum',ad:STANDART[1],tarih:tekil(R.hijyen.map(function(h){ return trT(h.tarih); })).join(', '),tekrar:String(R.hijyen.length),yontem:R.hijyen.map(function(h){ return (h.olcum||[]).join(', ')+(h.no?' (rapor no: '+h.no+')':''); }).join('; '),kaynak:'Onayladığınız iş hijyeni ölçüm raporu'});
     });
     var dosyaVar=PR.some(function(x){ return yer.birim.some(function(u){ return x.fid===u.fid&&x.sube===(u.sube||''); }); });
     if(!dosyaVar) out.push({hedef:0,ad:'Periyodik kontroller',tarih:'',tekrar:'',yontem:window.Periyodik.PAYLASILMADI,cumle:true,kaynak:'Bu yer için periyodik kontrol formu yüklenmemiş'});
@@ -80,21 +102,21 @@ window.Degerlendirme=(function(){
     function ekle(hedef,ad,L,tekrar,kaynak){ if(!L.length) return; out.push({hedef:hedef,ad:ad,tarih:L.map(trT).join(', '),tekrar:String(tekrar==null?L.length:tekrar),kaynak:kaynak}); }
     /* Teksen belge tarihleri */
     function belge(anahtarAd){ var l=[]; V.data.d.forEach(function(x){ if(!sic[x.sicil]||!x.docs) return; (x.docs[anahtarAd]||[]).forEach(function(f){ var t=G(f&&f.tarih); if(yilda(t)) l.push(t); }); }); return tarihler(l); }
-    ekle(1,STANDART[0],belge('risk_analizi_dosya'),null,'Teksen’deki Risk Analizi dosya tarihi (raporun tarihini kontrol edin)');
+    ekle('risk',STANDART[0],belge('risk_analizi_dosya'),null,'Teksen’deki Risk Analizi dosya tarihi (raporun tarihini kontrol edin)');
     var kon=window.Kontrol.oku().list.filter(function(k){ return !k.silindi&&bizim(k)&&yilda(k.son); });
     function olcum(k){ return /ölçüm/i.test(window.Kontrol.ad(k)); }
     var olc=kon.filter(olcum);
-    ekle(2,STANDART[1],tarihler(olc.map(function(k){ return k.son; })),olc.length,'Kontrol ve ölçüm takvimi: '+tekil(olc.map(window.Kontrol.ad)).join(', '));
+    ekle('olcum',STANDART[1],tarihler(olc.map(function(k){ return k.son; })),olc.length,'Kontrol ve ölçüm takvimi: '+tekil(olc.map(window.Kontrol.ad)).join(', '));
     var egt=[]; yer.birim.forEach(function(u){ ((V.kisiler||{})[u.fid+'|'+u.sube]||[]).forEach(function(p){ (p.egt||[]).forEach(function(y){ if(y&&yilda(y.t)) egt.push(y.t); }); }); });
     var hiz=V.data.h.filter(function(h){ return sic[h.sicil]; }), tat=[];
     hiz.forEach(function(h){ var v=h.veri||{}, e=G(v.egitim_tarih); if(yilda(e)) egt.push(e); if(String(v.tatbikat_yapildi)==='1'){ var t=G(v.tatbikat_yapilma_tarih)||G(h.tarih||v.hizmet_tarihi); if(yilda(t)) tat.push(t); } });
-    ekle(10,STANDART[9],tarihler(egt),null,'Personel eğitim tarihleri ve Teksen hizmet kayıtları (tekrar sayısı = farklı gün sayısı)');
-    ekle(0,'Acil durum planı',belge('acil_durum_dosya'),null,'Teksen’deki Acil Durum Planı dosya tarihi');
-    ekle(0,'Acil durum tatbikatı',tarihler(tat),null,'Teksen hizmet kayıtları');
+    ekle('egitim',STANDART[9],tarihler(egt),null,'Personel eğitim tarihleri ve Teksen hizmet kayıtları (tekrar sayısı = farklı gün sayısı)');
+    ekle('adp','Acil durum planı',belge('acil_durum_dosya'),null,'Teksen’deki Acil Durum Planı dosya tarihi');
+    ekle('tatbikat','Acil durum tatbikatı',tarihler(tat),null,'Teksen hizmet kayıtları');
     var grup={}; kon.filter(function(k){ return !olcum(k); }).forEach(function(k){ var a=window.Kontrol.ad(k); (grup[a]||(grup[a]=[])).push(k.son); });
     Object.keys(grup).sort(function(a,b){ return a.localeCompare(b,'tr'); }).forEach(function(a){ ekle(0,'Periyodik kontrol: '+a,tarihler(grup[a]),grup[a].length,'Kontrol ve ölçüm takvimi'); });
     var ziy=window.Ziyaret.oku().list.filter(function(z){ return !z.silindi&&bizim(z)&&yilda(z.tarih); });
-    ekle(0,'İşyeri ziyaretleri',tarihler(ziy.map(function(z){ return z.tarih; })),ziy.length,'Ziyaret kayıtları');
+    ekle('ziyaret','İşyeri ziyaretleri',tarihler(ziy.map(function(z){ return z.tarih; })),ziy.length,'Ziyaret kayıtları');
     var kaza=window.Kaza.oku().list.filter(function(k){ return !k.silindi&&bizim(k)&&yilda(k.tarih); });
     ekle(0,'İş kazası / ramak kala kayıtları ve incelemesi',tarihler(kaza.map(function(k){ return k.tarih; })),kaza.length,'İş kazası takibi (ad aktarılmaz)');
     return raporOnerileri(yer,yil).concat(out);
@@ -102,19 +124,26 @@ window.Degerlendirme=(function(){
   function tekil(l){ var g={}; return l.filter(function(x){ if(g[x]) return false; g[x]=1; return true; }); }
 
   /* ---- Rapor yapısı (PDF ve Word aynı yapıdan üretilir) ---- */
-  function satirDegeri(r,no){ return (SAGLIK.indexOf(no)>=0?r.hekim[no]:r.satir[no])||{}; }
+  function satirDegeri(r,x){ return (x.saglik?r.hekim[x.k]:r.satir[x.k])||{}; }
+  function sat(r){ return satirlar(r); }
   function yapi(r){
     var b=r.bilgi, v=function(k){ return String(b[k]||'').trim(); }, tarih=v('tarih')?trT(v('tarih')):'';
     var notlar=['İşyerinin','Unvanı: '+v('unvan'),'SGK sicil no: '+v('sgk'),'Adresi: '+v('adres'),'Tel ve faks no: '+v('tel')+' · E-posta: '+v('eposta'),'İşkolu: '+v('iskolu')+(v('tehlike')?' · Tehlike sınıfı: '+v('tehlike'):''),'Çalışan sayısı · Erkek: '+v('erkek')+' · Kadın: '+v('kadin')+' · Genç: '+v('genc')+' · Çocuk: '+v('cocuk')+' · Toplam: '+v('toplam'),'Değerlendirme yılı: '+r.yil+' · Tarih: '+tarih];
-    var satirlar=STANDART.map(function(ad,i){ var d=satirDegeri(r,i+1); return [String(i+1),ad].concat(SUTUN.map(function(s){ return d[s[0]]||''; })); });
+    var satirlar=sat(r).map(function(x,i){ var d=satirDegeri(r,x); return [String(i+1),x.ad].concat(SUTUN.map(function(s){ return d[s[0]]||''; })); });
     r.ek.filter(function(e){ return SUTUN.some(function(s){ return String(e[s[0]]||'').trim(); })||String(e.ad||'').trim(); }).forEach(function(e){ satirlar.push([String(satirlar.length+1),e.ad||''].concat(SUTUN.map(function(s){ return e[s[0]]||''; }))); });
+    if(r.bicim==='kontrol'){ var kl=r.kl||{};
+      return {baslik:'YILLIK DEĞERLENDİRME RAPORU',notlar:notlar,
+        bolumler:KONTROL.map(function(g){ var rows=g[2].map(function(it,i){ var d=kl[it[0]]||{}; return [String(i+1),it[1],d.d==='G'?'X':'',d.d==='N'?'X':'',d.s||'']; });
+          var ac=String(kl['a_'+g[0]]||'').trim(); rows.push(['','AÇIKLAMA (gerçekleştirilemeyen faaliyetlerin gerekçeleri): '+ac,'','','']);
+          return {id:'k'+g[0],ad:g[0]+'. '+g[1],kisa:'Özet',bos:'',sutunlar:[{ad:'Sıra No.',gen:7},{ad:'Faaliyet',gen:46},{ad:'Gerçekleştirildi',gen:14},{ad:'Gerçekleştirilemedi',gen:15},{ad:'Sorumlular',gen:18}],satirlar:rows}; }),
+        imzalar:[['Hazırlayan: İş Güvenliği Uzmanı',v('uzman')],['Onay: İşveren / Vekili',v('isveren')],['İşyeri Hekimi',v('hekim')]]}; }
     return {baslik:'YILLIK DEĞERLENDİRME RAPORU',notlar:notlar,
       bolumler:[{id:'deg',ad:'Yapılan çalışmalar',kisa:'Özet',bos:'',sutunlar:[{ad:'Sıra No.',gen:6},{ad:'Yapılan çalışmalar',gen:21},{ad:'Tarih',gen:15},{ad:'Yapan kişi ve unvanı',gen:15},{ad:'Tekrar sayısı',gen:8},{ad:'Kullanılan yöntem',gen:13},{ad:'Sonuç ve yorum',gen:22}],satirlar:satirlar}],
       imzalar:[['İş Güvenliği Uzmanı',v('uzman')],['İşveren / Vekili',v('isveren')],['İşyeri Hekimi',v('hekim')]]};
   }
   /* T.C. kimlik no biçimindeki sayı rapora yazılmaz (SGK sicil no daha uzundur, telefon 0 ile başlar) */
   function tcVar(r){
-    var l=[]; Object.keys(r.bilgi).forEach(function(k){ l.push(r.bilgi[k]); }); [r.satir,r.hekim].forEach(function(o){ Object.keys(o).forEach(function(n){ SUTUN.forEach(function(s){ l.push(o[n][s[0]]); }); }); }); r.ek.forEach(function(e){ l.push(e.ad); SUTUN.forEach(function(s){ l.push(e[s[0]]); }); });
+    var l=[]; Object.keys(r.bilgi).forEach(function(k){ l.push(r.bilgi[k]); }); [r.satir,r.hekim].forEach(function(o){ Object.keys(o).forEach(function(n){ SUTUN.forEach(function(s){ l.push(o[n][s[0]]); }); }); }); Object.keys(r.kl||{}).forEach(function(k){ var d=r.kl[k]; l.push(typeof d==='object'?d.s:d); }); r.ek.forEach(function(e){ l.push(e.ad); SUTUN.forEach(function(s){ l.push(e[s[0]]); }); });
     return l.some(function(s){ return /(^|\D)[1-9]\d{10}(?!\d)/.test(String(s||'')); });
   }
   function dosyaAdi(r,uz){ return 'Yillik-degerlendirme-'+r.yil+'-'+String(r.bilgi.unvan||'firma').replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşü]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)+'.'+uz; }
@@ -156,9 +185,37 @@ window.Degerlendirme=(function(){
         bas(); return {d:d,ic:ic};
       }
 
+      var bz=katlanir('Rapor biçimi: '+(BICIM.filter(function(x){ return x[0]===(r.bicim||'ek2'); })[0]||BICIM[0])[1],true);
+      var bs=document.createElement('select'); BICIM.forEach(function(x){ var o=E('option',null,x[1]); o.value=x[0]; bs.appendChild(o); }); bs.value=r.bicim||'ek2'; bs.setAttribute('data-bicim','1');
+      etiket('Bu firmanın istediği biçimi seçin',bs,bz.ic); bz.ic.appendChild(E('p','not','Biçimi değiştirince yazdığınız bilgiler silinmez; her biçimin satırları ayrı saklanır. Hazır satırlar dışında ek satır eklenebilir.'));
+      bs.addEventListener('change',function(){ r.bicim=bs.value; yaz(); ciz(); });
+      function kontrolUI(){
+        r.kl=r.kl||{};
+        var ust=katlanir('2. Faaliyetler (Gerçekleştirildi / Gerçekleştirilemedi)',true);
+        ust.ic.appendChild(E('p','not','Her faaliyet için seçim yapın. Boş bırakılan satır formda boş çıkar. Gerçekleştirilemeyenlerin gerekçesini grubun açıklama alanına yazın.'));
+        var ob=E('button','dugme','Onaylı periyodik raporlardan işaretle'); ob.type='button'; ust.ic.appendChild(ob);
+        ob.addEventListener('click',function(){
+          window.Periyodik.hepsi().then(function(a){ var n=0;
+            yer.birim.forEach(function(u){ var R=window.Periyodik.ozet(a,u.fid,u.sube||'',SEC.yil); Object.keys(KONTROL_OTO).forEach(function(id){ if(KONTROL_OTO[id].some(function(k){ return R.kalem[k]; })&&!(r.kl[id]&&r.kl[id].d)){ r.kl[id]=Object.assign({},r.kl[id],{d:'G'}); n++; } }); });
+            yaz(); st(n?n+' faaliyet “Gerçekleştirildi” işaretlendi (periyodik kontrol yapılmış; sonucun uygunluğu burada değerlendirilmez).':'İşaretlenecek onaylı periyodik rapor bulunamadı.',!n); if(n) ciz();
+          }).catch(function(e){ st(e.message,true); });
+        });
+        KONTROL.forEach(function(g){
+          var d=E('details','depo-grup'), sm=E('summary'); d.appendChild(sm); var ic=E('div','form'); d.appendChild(ic); ust.ic.appendChild(d);
+          function say(){ var n=g[2].filter(function(it){ return (r.kl[it[0]]||{}).d; }).length; sm.textContent=g[0]+'. '+g[1]+' ('+n+'/'+g[2].length+')'+(n===g[2].length?' ✓':''); } say();
+          g[2].forEach(function(it){
+            var c=E('div','alt-iki'); ic.appendChild(c);
+            var sl=document.createElement('select'); [['','— boş —'],['G','Gerçekleştirildi'],['N','Gerçekleştirilemedi']].forEach(function(x){ var o=E('option',null,x[1]); o.value=x[0]; sl.appendChild(o); }); sl.value=(r.kl[it[0]]||{}).d||'';
+            sl.addEventListener('change',function(){ r.kl[it[0]]=Object.assign({},r.kl[it[0]],{d:sl.value}); yaz(); say(); }); etiket(it[1],sl,c);
+            var so=document.createElement('input'); so.type='text'; so.autocomplete='off'; so.value=(r.kl[it[0]]||{}).s||''; so.addEventListener('input',function(){ r.kl[it[0]]=Object.assign({},r.kl[it[0]],{s:so.value}); yaz(); }); etiket('Sorumlular',so,c);
+          });
+          var ta=document.createElement('textarea'); ta.rows=2; ta.value=r.kl['a_'+g[0]]||''; ta.addEventListener('input',function(){ r.kl['a_'+g[0]]=ta.value; yaz(); }); etiket('Açıklama (gerçekleştirilemeyen faaliyetlerin gerekçeleri)',ta,ic);
+        });
+      }
       var ib=katlanir('1. İşyeri bilgileri ve imza adları',false);
       BILGI.forEach(function(b){ alan(ib.ic,b[1],r.bilgi[b[0]],b[2]||'text',function(v){ r.bilgi[b[0]]=v; }); });
 
+      if(r.bicim==='kontrol'){ kontrolUI(); } else {
       /* öneriler */
       var on=katlanir('2. Kayıtlardan öneri',false);
       on.ic.appendChild(E('p','not','Sistemde bu yıl için kayıtlı olan işler. “Rapora ekle” yalnız boş alanları doldurur. “Sonuç ve yorum” yalnız onayladığınız periyodik kontrol raporlarından önerilir. Kayıtlar eksik olabilir; eklemeden önce kontrol edin.'));
@@ -167,14 +224,14 @@ window.Degerlendirme=(function(){
         onL.textContent=''; var L; try{ L=oneriler(UI,yer,SEC.yil); }catch(e){ onL.appendChild(E('p','bilgi uyari','Öneriler hazırlanamadı: '+e.message)); return; }
         if(!L.length){ onL.appendChild(E('p','not',SEC.yil+' yılı için kayıt bulunamadı.')); return; }
         L.forEach(function(o){
-          var s=E('div','satir-fark'); s.appendChild(E('div',null,(o.hedef?o.hedef+'. ':'Ek satır: ')+o.ad)); s.appendChild(E('div','not',o.cumle?o.yontem:'Tarih: '+o.tarih+' · Tekrar: '+o.tekrar+(o.sonuc?' · Sonuç: '+o.sonuc:''))); s.appendChild(E('div','not','Kaynak: '+o.kaynak));
+          var s=E('div','satir-fark'); var hs=o.hedef?sat(r).filter(function(x){ return x.id===o.hedef&&!x.saglik; })[0]:null; o.__s=hs; s.appendChild(E('div',null,(hs?(sat(r).indexOf(hs)+1)+'. ':'Ek satır: ')+o.ad)); s.appendChild(E('div','not',o.cumle?o.yontem:'Tarih: '+o.tarih+' · Tekrar: '+o.tekrar+(o.sonuc?' · Sonuç: '+o.sonuc:''))); s.appendChild(E('div','not','Kaynak: '+o.kaynak));
           var b=E('button','dugme','Rapora ekle'); b.type='button'; s.appendChild(b); onL.appendChild(s);
-          var hedef=o.hedef?r.satir[o.hedef]:r.ek.filter(function(e){ return e.ad===o.ad; })[0];
+          var hedef=hs?r.satir[hs.k]:r.ek.filter(function(e){ return e.ad===o.ad; })[0];
           if(o.cumle&&hedef){ b.disabled=true; b.textContent='Raporda var'; }
           else if(hedef&&String(hedef.tarih||'').trim()){ b.disabled=true; b.textContent=hedef.tarih===o.tarih?'Raporda var':'Bu satırda tarih yazılı'; }
           b.addEventListener('click',function(){
             var h;
-            if(o.hedef) h=r.satir[o.hedef]||(r.satir[o.hedef]={}); else{ h=r.ek.filter(function(e){ return e.ad===o.ad; })[0]; if(!h){ h={ad:o.ad}; r.ek.push(h); } }
+            if(hs) h=r.satir[hs.k]||(r.satir[hs.k]={}); else{ h=r.ek.filter(function(e){ return e.ad===o.ad; })[0]; if(!h){ h={ad:o.ad}; r.ek.push(h); } }
             if(!String(h.tarih||'').trim()) h.tarih=o.tarih; if(!String(h.tekrar||'').trim()) h.tekrar=o.tekrar;
             ['yontem','sonuc'].forEach(function(k){ if(o[k]&&!String(h[k]||'').trim()) h[k]=o[k]; });
             yaz(); onCiz(); satirCiz();
@@ -183,15 +240,15 @@ window.Degerlendirme=(function(){
       }
 
       /* uzman satırları */
-      var sb=katlanir('3. Yapılan çalışmalar (1, 2, 10, 11 ve ek satırlar)',true);
+      var sb=katlanir('3. Yapılan çalışmalar ve ek satırlar',true);
       var sL=E('div'); sb.ic.appendChild(sL);
       function satirCiz(){
         var acik={}; Array.prototype.forEach.call(sL.children,function(d,i){ if(d.open) acik[i]=1; });
         sL.textContent='';
-        STANDART.forEach(function(ad,i){ var no=i+1; if(SAGLIK.indexOf(no)>=0) return;
-          satirKutu(sL,function(){ return no+'. '+ad; },function(){ return r.satir[no]||{}; },function(k,v){ (r.satir[no]||(r.satir[no]={}))[k]=v; }); });
+        sat(r).forEach(function(x,i){ if(x.saglik) return;
+          satirKutu(sL,function(){ return (i+1)+'. '+x.ad; },function(){ return r.satir[x.k]||{}; },function(k,v){ (r.satir[x.k]||(r.satir[x.k]={}))[k]=v; }); });
         r.ek.forEach(function(e,i){
-          var x=satirKutu(sL,function(){ return (12+i)+'. '+(e.ad||'(adsız ek satır)'); },function(){ return e; },function(k,v){ e[k]=v; },function(ic,bas){ alan(ic,'Yapılan çalışma',e.ad,'text',function(v){ e.ad=v; bas(); }); });
+          var x=satirKutu(sL,function(){ return (sat(r).length+1+i)+'. '+(e.ad||'(adsız ek satır)'); },function(){ return e; },function(k,v){ e[k]=v; },function(ic,bas){ alan(ic,'Yapılan çalışma',e.ad,'text',function(v){ e.ad=v; bas(); }); });
           var sil=E('button','dugme','Bu satırı sil'); sil.type='button'; sil.addEventListener('click',function(){ if(!confirm('“'+(e.ad||'Adsız satır')+'” satırı silinsin mi?')) return; r.ek.splice(r.ek.indexOf(e),1); yaz(); satirCiz(); onCiz(); }); x.ic.appendChild(sil);
         });
         Array.prototype.forEach.call(sL.children,function(d,i){ if(acik[i]) d.open=true; });
@@ -199,12 +256,13 @@ window.Degerlendirme=(function(){
       var yeni=E('button','dugme','Satır ekle'); yeni.type='button'; yeni.addEventListener('click',function(){ r.ek.push({ad:''}); yaz(); satirCiz(); sL.lastChild.open=true; }); sb.ic.appendChild(yeni);
 
       /* hekimden gelen bilgiler */
-      var hb=katlanir('4. Hekimden gelen bilgiler (3–9, isteğe bağlı destek girişi)',false);
+      var hb=katlanir('4. Hekimden gelen bilgiler (sağlık satırları, isteğe bağlı destek girişi)',false);
       hb.ic.appendChild(E('p','bilgi','Bu satırlar boş kalır; işyeri hekimi doldurur. Hekim size bilgi verirse buraya aynen aktarabilirsiniz. Yalnız toplu bilgi yazın: kişi adı, T.C. no, tanı veya tek kişiye ait sonuç yazmayın.'));
-      SAGLIK.forEach(function(no){ satirKutu(hb.ic,function(){ return no+'. '+STANDART[no-1]; },function(){ return r.hekim[no]||{}; },function(k,v){ (r.hekim[no]||(r.hekim[no]={}))[k]=v; }); });
+      sat(r).forEach(function(x,i){ if(!x.saglik) return; satirKutu(hb.ic,function(){ return (i+1)+'. '+x.ad; },function(){ return r.hekim[x.k]||{}; },function(k,v){ (r.hekim[x.k]||(r.hekim[x.k]={}))[k]=v; }); });
 
       onCiz(); satirCiz();
       window.Periyodik.hepsi().then(function(a){ PR=a; if(onL.isConnected) onCiz(); }).catch(function(){});
+      }
       govde.appendChild(durum);
       var is=E('div','islemler alt');
       function cikti(ad,uz,uret){
