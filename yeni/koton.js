@@ -16,7 +16,15 @@ window.Koton=(function(){
   /* periyodik kontrol raporları ve mağazaya eklenen dosyalar; sayfa açılırken okunur. null ise bilinmiyor demektir */
   var PR=null, EKLI=null;
   function raporOzeti(V,m){ var l=V.lk.byRec[m.sicil]; return PR&&l?window.Periyodik.ozet(PR,l.fid,l.sube||'',SEC.yil):null; }
-  function raporMetni(R){ if(!R) return ''; var s=[]; KALEM.forEach(function(x){ var k=R.kalem[x[0]]; if(k) k.kusur.forEach(function(q){ if(q.metin) s.push(kisaAd(x)+(q.no?' ('+q.no+')':'')+': '+q.metin+'.'); }); }); return s.join('\n'); }
+  function raporMetni(R){ if(!R) return ''; var s=[]; KALEM.forEach(function(x){ var k=R.kalem[x[0]]; if(k) k.kusur.forEach(function(q){ if(q.metin) s.push(kisaAd(x)+(q.no?' ('+q.no+')':'')+': '+q.metin+'.'); }); }); if(R.onayli){ var yok=KALEM.filter(function(x){ return !R.kalem[x[0]]&&x[0]!=='diger'; }); if(yok.length) s.push('Rapor paylaşılmadı: '+yok.map(kisaAd).join(', ')+'.'); } return s.join('\n'); }
+  /* Ortam ölçümü: raporu olmayan türler için "rapor paylaşılmadı" */
+  var OLCUM_ANAHTAR=['aydınlatma','termal','gürültü','toz','hava kalitesi'];
+  function olcumMetni(R){
+    if(!R||!R.onayli) return '';
+    var ol=[]; (R.hijyen||[]).forEach(function(h){ (h.olcum||[]).forEach(function(x){ ol.push(String(x).toLocaleLowerCase('tr')); }); });
+    var yok=[]; OLCUM_ANAHTAR.forEach(function(k,i){ if(!ol.some(function(x){ return x.indexOf(k)>=0; })) yok.push(OLCUM[i]); });
+    return yok.length?'Rapor paylaşılmadı: '+yok.join(', ')+'.':'';
+  }
 
   /* ---- kayıt ---- */
   function nesne(x){ return !!x&&typeof x==='object'&&!Array.isArray(x); }
@@ -141,7 +149,7 @@ window.Koton=(function(){
     var R=raporOzeti(V,m), paylasilmadi=PR!==null&&EKLI!==null&&!tb&&!(R&&R.dosya)&&!EKLI[rakam(m.sicil)];
     var oto={magaza:m.ad,sgk:String(m.sicil),adres:m.r.adres||'',toplam:m.r.calisan?String(m.r.calisan):'',uTespit:String(T.uyg.tespit),uKapali:String(T.uyg.kapali),uDevam:String(T.uyg.devam),
       kadin:ob.kadin||'',erkek:ob.erkek||'',alan:ob.alan||'',temsilci:ob.temsilci||T.temsilci||'',isveren:ob.isveren||'',hekim:ob.hekim||T.hekim||'',kazaSayi:T.hizmetSay?String(T.kaza):'',ramak:T.ramakList.length?T.ramakList.join(' | '):(T.hizmetSay?'Hizmet kayıtlarına göre yıl içinde ramak kala bildirilmemiştir.':''),
-      igu:ob.igu||(tb&&tb.igu)||'',kontrolMetin:raporMetni(R)||(tb&&tb.yorum)||(paylasilmadi?window.Periyodik.PAYLASILMADI:'')};
+      igu:ob.igu||(tb&&tb.igu)||'',olcumMetin:olcumMetni(R),kontrolMetin:raporMetni(R)||(tb&&tb.yorum)||(paylasilmadi?window.Periyodik.PAYLASILMADI:'')};
     for(var i=0;i<6;i++){ var e=T.egitim[i]||{}; oto['eTarih'+i]=e.tarih||''; oto['eKonu'+i]=e.konu||''; oto['eKisi'+i]=e.kisi||''; }
     Object.keys(oto).forEach(function(k){ a[k]=oto[k]; }); Object.keys(y.a||{}).forEach(function(k){ a[k]=y.a[k]; });
     var kontrol={};
