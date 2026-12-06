@@ -1069,3 +1069,6 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 
 ## Sürüm 85 (06.12.2026)
 - Koton planı: Teksen hizmet kaydında eğitim tarihi boş ama eğitim bilgisi (kişi sayısı, kişiler, dosya) varsa uyarı verir; forma alınmaz.
+
+## Sürüm 86 (06.12.2026)
+- Koton planı: aynı metinli uygunsuzluklar 1 kez sayılır (ilk tespit tarihi esas). “Daha önceki ziyarette tespit edilen…” notu sayıya girmez ve genel değerlendirme açıklamasında belirtilir.

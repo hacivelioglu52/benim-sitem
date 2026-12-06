@@ -130,13 +130,22 @@ window.Koton=(function(){
     out.temsilci=hs.length?String((hs[0].veri||{}).calisan_temsilcileri||'').trim():''; out.hekim=((r.hekim&&(r.hekim.ad||r.hekim.soyad))?[r.hekim.ad,r.hekim.soyad].join(' ').replace(/\s+/g,' ').trim():'');
     out.egitim=Object.keys(eg).sort().map(function(d){ return {tarih:trTarih(d),konu:'',kisi:eg[d]?String(eg[d]):''}; });
     var isaret={}; (V.data.u||[]).forEach(function(u){ if(u.elle) isaret[u.id]=1; });
+    /* Aynı metinli uygunsuzluklar 1 kez sayılır; ilk tespit tarihi esas alınır. “Daha önceki ziyarette…” notu uygunsuzluk sayılmaz. */
+    var grp={}, toplamKayit=0, U=out.uyg;
+    function nrm(t){ var k=String(t||'').toLocaleLowerCase('tr').replace(/[^a-zçğıöşü0-9]+/g,' ').trim(); return k.indexOf('daha önceki ziyarette')===0?'#genelnot':k; }
     (V.data.uTeksen||V.data.u).forEach(function(u){
-      if(u.sicil!==r.sicil||u.state==='silindi') return; var d=G(u.tespit), acik=u.state==='acik', U=out.uyg;
+      if(u.sicil!==r.sicil||u.state==='silindi') return; var d=G(u.tespit);
       if(!d){ U.tarihsiz++; return; }
-      if(d.slice(0,4)>yil) return;
-      if(d.slice(0,4)<yil){ if(acik) U.onceAcik++; return; }
-      U.tespit++; if(acik){ U.devam++; if(isaret[u.id]) U.isaretli++; } else U.kapali++;
+      toplamKayit++; var k=nrm(u.tanim), g=grp[k]||(grp[k]={d:d,acik:false,isaret:false,n:0}); if(d<g.d) g.d=d; g.n++;
+      if(u.state==='acik'){ g.acik=true; if(isaret[u.id]) g.isaret=true; }
     });
+    var gruplar=0; U.genelNot=0;
+    Object.keys(grp).forEach(function(k){ var g=grp[k];
+      if(k==='#genelnot'){ U.genelNot=g.n; return; } gruplar++;
+      if(g.d.slice(0,4)>yil) return;
+      if(g.d.slice(0,4)<yil){ if(g.acik) U.onceAcik++; return; }
+      U.tespit++; if(g.acik){ U.devam++; if(g.isaret) U.isaretli++; } else U.kapali++; });
+    U.tekrar=Math.max(0,toplamKayit-U.genelNot-gruplar);
     var docs=(V.data.d.filter(function(x){ return x.sicil===r.sicil; })[0]||{}).docs||{};
     BELGE.forEach(function(b){ out.belge[b[0]]=b[2].map(function(k){ var son=''; (docs[k]||[]).forEach(function(f){ var d=G(f&&f.tarih); if(d>son) son=d; }); return (docs[k]&&docs[k].length)?(son?'dosya var, son tarih '+trTarih(son):'dosya var'):'dosya görünmüyor'; }).join(' / '); });
     return out;
@@ -148,7 +157,7 @@ window.Koton=(function(){
     var T=teksenden(V,m,yil), y=kayit(o,m.sicil), tb=tabloBul(o,m.sicil), a={};
     var lk=V.lk.byRec[m.sicil], ob=lk?window.Ortak.al(lk.fid,lk.sube):{};
     var R=raporOzeti(V,m), paylasilmadi=PR!==null&&EKLI!==null&&!tb&&!(R&&R.dosya)&&!EKLI[rakam(m.sicil)];
-    var oto={magaza:m.ad,sgk:String(m.sicil),adres:m.r.adres||'',toplam:m.r.calisan?String(m.r.calisan):'',uTespit:String(T.uyg.tespit),uKapali:String(T.uyg.kapali),uDevam:String(T.uyg.devam),
+    var oto={magaza:m.ad,sgk:String(m.sicil),adres:m.r.adres||'',toplam:m.r.calisan?String(m.r.calisan):'',uNot:uygNotu(T.uyg),uTespit:String(T.uyg.tespit),uKapali:String(T.uyg.kapali),uDevam:String(T.uyg.devam),
       kadin:ob.kadin||'',erkek:ob.erkek||'',alan:ob.alan||'',temsilci:ob.temsilci||T.temsilci||'',isveren:ob.isveren||'',hekim:ob.hekim||T.hekim||'',kazaSayi:T.hizmetSay?String(T.kaza):'',ramak:T.ramakList.length?T.ramakList.join(' | '):(T.hizmetSay?'Hizmet kayıtlarına göre yıl içinde ramak kala bildirilmemiştir.':''),
       igu:ob.igu||(tb&&tb.igu)||'',olcumMetin:olcumMetni(R),kontrolMetin:raporMetni(R)||(tb&&tb.yorum)||(paylasilmadi?window.Periyodik.PAYLASILMADI:'')};
     for(var i=0;i<6;i++){ var e=T.egitim[i]||{}; oto['eTarih'+i]=e.tarih||''; oto['eKonu'+i]=e.konu||''; oto['eKisi'+i]=e.kisi||''; }
@@ -161,12 +170,20 @@ window.Koton=(function(){
   }
   /* Genel değerlendirme taslağı: yalnız formdaki kayıtlı bilgilerden; sağlık bilgisi yazılmaz, kullanıcı değiştirebilir */
   function kisaAd(x){ return x[1].replace(/\s*\(.*\)$/,''); }
+  function uygNotu(U){
+    if(!U||!(U.tespit||U.kapali||U.devam)) return '';
+    var m=U.tekrar?'Uygunsuzluk sayılarında aynı metinli uygunsuzluklar 1 kez sayılmıştır ('+U.tekrar+' tekrar kaydı birleştirildi).':'';
+    if(U.genelNot) m+=(m?' ':'')+'“Daha önceki ziyarette tespit edilen uygunsuzlukların, eksikliklerin ve önerilerin devam ettiği gözlenmiştir” ifadesi uygunsuzluk sayısına dahil edilmemiştir.';
+    if(U.onceAcik) m+=(m?' ':'')+'İlk tespiti önceki yıllarda olup hâlâ açık olan '+U.onceAcik+' uygunsuzluk sayıya dahil edilmemiştir.';
+    return m;
+  }
   function genelTaslak(a,kontrol){
     var s=[], y=SEC.yil, t=[], acik=[], giderilen=[], oncelik=[];
     for(var i=0;i<6;i++){ var d=String(a['eTarih'+i]||'').trim(); if(d&&t.indexOf(d)<0) t.push(d); }
     if(t.length) s.push(y+' yılında '+t.join(', ')+(t.length>1?' tarihlerinde':' tarihinde')+' İSG eğitimi verilmiştir.');
     var n=parseInt(a.uTespit,10), k=parseInt(a.uKapali,10), dv=parseInt(a.uDevam,10);
     if(n>0&&k>=0&&dv>=0) s.push(y+' yılında tespit edilen '+n+' uygunsuzluğun '+(k===n&&!dv?'tamamı kapatılmıştır.':k+' tanesi kapatılmış, '+dv+' tanesi devam etmektedir.'));
+    if(a.uNot) s.push(a.uNot);
     KALEM.forEach(function(x){ var c=kontrol[x[0]]; if(c.durum==='UD') (c.gider?giderilen:acik).push(kisaAd(x)); });
     if(giderilen.length) s.push('Periyodik kontrollerde tespit edilen kusurları giderilenler: '+giderilen.join(', ')+'.');
     if(acik.length) s.push('Periyodik kontrollerde uygun bulunmayanlar: '+acik.join(', ')+'.');
