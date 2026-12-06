@@ -124,6 +124,7 @@ window.Koton=(function(){
     V.data.h.forEach(function(h){ if(h.sicil!==r.sicil) return; var v=h.veri||{}, d=G(v.egitim_tarih); if(!d||d.slice(0,4)!==yil) return; var n=parseInt(v.egitimi_tamam_personel,10)||0; if(eg[d]===undefined||n>eg[d]) eg[d]=n; });
     /* iş kazası, ramak kala, çalışan temsilcisi (en son hizmet kaydından), hekim (yer imi ile gelirse) */
     var hs=V.data.h.filter(function(h){ return h.sicil===r.sicil; }).sort(function(x,y){ return String(y.tarih||'').localeCompare(String(x.tarih||'')); }), hy=hs.filter(function(h){ return String(h.tarih||'').slice(0,4)===yil; });
+    out.egitimTarihsiz=hy.filter(function(h){ var v=h.veri||{}; return !String(v.egitim_tarih||'').trim()&&((parseInt(v.egitimi_tamam_personel,10)||0)>0||String(v.egitim_alan_kisiler||'').trim()||String(v.egitim_dosya||'').trim()); }).map(function(h){ return trTarih(G(h.tarih)); });
     out.hizmetSay=hy.length; out.kaza=hy.filter(function(h){ return String((h.veri||{}).is_kazasi_var)==='1'; }).length;
     out.ramakList=hy.filter(function(h){ return String((h.veri||{}).ramak_kala_var)==='1'; }).map(function(h){ return trTarih(G(h.tarih))+': '+String((h.veri||{}).ramak_kala_aciklama||'').trim(); });
     out.temsilci=hs.length?String((hs[0].veri||{}).calisan_temsilcileri||'').trim():''; out.hekim=((r.hekim&&(r.hekim.ad||r.hekim.soyad))?[r.hekim.ad,r.hekim.soyad].join(' ').replace(/\s+/g,' ').trim():'');
@@ -219,6 +220,7 @@ window.Koton=(function(){
     if(U.onceAcik) l.push('Önceki yıllardan hâlâ açık '+U.onceAcik+' uygunsuzluk var; sayılara girmedi.');
     if(U.tarihsiz) l.push('Tespit tarihi okunamayan '+U.tarihsiz+' uygunsuzluk sayılara girmedi.');
     if(U.isaretli) l.push('Uygulamada kapatıldı işaretli ama Teksen’de açık: '+U.isaretli+'.');
+    if(X.T.egitimTarihsiz&&X.T.egitimTarihsiz.length) l.push('Teksen’de eğitim tarihi boş olduğu için forma alınmayan eğitim bilgisi var. Hizmet tarihleri: '+X.T.egitimTarihsiz.join(', ')+'. Teksen’de eğitim tarihini doldurup veriyi yeniden alın.');
     if(X.T.egitim.length>6) l.push(X.T.egitim.length+' eğitim tarihi var; formda 6 satır bulunduğu için ilk 6 tarih alındı.');
     if(kontrolMetni(X).length>900||String(X.a.genel||'').length>1500) l.push('Metin uzun; Excel’de kutuya sığdığını kontrol edin.');
     return l;

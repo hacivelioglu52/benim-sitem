@@ -1066,3 +1066,6 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 
 ## Sürüm 84 (06.12.2026)
 - Koton planı: onaylı rapordan gelmeyen kontrol kalemleri ve ortam ölçüm türleri için açıklamaya "Rapor paylaşılmadı: ..." yazılır. Teksen'de karşılığı olmayan alanları kullanıcı kendisi doldurur.
+
+## Sürüm 85 (06.12.2026)
+- Koton planı: Teksen hizmet kaydında eğitim tarihi boş ama eğitim bilgisi (kişi sayısı, kişiler, dosya) varsa uyarı verir; forma alınmaz.
