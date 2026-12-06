@@ -1077,4 +1077,4 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - İş hijyeni raporundan sayısal ölçümler okunur (aydınlatma, termal, gürültü, toz); Koton ekranında ölçüm kutuları otomatik Uygun / Uygun Değil seçilir, açıklamaya "referans değerlerin içinde/dışında olduğu için uygundur/uygun değildir işaretlenmiştir" yazılır.
 - Rapor yoksa "Rapor görülmedi" yazılır (tüm Koton mağazaları için geçerli).
 - Eski okunmuş hijyen dosyalarında değer yok: "Raporları oku" yeniden çalıştırılmalı.
-- Termal konfor kararı (|PMV|≤0,5, PPD≤%10) uzman onayı gerektirir.
+- Termal konfor: rapordaki referansa göre PMV ±2 içindeyse Uygun (ISO 7730 ±0,5 yalnız bilgi). "Formu görülmedi" cümlesi güncellendi (v88).

@@ -24,11 +24,11 @@ window.Periyodik=(function(){
   }
   function boyut(n){ return n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1).replace('.',',')+' MB'; }
   var SON=''; /* son işlemin sonucu: sayfa yeniden çizilse de görünsün */
-  var PAYLASILMADI='Periyodik kontrol formu firma tarafından paylaşılmadığı için bu bölüm değerlendirilememiştir.';
+  var PAYLASILMADI='Periyodik kontrol formu görülmediği için bu bölüm değerlendirilememiştir.';
 
   /* ---- PDF okuma (kütüphane yalnız gerektiğinde yüklenir; dosya cihazdan çıkmaz) ---- */
   var PDF=null;
-  function pdfAl(){ if(!PDF) PDF=import(new URL('vendor/pdf.min.mjs?v=87',document.baseURI).href).then(function(p){ p.GlobalWorkerOptions.workerSrc=new URL('vendor/pdf.worker.min.mjs?v=87',document.baseURI).href; return p; }).catch(function(e){ PDF=null; throw new Error('PDF okuyucu yüklenemedi. İnternete bağlanıp yeniden deneyin.'); }); return PDF; }
+  function pdfAl(){ if(!PDF) PDF=import(new URL('vendor/pdf.min.mjs?v=88',document.baseURI).href).then(function(p){ p.GlobalWorkerOptions.workerSrc=new URL('vendor/pdf.worker.min.mjs?v=88',document.baseURI).href; return p; }).catch(function(e){ PDF=null; throw new Error('PDF okuyucu yüklenemedi. İnternete bağlanıp yeniden deneyin.'); }); return PDF; }
   async function pdfOku(blob){
     var p=await pdfAl(), is=p.getDocument({data:new Uint8Array(await blob.arrayBuffer()),isEvalSupported:false,verbosity:0});
     try{
