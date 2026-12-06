@@ -19,6 +19,21 @@
   function iso(t){ return t?t.slice(6)+'-'+t.slice(3,5)+'-'+t.slice(0,2):''; }
   function sgkBul(t){ var m=/S[Gg][Kk] S[İi]C[İi]L(?: NO)?\D{0,40}?(\d{21,26})(?!\d)/i.exec(t); if(!m) m=/S[Gg][Kk] S[İi]C[İi]L[^\n]*?\n?\D{0,80}?(\d{21,26})(?!\d)/i.exec(t); return m?m[1]:''; }
 
+  /* İş hijyeni raporu: yalnız sayısal sonuçlar alınır (kişi adı ve T.C. alınmaz) */
+  function sy(s){ return parseFloat(String(s).replace(',','.')); }
+  function hijyenDeger(tum){
+    var t=String(tum).replace(/\s+/g,' '), d={}, m, l;
+    var a=t.lastIndexOf('7.2. Aydınlatma Ölçümü Sonuçları'), b=t.lastIndexOf('7.3. Termal Konfor Ölçümü Sonuçları');
+    if(a>=0&&b>a){ var re=/(\d{2,5}) ?± ?(\d{1,4}) (\d{2,4})(?= |$)/g; l=[]; var z=t.slice(a,b); while((m=re.exec(z))) l.push({v:+m[1],ref:+m[3]}); if(l.length) d.aydinlatma=l; }
+    var c=t.lastIndexOf('Tablo 6. PMV-PPD Ölçüm Sonuçları');
+    if(c>=0){ var e=t.indexOf('8. KİMYASAL',c); var z2=e>c?t.slice(c,e):t.slice(c,c+1500), re2=/Ölçüm \d+ [\d,]+ [\d,]+ [\d,]+ [\d,]+ (-?[\d,]+) ([\d,]+)/g; l=[]; while((m=re2.exec(z2))) l.push({pmv:sy(m[1]),ppd:sy(m[2])}); if(l.length) d.termal=l; }
+    var g=t.lastIndexOf('Tablo 3.');
+    if(g>=0){ var z3=t.slice(g,g+2500), re3=/(\d{2,3},\d) ?± ?(\d{1,2},\d)/g, rp=/\d{2,3},\d (\d{2,3},\d) (\d{2,3},\d) (\d{2},\d) \d{2},\d/g; l=[]; var pk=[]; while((m=rp.exec(z3))) pk.push(sy(m[2])); while((m=re3.exec(z3))) l.push({seviye:sy(m[1]),bel:sy(m[2]),ppeak:pk[l.length]}); if(l.length) d.gurultu=l; }
+    var k=t.lastIndexOf('Tablo 7.');
+    if(k>=0){ var z4=t.slice(k,k+2500), n=(z4.match(/<LOD/gi)||[]).length; if(n) d.toz={deger:new Array(n).fill(0),lod:true}; }
+    return d;
+  }
+
   /* sayfalar: her sayfa için satır dizisi */
   function coz(sayfalar){
     var r={tur:'',no:'',tarih:'',sonraki:'',sicil:'',sonuc:'',kusur:'',olcum:[]};
@@ -33,6 +48,7 @@
       var icindekiler=buyuk((sayfalar.slice(1,5).filter(function(p){ return /İÇİNDEKİLER/.test(buyuk(p.join(' '))); })[0]||[]).join(' '));
       r.olcum=OLCUM.filter(function(o){ return o[1].test(icindekiler); }).map(function(o){ return o[0]; });
       r.sicil=sgkBul(sayfalar.slice(0,5).map(function(p){ return p.join('\n'); }).join('\n'));
+      r.deger=hijyenDeger(tum);
       return r;
     }
     /* başlık: firma bilgilerinden önceki satırlar */

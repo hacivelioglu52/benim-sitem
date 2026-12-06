@@ -1072,3 +1072,9 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 
 ## Sürüm 86 (06.12.2026)
 - Koton planı: aynı metinli uygunsuzluklar 1 kez sayılır (ilk tespit tarihi esas). “Daha önceki ziyarette tespit edilen…” notu sayıya girmez ve genel değerlendirme açıklamasında belirtilir.
+
+## v87
+- İş hijyeni raporundan sayısal ölçümler okunur (aydınlatma, termal, gürültü, toz); Koton ekranında ölçüm kutuları otomatik Uygun / Uygun Değil seçilir, açıklamaya "referans değerlerin içinde/dışında olduğu için uygundur/uygun değildir işaretlenmiştir" yazılır.
+- Rapor yoksa "Rapor görülmedi" yazılır (tüm Koton mağazaları için geçerli).
+- Eski okunmuş hijyen dosyalarında değer yok: "Raporları oku" yeniden çalıştırılmalı.
+- Termal konfor kararı (|PMV|≤0,5, PPD≤%10) uzman onayı gerektirir.
