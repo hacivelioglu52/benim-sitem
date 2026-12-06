@@ -13,6 +13,10 @@ window.Koton=(function(){
   var OLCUM=['Aydınlatma ölçümü','Termal konfor ölçümü','Gürültü ölçümü','Toz ölçümü','İç ortam hava kalitesi ölçümü','Diğer ortam ölçümleri'];
   var BELGE=[['risk','Risk değerlendirmesi',['risk_analizi_dosya']],['adp','Acil durum eylem planı',['acil_durum_dosya']],['plan','Yıllık eğitim ve çalışma planları',['egitim_plani_dosya','calisma_plani_dosya']],['kroki','Acil durum tahliye krokisi',[]]];
   var SEC={sicil:'',yil:'2026',mod:'',secili:{}};
+  /* periyodik kontrol raporları ve mağazaya eklenen dosyalar; sayfa açılırken okunur. null ise bilinmiyor demektir */
+  var PR=null, EKLI=null;
+  function raporOzeti(V,m){ var l=V.lk.byRec[m.sicil]; return PR&&l?window.Periyodik.ozet(PR,l.fid,l.sube||'',SEC.yil):null; }
+  function raporMetni(R){ if(!R) return ''; var s=[]; KALEM.forEach(function(x){ var k=R.kalem[x[0]]; if(k) k.kusur.forEach(function(q){ if(q.metin) s.push(kisaAd(x)+(q.no?' ('+q.no+')':'')+': '+q.metin+'.'); }); }); return s.join('\n'); }
 
   /* ---- kayıt ---- */
   function nesne(x){ return !!x&&typeof x==='object'&&!Array.isArray(x); }
@@ -129,15 +133,17 @@ window.Koton=(function(){
   function etkin(V,m,o,yil){
     var T=teksenden(V,m,yil), y=kayit(o,m.sicil), tb=tabloBul(o,m.sicil), a={};
     var lk=V.lk.byRec[m.sicil], ob=lk?window.Ortak.al(lk.fid,lk.sube):{};
+    var R=raporOzeti(V,m), paylasilmadi=PR!==null&&EKLI!==null&&!tb&&!(R&&R.dosya)&&!EKLI[rakam(m.sicil)];
     var oto={magaza:m.ad,sgk:String(m.sicil),adres:m.r.adres||'',toplam:m.r.calisan?String(m.r.calisan):'',uTespit:String(T.uyg.tespit),uKapali:String(T.uyg.kapali),uDevam:String(T.uyg.devam),
       kadin:ob.kadin||'',erkek:ob.erkek||'',alan:ob.alan||'',temsilci:ob.temsilci||'',isveren:ob.isveren||'',hekim:ob.hekim||'',
-      igu:ob.igu||(tb&&tb.igu)||'',kontrolMetin:(tb&&tb.yorum)||''};
+      igu:ob.igu||(tb&&tb.igu)||'',kontrolMetin:raporMetni(R)||(tb&&tb.yorum)||(paylasilmadi?window.Periyodik.PAYLASILMADI:'')};
     for(var i=0;i<6;i++){ var e=T.egitim[i]||{}; oto['eTarih'+i]=e.tarih||''; oto['eKonu'+i]=e.konu||''; oto['eKisi'+i]=e.kisi||''; }
     Object.keys(oto).forEach(function(k){ a[k]=oto[k]; }); Object.keys(y.a||{}).forEach(function(k){ a[k]=y.a[k]; });
     var kontrol={};
-    KALEM.forEach(function(x){ var e=(y.kontrol||{})[x[0]]||{}, t=tb&&tb.d[x[0]]||''; kontrol[x[0]]={durum:e.durum!==undefined?e.durum:t,tablo:t,elle:e.durum!==undefined,tarih:e.tarih||'',no:e.no||'',gider:e.gider||'',belge:e.belge||''}; });
+    KALEM.forEach(function(x){ var e=(y.kontrol||{})[x[0]]||{}, t=tb&&tb.d[x[0]]||''; var p=R&&R.kalem[x[0]];
+      kontrol[x[0]]={durum:e.durum!==undefined?e.durum:(p?p.durum:t),tablo:t,rapor:p?p.durum:'',elle:e.durum!==undefined,tarih:e.tarih||(p?p.tarih:''),no:e.no||(p?p.no:''),gider:e.gider||'',belge:e.belge||''}; });
     oto.genel=genelTaslak(a,kontrol); if(!y.a||y.a.genel===undefined) a.genel=oto.genel;
-    return {a:a,oto:oto,kontrol:kontrol,T:T,tablo:tb,onay:y.onay||null};
+    return {a:a,oto:oto,kontrol:kontrol,T:T,tablo:tb,R:R,paylasilmadi:paylasilmadi,onay:y.onay||null};
   }
   /* Genel değerlendirme taslağı: yalnız formdaki kayıtlı bilgilerden; sağlık bilgisi yazılmaz, kullanıcı değiştirebilir */
   function kisaAd(x){ return x[1].replace(/\s*\(.*\)$/,''); }
@@ -190,6 +196,13 @@ window.Koton=(function(){
     var l=[], U=X.T.uyg, acik=KALEM.filter(function(x){ var k=X.kontrol[x[0]]; return k.durum==='UD'&&!k.gider; });
     if(acik.length) l.push('Giderilme tarihi yazılmamış uygun olmayan kontrol: '+acik.map(kisaAd).join(', ')+'.');
     if(acik.length&&/iş emri|aksiyon al/i.test(kontrolMetni(X))) l.push('Açıklamada iş emri veya aksiyondan söz ediliyor. Belgesi yoksa metni düzeltin.');
+    var R=X.R;
+    if(X.paylasilmadi&&kontrolMetni(X).indexOf(window.Periyodik.PAYLASILMADI)>=0) l.push('Bu mağaza için periyodik kontrol formu yüklenmemiş; açıklamaya “paylaşılmadı” cümlesi yazıldı. Form varsa önce yükleyin, istemiyorsanız cümleyi silin.');
+    if(R&&R.bekleyen) l.push(R.bekleyen+' periyodik kontrol dosyası onaylanmadı; forma aktarılmadı.');
+    if(R&&R.baskaYil) l.push(R.baskaYil+' onaylı raporun tarihi '+SEC.yil+' yılında değil; forma aktarılmadı.');
+    if(R){ var fark=KALEM.filter(function(x){ var k=X.kontrol[x[0]]; return k.rapor&&((k.tablo&&k.tablo!==k.rapor)||k.durum!==k.rapor); }); if(fark.length) l.push('Onaylı rapor ile formdaki veya tablodaki sonuç farklı: '+fark.map(kisaAd).join(', ')+'.');
+      if(R.onayli&&X.a.kontrolMetin!==X.oto.kontrolMetin&&raporMetni(R)) l.push('Periyodik açıklamayı elle yazmışsınız; rapor kusurlarının metinde olduğunu kontrol edin.');
+      R.hijyen.forEach(function(h){ l.push('İş hijyeni raporu '+(h.no||'')+' ('+trTarih(h.tarih)+'): '+((h.olcum||[]).join(', ')||'ölçüm türü okunamadı')+'. Rapor uygunluk belirtmez; ortam ölçümü kutularını siz seçin.'); }); }
     if(U.onceAcik) l.push('Önceki yıllardan hâlâ açık '+U.onceAcik+' uygunsuzluk var; sayılara girmedi.');
     if(U.tarihsiz) l.push('Tespit tarihi okunamayan '+U.tarihsiz+' uygunsuzluk sayılara girmedi.');
     if(U.isaretli) l.push('Uygulamada kapatıldı işaretli ama Teksen’de açık: '+U.isaretli+'.');
@@ -303,8 +316,10 @@ window.Koton=(function(){
     function dosyaSec(yer,ad,accept,cok,fn){ var i=document.createElement('input'); i.type='file'; i.accept=accept; i.multiple=!!cok; etiketli(yer,ad,i); i.addEventListener('change',function(){ var l=Array.prototype.slice.call(i.files||[]); if(!l.length) return; st('Okunuyor…'); Promise.resolve().then(function(){ return fn(l); }).catch(function(e){ st(e&&e.message||String(e),true); }).then(function(){ i.value=''; }); }); return i; }
     function indir(blob,ad){ window.Rapor.indir(blob,ad); }
 
-    dosyalar().then(function(DL){
+    Promise.all([dosyalar(),window.Periyodik.hepsi().catch(function(){ return null; })]).then(function(sonuc){
+      var DL=sonuc[0];
       if(location.hash.indexOf('#koton')!==0||!kok.isConnected) return;
+      PR=sonuc[1]; EKLI={}; DL.forEach(function(x){ if(x.tur==='ek') EKLI[x.sicil]=1; });
       var sablon=DL.filter(function(x){ return x.tur==='sablon'; })[0], M=magazalar(V);
 
       var s1=katlanir('1. Koton’un boş formu (Excel)'+(sablon?' ✓':''),!sablon); kok.appendChild(s1.d);
@@ -449,8 +464,11 @@ window.Koton=(function(){
         var UYS=[['U','Uygun'],['UD','Uygun değil']];
         function bolum(ad,acik){ var b=katlanir(ad,acik); kok.appendChild(b.d); return b.ic; }
 
+        var lk=V.lk.byRec[m.sicil];
+        if(lk){ var rb=bolum('Periyodik kontrol raporları (yükle, oku, onayla)'+(X.R&&X.R.onayli?' ✓':''),!X.R||!X.R.onayli||!!X.R.bekleyen); window.Periyodik.ciz(UI,rb,lk.fid,lk.sube||'',true); }
         var p=bolum('Periyodik kontroller',true);
-        if(!X.tablo) p.appendChild(E('p','bilgi uyari','Bu mağaza yüklü tabloda yok. Sonuçları elle seçin.'));
+        if(!X.tablo&&!(X.R&&X.R.onayli)) p.appendChild(E('p','bilgi uyari','Bu mağaza için onaylı rapor yok ve yüklü tabloda bulunmuyor. Raporları onaylayın veya sonuçları elle seçin.'));
+        uyarilar(X).filter(function(t){ return /rapor|paylaşılmadı/i.test(t); }).forEach(function(t){ p.appendChild(E('p','not',t)); });
         KALEM.forEach(function(x){
           var k=X.kontrol[x[0]], kutu=katlanir('',k.durum==='UD'); p.appendChild(kutu.d); kutu.d.setAttribute('data-kalem',x[0]);
           var bas=kutu.d.firstChild, not=E('p','not'), ek=E('div');

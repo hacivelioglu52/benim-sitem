@@ -57,6 +57,20 @@ window.Degerlendirme=(function(){
   /* ---- Kayıtlardan öneri (yalnız okur; sonuç ve yorum önerilmez) ---- */
   function trT(iso){ return H.vTr(iso); }
   function tarihler(l){ var g={}; l.forEach(function(t){ if(t) g[t]=1; }); return Object.keys(g).sort(); }
+  var PR=null; /* periyodik kontrol dosyaları; okunana kadar null */
+  /* Yalnız kullanıcının onayladığı periyodik raporlardan öneri */
+  function raporOnerileri(yer,yil){
+    var out=[]; if(!PR) return out;
+    yer.birim.forEach(function(u){
+      var R=window.Periyodik.ozet(PR,u.fid,u.sube||'',yil), ek=yer.birim.length>1&&u.sube?' ('+u.sube+')':'';
+      Object.keys(R.kalem).sort().forEach(function(k){ var x=R.kalem[k];
+        out.push({hedef:0,ad:'Periyodik kontrol raporu: '+window.PeriOku.TUR[k]+ek,tarih:x.tarih,tekrar:String(x.adet),yontem:x.no?'Rapor no: '+x.no:'',sonuc:x.durum==='U'?'Uygun':'Uygun değil'+(x.adet>1?' ('+x.uygunDegil+'/'+x.adet+')':'')+x.kusur.map(function(q){ return q.metin?': '+q.metin:''; }).join(''),kaynak:'Onayladığınız periyodik kontrol raporu'}); });
+      if(R.hijyen.length) out.push({hedef:2,ad:STANDART[1],tarih:tekil(R.hijyen.map(function(h){ return trT(h.tarih); })).join(', '),tekrar:String(R.hijyen.length),yontem:R.hijyen.map(function(h){ return (h.olcum||[]).join(', ')+(h.no?' (rapor no: '+h.no+')':''); }).join('; '),kaynak:'Onayladığınız iş hijyeni ölçüm raporu'});
+    });
+    var dosyaVar=PR.some(function(x){ return yer.birim.some(function(u){ return x.fid===u.fid&&x.sube===(u.sube||''); }); });
+    if(!dosyaVar) out.push({hedef:0,ad:'Periyodik kontroller',tarih:'',tekrar:'',yontem:window.Periyodik.PAYLASILMADI,cumle:true,kaynak:'Bu yer için periyodik kontrol formu yüklenmemiş'});
+    return out;
+  }
   function oneriler(UI,yer,yil){
     var V=UI.veri(), out=[], G=window.Teksen.gunOku, recs=kayitlar(yer), sic={}, anahtar={};
     recs.forEach(function(r){ sic[r.sicil]=1; });
@@ -83,7 +97,7 @@ window.Degerlendirme=(function(){
     ekle(0,'İşyeri ziyaretleri',tarihler(ziy.map(function(z){ return z.tarih; })),ziy.length,'Ziyaret kayıtları');
     var kaza=window.Kaza.oku().list.filter(function(k){ return !k.silindi&&bizim(k)&&yilda(k.tarih); });
     ekle(0,'İş kazası / ramak kala kayıtları ve incelemesi',tarihler(kaza.map(function(k){ return k.tarih; })),kaza.length,'İş kazası takibi (ad aktarılmaz)');
-    return out;
+    return raporOnerileri(yer,yil).concat(out);
   }
   function tekil(l){ var g={}; return l.filter(function(x){ if(g[x]) return false; g[x]=1; return true; }); }
 
@@ -147,20 +161,22 @@ window.Degerlendirme=(function(){
 
       /* öneriler */
       var on=katlanir('2. Kayıtlardan öneri',false);
-      on.ic.appendChild(E('p','not','Sistemde bu yıl için kayıtlı olan işler. “Rapora ekle” yalnız boş alanları doldurur. “Sonuç ve yorum” önerilmez. Kayıtlar eksik olabilir; eklemeden önce kontrol edin.'));
+      on.ic.appendChild(E('p','not','Sistemde bu yıl için kayıtlı olan işler. “Rapora ekle” yalnız boş alanları doldurur. “Sonuç ve yorum” yalnız onayladığınız periyodik kontrol raporlarından önerilir. Kayıtlar eksik olabilir; eklemeden önce kontrol edin.'));
       var onL=E('div'); on.ic.appendChild(onL);
       function onCiz(){
         onL.textContent=''; var L; try{ L=oneriler(UI,yer,SEC.yil); }catch(e){ onL.appendChild(E('p','bilgi uyari','Öneriler hazırlanamadı: '+e.message)); return; }
         if(!L.length){ onL.appendChild(E('p','not',SEC.yil+' yılı için kayıt bulunamadı.')); return; }
         L.forEach(function(o){
-          var s=E('div','satir-fark'); s.appendChild(E('div',null,(o.hedef?o.hedef+'. ':'Ek satır: ')+o.ad)); s.appendChild(E('div','not','Tarih: '+o.tarih+' · Tekrar: '+o.tekrar)); s.appendChild(E('div','not','Kaynak: '+o.kaynak));
+          var s=E('div','satir-fark'); s.appendChild(E('div',null,(o.hedef?o.hedef+'. ':'Ek satır: ')+o.ad)); s.appendChild(E('div','not',o.cumle?o.yontem:'Tarih: '+o.tarih+' · Tekrar: '+o.tekrar+(o.sonuc?' · Sonuç: '+o.sonuc:''))); s.appendChild(E('div','not','Kaynak: '+o.kaynak));
           var b=E('button','dugme','Rapora ekle'); b.type='button'; s.appendChild(b); onL.appendChild(s);
           var hedef=o.hedef?r.satir[o.hedef]:r.ek.filter(function(e){ return e.ad===o.ad; })[0];
-          if(hedef&&String(hedef.tarih||'').trim()){ b.disabled=true; b.textContent=hedef.tarih===o.tarih?'Raporda var':'Bu satırda tarih yazılı'; }
+          if(o.cumle&&hedef){ b.disabled=true; b.textContent='Raporda var'; }
+          else if(hedef&&String(hedef.tarih||'').trim()){ b.disabled=true; b.textContent=hedef.tarih===o.tarih?'Raporda var':'Bu satırda tarih yazılı'; }
           b.addEventListener('click',function(){
             var h;
             if(o.hedef) h=r.satir[o.hedef]||(r.satir[o.hedef]={}); else{ h=r.ek.filter(function(e){ return e.ad===o.ad; })[0]; if(!h){ h={ad:o.ad}; r.ek.push(h); } }
             if(!String(h.tarih||'').trim()) h.tarih=o.tarih; if(!String(h.tekrar||'').trim()) h.tekrar=o.tekrar;
+            ['yontem','sonuc'].forEach(function(k){ if(o[k]&&!String(h[k]||'').trim()) h[k]=o[k]; });
             yaz(); onCiz(); satirCiz();
           });
         });
@@ -188,6 +204,7 @@ window.Degerlendirme=(function(){
       SAGLIK.forEach(function(no){ satirKutu(hb.ic,function(){ return no+'. '+STANDART[no-1]; },function(){ return r.hekim[no]||{}; },function(k,v){ (r.hekim[no]||(r.hekim[no]={}))[k]=v; }); });
 
       onCiz(); satirCiz();
+      window.Periyodik.hepsi().then(function(a){ PR=a; if(onL.isConnected) onCiz(); }).catch(function(){});
       govde.appendChild(durum);
       var is=E('div','islemler alt');
       function cikti(ad,uz,uret){

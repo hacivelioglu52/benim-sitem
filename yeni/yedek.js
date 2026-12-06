@@ -55,7 +55,7 @@ window.Yedek=(function(){
     var kd=await oku(KOTON);
     if(kd&&kd.dosya.length) o.kotonfiles=await Promise.all(kd.dosya.map(async function(x){ return {id:x.id,tur:x.tur,sicil:x.sicil,name:x.name,type:x.type,size:x.size,date:x.date,b:await b64(x.blob)}; }));
     var pf=await oku(FORM);
-    if(pf&&pf.dosya.length) o.formfiles=await Promise.all(pf.dosya.map(async function(x){ return {id:x.id,fid:x.fid,sube:x.sube,name:x.name,type:x.type,size:x.size,date:x.date,b:await b64(x.blob)}; }));
+    if(pf&&pf.dosya.length) o.formfiles=await Promise.all(pf.dosya.map(async function(x){ return {id:x.id,fid:x.fid,sube:x.sube,name:x.name,type:x.type,size:x.size,date:x.date,oku:x.oku,b:await b64(x.blob)}; }));
     var t=await oku(TAKIP); if(t&&t.firms.length) o.takip=t;
     return o;
   }
@@ -131,7 +131,9 @@ window.Yedek=(function(){
       /* Koton dosyaları eklenir; bu cihazdakiler silinmez */
       if(o.kotonfiles&&o.kotonfiles.length) await yazDb(KOTON,{dosya:o.kotonfiles.map(function(x){ return {id:x.id,tur:x.tur,sicil:x.sicil,name:x.name,type:x.type,size:x.size,date:x.date,blob:blobYap(x.b,x.type)}; })},false);
       /* Periyodik kontrol formları eklenir; bu cihazdakiler silinmez */
-      if(o.formfiles&&o.formfiles.length) await yazDb(FORM,{dosya:o.formfiles.map(function(x){ return {id:x.id,fid:x.fid,sube:x.sube,name:x.name,type:x.type,size:x.size,date:x.date,blob:blobYap(x.b,x.type)}; })},false);
+      /* aynı dosyada daha yeni okuma/onay bu cihazdaysa korunur */
+      if(o.formfiles&&o.formfiles.length){ var mevcut={}; ((await oku(FORM)||{}).dosya||[]).forEach(function(x){ mevcut[x.id]=x.oku; });
+        await yazDb(FORM,{dosya:o.formfiles.map(function(x){ var a=mevcut[x.id], g=nesne(x.oku)?x.oku:undefined, k=a&&(!g||(a.t||0)>=(g.t||0))?a:g; var y={id:x.id,fid:x.fid,sube:x.sube,name:x.name,type:x.type,size:x.size,date:x.date,blob:blobYap(x.b,x.type)}; if(k) y.oku=k; return y; })},false); }
       if(o.osgbfiles&&o.osgbfiles.length) await yazDb(OSGB,{files:o.osgbfiles.map(function(x){ return {id:x.id,folder:x.folder,name:x.name,type:x.type,size:x.size,date:x.date,blob:blobYap(x.b,x.type)}; })},false);
     }catch(e){
       var tam=true;

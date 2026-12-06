@@ -261,6 +261,25 @@ window.Plan=(function(){
     note.textContent=st.type==='egt'?('Planda yazacak not: '+HZC[st.hz][0]+' işyeri; '+HZC[st.hz][1]+' (Çalışanların İSG Eğitimlerinin Usul ve Esasları Hakkında Yönetmelik). Süre sütunu tehlike sınıfına göre otomatik gelir; konu ve ay seçimlerini İSG uzmanınız onaylamalıdır.'):'Konu, periyot ve yasal dayanakları işyerinize göre İSG uzmanınız onaylamalıdır.'; }
   var fs=document.getElementById('firm-sel'); if(fs) fs.addEventListener('change',function(){ setTimeout(refresh,0); });
   refresh(); if(HD&&HD.tur&&sType.value!==HD.tur){ sType.value=HD.tur; sType.dispatchEvent(new Event('change')); } var tpb=document.getElementById('tab-plan'); if(tpb) tpb.addEventListener('click',function(){ setTimeout(refresh,0); });
+  if(HD&&HD.periyodik) periyodikIsle(HD.periyodik);
+  /* Onaylı periyodik raporlardaki sonraki kontrol aylarını çalışma planı satırlarına işler (kullanıcı onayıyla) */
+  function periyodikIsle(P2){
+    var SATIR=[['Elektrik tesisatı periyodik kontrolü',['elektrik']],['Topraklama tesisatı periyodik kontrolü',['toprak']],['Yangın tesisatı, hortumlar',['korunma']],['Havalandırma ve klima tesisatı periyodik',['hava']],['Yangın söndürme cihazı',['tup']],['Paratoner periyodik',['paratoner']],['Jeneratör periyodik',['diger']],['Yürüyen merdiven',['merdiven']],['Asansör (insan',['asansor']],['Elektrik tesisatı periyodik kontrolleri (',['elektrik','toprak','paratoner']],['Mekanik iş ekipmanı periyodik',['korunma','hava','tup','merdiven','diger']]];
+    function aylar(k){ var l=[]; k.forEach(function(x){ (P2.aylar[x]||[]).forEach(function(a){ if(l.indexOf(a)<0) l.push(a); }); }); return l.sort(function(a,b){ return a-b; }); }
+    cur();
+    var kullanilan={}, ozet=[];
+    SATIR.forEach(function(s){ var a=aylar(s[1]); if(!a.length) return; s[1].forEach(function(k){ if(P2.aylar[k]) kullanilan[k]=1; }); if(s[1].length===1) ozet.push(window.PeriOku.TUR[s[1][0]]+': '+a.map(function(x){ return MO[x-1]; }).join(', ')); });
+    var yok=Object.keys(P2.aylar).filter(function(k){ return !kullanilan[k]; });
+    var m=(F()&&F().name||'Firma')+' yıllık çalışma planı, '+P2.yil+(P2.sube?', şube: '+P2.sube:'')+'\n\n'+ozet.join('\n')+(yok.length?'\n\nPlanda ayrı satırı olmayan (işlenmeyecek): '+yok.map(function(k){ return window.PeriOku.TUR[k]; }).join(', '):'');
+    if((st.f.sube||'')&&st.f.sube!==P2.sube) m+='\n\nDİKKAT: Bu firmada tek plan tutulur; şu an “'+st.f.sube+'” şubesine ayarlı. Şube ve periyodik kontrol ayları değişecek.';
+    if(st.year!==P2.yil) m+='\n\nPlanın yılı '+st.year+' yerine '+P2.yil+' olacak.';
+    if(!confirm(m+'\n\nİlgili satırların ayları işlensin mi?')) return;
+    var eskiKapsam=st.scope, n=0;
+    st.type='cal'; st.year=P2.yil; st.f.sube=P2.sube; if(st.lay==='ref') st.lay='std';
+    ['ozet','kap'].forEach(function(k){ st.scope=k; rowsOf().forEach(function(r){ if(r.g) return; for(var i=0;i<SATIR.length;i++) if(String(r.n).indexOf(SATIR[i][0])===0){ var a=aylar(SATIR[i][1]); if(a.length){ r.mu=1; r.m=a; n++; } break; } }); });
+    st.scope=eskiKapsam; var inf=infoFor(F(),P2.sube); if(Object.keys(inf).length) applyInfo(st,inf); st.ed=1; save(); refresh();
+    setStatus(n?'Periyodik kontrol ayları '+P2.yil+' çalışma planına işlendi. “Konuları ve ayları düzenle” bölümünden kontrol edin.':'Planda eşleşen satır bulunamadı.',n?'ok':'bad');
+  }
   /* ---- ortak veri ---- */
   function meta(){ var f=FF()||{}, t=st.type==='egt'?'YILLIK EĞİTİM PLANI':'YILLIK ÇALIŞMA PLANI'; var firm=((st.f.unv||f.name||'')+(st.f.sube&&st.f.sube.trim()?' '+st.f.sube.trim():'')).toLocaleUpperCase('tr').replace(/\s+/g,' ').trim(); return {firm:firm, title:'İŞ SAĞLIĞI VE GÜVENLİĞİ '+(st.year||'')+' YILI '+t, th:st.type==='egt'?'EĞİTİM KONUSU':'İŞİN KONUSU', dh:st.type==='egt'?'SÜRE':'PERİYOT'}; }
   function ds(v){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||''); return m?m[3]+'.'+m[2]+'.'+m[1]:(v||''); }
