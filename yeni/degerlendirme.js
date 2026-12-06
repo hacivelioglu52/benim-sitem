@@ -275,6 +275,13 @@ window.Degerlendirme=(function(){
       }
       cikti('PDF indir','pdf',function(R){ return window.PdfIndir.pdf(R); });
       cikti('Word indir','docx',function(R){ return window.Rapor.word(R); });
+      /* Excel: tek sayfa; gruplu formda grup başlıkları satır olarak yazılır, imzalar sona eklenir */
+      cikti('Excel indir','xlsx',function(R){
+        var b0=R.bolumler[0], satirlar=[], bos=b0.sutunlar.map(function(){ return ''; });
+        R.bolumler.forEach(function(b,i){ if(R.bolumler.length>1){ var h=bos.slice(); h[1]=b.ad; if(i) satirlar.push(bos.slice()); satirlar.push(h); } b.satirlar.forEach(function(x){ satirlar.push(x); }); });
+        satirlar.push(bos.slice()); (R.imzalar||[]).forEach(function(im){ var h=bos.slice(); h[1]=im[0]+(im[1]?': '+im[1]:' (imza)'); satirlar.push(h); });
+        return window.Rapor.excel({baslik:R.baslik,notlar:R.notlar,bolumler:[{id:'deg',ad:'Rapor',kisa:'Rapor',bos:'',sutunlar:b0.sutunlar,satirlar:satirlar}]});
+      });
       govde.appendChild(is);
     }
     ciz();

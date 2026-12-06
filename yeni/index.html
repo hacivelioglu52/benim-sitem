@@ -290,6 +290,8 @@ a.akis-satir b{color:var(--ana)}
 .akis-dosya{padding:8px 0;border-bottom:1px solid var(--cizgi);overflow-wrap:anywhere}
 .akis-dosya b,.akis-dosya small{display:block}
 .akis-dosya small{font-size:13px;color:var(--soluk)}
+.akis-notsatir{padding:4px 0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.akis-notsatir small{color:var(--soluk);overflow-wrap:anywhere}
 .akis-dosya-is{display:flex;gap:8px;margin-top:6px}
 @media screen and (min-width:1000px){
   .akis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:start}
@@ -379,49 +381,50 @@ a.akis-satir b{color:var(--ana)}
 <div id="bekleyen-not" role="status" hidden>Diğer cihazdan yeni not geldi, bekliyor. Almak için yazı kutusunun dışında boş bir yere dokunun.</div>
 <footer>
   Şube adı değiştirme, toplu silme ve Teksen verisi silme: <a href="../index.html">eski uygulamada</a>.<br>
-  <span id="appver">Yeni sürüm 81 · 06.12.2026</span><span id="cevrimdisi"></span><span id="esitdurum"></span>
+  <span id="appver">Yeni sürüm 82 · 06.12.2026</span><span id="cevrimdisi"></span><span id="esitdurum"></span>
 </footer>
 <dialog id="pencere" aria-labelledby="pencere-baslik">
   <div class="pencere-ust"><h2 id="pencere-baslik"></h2><button type="button" id="pencere-kapat">Kapat</button></div>
   <div id="pencere-icerik"></div>
 </dialog>
-<script src="hesap.js?v=81"></script>
-<script src="veri.js?v=81"></script>
-<script src="uygkapat.js?v=81"></script>
-<script src="kayit.js?v=81"></script>
-<script src="yedek.js?v=81"></script>
-<script src="personel.js?v=81"></script>
-<script src="teksen.js?v=81"></script>
-<script src="jszip.min.js?v=81"></script>
-<script src="rapor.js?v=81"></script>
-<script src="pdfindir.js?v=81"></script>
-<script src="evrak.js?v=81"></script>
-<script src="depo.js?v=81"></script>
-<script src="teksenpdf.js?v=81"></script>
-<script src="katilim.js?v=81"></script>
-<script src="sinav.js?v=81"></script>
-<script src="kaza.js?v=81"></script>
-<script src="plan.js?v=81"></script>
-<script src="degerlendirme.js?v=81"></script>
-<script src="ortak.js?v=81"></script>
-<script src="koton.js?v=81"></script>
-<script src="eski.js?v=81"></script>
-<script src="ziyaret.js?v=81"></script>
-<script src="kontrol.js?v=81"></script>
-<script src="esitle.js?v=81"></script>
-<script src="teksen-esit.js?v=81"></script>
-<script src="kontrol-esit.js?v=81"></script>
-<script src="uygkapat-esit.js?v=81"></script>
-<script src="kaza-esit.js?v=81"></script>
-<script src="fark-esit.js?v=81"></script>
-<script src="karne.js?v=81"></script>
-<script src="planal.js?v=81"></script>
-<script src="program.js?v=81"></script>
-<script src="hazirlik.js?v=81"></script>
-<script src="perioku.js?v=81"></script>
-<script src="periyodik.js?v=81"></script>
-<script src="akis.js?v=81"></script>
-<script src="uygulama.js?v=81"></script>
+<script src="hesap.js?v=82"></script>
+<script src="veri.js?v=82"></script>
+<script src="uygkapat.js?v=82"></script>
+<script src="kayit.js?v=82"></script>
+<script src="yedek.js?v=82"></script>
+<script src="personel.js?v=82"></script>
+<script src="teksen.js?v=82"></script>
+<script src="jszip.min.js?v=82"></script>
+<script src="rapor.js?v=82"></script>
+<script src="pdfindir.js?v=82"></script>
+<script src="evrak.js?v=82"></script>
+<script src="depo.js?v=82"></script>
+<script src="teksenpdf.js?v=82"></script>
+<script src="katilim.js?v=82"></script>
+<script src="sinav.js?v=82"></script>
+<script src="kaza.js?v=82"></script>
+<script src="plan.js?v=82"></script>
+<script src="degerlendirme.js?v=82"></script>
+<script src="ortak.js?v=82"></script>
+<script src="koton.js?v=82"></script>
+<script src="eski.js?v=82"></script>
+<script src="ziyaret.js?v=82"></script>
+<script src="kontrol.js?v=82"></script>
+<script src="esitle.js?v=82"></script>
+<script src="teksen-esit.js?v=82"></script>
+<script src="kontrol-esit.js?v=82"></script>
+<script src="uygkapat-esit.js?v=82"></script>
+<script src="kaza-esit.js?v=82"></script>
+<script src="fark-esit.js?v=82"></script>
+<script src="karne.js?v=82"></script>
+<script src="planal.js?v=82"></script>
+<script src="program.js?v=82"></script>
+<script src="hazirlik.js?v=82"></script>
+<script src="perioku.js?v=82"></script>
+<script src="periyodik.js?v=82"></script>
+<script src="belge.js?v=82"></script>
+<script src="akis.js?v=82"></script>
+<script src="uygulama.js?v=82"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(r){

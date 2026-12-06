@@ -158,6 +158,7 @@ window.Akis=(function(){
           var o={ad:b.ad,alt:b.msg+(b.last?' · son dosya '+H.vTr(b.last):'')+(h?' · '+h.yazi+' ›':''),rozet:DAD[b.d],sinif:SINIF[b.d]};
           if(h){ o.href=h.href; o.once=h.once; } else o.tik=function(){ var p=UI.pencere(b.ad); p.appendChild(E('p','bilgi',DAD[b.d]+' · '+b.msg+(b.last?' · son dosya '+H.vTr(b.last):''))); p.appendChild(E('p','not','Bu bilgi Teksen’den gelir; bu uygulamada değiştirilmez.')); };
           satir(s4,o);
+          window.Belge.ekle(UI,s4,F.id,U.sube,b,!ak2&&K.onayli(),function(){ UI.ciz(); });
         });
       });
       window.Periyodik.ciz(UI,s4,F.id,U.sube,!ak2&&K.onayli());

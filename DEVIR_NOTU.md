@@ -1050,3 +1050,10 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - PDF ve Word aynı yapıdan; sağlık satırlarına hiçbir şey yazılmaz; T.C. kontrolü kl alanlarını da kapsar.
 - Test (uydurma firma, yerel sunucu, 1300 px): üç biçimde de PDF ve Word iniyor, kontrol formu PDF'i gözle bakıldı, konsol hatası yok. **Gerçek veri ve gerçek cihaz denenmedi; Excel (xlsx) çıktısı yok (Word/PDF).** Sürüm 81 (v=81, kigu-v81).
 - Sıradaki: Kerem'in denemesi (v80 raporları + v81 biçimler); sonra hazırlanmayan belgeler için Var/Yok + tarih + not; tatbikat planı taslağı; istenirse EK-2 Excel çıktısı ve "çalışan temsilcisi ataması" gibi sabit satırlı Word biçimi (C).
+
+## Sürüm 82 (06.12.2026) — Değerlendirme raporu Excel çıktısı ve belge Var/Yok notu
+- Kerem: "excel türü de olsun"; belge Var/Yok + tarih + not onaylandı ("veriler Teksen'den çekilecek"). Yeni gönderilen 11 dosya çoğunlukla tekrar; Panoto İSG-F.26 (boş EK-2) ve Devpack 2019 (EK-2) mevcut biçimlerle karşılanır. "Olay Değerlendirme Formu" ve "İSG-L.11 yıllık eğitim değerlendirme soruları" yanlışlıkla gönderildi; Kerem "ayrı iş olarak hazırlarız, önce eldeki iş" dedi → **bekleyen işler** (olay formu → iş kazası/DÖF tarafı; L.11 → Sınav hazırla).
+- `degerlendirme.js`: "Excel indir" (3 biçimde de; tek sayfa, gruplu formda grup başlık satırları, imzalar sona). `Rapor.excel` kullanır. xlsx openpyxl ile açıldı.
+- Yeni `belge.js` (`kigu-belge-v1`): Firma→Şube→Evraklar ekranında Teksen durumu Eksik/Dolmuş/Bilgi alınmamış/Kontrol edin olan belge satırının altında "Var / Yok notu ekle" (Var/Yok, tarih, not; T.C. engeli). **Teksen durumu ve sayaçlar değişmez**; not yalnız yanında "Elle not: …" olarak görünür. Boş seçince not silinir. Yedeğe girer (`belge`), geri yüklemede son değiştirilen kalır; cihaz eşitlemesi yok. Akkurtlar'da yalnız görüntülenir.
+- Test (uydurma): Excel iki biçimde indi/okundu; not ekleme, kalıcılık, yedekte `belge` anahtarı var; konsol hatası yok. **Gerçek veri ve cihaz denenmedi.** Sürüm 82.
+- Sıradaki: tatbikat planı taslağı (Kerem senaryo örneği verecek); Olay Değerlendirme Formu ve L.11 işleri (ayrı); Kerem'in v80–v82 denemeleri.
