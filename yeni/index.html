@@ -25,6 +25,9 @@ h1{font-size:22px;margin:4px 0 2px;overflow-wrap:anywhere}
 .yol{display:flex;gap:16px;flex-wrap:wrap}
 .yol a{color:var(--ana);text-decoration:none;padding:6px 0}
 .kutular{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.kutular.alti{grid-template-columns:repeat(2,1fr)}
+@media (min-width:700px){.kutular.alti{grid-template-columns:repeat(3,1fr)}}
+.kutular.alti .kutu{min-height:110px}
 .kutu{display:flex;flex-direction:column;gap:3px;min-height:92px;padding:12px;background:var(--yuzey);border:1px solid var(--cizgi);border-left:4px solid var(--cizgi);border-radius:12px;color:inherit;text-decoration:none;text-align:left;font:inherit}
 a.kutu,button.kutu{cursor:pointer}
 .ana-gruplar{display:flex;flex-direction:column;gap:8px}
@@ -334,97 +337,67 @@ a.akis-satir b{color:var(--ana)}
 <body>
 <nav id="yanmenu" aria-label="Menü">
   <span class="marka">Kerem İGU</span>
-  <p>Günlük</p>
   <a href="#ana" data-menu="ana"><span>Ana sayfa</span></a>
   <a href="#bugun" data-menu="bugun"><span>Bugün</span></a>
-  <details class="mg"><summary><span>Ziyaret ve kontrol</span></summary>
-    <a href="#takvim" data-menu="takvim"><span>Ziyaret takvimi</span></a>
-    <a href="#ziyaret" data-menu="ziyaret"><span>Ziyaret</span></a>
-    <a href="#program" data-menu="program"><span>Ziyaret programı</span></a>
-    <a href="#kontrol" data-menu="kontrol"><span>Kontrol ve ölçüm</span></a>
-    <a href="#kaza" data-menu="kaza"><span>İş kazası takibi</span></a>
-  </details>
-  <details class="mg"><summary><span>Firma ve personel</span></summary>
-    <a href="#firmalar" data-menu="firmalar"><span>Firmalar</span></a>
-    <a href="#personel" data-menu="personel"><span>Personel</span></a>
-    <a href="#karne" data-menu="karne"><span>Firma karnesi</span></a>
-    <button type="button" id="menu-teksen">Teksen verisi al</button>
-  </details>
-  <details class="mg"><summary><span>Evrak</span></summary>
-    <a href="#evrak" data-menu="evrak"><span>Evrak durumu</span></a>
-    <a href="#depo" data-menu="depo"><span>Evrak deposu</span></a>
-    <a href="#katilim" data-menu="katilim"><span>Eğitim katılım formu</span></a>
-    <a href="#sinav" data-menu="sinav"><span>Sınav hazırla</span></a>
-    <a href="#sertifika" data-menu="sertifika"><span>Sertifika (İSG)</span></a>
-    <a href="#plan" data-menu="plan"><span>Yıllık plan</span></a>
-    <a href="#degerlendirme" data-menu="degerlendirme"><span>Yıllık değerlendirme raporu</span></a>
-    <a href="#ortak" data-menu="ortak"><span>Şube ortak bilgileri</span></a>
-    <a href="#koton" data-menu="koton"><span>Koton yıl sonu raporu</span></a>
-    <a href="#risk" data-menu="risk"><span>Risk değerlendirme (RD)</span></a>
-    <a href="#acilrehber" data-menu="acilrehber"><span>Acil durum rehberi</span></a>
-    <a href="#afis" data-menu="afis"><span>Görsel afiş</span></a>
-    <a href="#ocr" data-menu="ocr"><span>Resimden yazıya</span></a>
-  </details>
-  <details class="mg"><summary><span>Rapor ve sistem</span><span class="isaret grup-isaret" hidden>!</span></summary>
-    <a href="#raporlar" data-menu="raporlar"><span>Raporlar</span></a>
-    <a href="#esitle" data-menu="esitle"><span>İki cihaz eşitleme</span><span class="isaret" id="menu-uyari" role="img" hidden>!</span></a>
-    <a href="#fark" data-menu="fark"><span>Cihaz farkı</span></a>
-    <a href="#ayarlar" data-menu="ayarlar"><span>Ayarlar ve yedek</span></a>
-    <button type="button" id="menu-kvkk">KVKK hatırlatması</button>
-  </details>
+  <a href="#firmalar" data-menu="firmalar"><span>Firmalar</span></a>
+  <a href="#evraklar" data-menu="evraklar"><span>Evrak</span></a>
+  <a href="#egitim" data-menu="egitim"><span>Eğitim</span></a>
+  <a href="#tek" data-menu="tek"><span>Teksen</span></a>
+  <a href="#ayarlar" data-menu="ayarlar"><span>Ayarlar</span><span class="isaret" id="menu-uyari" role="img" hidden>!</span></a>
 </nav>
 <header><div class="ust">
   <span class="marka">Kerem İGU</span>
-  <nav class="sekmeler" aria-label="Sayfalar"><a href="#ana" data-sekme="ana">Ana sayfa</a><a href="#bugun" data-sekme="bugun">Bugün</a><a href="#firmalar" data-sekme="firmalar">Firmalar</a><a href="#personel" data-sekme="personel">Personel</a></nav>
+  <nav class="sekmeler" aria-label="Sayfalar"><a href="#ana" data-sekme="ana">Ana</a><a href="#bugun" data-sekme="bugun">Bugün</a><a href="#firmalar" data-sekme="firmalar">Firmalar</a><a href="#evraklar" data-sekme="evraklar">Evrak</a><a href="#egitim" data-sekme="egitim">Eğitim</a><a href="#tek" data-sekme="tek">Teksen</a><a href="#ayarlar" data-sekme="ayarlar">Ayarlar</a></nav>
 </div></header>
 <main id="ana"><p>Veriler okunuyor…</p></main>
 <div id="bekleyen-not" role="status" hidden>Diğer cihazdan yeni not geldi, bekliyor. Almak için yazı kutusunun dışında boş bir yere dokunun.</div>
 <footer>
   Şube adı değiştirme, toplu silme ve Teksen verisi silme: <a href="../index.html">eski uygulamada</a>.<br>
-  <span id="appver">Yeni sürüm 90 · 06.12.2026</span><span id="cevrimdisi"></span><span id="esitdurum"></span>
+  <span id="appver">Yeni sürüm 91 · 07.12.2026</span><span id="cevrimdisi"></span><span id="esitdurum"></span>
 </footer>
 <dialog id="pencere" aria-labelledby="pencere-baslik">
   <div class="pencere-ust"><h2 id="pencere-baslik"></h2><button type="button" id="pencere-kapat">Kapat</button></div>
   <div id="pencere-icerik"></div>
 </dialog>
-<script src="hesap.js?v=90"></script>
-<script src="veri.js?v=90"></script>
-<script src="uygkapat.js?v=90"></script>
-<script src="kayit.js?v=90"></script>
-<script src="yedek.js?v=90"></script>
-<script src="personel.js?v=90"></script>
-<script src="teksen.js?v=90"></script>
-<script src="jszip.min.js?v=90"></script>
-<script src="rapor.js?v=90"></script>
-<script src="pdfindir.js?v=90"></script>
-<script src="evrak.js?v=90"></script>
-<script src="depo.js?v=90"></script>
-<script src="teksenpdf.js?v=90"></script>
-<script src="katilim.js?v=90"></script>
-<script src="sinav.js?v=90"></script>
-<script src="kaza.js?v=90"></script>
-<script src="plan.js?v=90"></script>
-<script src="degerlendirme.js?v=90"></script>
-<script src="ortak.js?v=90"></script>
-<script src="koton.js?v=90"></script>
-<script src="eski.js?v=90"></script>
-<script src="ziyaret.js?v=90"></script>
-<script src="kontrol.js?v=90"></script>
-<script src="esitle.js?v=90"></script>
-<script src="teksen-esit.js?v=90"></script>
-<script src="kontrol-esit.js?v=90"></script>
-<script src="uygkapat-esit.js?v=90"></script>
-<script src="kaza-esit.js?v=90"></script>
-<script src="fark-esit.js?v=90"></script>
-<script src="karne.js?v=90"></script>
-<script src="planal.js?v=90"></script>
-<script src="program.js?v=90"></script>
-<script src="hazirlik.js?v=90"></script>
-<script src="perioku.js?v=90"></script>
-<script src="periyodik.js?v=90"></script>
-<script src="belge.js?v=90"></script>
-<script src="akis.js?v=90"></script>
-<script src="uygulama.js?v=90"></script>
+<script src="hesap.js?v=91"></script>
+<script src="veri.js?v=91"></script>
+<script src="uygkapat.js?v=91"></script>
+<script src="kayit.js?v=91"></script>
+<script src="yedek.js?v=91"></script>
+<script src="personel.js?v=91"></script>
+<script src="teksen.js?v=91"></script>
+<script src="jszip.min.js?v=91"></script>
+<script src="rapor.js?v=91"></script>
+<script src="pdfindir.js?v=91"></script>
+<script src="evrak.js?v=91"></script>
+<script src="depo.js?v=91"></script>
+<script src="teksenpdf.js?v=91"></script>
+<script src="katilim.js?v=91"></script>
+<script src="sinav.js?v=91"></script>
+<script src="kaza.js?v=91"></script>
+<script src="plan.js?v=91"></script>
+<script src="degerlendirme.js?v=91"></script>
+<script src="ortak.js?v=91"></script>
+<script src="koton.js?v=91"></script>
+<script src="eski.js?v=91"></script>
+<script src="ziyaret.js?v=91"></script>
+<script src="kontrol.js?v=91"></script>
+<script src="esitle.js?v=91"></script>
+<script src="teksen-esit.js?v=91"></script>
+<script src="kontrol-esit.js?v=91"></script>
+<script src="uygkapat-esit.js?v=91"></script>
+<script src="kaza-esit.js?v=91"></script>
+<script src="fark-esit.js?v=91"></script>
+<script src="karne.js?v=91"></script>
+<script src="planal.js?v=91"></script>
+<script src="program.js?v=91"></script>
+<script src="hazirlik.js?v=91"></script>
+<script src="merkez.js?v=91"></script>
+<script src="perioku.js?v=91"></script>
+<script src="periyodik.js?v=91"></script>
+<script src="belge.js?v=91"></script>
+<script src="akis.js?v=91"></script>
+<script src="uygulama.js?v=91"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(r){
