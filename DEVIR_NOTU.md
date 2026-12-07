@@ -1078,3 +1078,11 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Rapor yoksa "Rapor görülmedi" yazılır (tüm Koton mağazaları için geçerli).
 - Eski okunmuş hijyen dosyalarında değer yok: "Raporları oku" yeniden çalıştırılmalı.
 - Termal konfor: rapordaki referansa göre PMV ±2 içindeyse Uygun (ISO 7730 ±0,5 yalnız bilgi). "Formu görülmedi" cümlesi güncellendi (v88).
+
+## v89–v91 (07.12.2026)
+- v89: hijyen toz tablosunda sayısal sonuç (örn. 0,55 ± 0,08) okunur; yalnız <LOD olanlar "algılama sınırı altı" sayılır.
+- v90: hijyen gürültü tablosu satır bölünmesine dayanıklı okunur (Beşiktaş örneği).
+- v91: ana sayfa 6 alan: Bugün, Firmalar, Evrak, Eğitim, Teksen, Ayarlar (yan menü ve üst sekmeler de aynı). Yeni dosya merkez.js: Bugün sayfası (günün tarihi + Teksen aylık planına göre bugünün yerleri, "Ziyareti başlat", yapılması gerekenler listesi, Yeni ziyaret), Evrak, Eğitim (iki bölüm), Teksen sayfaları. Eski "Bugün" uyarı sayfası #uyarilar adresine taşındı. Aylık ziyaret planı "Teksen > Aylık ziyaret planını al" ile alınır; plan yoksa Bugün boş kalır.
+- Koton 2026 planları: 14 mağaza teslim edildi (Alemdağ, Metropol, Capitol, Demirören, Odakule, Beşiktaş, Metrogarden, Harbiye, İstmarina, Kavacık, Canpark, Atlaspark, Meydan, Finans Merkezi). Betikler depo dışı (doldur_*.py). Finans Merkezi yeni açılış: periyodik/hijyen "Rapor görülmedi", eğitim boş, hekim ve adres boş. Aralık ziyaretleri yapılınca planlar yeniden üretilecek.
+- Yol haritası (Kerem onayı 07.12): "İSG Saha Asistanı" mevcut uygulamanın üstüne eklenir. Aşama 1 (6 kutu, Bugün) yapıldı. Sıradaki Aşama 2: ziyaret sihirbazı (eksikler → personel güncelleme [fotoğraf/Excel/düz yazı] → gelmeyenler → kaza → iş başı/oryantasyon eğitimi → bitir). Aşama 3: evrak okuma+onay, katılım formları, kaza evrakları. Aşama 4: fotoğraf analizi, sınav, şablon doldurma. Ziyaret takvimi Teksen planından. Eğitim slaytları ve sınav soruları hazır değil; Claude oluşturacak. Kişisel veri (personel listesi/fotoğraf) depoya konmaz.
+- Rehber dokümanı: "İSG Saha Asistanı – Program Hazırlama Rehberi" (Claude Docs).
