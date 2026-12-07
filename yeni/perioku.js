@@ -30,7 +30,7 @@
     var g=t.lastIndexOf('Tablo 3.');
     if(g>=0){ var z3=t.slice(g,g+2500), re3=/(\d{2,3},\d) ?± ?(\d{1,2},\d)/g, rp=/\d{2,3},\d (\d{2,3},\d) (\d{2,3},\d) (\d{2},\d) \d{2},\d/g; l=[]; var pk=[]; while((m=rp.exec(z3))) pk.push(sy(m[2])); while((m=re3.exec(z3))) l.push({seviye:sy(m[1]),bel:sy(m[2]),ppeak:pk[l.length]}); if(l.length) d.gurultu=l; }
     var k=t.lastIndexOf('Tablo 7.');
-    if(k>=0){ var z4=t.slice(k,k+2500), n=(z4.match(/<LOD/gi)||[]).length; if(n) d.toz={deger:new Array(n).fill(0),lod:true}; }
+    if(k>=0){ var z4=t.slice(k,k+2500), e4=z4.indexOf('SINIR DEĞER REFERANS'); if(e4>0) z4=z4.slice(0,e4); var re4=/<LOD|(\d+,\d+) ?± ?\d+,\d+/g; l=[]; while((m=re4.exec(z4))) l.push(m[1]?sy(m[1]):0); if(l.length) d.toz={deger:l,lod:/<LOD/.test(z4)}; }
     return d;
   }
 

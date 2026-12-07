@@ -27,7 +27,7 @@ window.Koton=(function(){
     if(d.aydinlatma&&d.aydinlatma.length){ var alt=d.aydinlatma.filter(function(x){ return x.v<x.ref; }); ekle(0,!alt.length,'Aydınlatma:','('+d.aydinlatma.map(function(x){return x.v+'/'+x.ref;}).join(', ')+' lux, ölçülen/referans)','('+alt.map(function(x){return x.v+'/'+x.ref;}).join(', ')+' lux, ölçülen/referans)'); }
     if(d.termal&&d.termal.length){ var kt=d.termal.filter(function(x){ return Math.abs(x.pmv)>2; }); var tx='(PMV '+d.termal.map(function(x){return fm(x.pmv);}).join(' / ')+', PPD %'+d.termal.map(function(x){return fm(x.ppd);}).join(' / ')+'; rapordaki referansa göre PMV ±2 aralığında WBGT ölçümü gerekmez; TS EN ISO 7730 konfor aralığı ±0,5 bilgi olarak anılmıştır)'; ekle(1,!kt.length,'Termal konfor:',tx,tx); }
     if(d.gurultu&&d.gurultu.length){ var kg=d.gurultu.filter(function(x){ return x.seviye+(x.bel||0)>=80||(x.ppeak&&x.ppeak>=135); }); var gx='('+d.gurultu.map(function(x){return fm(x.seviye)+' ± '+fm(x.bel||0)+' dB(A)'+(x.ppeak?', Ppeak '+fm(x.ppeak)+' dB(C)':'');}).join('; ')+'; referans 80 dB(A), Ppeak 135 dB(C))'; ekle(2,!kg.length,'Gürültü:',gx,gx); }
-    if(d.toz&&d.toz.length&&d.toz.every(function(x){return x===0;})) ekle(3,true,'Toz:','(sonuç <LOD, ölçüm sınırının altında)','');
+    if(d.toz&&d.toz.length){ var kz=d.toz.filter(function(x){ return x>=5; }); var zx='('+d.toz.map(function(x){return x?fm(x)+' mg/m³':'<LOD';}).join(', ')+'; sınır değer 5 mg/m³)'; ekle(3,!kz.length,'Toz:',zx,zx); }
     return {k:k,metin:m.join(' ')};
   }
   function olcumMetni(R){
