@@ -21,5 +21,23 @@ window.Siklik=(function(){
     var b=E('button','dugme ana','Kaydet'); b.type='button'; p.appendChild(b);
     b.addEventListener('click',function(){ var v=s.value==='ozel'?+n.value:+s.value; if(s.value==='ozel'&&!(v>=1&&v<=730)) return; (tc&&tc.checked?tum:[sicil]).forEach(function(x){ yaz(x,v); }); var kb=document.getElementById('pencere-kapat'); if(kb) kb.click(); if(bitti) bitti(); });
   }
-  return {gun:gun,yaz:yaz,etiket:etiket,pencere:pencere,HAZIR:HAZIR};
+  /* Sayfa: firma → şubeler → sıklık ayarı */
+  function sayfa(UI,fid){
+    var E=UI.E, V=UI.veri(), H=window.Hesap, ana=document.getElementById('ana'), G={}, sira=[];
+    V.data.f.forEach(function(r){ var l=V.lk.byRec[r.sicil]; if(!l) return; var F=UI.firma(l.fid); if(!F) return; if(!G[l.fid]){ G[l.fid]={ad:UI.firmaAd(F),L:[]}; sira.push(l.fid); } G[l.fid].L.push(r); });
+    sira.sort(function(a,b){ return G[a].ad.localeCompare(G[b].ad,'tr'); });
+    function alt(r){ var g=gun(r.sicil); return g?etiket(g)+' (senin ayarın)':'Teksen: '+(r.periyot||'bilinmiyor'); }
+    if(!fid||!G[fid]){
+      UI.sayfa('Ziyaret sıklıkları','Firmayı seçin; şubelerin ziyaret sıklığını kendiniz yazın.',[['Firmalar','#firmalar']]);
+      var g=UI.izgara(); sira.forEach(function(k){ var n=G[k].L.filter(function(r){ return gun(r.sicil); }).length; UI.kutu(g,{sayi:n||'',ad:G[k].ad,alt:G[k].L.length+' şube',href:'#siklik/'+encodeURIComponent(k)}); });
+      if(!sira.length) ana.appendChild(E('p','bilgi','Firma kartıyla eşleşmiş Teksen kaydı yok.'));
+      return;
+    }
+    var F=G[fid]; UI.sayfa(F.ad,'Şubeye basıp ziyaret sıklığını seçin.',[['Ziyaret sıklıkları','#siklik']]);
+    var gs=UI.izgara(), tum=F.L.map(function(r){ return r.sicil; });
+    F.L.slice().sort(function(a,b){ return H.yerSube(a).localeCompare(H.yerSube(b),'tr'); }).forEach(function(r){
+      UI.kutu(gs,{ad:H.yerSube(r)||'Merkez',alt:alt(r),tik:function(){ pencere(UI,r.sicil,r.periyot,function(){ window.dispatchEvent(new HashChangeEvent('hashchange')); },tum); }});
+    });
+  }
+  return {sayfa:sayfa,gun:gun,yaz:yaz,etiket:etiket,pencere:pencere,HAZIR:HAZIR};
 })();

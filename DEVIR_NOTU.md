@@ -1168,3 +1168,6 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - Bugün: "Eklenenleri kaldır" (yanlış eklenen ekstra ziyareti geri alma; yalnız `kigu-ekstra`, plan/kayıt değişmez).
 - Evrak deposu (`#depo`): önce 2 kutu (Form şablonları `#depo/sablon`, Hazır ve kendi evraklarım `#depo/evrak`); eski iki sekme düğmesi gizlendi, işlev aynı.
 - Sıradaki: Raporlar, Yıllık plan (yalnız giriş ekranı), Eğitim alt sayfaları, Firmalar/Personel/Ayarlar/Koton. Kullanıcı: "kullanım zorluğu olursa kalanları da yaparız".
+
+## v112 — Ziyaret sıklıkları sayfası (`#siklik`, `#siklik/<fid>`): firma → şubeler → sıklık seçimi (toplu seçenek). Girişler: Firmalar sayfası düğmesi, Teksen alanı kutusu. 
+- AÇIK: Firmalar listesinde aynı grup için birden çok firma kartı görünüyor (Adil Işık x2, İpekyol x2: biri "şubesiz"); kullanıcı "firma sayfasında 3 adil ışık düğmesi" dedi, hangi ekran olduğu netleştirilecek (ekran görüntüsü istendi); birleştirme aracı gerekebilir.

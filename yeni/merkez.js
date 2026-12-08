@@ -190,7 +190,8 @@ window.Merkez=(function(){
       {ad:'Teksen verisi al',alt:son,tik:tik},
       {ad:'Aylık ziyaret planını al',alt:'Bugün alanındaki ziyaret listesi bu plandan gelir',tik:function(){ window.PlanAl.pencere(UI); }},
       {ad:'Teksen eşitlemesi ve iki cihaz',alt:window.Esitle.durumYazi(),ton:window.Esitle.hataVar()?'uyari':'',href:'#esitle'},
-      {ad:'Cihaz farkı',alt:'iki cihazı karşılaştır, eksikleri ekle',href:'#fark'}]);
+      {ad:'Cihaz farkı',alt:'iki cihazı karşılaştır, eksikleri ekle',href:'#fark'},
+      {ad:'Ziyaret sıklıkları',alt:'firma ve şubeye göre kendin yaz',href:'#siklik'}]);
   }
 
   return {yeni:yeni,prog:prog,bugun:bugun,firma:firma,evrak:evrak,egitim:egitim,teksen:teksen};
