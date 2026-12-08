@@ -35,23 +35,22 @@ window.Merkez=(function(){
     if(!yerler.length){
       ana.appendChild(E('p','bilgi',L.plansizAy.length?'Bu ayın Teksen ziyaret planı bu cihazda yok. Teksen alanından “Aylık ziyaret planını al”a basın.':'Teksen planına göre bugün ziyaret edilecek yer yok.'));
     } else if(tahmin) ana.appendChild(E('p','not','Bu ayın planı bu cihazda yok; yerler son hizmet kaydı ve ziyaret sıklığına göre tahmin edildi.'));
+    var gz=UI.izgara();
     yerler.forEach(function(x){
       var l=V.lk.byRec[x.sicil], M=null; try{ var hz=window.Hazirlik.hazirlik(V,x.sicil,bg,bg,ortak); M=hz?hz.maddeler:null; }catch(e){}
       var eksik=M?M.filter(function(m){ return m.b==='hazirla'||m.b==='yerinde'; }).length:0;
-      var k=E('div','bilgi'); k.appendChild(E('b',null,x.ad||x.sicil));
-      k.appendChild(E('p','not',(M?(eksik?eksik+' konu hazırlanacak veya yerinde bakılacak':'hazırlık listesi temiz'):'hazırlık bilgisi yok')+(l?'':' · firma kartıyla eşleşmedi')));
-      var s=E('div','islemler');
-      if(l){
-        var a=E('a','dugme ana','Ziyareti başlat'); a.href='#ziyaret/'+encodeURIComponent(l.fid)+'/'+encodeURIComponent(l.sube||''); s.appendChild(a);
-        var b=E('a','dugme','Firma panosu'); b.href=UI.panoAdres(l.fid,l.sube); s.appendChild(b);
-      }
-      k.appendChild(s);
-      if(M&&M.length){
-        var d=E('details'); d.appendChild(E('summary',null,'Yapılması gerekenler ('+M.length+')'));
-        M.forEach(function(m){ d.appendChild(E('p','not',(m.b==='hazirla'?'Eksik: ':m.b==='yerinde'?'Yerinde: ':m.b==='yaklasan'?'Yaklaşıyor: ':'Bilgi: ')+m.m)); });
-        k.appendChild(d);
-      }
-      ana.appendChild(k);
+      UI.kutu(gz,{sayi:M?eksik:'',ad:x.ad||x.sicil,alt:(M?(eksik?'konu hazırlanacak veya yerinde bakılacak':'hazırlık listesi temiz'):'hazırlık bilgisi yok')+(l?'':' · firma kartıyla eşleşmedi'),ton:eksik?'uyari':'',tik:function(){
+        var g=UI.pencere(x.ad||x.sicil), s=E('div','islemler');
+        if(l){
+          var a=E('a','dugme ana','Ziyareti başlat'); a.href='#ziyaret/'+encodeURIComponent(l.fid)+'/'+encodeURIComponent(l.sube||''); s.appendChild(a);
+          var b=E('a','dugme','Firma panosu'); b.href=UI.panoAdres(l.fid,l.sube); s.appendChild(b);
+        } else g.appendChild(E('p','not','Bu yer firma kartıyla eşleşmedi; önce Firmalar alanından eşleştirin.'));
+        g.appendChild(s);
+        if(M&&M.length){
+          g.appendChild(E('h3',null,'Yapılması gerekenler ('+M.length+')'));
+          M.forEach(function(m){ g.appendChild(E('p','not',(m.b==='hazirla'?'Eksik: ':m.b==='yerinde'?'Yerinde: ':m.b==='yaklasan'?'Yaklaşıyor: ':'Bilgi: ')+m.m)); });
+        }
+      }});
     });
     liste(UI,'Yeni ziyaret',[
       {ad:'Yeni ziyaret başlat',alt:'plan dışı veya yeni şube/firma; firmayı siz seçersiniz',href:'#ziyaret'},

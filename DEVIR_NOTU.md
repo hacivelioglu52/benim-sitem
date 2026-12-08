@@ -1093,3 +1093,6 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - merkez.js ve sihirbaz.js: Hazirlik.hazirlik() bir NESNE döner ({maddeler:[...]}), liste değil.
 - Sıradaki: Aşama 3 (evrak okuma + onay, katılım formları için hazır PDF/slayt, kaza evrakları otomatik), Aşama 4 (fotoğraf analizi, sınav, şablon doldurma). Test: depo kökünde `python3 -m http.server 8766`; /index.html önce açılır, sonra /yeni/.
 - GitHub Pages yayını bazen "Queued" takılır; boş commit ile yeniden tetiklenir.
+
+## v93 (08.12.2026)
+- Bugün sayfasında bugünün ziyaret yerleri kutu kutu (ana sayfadaki gibi): kutuda eksik sayısı; dokununca pencere açılır (Ziyareti başlat, Firma panosu, yapılması gerekenler).
