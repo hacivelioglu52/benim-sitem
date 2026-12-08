@@ -1136,3 +1136,7 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 
 ## v103 — Atama yazılarında kayıtlı personelden seçim
 - `Depo.onDoldur(id,map,kisiler)`: "ad soyad" alanlarına personel listesi önerisi (datalist; elle yazmak da serbest); ad seçilince en yakın "görev" alanı boşsa dolar. Firma sayfasındaki Atama yazıları kutuları şubenin kayıtlı kişilerini gönderir. Kişiler depoya girmez. Test geçti (sahte kişiyle).
+
+## v104 — Tatbikat planı (taslak)
+- Depo şablonu `b-tatbikat` (yangın/tahliye/deprem, senaryo, toplanma yeri, ekipler, değerlendirme, akış maddeleri, imza: işveren + tatbikat sorumlusu). Evrak ekranında kutu + firma sayfasında "Tatbikat planı (taslak)" (firma/kişi önerisi dolu). PDF testi geçti.
+- **HATIRLATMA (kullanıcı istedi): Kullanıcı kendi tatbikat planı/form örneklerini sonra verecek; geldiğinde şablonu ona göre uyarla. Tür olarak deprem de eklendi; diğer türler (ilk yardım, bomba ihbarı) sonra istenirse.**
