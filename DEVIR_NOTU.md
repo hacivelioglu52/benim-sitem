@@ -1171,3 +1171,7 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 
 ## v112 — Ziyaret sıklıkları sayfası (`#siklik`, `#siklik/<fid>`): firma → şubeler → sıklık seçimi (toplu seçenek). Girişler: Firmalar sayfası düğmesi, Teksen alanı kutusu. 
 - AÇIK: Firmalar listesinde aynı grup için birden çok firma kartı görünüyor (Adil Işık x2, İpekyol x2: biri "şubesiz"); kullanıcı "firma sayfasında 3 adil ışık düğmesi" dedi, hangi ekran olduğu netleştirilecek (ekran görüntüsü istendi); birleştirme aracı gerekebilir.
+
+## v113 — Ziyaret sıklıkları: "Tüm şubeler" ortak giriş + şube bazlı değişiklik
+- Firma sayfasında en üstte "Tüm şubeler" kutusu (özet: Hepsi X / Şubelerde farklı); seçince tüm şubelere yazılır; bir şubeye basınca yalnız o değişir.
+- GERÇEK VERİ (kullanıcı ekran görüntüsü): 53 firma kartı, yinelenenler var — ADİL IŞIK (7 şube, Teksen'de görünmüyor) + ADİL IŞIK HAZIR GİYİM SAN.VE TİC. (5 şube) + ADİL IŞIK ... ANONİM (şubesiz); İPEKYOL ×5 (19 şube, 4 şube, 3 şubesiz) + Koton vb. Birleştirme/temizleme aracı gerekiyor; kullanıcı onayı bekleniyor (veri silme riski, önce yedek).
