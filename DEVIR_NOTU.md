@@ -1145,3 +1145,7 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - İLKE (kullanıcı): her evrak ilgili firma/şube alanında; ne için/kim için hazırlandıysa orada görünür. Sayfalar 3–6 kutu + tek iş. Kalan sayfalar bu mantıkla sadeleştirilecek.
 - `evrak.js` yeniden yazıldı: `#evrak` (firmalar, rozet=eksik+yaklaşan) → `#evrak/<fid>` (şubeler; tek şubeliyse atlanır) → `#evrak/<fid>/<şube>` (7 belge kutusu, Şube panosu, Hazır formlar). Boş şube adı '~'. Veri/hesap değişmedi.
 - Sıradaki: Program alt sayfaları (takvim, geciken, kontrol, kaza, uyarılar), Evrak deposu/Raporlar/Yıllık plan, Eğitim alt sayfaları, Firmalar/Personel/Ayarlar/Koton.
+
+## v106 — Geciken ziyaretler (#program) kutulu
+- `#program` → grup kutuları (Gecikenler, Zamanı gelmiş, 7 gün, Bu ay, Gelecek ay, ...) ve "Teksen aylık planı"; `#program/<grup>` o gruptaki firmalar; `#program/plan` plan karşılaştırması. Firma satırı artık `#isler/<sicil>` firma sayfasına gider (eskiden şube panosu). Hesap değişmedi.
+- Sıradaki: Takvim (`#takvim`), Kontrol ve ölçüm, İş kazası, Uyarılar; sonra Evrak deposu/Raporlar/Yıllık plan, Eğitim alt sayfaları, Firmalar/Personel/Ayarlar/Koton.

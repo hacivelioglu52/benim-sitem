@@ -117,15 +117,27 @@ window.Program=(function(){
   }
 
   /* ---- Ekran ---- */
-  function sayfa(UI){
-    var E=UI.E, V=UI.veri(), ana=document.getElementById('ana'), bugun=H.today();
-    UI.sayfa('Ziyaret programı','Hangi firmaya ne zaman gidilmesi gerektiğini görün. Bu sayfa kayıt değiştirmez.');
+  function sayfa(UI,mod){
+    var E=UI.E, V=UI.veri(), ana=document.getElementById('ana'), bugun=H.today(); mod=mod||'';
     var R=hesapla(V,bugun);
+    var GADI=null; GRUP.forEach(function(g){ if(g[0]===mod) GADI=g; });
+    if(mod&&mod!=='plan'&&!GADI) mod='';
+    if(!mod){
+      UI.sayfa('Geciken ziyaretler','Hangi firmaya ne zaman gidilmesi gerektiği. Bir kutuya basınca o firmalar açılır.',[['Program','#prog']]);
+      if(!V.data.f.length){ ana.appendChild(E('p','bilgi','Bu tarayıcıda kayıtlı Teksen verisi yok. Teksen alanından veri alın.')); return; }
+      var gh=UI.izgara();
+      GRUP.forEach(function(g){ var n=R.satirlar.filter(function(x){ return x.g===g[0]; }).length; if(!n) return; UI.kutu(gh,{sayi:n,ad:g[1],ton:g[0]==='gec'?'uyari':'',href:'#program/'+g[0]}); });
+      UI.kutu(gh,{sayi:R.planAylari.length||'',ad:'Teksen aylık planı',alt:'plan ve karşılaştırma',href:'#program/plan'});
+      ana.appendChild(E('p','not','Hedef tarih = Teksen’deki son hizmet kaydı + ziyaret sıklığı. Bu sayfa kayıt değiştirmez.'));
+      return;
+    }
+    UI.sayfa(mod==='plan'?'Teksen aylık planı':GADI[1],'Bir firmaya basınca firma sayfası açılır. Bu sayfa kayıt değiştirmez.',[['Geciken ziyaretler','#program']]);
+    if(mod!=='plan') SEC.acik[mod]=true;
     var son=V.data.meta.filter(function(m){ return m.k==='son'; })[0], t=son&&son.t?new Date(son.t):null;
     ana.appendChild(E('p','bilgi'+(son&&son.R&&son.R.kismi?' uyari':''),!V.data.f.length?'Bu tarayıcıda kayıtlı Teksen verisi yok.':
       (t&&!isNaN(t)?'Teksen verisi en son '+t.toLocaleString('tr-TR')+' tarihinde alındı.':'Teksen verisinin alınma tarihi bilinmiyor.')+(son&&son.R&&son.R.kismi?' Kısmi alma — '+son.R.kismi+'. Diğer bilgiler daha eski olabilir.':'')));
 
-    function adres(sicil){ var l=sicil&&V.lk.byRec[sicil]; return l?UI.panoAdres(l.fid,l.sube):''; }
+    function adres(sicil){ return sicil&&V.lk.byRec[sicil]?'#isler/'+encodeURIComponent(sicil):''; }
     function satir(ad,yazi,rozet,renk,sicil){
       var h=adres(sicil), a=E(h?'a':'div','prog-satir'); if(h) a.href=h;
       var s=E('span','prog-ad'); s.appendChild(E('b',null,ad)); yazi.filter(Boolean).forEach(function(y){ s.appendChild(E('small',null,y)); }); a.appendChild(s);
@@ -147,19 +159,18 @@ window.Program=(function(){
     var l=E('label'); l.appendChild(E('span',null,'Ara')); var q=E('input'); q.type='search'; q.value=SEC.ara; q.placeholder='Firma veya şube adı'; l.appendChild(q); f.appendChild(l);
     function uyan(x){ var a=H.trd(SEC.ara.trim()); return !a||H.trd(x.ad).indexOf(a)>=0; }
 
-    ana.appendChild(E('h2',null,'Sıradaki ziyaretler'));
     var sayac=E('p','not'); sayac.setAttribute('role','status'); ana.appendChild(sayac);
     var liste=E('div'); ana.appendChild(liste);
     ana.appendChild(E('p','not','Hedef tarih = Teksen’deki son hizmet kaydı + ziyaret sıklığı (“AYDA 1” yaklaşık 30 gün sayılır). Gecikmiş sayılma kuralı “Bugün” sayfasıyla aynıdır. Bu uygulamadaki ziyaret formları hesaba katılmaz. Tarihler uygulamanın kuralıdır, mevzuattan doğrulanmadı. Akkurtlar programda yoktur.'+(R.pasif?' Pasif veya arşivdeki '+R.pasif+' Teksen kaydı listelenmedi.':'')));
 
-    ana.appendChild(E('h2',null,'Teksen aylık planı'));
     var planYer=E('div'); ana.appendChild(planYer);
 
     function cizListe(){
       var gos=R.satirlar.filter(uyan); liste.textContent='';
-      sayac.textContent=gos.length+' Teksen kaydı';
+      sayac.textContent=gos.filter(function(x){ return x.g===mod; }).length+' firma';
       if(!gos.length){ liste.appendChild(E('p','bilgi',R.satirlar.length?'Bu aramaya uyan kayıt yok.':'Programda gösterilecek Teksen kaydı yok.')); return; }
       GRUP.forEach(function(g){
+        if(g[0]!==mod) return;
         var L=gos.filter(function(x){ return x.g===g[0]; }); if(!L.length) return;
         grup(liste,g[0],g[1],L,g[3],function(x){
           var y=[x.son?'Son ziyaret '+H.vTr(x.son)+(x.periyot?' · sıklık '+x.periyot:''):(x.periyot?'Sıklık '+x.periyot:''),
@@ -196,7 +207,7 @@ window.Program=(function(){
       if(a.length) planYer.appendChild(E('p','not','Listeye alınmayanlar — '+a.join(' · ')+'. Bu yüzden sayılar eski uygulamadakinden az olabilir.'));
     }
     q.addEventListener('input',function(){ SEC.ara=q.value; cizListe(); cizPlan(); });
-    cizListe(); cizPlan();
+    if(mod==='plan'){ liste.hidden=true; sayac.hidden=true; cizPlan(); } else { planYer.hidden=true; cizListe(); }
   }
 
   return {sayfa:sayfa,hesapla:hesapla,sonHaftaUyarisi:sonHaftaUyarisi};
