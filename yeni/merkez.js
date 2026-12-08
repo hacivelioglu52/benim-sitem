@@ -70,6 +70,14 @@ window.Merkez=(function(){
       UI.kutu(g,{ad:'Firma panosu',alt:'şube bilgileri ve kayıtlar',href:UI.panoAdres(l.fid,l.sube)});
       UI.kutu(g,{ad:'Personel',alt:'liste ve eğitim durumu',href:'#personel/'+encodeURIComponent(l.fid)+'/'+encodeURIComponent(l.sube||'')});
     } else ana.appendChild(E('p','bilgi','Bu yer firma kartıyla eşleşmedi; Firmalar alanından eşleştirin.'));
+    if(l&&window.Depo&&window.Depo.onDoldur){
+      var FF=UI.firma(l.fid), fa=FF?UI.firmaAd(FF):(rec?rec.ad:''), mg=fa+(l.sube?' '+l.sube:''), tr=bg.slice(8,10)+'.'+bg.slice(5,7)+'.'+bg.slice(0,4);
+      ana.appendChild(E('h2',null,'Atama yazıları')); ana.appendChild(E('p','not','Firma bilgisi gelir; kişi, imza ve yetkili alanları boş kalır, sen yazarsın. PDF yalnız telefona iner.'));
+      var ga=UI.izgara();
+      [['Çalışan temsilcisi','b-temsatama'],['Destek elemanı (acil durum)','b-destek'],['Acil durum ekipleri','b-acilekip'],['Engelli refakatçi','b-refe'],['Gebe refakatçi','b-gebe'],['Risk değerlendirme ekibi','b-riskekip']].forEach(function(x){
+        UI.kutu(ga,{ad:x[0],alt:'hazır form',tik:function(){ window.Depo.onDoldur(x[1],{'Firma adı':fa,'Firma / işyeri adı':fa,'Mağaza adı':mg,'Tarih':tr,'Hazırlanma tarihi':tr}); location.hash='#depo/sablon/'+encodeURIComponent(x[1]); }});
+      });
+    }
     var M=null; try{ var ortak=window.Hazirlik.hazirVeri(V,bg), hz=window.Hazirlik.hazirlik(V,sicil,bg,bg,ortak); M=hz?hz.maddeler:null; }catch(e){}
     ana.appendChild(E('h2',null,'Yapılması gerekenler'));
     var L=(M||[]).filter(function(m){ return m.b==='hazirla'||m.b==='yerinde'||m.b==='yaklasan'; });

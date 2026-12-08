@@ -1129,3 +1129,7 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 
 ## Kalıcı ilke (08.12.2026, kullanıcı): İzin ve bilgilendirme
 Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. Bu yüzden: fotoğraf/veri her zaman yalnız telefonda kalır; cihazdan dışarı çıkacak hiçbir işlem (yapay zekâ analizi dahil) kullanıcının o anki açık onayı olmadan yapılmaz; kişilerden çekim izni ve işveren/çalışan bilgilendirmesi kullanıcıdadır, uygulama bunu hatırlatır; hiçbir şey kendiliğinden kayda girmez.
+
+## v102 — Firma sayfasında "Atama yazıları"
+- Depo'da 19 hazır form şablonu (yerlesim.json + depo.js b-*) zaten vardı; `Depo.onDoldur(id,map)` hiçbir yerde kullanılmıyordu. Firma sayfasına (`#isler/<sicil>`) 6 kutu eklendi: Çalışan temsilcisi, Destek elemanı, Acil durum ekipleri, Engelli/Gebe refakatçi, Risk ekibi. Tıklayınca `#depo/sablon/<id>` açılır; firma adı, mağaza adı ve bugünün tarihi dolu gelir; kişi/imza/yetkili boş (kullanıcı kararı). Test geçti.
+- Kalan: kaza sonrası eğitim ve Yangın eğitim katılım formları için ayrı kısayol yok (katilim.js kapsıyor).
