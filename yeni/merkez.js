@@ -87,6 +87,7 @@ window.Merkez=(function(){
     liste(UI,'Firma evrakları',[
       {ad:'Evrak durumu',alt:'firma belgelerinin durumu',href:'#evrak'},
       {ad:'Evrak deposu',alt:'hazır formlar, kendi evraklarınız, form şablonları',href:'#depo'},
+      {ad:'Evrak oku',alt:'PDF, fotoğraf veya Excel oku; düzelt; personel listesi veya tespit olarak kullan',href:'#evrakoku'},
       {ad:'Resimden yazıya',alt:'fotoğraftan metin çıkarma (rapor, liste)',href:'#ocr'}]);
     liste(UI,'Hazırlanacak evraklar',[
       {ad:'Risk değerlendirme (RD)',alt:'araç ve iş yeri risk belgeleri',href:'#risk'},

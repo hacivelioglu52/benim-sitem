@@ -70,6 +70,7 @@ window.Kaza=(function(){
         try{ yaz(O); }catch(e){ st(e.message,'bad'); return; } form.hidden=true; st('Kaza kaydı kaydedildi.','ok'); ciz(); });
       try{ P.scrollIntoView(); }catch(e){} }
     bYeni.addEventListener('click',function(){ ac(null); }); ciz();
+    if(window.KazaOn){ var on=window.KazaOn; window.KazaOn=null; ac({fid:on.fid,sube:on.sube||'',tarih:on.tarih||'',olay:on.not||''}); }
   }
   return {sayfa:sayfa,ANAHTAR:ANAHTAR,coz:coz,oku:oku,durumYazi:durumYazi};
 })();

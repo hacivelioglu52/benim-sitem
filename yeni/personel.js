@@ -105,7 +105,7 @@ window.Personel=(function(){
 
   function topluEkle(U,fid,sb){
     var E=U.E, govde=U.pencere('Toplu kişi ekle'), f=E('form','form');
-    var yer=yerSecici(U,f,fid,sb), l=E('label'); l.appendChild(E('span',null,'Listeyi yapıştırın')); var ta=E('textarea'); ta.rows=7; ta.placeholder='Ayşe Yılmaz ; Kasiyer ; 01.03.2026'; l.appendChild(ta);
+    var yer=yerSecici(U,f,fid,sb), l=E('label'); l.appendChild(E('span',null,'Listeyi yapıştırın')); var ta=E('textarea'); ta.rows=7; ta.placeholder='Ayşe Yılmaz ; Kasiyer ; 01.03.2026'; if(window.KisiOn){ ta.value=window.KisiOn; window.KisiOn=null; } l.appendChild(ta);
     l.appendChild(E('small',null,'Her satıra bir kişi. Excel’den sütunları kopyalayabilirsiniz. Ad ve soyad ayrı sütunlardaysa başlık satırını da (Ad, Soyad, Görev) kopyalayın.')); f.appendChild(l);
     var tcS=tcSecici(E,f,[['','Ekleme (listedeki numaralar alınmaz)'],['ekle','Ekle (listedeki numaraları al)']]);
     var hata=E('p','hata'); hata.setAttribute('role','alert'); var b=E('button','dugme ana','Önizle'); b.type='submit'; f.appendChild(hata); f.appendChild(b);
@@ -186,6 +186,7 @@ window.Personel=(function(){
     var yer=fid+'|'+(sb||''); if(yer!==SON){ SON=yer; SUZ=''; ARA=''; SINIR=60; }
     U.sayfa(F?'Personel: '+(sb||'Firma geneli'):'Personel',F?U.firmaAd(F)+' kişileri ve eğitim durumları.':'Tüm kişileri bulun, eğitim durumlarını görün.',F?[['Şube panosu',U.panoAdres(fid,sb)],['Tüm personel','#personel']]:null);
     if(mesaj){ var m=mesaj; mesaj=null; var d=E('div','bilgi'); d.setAttribute('role','status'); d.appendChild(E('span',null,m.yazi+' ')); if(m.geriAl){ var gb=E('button','dugme','Geri al'); gb.type='button'; gb.addEventListener('click',function(){ gb.disabled=true; geriAl(U,m.geriAl); }); d.appendChild(gb); } ana().appendChild(d); }
+    if(window.KisiOn&&K.onayli()&&!(F&&K.akkurt(F.name))) setTimeout(function(){ topluEkle(U,fid,sb); },0);
     if(K.onayli()&&!(F&&K.akkurt(F.name))){
       U.islem('+ Kişi ekle',function(){ kisiEkle(U,fid,sb); });
       U.islem('Toplu ekle',function(){ topluEkle(U,fid,sb); });

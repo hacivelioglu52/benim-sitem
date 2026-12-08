@@ -187,7 +187,7 @@ window.Sihirbaz=(function(){
         var v=sih(z).kaza; bilgi.textContent=''; yb.setAttribute('aria-pressed',v==='yok'?'true':'false'); vb.setAttribute('aria-pressed',v==='var'?'true':'false');
         if(v==='var'){
           bilgi.appendChild(E('p','dikkat','İş kazası SGK’ya, kazanın öğrenildiği tarihten sonraki 3 iş günü içinde bildirilir (bildirimi işveren yapar). Kaza formları kayıttan otomatik dolar.'));
-          var a=E('a','dugme ana','Kaza kaydını aç'); a.href='#kaza'; bilgi.appendChild(a);
+          var a=E('a','dugme ana','Kaza kaydını aç (firma ve not hazır gelir)'); a.href='#kaza'; a.addEventListener('click',function(){ window.KazaOn={fid:z.fid,sube:z.sube,tarih:z.tarih,not:sih(z).kazaNot||''}; }); bilgi.appendChild(a);
           var l=E('label'); l.appendChild(E('span',null,'Kısa not (kim, ne zaman; sağlık bilgisi yazmayın)')); var n=E('input'); n.value=sih(z).kazaNot||''; n.addEventListener('input',function(){ var t=n.value; ayarla(function(S){ S.kazaNot=t; }); }); l.appendChild(n); bilgi.appendChild(l);
         }
       }
@@ -231,5 +231,5 @@ window.Sihirbaz=(function(){
     return o;
   }
 
-  return {ciz:ciz,ozet:ozet,hedef:hedef};
+  return {ciz:ciz,ozet:ozet,hedef:hedef,dosyaMetin:dosyaMetin};
 })();
