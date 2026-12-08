@@ -1099,3 +1099,8 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 
 ## v94 (08.12.2026)
 - Ana sayfadaki "Bugün" kutusu "Program" oldu (#prog): Bugün, Yeni ziyaret, Takvim, Geciken ziyaretler, Kontrol ve ölçüm, İş kazası, Uyarılar kutuları. Bugün (#bugun) yalnız bugünün yerlerini kutu kutu gösterir; kutuya basınca firmanın sayfası (#isler/<sicil>): Ziyareti başlat, Firma panosu, Personel + yapılması gerekenler (satıra basınca ilgili sayfa). Yan menü/sekme adı Program.
+
+## v95 (08.12.2026) — Aşama 3a: Eğitim içerikleri
+- Yeni `yeni/egitimicerik.js`: 7 konu (işbaşı, yangın/tahliye, işaretler, reyon-kasa-depo, elektrik, ilk yardım, ergonomi, alarm iğnesi), her biri slayt + kısa sınav; PDF/yazdır; "Katılım formu hazırla" → `#katilim/<tur>`.
+- Rotalar: `#icerik`, `#icerik/<id>`. Eğitim ekranı "2. İşe özel" → "Eğitim içerikleri".
+- Sıradaki: Evrak okuma+onay (periyodik.js yeniden kullanılacak), kaza evrakları sihirbazdan ön doldurma, iş koluna/ünvana göre konu seçimi.

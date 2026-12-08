@@ -109,7 +109,7 @@ window.Merkez=(function(){
       {ad:'Yıllık eğitim planı',alt:'yıllık eğitim ve çalışma planı',href:'#plan'}],
       'Temel İSG, işe giriş ve oryantasyon, acil durum ekipleri, çalışan temsilcisi, işveren vekili.');
     liste(UI,'2. İşe özel',[
-      {ad:'İşe özel eğitimler',alt:'iş koluna, unvana, bölüme ve tehlike sınıfına göre konu seçimi — sonraki aşamada eklenecek',href:'#egitim'}]);
+      {ad:'Eğitim içerikleri',alt:'hazır slayt, kısa sınav ve katılım formu · '+window.EgitimIcerik.konular.length+' konu',href:'#icerik'}]);
   }
 
   /* ---- Teksen ---- */
