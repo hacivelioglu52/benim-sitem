@@ -20,7 +20,7 @@ window.Kaza=(function(){
   }
   function sayfa(UI){
     var E=UI.E, ana=document.getElementById('ana'), V=UI.veri();
-    UI.sayfa('İş kazası takibi','Kazayı bir kez girin; tutanak, araştırma raporu, kök neden ve işe dönüş formları bu kayıttan dolar. Düzeltici faaliyetin (DÖF) durumu burada izlenir. Kayıtlar yalnız bu cihazda durur.');
+    UI.sayfa('İş kazası takibi','Kazayı bir kez girin; tutanak, araştırma raporu, kök neden ve işe dönüş formları bu kayıttan dolar. Düzeltici faaliyetin (DÖF) durumu burada izlenir. Kayıtlar yalnız bu cihazda durur.',[['Program','#prog']]);
     var kap=E('div'); kap.id='kaza'; ana.appendChild(kap);
     var durum=E('p','not'); durum.setAttribute('role','status'); function st(m,k){ durum.textContent=m||''; durum.className='not'+(k==='bad'?' hata':''); }
     var birimler=[]; V.firmalar.filter(function(f){ return !f.pasif&&!f.arsiv; }).forEach(function(F){ UI.birimler(F).forEach(function(u){ birimler.push({F:F,u:u,ad:UI.firmaAd(F)+(u.sube?' · '+u.sube:'')}); }); }); birimler.sort(function(a,b){ return a.ad.localeCompare(b.ad,'tr'); });

@@ -1158,3 +1158,8 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - BULGU: Teksen listesindeki "Şube" sütunu İL'dir (İstanbul); gerçek şube ayrımı "Firma Adresi" (BUYAKA AVM, CAPITOL AVM...). `Hesap.yerSube(r)/yerAd(r)`: sube=il ise adres[0:40] kullanılır. recAd/evrak/merkez/akis/karne/ziyaret görünümleri buna geçti (veri/eşleştirme değişmedi; kayit.js zaten adresi kullanıyordu).
 - Bugün: "Ekstra ziyaret ekle" kutusu (sistemden firma/şube ara; localStorage `kigu-ekstra`, günlük, plan değişmez). Program: "Yeni ziyaret" = `#yeni` (yeni firma/şube yapılacaklar listesi, `kigu-yeni`, 9 adım); eski "Geciken ziyaretler" kutusu "Ziyaret listesi" adını aldı. Plan-bazlı gecikme kullanıcı tarafından İPTAL edildi (yapılmayacak).
 - Ziyaret sıklığı penceresine "Bu firmanın tüm şubelerine uygula".
+
+## v109–v110
+- v109: "Ziyaret ekle" (eski Ekstra): önce firma listesi, çok şubeliyse şubeler; Program'dan "Ziyaret listesi" kutusu kaldırıldı (`#program` rotası duruyor, kutu yok).
+- v110: Takvim, Kontrol, İş kazası, Uyarılar sayfalarının geri bağlantısı Program'a; "Uyarılar" başlığı düzeltildi; metinlerde kaldırılan "Ziyaret programı sayfası" yerine Teksen alanı.
+- Sıradaki: Evrak deposu, Raporlar, Yıllık plan, Eğitim alt sayfaları (Katılım, Sınav, Sertifika, Değerlendirme), Firmalar/Personel/Ayarlar/Koton.

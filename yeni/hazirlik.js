@@ -198,7 +198,7 @@ window.Hazirlik=(function(){
   /* ---- Ekran ---- */
   function sayfa(UI){
     var E=UI.E, V=UI.veri(), ana=document.getElementById('ana'), bugun=H.today();
-    UI.sayfa('Ziyaret takvimi','Gideceğiniz yerler ve her biri için hazırlık listesi. Bu sayfa kayıt değiştirmez.');
+    UI.sayfa('Ziyaret takvimi','Gideceğiniz yerler ve her biri için hazırlık listesi. Bu sayfa kayıt değiştirmez.',[['Program','#prog']]);
     var son=V.data.meta.filter(function(m){ return m.k==='son'; })[0], t=son&&son.t?new Date(son.t):null;
     ana.appendChild(E('p','bilgi'+(son&&son.R&&son.R.kismi?' uyari':''),!V.data.f.length?'Bu tarayıcıda kayıtlı Teksen verisi yok.':
       (t&&!isNaN(t)?'Teksen verisi en son '+t.toLocaleString('tr-TR')+' tarihinde alındı. Eksikler bu veriye göredir.':'Teksen verisinin alınma tarihi bilinmiyor.')+(son&&son.R&&son.R.kismi?' Kısmi alma — '+son.R.kismi+'. Diğer bilgiler daha eski olabilir.':'')));
@@ -212,7 +212,7 @@ window.Hazirlik=(function(){
     var cipler=E('div','cipler'); cipler.setAttribute('role','group'); cipler.setAttribute('aria-label','Dönem'); ana.appendChild(cipler);
     var fm=E('div','bilgi form'), lb=E('label'); lb.appendChild(E('span',null,'Ara')); var q=E('input'); q.type='search'; q.value=SEC.ara; q.placeholder='Firma veya şube adı'; lb.appendChild(q); fm.appendChild(lb); ana.appendChild(fm);
     var yer=E('div'); ana.appendChild(yer);
-    ana.appendChild(E('p','not','Planı alınmış ayda günler Teksen aylık planındandır. Planı olmayan ayda (yarım ayda plan dışı günlerde) tarih tahminidir: son hizmet kaydı + ziyaret sıklığı; tarihi hesaplanamayan yerler bu listelerde görünmez, Ziyaret programı sayfasında durur.'));
+    ana.appendChild(E('p','not','Planı alınmış ayda günler Teksen aylık planındandır. Planı olmayan ayda (yarım ayda plan dışı günlerde) tarih tahminidir: son hizmet kaydı + ziyaret sıklığı; tarihi hesaplanamayan yerler bu listelerde görünmez, Teksen alanında durur.'));
     ana.appendChild(E('p','not','Hazırlık listesi uygulamadaki kayıtlardan çıkar; Teksen’e girilip henüz alınmamış bilgiler görünmez. Süreler uygulamanın kurallarıdır, güncel mevzuattan doğrulanmadı. Akkurtlar bu sayfada yoktur.'));
 
     function uyan(x){ var a=H.trd(SEC.ara.trim()); return !a||H.trd(x.ad).indexOf(a)>=0; }
@@ -281,8 +281,8 @@ window.Hazirlik=(function(){
       var a=aralik(SEC.donem,bugun,SEC.gun), L=liste(R,a[0],a[1],bugun);
       var gelecek=L.gelecek.filter(uyan), kacan=L.kacan.filter(uyan), yapilan=L.yapilan.filter(uyan), gecikmis=L.gecikmis.filter(uyan);
       yer.appendChild(E('h2',null,a[0]===a[1]?gunYazi(a[0]):H.vTr(a[0])+' – '+H.vTr(a[1])));
-      if(L.plansizAy.length&&V.data.f.length) yer.appendChild(E('p','bilgi uyari',L.plansizAy.map(ayAd).join(' ve ')+' planı bu cihazda yok; bu ayın tarihleri tahminidir. Planı Ziyaret programı sayfasındaki “Planı al” ile alabilirsiniz.'));
-      if(L.yarimAy.length) yer.appendChild(E('p','bilgi uyari',L.yarimAy.map(ayAd).join(' ve ')+' planı yarım (kendi sayfası alınmadı). Plandaki birkaç gün gösteriliyor, diğer günler tahminidir. Planı Ziyaret programı sayfasındaki “Planı al” ile alabilirsiniz.'));
+      if(L.plansizAy.length&&V.data.f.length) yer.appendChild(E('p','bilgi uyari',L.plansizAy.map(ayAd).join(' ve ')+' planı bu cihazda yok; bu ayın tarihleri tahminidir. Planı Teksen alanındaki “Aylık ziyaret planını al” ile alabilirsiniz.'));
+      if(L.yarimAy.length) yer.appendChild(E('p','bilgi uyari',L.yarimAy.map(ayAd).join(' ve ')+' planı yarım (kendi sayfası alınmadı). Plandaki birkaç gün gösteriliyor, diğer günler tahminidir. Planı Teksen alanındaki “Aylık ziyaret planını al” ile alabilirsiniz.'));
       var say=E('p','not'); say.setAttribute('role','status'); say.textContent=gelecek.length+' ziyaret'+(kacan.length?' · '+kacan.length+' planlanan ziyaretin kaydı yok':'')+(yapilan.length?' · '+yapilan.length+' tanesinin kaydı var':''); yer.appendChild(say);
 
       var hazirlanacak=gelecek.concat(kacan), O=ozet(hazirlanacak,al);

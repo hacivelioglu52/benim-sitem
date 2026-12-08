@@ -411,7 +411,7 @@
 
   /* ---- Bugün ---- */
   function bugunSayfa(){
-    sayfa('Bugün','Hangi firma ve şubelerde bakılması gereken bir iş olduğunu gösterir.');
+    sayfa('Uyarılar','Hangi firma ve şubelerde bakılması gereken bir iş olduğunu gösterir.',[['Program','#prog']]);
     if(veriYok()) return;
     islem('Teksen verisi al',teksenPenceresi);
     if(V.eklenen) ana.appendChild(E('p','bilgi',V.eklenen+' Teksen kaydı firma/şube olarak kaydedildi.'));

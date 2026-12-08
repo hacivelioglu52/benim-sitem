@@ -144,7 +144,7 @@ window.Kontrol=(function(){
   var SEC={ara:'',durum:''};
   function sayfa(UI){
     var E=UI.E, V=UI.veri(), ana=document.getElementById('ana'), bugun=H.today();
-    UI.sayfa('Kontrol ve ölçüm takvimi','Periyodik kontrol ve ortam ölçümü tarihlerini siz yazın; gecikenler ve yaklaşanlar burada görünür.');
+    UI.sayfa('Kontrol ve ölçüm takvimi','Periyodik kontrol ve ortam ölçümü tarihlerini siz yazın; gecikenler ve yaklaşanlar burada görünür.',[['Program','#prog']]);
     var o; try{ o=oku(); }catch(e){ ana.appendChild(E('p','bilgi uyari',e.message)); return; }
     ana.appendChild(E('p','not','Uygulamada hazır yasal süre yoktur. Süreyi veya sonraki tarihi raporunuza ve güncel mevzuata göre siz yazın. Akkurtlar ve sağlık muayeneleri bu takvimde yoktur.'));
     ana.appendChild(E('p','not',window.KontrolEsit.not_()+' Yeni uygulamadan alınan yedeğe girer; eski uygulamanın yedeğine girmez.'));
