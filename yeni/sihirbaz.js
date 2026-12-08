@@ -231,5 +231,5 @@ window.Sihirbaz=(function(){
     return o;
   }
 
-  return {ciz:ciz,ozet:ozet};
+  return {ciz:ciz,ozet:ozet,hedef:hedef};
 })();

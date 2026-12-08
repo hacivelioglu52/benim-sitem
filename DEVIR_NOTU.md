@@ -1096,3 +1096,6 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 
 ## v93 (08.12.2026)
 - Bugün sayfasında bugünün ziyaret yerleri kutu kutu (ana sayfadaki gibi): kutuda eksik sayısı; dokununca pencere açılır (Ziyareti başlat, Firma panosu, yapılması gerekenler).
+
+## v94 (08.12.2026)
+- Ana sayfadaki "Bugün" kutusu "Program" oldu (#prog): Bugün, Yeni ziyaret, Takvim, Geciken ziyaretler, Kontrol ve ölçüm, İş kazası, Uyarılar kutuları. Bugün (#bugun) yalnız bugünün yerlerini kutu kutu gösterir; kutuya basınca firmanın sayfası (#isler/<sicil>): Ziyareti başlat, Firma panosu, Personel + yapılması gerekenler (satıra basınca ilgili sayfa). Yan menü/sekme adı Program.

@@ -22,45 +22,63 @@ window.Merkez=(function(){
     ogeler.forEach(function(o){ oge(UI,l,o); });
   }
 
-  /* ---- Bugün ---- */
+  /* ---- Program (ziyaret işlerinin merkezi) ---- */
+  function prog(UI){
+    var V=UI.veri();
+    UI.sayfa('Program','Ziyaret ve takip işleri.');
+    var g=UI.izgara();
+    UI.kutu(g,{ad:'Bugün',alt:window.Hazirlik.durumYazi(V),href:'#bugun'});
+    UI.kutu(g,{ad:'Yeni ziyaret',alt:'plan dışı veya yeni şube/firma',href:'#ziyaret'});
+    UI.kutu(g,{ad:'Takvim',alt:'hafta ve ay görünümü',href:'#takvim'});
+    UI.kutu(g,{ad:'Geciken ziyaretler',alt:'gecikenler ve sıradakiler',href:'#program'});
+    UI.kutu(g,{ad:'Kontrol ve ölçüm',alt:window.Kontrol.durumYazi(V),href:'#kontrol'});
+    UI.kutu(g,{ad:'İş kazası',alt:window.Kaza.durumYazi(),href:'#kaza'});
+    UI.kutu(g,{ad:'Uyarılar',alt:'hangi firmada ne bekliyor',href:'#uyarilar'});
+  }
+
+  /* ---- Bugün: yalnız bugünün ziyaret yerleri ---- */
+  function bugunYerleri(V,bg){
+    var R=window.Program.hesapla(V,bg), L=window.Hazirlik.liste(R,bg,bg,bg);
+    return {L:L,yerler:L.gelecek.filter(function(x){ return x.d===bg; })};
+  }
   function bugun(UI){
     var E=UI.E, V=UI.veri(), ana=document.getElementById('ana'), bg=H.today();
-    UI.sayfa('Bugün',tarihYazi(bg));
-    if(!V.data.f.length){ ana.appendChild(E('p','bilgi','Bu tarayıcıda kayıtlı Teksen verisi yok. Önce “Teksen” alanından veri alın.')); liste(UI,'İşlemler',[{ad:'Teksen verisi al',alt:'yer imi ile yapıştır veya dosya yükle',href:'#tek'}]); return; }
-    var R=window.Program.hesapla(V,bg), L=window.Hazirlik.liste(R,bg,bg,bg), ortak=window.Hazirlik.hazirVeri(V,bg);
-    var yerler=L.gelecek.filter(function(x){ return x.d===bg; });
-    var uyar=window.Program.sonHaftaUyarisi(R,bg); if(uyar) ana.appendChild(E('p','bilgi uyari',uyar));
-    ana.appendChild(E('h2',null,'Bugün ziyaret edilecek yerler'));
-    var tahmin=yerler.length&&yerler.every(function(x){ return x.tahmin; });
+    UI.sayfa('Bugün',tarihYazi(bg),[['Program','#prog']]);
+    if(!V.data.f.length){ ana.appendChild(E('p','bilgi','Bu tarayıcıda kayıtlı Teksen verisi yok. Önce Teksen alanından veri alın.')); return; }
+    var B=bugunYerleri(V,bg), yerler=B.yerler, ortak=window.Hazirlik.hazirVeri(V,bg);
     if(!yerler.length){
-      ana.appendChild(E('p','bilgi',L.plansizAy.length?'Bu ayın Teksen ziyaret planı bu cihazda yok. Teksen alanından “Aylık ziyaret planını al”a basın.':'Teksen planına göre bugün ziyaret edilecek yer yok.'));
-    } else if(tahmin) ana.appendChild(E('p','not','Bu ayın planı bu cihazda yok; yerler son hizmet kaydı ve ziyaret sıklığına göre tahmin edildi.'));
+      ana.appendChild(E('p','bilgi',B.L.plansizAy.length?'Bu ayın Teksen ziyaret planı bu cihazda yok. Teksen alanından “Aylık ziyaret planını al”a basın.':'Teksen planına göre bugün ziyaret edilecek yer yok.'));
+      return;
+    }
+    if(yerler.every(function(x){ return x.tahmin; })) ana.appendChild(E('p','not','Bu ayın planı bu cihazda yok; yerler son hizmet kaydına göre tahmin edildi.'));
     var gz=UI.izgara();
     yerler.forEach(function(x){
-      var l=V.lk.byRec[x.sicil], M=null; try{ var hz=window.Hazirlik.hazirlik(V,x.sicil,bg,bg,ortak); M=hz?hz.maddeler:null; }catch(e){}
+      var M=null; try{ var hz=window.Hazirlik.hazirlik(V,x.sicil,bg,bg,ortak); M=hz?hz.maddeler:null; }catch(e){}
       var eksik=M?M.filter(function(m){ return m.b==='hazirla'||m.b==='yerinde'; }).length:0;
-      UI.kutu(gz,{sayi:M?eksik:'',ad:x.ad||x.sicil,alt:(M?(eksik?'konu hazırlanacak veya yerinde bakılacak':'hazırlık listesi temiz'):'hazırlık bilgisi yok')+(l?'':' · firma kartıyla eşleşmedi'),ton:eksik?'uyari':'',tik:function(){
-        var g=UI.pencere(x.ad||x.sicil), s=E('div','islemler');
-        if(l){
-          var a=E('a','dugme ana','Ziyareti başlat'); a.href='#ziyaret/'+encodeURIComponent(l.fid)+'/'+encodeURIComponent(l.sube||''); s.appendChild(a);
-          var b=E('a','dugme','Firma panosu'); b.href=UI.panoAdres(l.fid,l.sube); s.appendChild(b);
-        } else g.appendChild(E('p','not','Bu yer firma kartıyla eşleşmedi; önce Firmalar alanından eşleştirin.'));
-        g.appendChild(s);
-        if(M&&M.length){
-          g.appendChild(E('h3',null,'Yapılması gerekenler ('+M.length+')'));
-          M.forEach(function(m){ g.appendChild(E('p','not',(m.b==='hazirla'?'Eksik: ':m.b==='yerinde'?'Yerinde: ':m.b==='yaklasan'?'Yaklaşıyor: ':'Bilgi: ')+m.m)); });
-        }
-      }});
+      UI.kutu(gz,{sayi:M?eksik:'',ad:x.ad||x.sicil,alt:eksik?'yapılacak iş':'',ton:eksik?'uyari':'',href:'#isler/'+encodeURIComponent(x.sicil)});
     });
-    liste(UI,'Yeni ziyaret',[
-      {ad:'Yeni ziyaret başlat',alt:'plan dışı veya yeni şube/firma; firmayı siz seçersiniz',href:'#ziyaret'},
-      {ad:'Yeni şube/firma açılışı',alt:'Teksen’den veri alın, sonra ilk ziyareti başlatın',href:'#tek'}]);
-    liste(UI,'Diğer ziyaret işleri',[
-      {ad:'Ziyaret takvimi',alt:window.Hazirlik.durumYazi(V)+' · hafta ve ay görünümü',href:'#takvim'},
-      {ad:'Ziyaret programı',alt:'gecikenler ve sıradaki ziyaretler',href:'#program'},
-      {ad:'Kontrol ve ölçüm takvimi',alt:window.Kontrol.durumYazi(V),href:'#kontrol'},
-      {ad:'İş kazası takibi',alt:window.Kaza.durumYazi()+' · kaza formları ve DÖF',href:'#kaza'},
-      {ad:'Uyarılar',alt:'hangi firmada hangi iş bekliyor',href:'#uyarilar'}]);
+  }
+
+  /* ---- Bir firmanın bugünkü işleri ---- */
+  function firma(UI,sicil){
+    var E=UI.E, V=UI.veri(), ana=document.getElementById('ana'), bg=H.today(), l=V.lk.byRec[sicil];
+    var rec=null; V.data.f.forEach(function(r){ if(r.sicil===sicil) rec=r; });
+    UI.sayfa(rec?(rec.ad+(rec.sube?' · '+rec.sube:'')):'Firma',tarihYazi(bg),[['Bugün','#bugun']]);
+    var g=UI.izgara();
+    if(l){
+      UI.kutu(g,{ad:'Ziyareti başlat',alt:'adım adım sihirbaz',href:'#ziyaret/'+encodeURIComponent(l.fid)+'/'+encodeURIComponent(l.sube||'')});
+      UI.kutu(g,{ad:'Firma panosu',alt:'şube bilgileri ve kayıtlar',href:UI.panoAdres(l.fid,l.sube)});
+      UI.kutu(g,{ad:'Personel',alt:'liste ve eğitim durumu',href:'#personel/'+encodeURIComponent(l.fid)+'/'+encodeURIComponent(l.sube||'')});
+    } else ana.appendChild(E('p','bilgi','Bu yer firma kartıyla eşleşmedi; Firmalar alanından eşleştirin.'));
+    var M=null; try{ var ortak=window.Hazirlik.hazirVeri(V,bg), hz=window.Hazirlik.hazirlik(V,sicil,bg,bg,ortak); M=hz?hz.maddeler:null; }catch(e){}
+    ana.appendChild(E('h2',null,'Yapılması gerekenler'));
+    var L=(M||[]).filter(function(m){ return m.b==='hazirla'||m.b==='yerinde'||m.b==='yaklasan'; });
+    if(!L.length){ ana.appendChild(E('p','bilgi',M?'Teksen verisine göre eksik görünmüyor.':'Hazırlık bilgisi çıkarılamadı.')); return; }
+    var d=E('div','bilgi'); ana.appendChild(d);
+    L.forEach(function(m){
+      var a=E('a','satir'); a.href=l?window.Sihirbaz.hedef(UI,m,l.fid,l.sube||''):'#evrak'; a.appendChild(E('b',null,m.tur||'Eksik'));
+      var mm=m.tur&&m.m.indexOf(m.tur+': ')===0?m.m.slice(m.tur.length+2):m.m; a.appendChild(E('span',null,(m.b==='yerinde'?'Yerinde bakılacak: ':m.b==='yaklasan'?'Yaklaşıyor: ':'')+mm)); d.appendChild(a);
+    });
   }
 
   /* ---- Evrak ---- */
@@ -104,5 +122,5 @@ window.Merkez=(function(){
       {ad:'Cihaz farkı',alt:'iki cihazı karşılaştır, eksikleri ekle',href:'#fark'}]);
   }
 
-  return {bugun:bugun,evrak:evrak,egitim:egitim,teksen:teksen};
+  return {prog:prog,bugun:bugun,firma:firma,evrak:evrak,egitim:egitim,teksen:teksen};
 })();
