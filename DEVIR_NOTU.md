@@ -1163,3 +1163,8 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - v109: "Ziyaret ekle" (eski Ekstra): önce firma listesi, çok şubeliyse şubeler; Program'dan "Ziyaret listesi" kutusu kaldırıldı (`#program` rotası duruyor, kutu yok).
 - v110: Takvim, Kontrol, İş kazası, Uyarılar sayfalarının geri bağlantısı Program'a; "Uyarılar" başlığı düzeltildi; metinlerde kaldırılan "Ziyaret programı sayfası" yerine Teksen alanı.
 - Sıradaki: Evrak deposu, Raporlar, Yıllık plan, Eğitim alt sayfaları (Katılım, Sınav, Sertifika, Değerlendirme), Firmalar/Personel/Ayarlar/Koton.
+
+## v111
+- Bugün: "Eklenenleri kaldır" (yanlış eklenen ekstra ziyareti geri alma; yalnız `kigu-ekstra`, plan/kayıt değişmez).
+- Evrak deposu (`#depo`): önce 2 kutu (Form şablonları `#depo/sablon`, Hazır ve kendi evraklarım `#depo/evrak`); eski iki sekme düğmesi gizlendi, işlev aynı.
+- Sıradaki: Raporlar, Yıllık plan (yalnız giriş ekranı), Eğitim alt sayfaları, Firmalar/Personel/Ayarlar/Koton. Kullanıcı: "kullanım zorluğu olursa kalanları da yaparız".

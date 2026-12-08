@@ -57,6 +57,7 @@ window.Merkez=(function(){
       UI.kutu(gz,{sayi:M?eksik:'',ad:x.ad||x.sicil,alt:(x.ekstra?'ekstra ziyaret':(eksik?'yapılacak iş':'')),ton:eksik?'uyari':'',href:'#isler/'+encodeURIComponent(x.sicil)});
     });
     UI.kutu(gz,{ad:'Ziyaret ekle',alt:'sistemden firma ve şube seç',tik:function(){ ekstraPencere(UI,V,bg); }});
+    if(ek.length) UI.kutu(gz,{ad:'Eklenenleri kaldır',alt:ek.length+' ekstra ziyaret',tik:function(){ ekstraKaldir(UI,V,bg); }});
   }
   var EK='kigu-ekstra';
   function ekstraOku(bg){ try{ var o=JSON.parse(localStorage.getItem(EK)||'{}'); return (o[bg]||[]).slice(); }catch(e){ return []; } }
@@ -83,6 +84,18 @@ window.Merkez=(function(){
       g.L.slice().sort(function(x,y){ return H.yerSube(x).localeCompare(H.yerSube(y),'tr'); }).forEach(function(r){ satir(H.yerSube(r)||'Merkez',function(){ ekle(r); }); });
     }
     firmalar();
+  }
+
+  function ekstraKaldir(UI,V,bg){
+    var E=UI.E, p=UI.pencere('Eklenen ziyaretleri kaldır');
+    p.appendChild(E('p','not','Yalnız “Ziyaret ekle” ile eklenenler kaldırılır. Teksen planı ve kayıtlar değişmez.'));
+    var li=E('div'); p.appendChild(li);
+    function ciz(){ li.textContent=''; var L=ekstraOku(bg);
+      if(!L.length){ li.appendChild(E('p','not','Eklenen ziyaret kalmadı.')); window.dispatchEvent(new HashChangeEvent('hashchange')); return; }
+      L.forEach(function(s){ var r=null; V.data.f.forEach(function(x){ if(x.sicil===s) r=x; });
+        var b=E('button','dugme','Kaldır: '+(r?H.yerAd(r):s)); b.type='button'; b.style.display='block'; b.style.margin='4px 0'; b.style.width='100%'; b.style.textAlign='left';
+        b.addEventListener('click',function(){ ekstraYaz(bg,ekstraOku(bg).filter(function(x){ return x!==s; })); ciz(); }); li.appendChild(b); }); }
+    ciz();
   }
 
   /* ---- Yeni ziyaret: yeni firma / şube için yapılacaklar ---- */

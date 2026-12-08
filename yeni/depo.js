@@ -243,14 +243,22 @@ window.Depo=(function(){
     K.f.insertBefore(box,K.f.firstChild);
   };
   function sayfa(UI){
-    UI.sayfa('Evrak deposu','Hazır Teksen OSGB formları, kendi evraklarınız ve doldurulabilir form şablonları. Kendi evrakları bu cihazda durur; internete veya depoya yüklenmez.');
+    if(/^#depo\/?$/.test(location.hash)||location.hash==='#depo'){
+      UI.sayfa('Evrak deposu','Ne yapmak istiyorsun?',[['Evrak','#evraklar']]);
+      var gh=UI.izgara();
+      UI.kutu(gh,{ad:'Form şablonları',alt:'doldurup PDF al (atama, tutanak, tatbikat…)',href:'#depo/sablon'});
+      UI.kutu(gh,{ad:'Hazır ve kendi evraklarım',alt:'Teksen OSGB formları ve yüklediklerim',href:'#depo/evrak'});
+      var ana0=document.getElementById('ana'); var n=document.createElement('p'); n.className='not'; n.textContent='Firmaya özel atama yazıları firma sayfasında (Program → Bugün → firma) bulunur. Kendi evrakları bu cihazda durur; internete veya depoya yüklenmez.'; ana0.appendChild(n);
+      return;
+    }
+    UI.sayfa('Evrak deposu','Hazır Teksen OSGB formları, kendi evraklarınız ve doldurulabilir form şablonları. Kendi evrakları bu cihazda durur; internete veya depoya yüklenmez.',[['Evrak deposu','#depo']]);
     var ana=document.getElementById('ana'), kap=el('div'); kap.id='depo'; ana.appendChild(kap);
     var sek=el('div','islemler'); var b1=el('button','dugme ana','Evrak deposu'), b2=el('button','dugme','Form şablonları'); b1.type=b2.type='button'; sek.appendChild(b1); sek.appendChild(b2); kap.appendChild(sek);
     K.durum=el('p','not'); K.durum.setAttribute('role','status'); kap.appendChild(K.durum);
     K.d=el('div'); K.f=el('div'); K.f.hidden=true; kap.appendChild(K.d); kap.appendChild(K.f);
     function sec(i){ K.d.hidden=i!==0; K.f.hidden=i!==1; b1.className='dugme'+(i===0?' ana':''); b2.className='dugme'+(i===1?' ana':''); }
     b1.addEventListener('click',function(){ sec(0); }); b2.addEventListener('click',function(){ sec(1); });
-    K.sec=sec; kur(); K.panel(UI); K.yukle();
+    sek.hidden=true; K.sec=sec; kur(); K.panel(UI); K.yukle();
     if(location.hash.indexOf('#depo/sablon')===0){ sec(1); var hp=location.hash.split('/'); if(hp[2]) try{ K.sablon(decodeURIComponent(hp[2])); }catch(e){} }
   }
   K.onDoldur=function(id,map,kisiler){ K.on={id:id,map:map,kisiler:kisiler||[]}; };
