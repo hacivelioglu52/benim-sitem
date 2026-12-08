@@ -30,7 +30,6 @@ window.Merkez=(function(){
     UI.kutu(g,{ad:'Bugün',alt:window.Hazirlik.durumYazi(V),href:'#bugun'});
     UI.kutu(g,{ad:'Yeni ziyaret',alt:'yeni firma veya şube için yapılacaklar',href:'#yeni'});
     UI.kutu(g,{ad:'Takvim',alt:'hafta ve ay görünümü',href:'#takvim'});
-    UI.kutu(g,{ad:'Ziyaret listesi',alt:'Teksen kayıtlarına göre sıra ve plan',href:'#program'});
     UI.kutu(g,{ad:'Kontrol ve ölçüm',alt:window.Kontrol.durumYazi(V),href:'#kontrol'});
     UI.kutu(g,{ad:'İş kazası',alt:window.Kaza.durumYazi(),href:'#kaza'});
     UI.kutu(g,{ad:'Uyarılar',alt:'hangi firmada ne bekliyor',href:'#uyarilar'});
@@ -57,24 +56,33 @@ window.Merkez=(function(){
       var eksik=M?M.filter(function(m){ return m.b==='hazirla'||m.b==='yerinde'; }).length:0;
       UI.kutu(gz,{sayi:M?eksik:'',ad:x.ad||x.sicil,alt:(x.ekstra?'ekstra ziyaret':(eksik?'yapılacak iş':'')),ton:eksik?'uyari':'',href:'#isler/'+encodeURIComponent(x.sicil)});
     });
-    UI.kutu(gz,{ad:'Ekstra ziyaret ekle',alt:'sistemden firma seç',tik:function(){ ekstraPencere(UI,V,bg); }});
+    UI.kutu(gz,{ad:'Ziyaret ekle',alt:'sistemden firma ve şube seç',tik:function(){ ekstraPencere(UI,V,bg); }});
   }
   var EK='kigu-ekstra';
   function ekstraOku(bg){ try{ var o=JSON.parse(localStorage.getItem(EK)||'{}'); return (o[bg]||[]).slice(); }catch(e){ return []; } }
   function ekstraYaz(bg,L){ try{ var o=JSON.parse(localStorage.getItem(EK)||'{}'); Object.keys(o).forEach(function(k){ if(k<bg) delete o[k]; }); o[bg]=L; localStorage.setItem(EK,JSON.stringify(o)); }catch(e){} }
   function ekstraPencere(UI,V,bg){
-    var E=UI.E, p=UI.pencere('Ekstra ziyaret ekle');
+    var E=UI.E, p=UI.pencere('Ziyaret ekle');
     p.appendChild(E('p','not','Bugünün listesine eklenir; Teksen planı değişmez. Yalnız bu telefonda durur.'));
-    var q=E('input','ara'); q.type='search'; q.placeholder='Firma veya şube ara'; q.setAttribute('aria-label','Firma veya şube ara'); p.appendChild(q);
-    var li=E('div'); p.appendChild(li);
-    function ciz(){ li.textContent=''; var a=H.trd(q.value.trim()), n=0;
-      V.data.f.slice().sort(function(x,y){ return H.yerAd(x).localeCompare(H.yerAd(y),'tr'); }).forEach(function(r){
-        if(n>=30) return; var ad=H.yerAd(r); if(a&&H.trd(ad).indexOf(a)<0) return; n++;
-        var b=E('button','dugme',ad); b.type='button'; b.style.display='block'; b.style.margin='4px 0';
-        b.addEventListener('click',function(){ var L=ekstraOku(bg); if(L.indexOf(r.sicil)<0) L.push(r.sicil); ekstraYaz(bg,L); var kb=document.getElementById('pencere-kapat'); if(kb) kb.click(); window.dispatchEvent(new HashChangeEvent('hashchange')); });
-        li.appendChild(b); });
-      if(!n) li.appendChild(E('p','not','Uyan yer yok.')); }
-    q.addEventListener('input',ciz); ciz();
+    var G={}, sira=[];
+    V.data.f.forEach(function(r){ var l=V.lk.byRec[r.sicil], F=l?UI.firma(l.fid):null, ad=F?UI.firmaAd(F):(r.ad||'(adsız)'), k=l?l.fid:'x'+H.trd(ad);
+      if(!G[k]){ G[k]={ad:ad,L:[]}; sira.push(k); } G[k].L.push(r); });
+    sira.sort(function(x,y){ return G[x].ad.localeCompare(G[y].ad,'tr'); });
+    var ust=E('div'); p.appendChild(ust); var li=E('div'); p.appendChild(li);
+    function ekle(r){ var L=ekstraOku(bg); if(L.indexOf(r.sicil)<0) L.push(r.sicil); ekstraYaz(bg,L); var kb=document.getElementById('pencere-kapat'); if(kb) kb.click(); window.dispatchEvent(new HashChangeEvent('hashchange')); }
+    function satir(ad,fn,alt){ var b=E('button','dugme',ad); b.type='button'; b.style.display='block'; b.style.margin='4px 0'; b.style.width='100%'; b.style.textAlign='left'; if(alt){ b.appendChild(E('small',null,'  '+alt)); } b.addEventListener('click',fn); li.appendChild(b); }
+    function firmalar(){
+      ust.textContent=''; li.textContent=''; var q=E('input','ara'); q.type='search'; q.placeholder='Firma ara'; q.setAttribute('aria-label','Firma ara'); ust.appendChild(q);
+      function ciz(){ li.textContent=''; var a=H.trd(q.value.trim()), n=0;
+        sira.forEach(function(k){ var g=G[k]; if(n>=40||(a&&H.trd(g.ad).indexOf(a)<0)) return; n++; satir(g.ad,function(){ if(g.L.length===1) ekle(g.L[0]); else subeler(g); },g.L.length>1?g.L.length+' şube':''); });
+        if(!n) li.appendChild(E('p','not','Uyan firma yok.')); }
+      q.addEventListener('input',ciz); ciz();
+    }
+    function subeler(g){
+      ust.textContent=''; li.textContent=''; var geri=E('button','dugme','‹ Firmalar'); geri.type='button'; geri.addEventListener('click',firmalar); ust.appendChild(geri); ust.appendChild(E('h3',null,g.ad));
+      g.L.slice().sort(function(x,y){ return H.yerSube(x).localeCompare(H.yerSube(y),'tr'); }).forEach(function(r){ satir(H.yerSube(r)||'Merkez',function(){ ekle(r); }); });
+    }
+    firmalar();
   }
 
   /* ---- Yeni ziyaret: yeni firma / şube için yapılacaklar ---- */
