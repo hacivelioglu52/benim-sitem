@@ -1120,3 +1120,5 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 ## v99 — Evrak oku (3/3: katılım + kaza)
 - Katılım formunda "Katılımcıları dosyadan oku" (ad;görev satırları), kaza kaydında "Tutanak veya notu dosyadan oku" (olay alanına eklenir). Tüm okuma düğmeleri ortak `EvrakOku.pencere` kullanır.
 - Kalan: slayt metni kontrolü, iş koluna göre konu seçimi, Aşama 4 (fotoğraf analizi). PDF/fotoğraf gerçek dosyayla denenmedi.
+
+## v100 — Eğitim içerikleri: "Kime verilecek" süzgeci (yeni başlayan, mağaza, kasa/ofis, acil durum ekibi). Slayt metinleri kullanıcı kontrolüne gönderildi (Egitim icerikleri kontrol.md).
