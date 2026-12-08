@@ -1113,3 +1113,6 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 ## v97 (08.12.2026) — Evrak oku her sayfada (1/3: personel)
 - `EvrakOku.pencere(UI,baslik,dugmeAd,fn)` ortak pencere eklendi. Personel sayfasında "Dosyadan oku" → okunan liste "Toplu ekle" önizlemesine gelir (onaylı).
 - Sıra: v98 ziyaret tespit alanı, v99 katılım formu, sonra kaza kaydı.
+
+## v98 — Evrak oku (2/3: ziyaret tespit)
+- Ziyaret formunda tespit kutusunun altında "Dosyadan tespit oku": olası tespit satırları işaretlenir, tespit alanına eklenir (`EvrakOku.oneriler`). Test geçti.

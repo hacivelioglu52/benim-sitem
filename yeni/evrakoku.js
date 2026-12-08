@@ -32,7 +32,17 @@ window.EvrakOku=(function(){
     var b=E('button','dugme ana',dugmeAd); b.type='button'; g.appendChild(b);
     f.addEventListener('change',function(){ var d=f.files&&f.files[0]; if(!d) return; durum.textContent='Okunuyor…'; durum.className='not';
       dosyaMetin(d,function(m){ durum.textContent=m; }).then(function(m){ ta.value=m; durum.textContent='Okundu. Yazıyı kontrol edip düzelt.'; }).catch(function(e){ durum.textContent=e.message; durum.className='not hata'; }); });
-    b.addEventListener('click',function(){ if(!ta.value.trim()){ durum.textContent='Önce yazı olmalı.'; durum.className='not hata'; return; } fn(ta.value); });
+    b.addEventListener('click',function(){ if(!ta.value.trim()){ durum.textContent='Önce yazı olmalı.'; durum.className='not hata'; return; } fn(ta.value,g); });
+  }
+
+  /* Okunan yazıdan olası tespit satırları: işaretle, ekle. Kendiliğinden kayda girmez. */
+  function oneriler(UI,g,metin,ekle){
+    var E=UI.E; if(g._on) g._on.remove(); var kap=E('div'); g._on=kap; g.appendChild(kap);
+    var S=metin.split(/\n+/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length>6&&ANAHTAR.test(x); });
+    if(!S.length){ kap.appendChild(E('p','not','Öneri çıkaracak satır bulunamadı.')); return; }
+    kap.appendChild(E('h3',null,'Olası tespitler ('+S.length+')')); kap.appendChild(E('p','not','Yalnız öneri. İşaretlediklerin eklenir; sonra tespit alanında düzeltebilirsin.'));
+    var cb=S.map(function(x){ var r=E('label','secim'), c=document.createElement('input'); c.type='checkbox'; c.checked=true; r.appendChild(c); r.appendChild(document.createTextNode(' '+x)); kap.appendChild(r); return {c:c,x:x}; });
+    var b=E('button','dugme ana','İşaretlileri tespit alanına ekle'); b.type='button'; b.addEventListener('click',function(){ ekle(cb.filter(function(o){ return o.c.checked; }).map(function(o){ return o.x; })); }); kap.appendChild(b);
   }
 
   function sayfa(UI){
@@ -63,5 +73,5 @@ window.EvrakOku=(function(){
     });
     dg('Yazıyı kopyala',function(){ try{ navigator.clipboard.writeText(ta.value).then(function(){ durum.textContent='Kopyalandı.'; }); }catch(e){} });
   }
-  return {sayfa:sayfa,pencere:pencere,ANAHTAR:ANAHTAR};
+  return {sayfa:sayfa,pencere:pencere,oneriler:oneriler,ANAHTAR:ANAHTAR};
 })();
