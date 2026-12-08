@@ -1109,3 +1109,7 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Yeni `yeni/evrakoku.js` (`#evrakoku`, Evrak ekranında): PDF/fotoğraf/xlsx/metin → düzenlenebilir yazı; "Personel listesi olarak kullan" (`window.KisiOn` → Toplu kişi ekle penceresi, onaylı), "Tespit önerisi çıkar" (anahtar sözcüklü satırlar, kopyalanır; kendiliğinden kayda girmez).
 - `Sihirbaz.dosyaMetin` dışa açıldı. Sihirbaz kaza adımı: "Kaza kaydını aç" → `window.KazaOn` ile kaza.js formu firma/tarih/not önceden dolu açılır.
 - Kalan: slayt metni kontrolü (kullanıcı okuma sonrası istedi), iş koluna/ünvana göre konu seçimi, Aşama 4. Fotoğraf/PDF okuma gerçek dosyayla denenmedi (yalnız metin dosyası test edildi).
+
+## v97 (08.12.2026) — Evrak oku her sayfada (1/3: personel)
+- `EvrakOku.pencere(UI,baslik,dugmeAd,fn)` ortak pencere eklendi. Personel sayfasında "Dosyadan oku" → okunan liste "Toplu ekle" önizlemesine gelir (onaylı).
+- Sıra: v98 ziyaret tespit alanı, v99 katılım formu, sonra kaza kaydı.

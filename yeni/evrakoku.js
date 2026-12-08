@@ -24,6 +24,17 @@ window.EvrakOku=(function(){
   }
   var ANAHTAR=/(uygun de[gğ]il|uygunsuz|eksik|yok\b|bulunma|yetersiz|süresi (dol|geç)|geçersiz|yapılmam|tehlike|risk|önlem|tedbir)/i;
 
+  /* Her sayfadan açılan ortak pencere: dosya seç → yazı çıkar → düzelt → o sayfanın işi (fn) */
+  function pencere(UI,baslik,dugmeAd,fn){
+    var E=UI.E, g=UI.pencere(baslik), durum=E('p','not'); durum.setAttribute('role','status');
+    var l=E('label'); l.appendChild(E('span',null,'Dosya (PDF, fotoğraf, Excel, metin)')); var f=document.createElement('input'); f.type='file'; f.accept='.pdf,image/*,.xlsx,.csv,.txt'; l.appendChild(f); g.appendChild(l); g.appendChild(durum);
+    var ta=document.createElement('textarea'); ta.rows=10; ta.style.width='100%'; ta.placeholder='Okunan yazı burada çıkar; düzeltebilirsin. Yapıştırabilirsin de.'; g.appendChild(ta);
+    var b=E('button','dugme ana',dugmeAd); b.type='button'; g.appendChild(b);
+    f.addEventListener('change',function(){ var d=f.files&&f.files[0]; if(!d) return; durum.textContent='Okunuyor…'; durum.className='not';
+      dosyaMetin(d,function(m){ durum.textContent=m; }).then(function(m){ ta.value=m; durum.textContent='Okundu. Yazıyı kontrol edip düzelt.'; }).catch(function(e){ durum.textContent=e.message; durum.className='not hata'; }); });
+    b.addEventListener('click',function(){ if(!ta.value.trim()){ durum.textContent='Önce yazı olmalı.'; durum.className='not hata'; return; } fn(ta.value); });
+  }
+
   function sayfa(UI){
     var E=UI.E, ana=document.getElementById('ana');
     UI.sayfa('Evrak oku','Evrak veya fotoğraf seç; yazıyı okur, sen düzeltirsin, sonra kullanırsın.',[['Evrak','#evraklar']]);
@@ -52,5 +63,5 @@ window.EvrakOku=(function(){
     });
     dg('Yazıyı kopyala',function(){ try{ navigator.clipboard.writeText(ta.value).then(function(){ durum.textContent='Kopyalandı.'; }); }catch(e){} });
   }
-  return {sayfa:sayfa};
+  return {sayfa:sayfa,pencere:pencere,ANAHTAR:ANAHTAR};
 })();
