@@ -1122,3 +1122,7 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 - Kalan: slayt metni kontrolü, iş koluna göre konu seçimi, Aşama 4 (fotoğraf analizi). PDF/fotoğraf gerçek dosyayla denenmedi.
 
 ## v100 — Eğitim içerikleri: "Kime verilecek" süzgeci (yeni başlayan, mağaza, kasa/ofis, acil durum ekibi). Slayt metinleri kullanıcı kontrolüne gönderildi (Egitim icerikleri kontrol.md).
+
+## v101 — Fotoğraflı saha kontrolü (Aşama 4)
+- Yeni `yeni/foto.js`: ziyaret formunda "Fotoğraflı saha kontrolü". Fotoğraf yalnız telefonda (IndexedDB `kigu-foto`), 1280 px'e küçültülür; depoya/Teksen'e/yedeğe/eşitlemeye GİTMEZ. Konu + uygun/uygun değil + not; "Uygun değil" olanlar hazır cümle olarak tespit alanına eklenir (onaylı). Yüz tanıma yok; otomatik yapay zekâ analizi yok (anahtar sızar). İstenirse fotoğraf sohbete gönderilip bakılır.
+- Test: yükleme, konu/durum, tespite ekleme, yeniden açınca fotoğrafın durması geçti (Playwright). Gerçek telefon kamerası denenmedi.

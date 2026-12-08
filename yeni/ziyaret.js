@@ -280,6 +280,7 @@ window.Ziyaret=(function(){
     tespit.addEventListener('input',function(){ kaydet(function(x){ x.tespit=tespit.value; }); }); alanlar.appendChild(tespit);
     if(!z.tamam&&window.EvrakOku){ var eo=E('button','dugme','Dosyadan tespit oku'); eo.type='button'; eo.addEventListener('click',function(){
       window.EvrakOku.pencere(UI,'Tespit önerisi için evrak oku','Olası tespitleri çıkar',function(m,g){ window.EvrakOku.oneriler(UI,g,m,function(L){ if(!L.length) return; var t=tespit.value.replace(/\s+$/,''); tespit.value=(t?t+'\n':'')+L.join('\n'); kaydet(function(x){ x.tespit=tespit.value; }); var kb=document.getElementById('pencere-kapat'); if(kb) kb.click(); }); }); }); alanlar.appendChild(eo); }
+    if(!z.tamam&&window.Foto){ try{ window.Foto.ciz(UI,z,tespit,kaydet,alanlar); }catch(e){} }
 
     ana.appendChild(E('h2',null,'Onaylı Defter taslağı'));
     ana.appendChild(E('p','not','Taslak, tespit satırlarınızdan ve “Eksik” işaretlediğiniz işlerle notlarından oluşur. Deftere yazmadan önce okuyup düzeltin; eksikler listesinde deftere girmemesi gerekenler olabilir. Uygulama deftere veya Teksen’e bir şey göndermez.'));
