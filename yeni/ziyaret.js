@@ -99,6 +99,7 @@ window.Ziyaret=(function(){
     kodlar(z.tur).forEach(function(k){ var a=z.adimlar[k]||{}; ekle(k,a.d,a.n); }); z.devir.forEach(function(x){ ekle(x.kod,x.d,x.n); });
     grup('Eksik',eksikler(z).map(function(x){ return x.ad+(x.not?': '+x.not:''); })); grup('Yapıldı',y); grup('Gerekmiyor',g); grup('İşaretlenmedi',isaretsiz(z));
     var t=satirlar(z.tespit); grup('Tespit ve öneriler',t);
+    if(window.Sihirbaz) window.Sihirbaz.ozet(z).forEach(function(x){ s.push(x); });
     return s.join('\n');
   }
 
@@ -245,6 +246,7 @@ window.Ziyaret=(function(){
     if(!F){ ana.appendChild(E('p','bilgi uyari','Bu ziyaretin firması bu cihazda kesin olarak bulunamadı; hatırlatmalar gösterilemiyor. Hangi firma/şube olduğunu biliyorsanız aşağıdan seçin.')); yerSec(UI,ana,z,kaydet); }
     else ana.appendChild(E('p','not','Hatırlatmalar bu cihazdaki güncel kayıtlardan gelir; ziyaret tarihindeki durumu göstermeyebilir.'));
     var alanlar=E('fieldset','secimler'); alanlar.disabled=z.tamam; ana.appendChild(alanlar);
+    if(!z.tamam&&F&&window.Sihirbaz){ try{ window.Sihirbaz.ciz(UI,z,kaydet,ana,alanlar); }catch(e){ ana.insertBefore(E('p','bilgi uyari','Sihirbaz açılamadı: '+(e.message||e)),alanlar); } }
 
     function isKarti(yer,baslik,aciklama,oncekiBilgi,hatirlatma,al,ayarla){
       var k=E('div','z-is'); k.appendChild(E('b',null,baslik)); if(aciklama) k.appendChild(E('small',null,aciklama));

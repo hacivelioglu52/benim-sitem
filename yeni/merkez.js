@@ -36,7 +36,7 @@ window.Merkez=(function(){
       ana.appendChild(E('p','bilgi',L.plansizAy.length?'Bu ayın Teksen ziyaret planı bu cihazda yok. Teksen alanından “Aylık ziyaret planını al”a basın.':'Teksen planına göre bugün ziyaret edilecek yer yok.'));
     } else if(tahmin) ana.appendChild(E('p','not','Bu ayın planı bu cihazda yok; yerler son hizmet kaydı ve ziyaret sıklığına göre tahmin edildi.'));
     yerler.forEach(function(x){
-      var l=V.lk.byRec[x.sicil], M=null; try{ M=window.Hazirlik.hazirlik(V,x.sicil,bg,bg,ortak); }catch(e){}
+      var l=V.lk.byRec[x.sicil], M=null; try{ var hz=window.Hazirlik.hazirlik(V,x.sicil,bg,bg,ortak); M=hz?hz.maddeler:null; }catch(e){}
       var eksik=M?M.filter(function(m){ return m.b==='hazirla'||m.b==='yerinde'; }).length:0;
       var k=E('div','bilgi'); k.appendChild(E('b',null,x.ad||x.sicil));
       k.appendChild(E('p','not',(M?(eksik?eksik+' konu hazırlanacak veya yerinde bakılacak':'hazırlık listesi temiz'):'hazırlık bilgisi yok')+(l?'':' · firma kartıyla eşleşmedi')));
