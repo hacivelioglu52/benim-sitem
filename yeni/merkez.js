@@ -36,15 +36,21 @@ window.Merkez=(function(){
   }
 
   /* ---- Bugün: yalnız bugünün ziyaret yerleri ---- */
-  function bugunYerleri(V,bg){
-    var R=window.Program.hesapla(V,bg), L=window.Hazirlik.liste(R,bg,bg,bg);
-    return {L:L,yerler:L.gelecek.filter(function(x){ return x.d===bg; })};
+  function bugunYerleri(V,gun){
+    var t=H.today(), R=window.Program.hesapla(V,t), L=window.Hazirlik.liste(R,gun,gun,t);
+    return {L:L,yerler:L.gelecek.concat(L.kacan||[],L.yapilan||[]).filter(function(x){ return x.d===gun; })};
   }
-  function bugun(UI){
-    var E=UI.E, V=UI.veri(), ana=document.getElementById('ana'), bg=H.today();
-    UI.sayfa('Bugün',tarihYazi(bg),[['Program','#prog']]);
+  function gunKay(iso,n){ var d=new Date(Date.UTC(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10)+n)); return d.toISOString().slice(0,10); }
+  function bugun(UI,gun){
+    var E=UI.E, V=UI.veri(), ana=document.getElementById('ana'), bg=/^\d{4}-\d{2}-\d{2}$/.test(gun||'')?gun:H.today(), bugunIso=H.today();
+    UI.sayfa(bg===bugunIso?'Bugün':'Program günü',tarihYazi(bg),[['Program','#prog']]);
+    var nav=E('div','islemler'); nav.setAttribute('role','group'); nav.setAttribute('aria-label','Gün seç');
+    function ok(ad,yazi,hedef){ var b=E('button','dugme',yazi); b.type='button'; b.setAttribute('aria-label',ad); b.addEventListener('click',function(){ location.hash='#bugun'+(hedef===bugunIso?'':'/'+hedef); }); nav.appendChild(b); }
+    ok('Önceki gün','‹ Önceki gün',gunKay(bg,-1)); if(bg!==bugunIso) ok('Bugüne dön','Bugün',bugunIso); ok('Sonraki gün','Sonraki gün ›',gunKay(bg,1));
+    var dp=document.createElement('input'); dp.type='date'; dp.value=bg; dp.setAttribute('aria-label','Tarih seç'); dp.addEventListener('change',function(){ if(dp.value) location.hash='#bugun'+(dp.value===bugunIso?'':'/'+dp.value); }); nav.appendChild(dp);
+    ana.appendChild(nav);
     if(!V.data.f.length){ ana.appendChild(E('p','bilgi','Bu tarayıcıda kayıtlı Teksen verisi yok. Önce Teksen alanından veri alın.')); return; }
-    var B=bugunYerleri(V,bg), yerler=B.yerler.slice(), ortak=window.Hazirlik.hazirVeri(V,bg);
+    var B=bugunYerleri(V,bg), yerler=B.yerler.slice(), ortak=window.Hazirlik.hazirVeri(V,bugunIso);
     var ek=ekstraOku(bg), var_={}; yerler.forEach(function(x){ var_[x.sicil]=1; });
     ek.forEach(function(s){ if(var_[s]) return; V.data.f.forEach(function(r){ if(r.sicil===s) yerler.push({sicil:s,ad:H.yerAd(r),ekstra:true}); }); });
     if(!yerler.length){
@@ -52,7 +58,7 @@ window.Merkez=(function(){
     } else if(yerler.every(function(x){ return x.tahmin; })) ana.appendChild(E('p','not','Bu ayın planı bu cihazda yok; yerler son hizmet kaydına göre tahmin edildi.'));
     var gz=UI.izgara();
     yerler.forEach(function(x){
-      var M=null; try{ var hz=window.Hazirlik.hazirlik(V,x.sicil,bg,bg,ortak); M=hz?hz.maddeler:null; }catch(e){}
+      var M=null; try{ var hz=window.Hazirlik.hazirlik(V,x.sicil,bg,bugunIso,ortak); M=hz?hz.maddeler:null; }catch(e){}
       var eksik=M?M.filter(function(m){ return m.b==='hazirla'||m.b==='yerinde'; }).length:0;
       UI.kutu(gz,{sayi:M?eksik:'',ad:x.ad||x.sicil,alt:(x.ekstra?'ekstra ziyaret':(eksik?'yapılacak iş':'')),ton:eksik?'uyari':'',href:'#isler/'+encodeURIComponent(x.sicil)});
     });
@@ -61,7 +67,7 @@ window.Merkez=(function(){
   }
   var EK='kigu-ekstra';
   function ekstraOku(bg){ try{ var o=JSON.parse(localStorage.getItem(EK)||'{}'); return (o[bg]||[]).slice(); }catch(e){ return []; } }
-  function ekstraYaz(bg,L){ try{ var o=JSON.parse(localStorage.getItem(EK)||'{}'); Object.keys(o).forEach(function(k){ if(k<bg) delete o[k]; }); o[bg]=L; localStorage.setItem(EK,JSON.stringify(o)); }catch(e){} }
+  function ekstraYaz(bg,L){ try{ var o=JSON.parse(localStorage.getItem(EK)||'{}'); Object.keys(o).forEach(function(k){ if(k<H.today()) delete o[k]; }); o[bg]=L; localStorage.setItem(EK,JSON.stringify(o)); }catch(e){} }
   function ekstraPencere(UI,V,bg){
     var E=UI.E, p=UI.pencere('Ziyaret ekle');
     p.appendChild(E('p','not','Bugünün listesine eklenir; Teksen planı değişmez. Yalnız bu telefonda durur.'));

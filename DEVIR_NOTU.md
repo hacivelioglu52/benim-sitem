@@ -1175,3 +1175,8 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 ## v113 — Ziyaret sıklıkları: "Tüm şubeler" ortak giriş + şube bazlı değişiklik
 - Firma sayfasında en üstte "Tüm şubeler" kutusu (özet: Hepsi X / Şubelerde farklı); seçince tüm şubelere yazılır; bir şubeye basınca yalnız o değişir.
 - GERÇEK VERİ (kullanıcı ekran görüntüsü): 53 firma kartı, yinelenenler var — ADİL IŞIK (7 şube, Teksen'de görünmüyor) + ADİL IŞIK HAZIR GİYİM SAN.VE TİC. (5 şube) + ADİL IŞIK ... ANONİM (şubesiz); İPEKYOL ×5 (19 şube, 4 şube, 3 şubesiz) + Koton vb. Birleştirme/temizleme aracı gerekiyor; kullanıcı onayı bekleniyor (veri silme riski, önce yedek).
+
+## v114–v115
+- v114: Bugün sayfasında gün seçimi: "‹ Önceki gün / Sonraki gün ›", tarih seçici, "Bugün"e dönüş; rota `#bugun/YYYY-MM-DD` (geçmiş günlerde yapılan/kaçan da görünür; Ziyaret ekle seçili güne eklenir).
+- v115: Firmalar sayfasında "Teksen'de görünmeyenleri sil" (toplu; K.yerSil → Silinenler, 30 gün geri alınır; onay + yedek uyarısı). Kullanıcı kararı: Teksen'de görünmeyen kartlar (firma arşivledi/başka uzmana geçti) silinecek; birleştirme İSTENMEDİ. Test kartıyla denendi; gerçek 18 firma/13 şube kullanıcı tarafından silinecek.
+- AÇIK: Teksen'de farklı yazılmış aynı tüzel kişi (ADİL IŞIK ... SAN.VE TİC.A.Ş. / ... ANONİM ŞİRKETİ; İPEKYOL ×N) Teksen bağlı olduğu için silinemez; kullanıcı "aynı tüzel kişilik" dedi; çözüm (görünümde gruplama / ad eşleme) sorulacak.
