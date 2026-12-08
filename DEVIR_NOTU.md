@@ -1133,3 +1133,6 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 ## v102 — Firma sayfasında "Atama yazıları"
 - Depo'da 19 hazır form şablonu (yerlesim.json + depo.js b-*) zaten vardı; `Depo.onDoldur(id,map)` hiçbir yerde kullanılmıyordu. Firma sayfasına (`#isler/<sicil>`) 6 kutu eklendi: Çalışan temsilcisi, Destek elemanı, Acil durum ekipleri, Engelli/Gebe refakatçi, Risk ekibi. Tıklayınca `#depo/sablon/<id>` açılır; firma adı, mağaza adı ve bugünün tarihi dolu gelir; kişi/imza/yetkili boş (kullanıcı kararı). Test geçti.
 - Kalan: kaza sonrası eğitim ve Yangın eğitim katılım formları için ayrı kısayol yok (katilim.js kapsıyor).
+
+## v103 — Atama yazılarında kayıtlı personelden seçim
+- `Depo.onDoldur(id,map,kisiler)`: "ad soyad" alanlarına personel listesi önerisi (datalist; elle yazmak da serbest); ad seçilince en yakın "görev" alanı boşsa dolar. Firma sayfasındaki Atama yazıları kutuları şubenin kayıtlı kişilerini gönderir. Kişiler depoya girmez. Test geçti (sahte kişiyle).
