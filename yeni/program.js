@@ -78,7 +78,7 @@ window.Program=(function(){
       else if(hedef.slice(0,7)===buAy) g='buay';
       else if(hedef.slice(0,7)===gelecek) g='gelecek';
       else g='sonra';
-      satirlar.push({g:g,sicil:v.f.sicil,ad:recAd(v.f),son:v.last,hedef:hedef,gec:v.late,periyot:v.f.periyot||'',ileri:v.fut[0]||'',plan:planli[nSic(v.f.sicil)]||''});
+      satirlar.push({g:g,sicil:v.f.sicil,ad:recAd(v.f),son:v.last,hedef:hedef,gec:v.late,periyot:(window.Siklik&&window.Siklik.gun(v.f.sicil)?window.Siklik.etiket(window.Siklik.gun(v.f.sicil)):(v.f.periyot||'')),ileri:v.fut[0]||'',plan:planli[nSic(v.f.sicil)]||''});
     });
     function ad(a,b){ return H.trd(a.ad).localeCompare(H.trd(b.ad),'tr'); }
     satirlar.sort(function(a,b){

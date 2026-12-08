@@ -12,7 +12,7 @@ window.Hesap=(function(){
       var byS={}; (DATAx.h||[]).forEach(function(h){ var d=vDate(h.tarih||(h.veri&&h.veri.hizmet_tarihi)); if(!d) return; (byS[h.sicil]||(byS[h.sicil]=[])).push(d); });
       return DATAx.f.map(function(f){
         var all=(byS[f.sicil]||[]).slice().sort().reverse(), past=all.filter(function(d){ return d<=bugun; }), fut=all.filter(function(d){ return d>bugun; }).reverse();
-        var last=past[0]||'', days=last?gunFark(bugun,last):null, per=f.periyotGun||null, grace=per&&per>=28?7:0, state, late=0;
+        var last=past[0]||'', days=last?gunFark(bugun,last):null, per=(window.Siklik&&window.Siklik.gun(f.sicil))||f.periyotGun||null, grace=per&&per>=28?7:0, state, late=0;
         if(!last) state='yok'; else if(!per) state='bil';
         else if(days>per+grace){ state='gec'; late=days-per-grace; }
         else if(days>=per*0.8) state='yak'; else state='ok';

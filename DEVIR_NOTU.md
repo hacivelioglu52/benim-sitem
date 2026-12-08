@@ -1149,3 +1149,7 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 ## v106 — Geciken ziyaretler (#program) kutulu
 - `#program` → grup kutuları (Gecikenler, Zamanı gelmiş, 7 gün, Bu ay, Gelecek ay, ...) ve "Teksen aylık planı"; `#program/<grup>` o gruptaki firmalar; `#program/plan` plan karşılaştırması. Firma satırı artık `#isler/<sicil>` firma sayfasına gider (eskiden şube panosu). Hesap değişmedi.
 - Sıradaki: Takvim (`#takvim`), Kontrol ve ölçüm, İş kazası, Uyarılar; sonra Evrak deposu/Raporlar/Yıllık plan, Eğitim alt sayfaları, Firmalar/Personel/Ayarlar/Koton.
+
+## v107 — Ziyaret sıklığı kullanıcı ayarı
+- Yeni `yeni/siklik.js` (`window.Siklik`, localStorage `kigu-siklik`, anahtar=sicil, değer=gün). Firma sayfasında "Ziyaret sıklığı" kutusu: Haftada/15 gün/Her ay/2-3-4-6 ay/Yılda bir/özel gün. `Hesap.visitStats` önce kullanıcı değerini kullanır, yoksa Teksen `periyotGun`. Teksen'e yazılmaz; Teksen verisi alınınca silinmez; cihazlar arası eşitlenmez (henüz).
+- AÇIK (kullanıcıya soruldu): (1) gecikmeyi aylık plandan hesaplama, (2) "Ekstra ziyaret" (Bugün'de sistemden ekleme) ve "Yeni ziyaret" (yeni firma/şube kurulum listesi) ayrımı.

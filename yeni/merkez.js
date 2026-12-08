@@ -60,6 +60,7 @@ window.Merkez=(function(){
   }
 
   /* ---- Bir firmanın bugünkü işleri ---- */
+  function firma_yenile(){ window.dispatchEvent(new HashChangeEvent('hashchange')); }
   function firma(UI,sicil){
     var E=UI.E, V=UI.veri(), ana=document.getElementById('ana'), bg=H.today(), l=V.lk.byRec[sicil];
     var rec=null; V.data.f.forEach(function(r){ if(r.sicil===sicil) rec=r; });
@@ -69,6 +70,7 @@ window.Merkez=(function(){
       UI.kutu(g,{ad:'Ziyareti başlat',alt:'adım adım sihirbaz',href:'#ziyaret/'+encodeURIComponent(l.fid)+'/'+encodeURIComponent(l.sube||'')});
       UI.kutu(g,{ad:'Firma panosu',alt:'şube bilgileri ve kayıtlar',href:UI.panoAdres(l.fid,l.sube)});
       UI.kutu(g,{ad:'Personel',alt:'liste ve eğitim durumu',href:'#personel/'+encodeURIComponent(l.fid)+'/'+encodeURIComponent(l.sube||'')});
+      if(window.Siklik&&rec){ var sg=window.Siklik.gun(sicil); UI.kutu(g,{ad:'Ziyaret sıklığı',alt:sg?window.Siklik.etiket(sg)+' (senin ayarın)':'Teksen: '+(rec.periyot||'bilinmiyor'),tik:function(){ window.Siklik.pencere(UI,sicil,rec.periyot,function(){ firma_yenile(); }); }}); }
     } else ana.appendChild(E('p','bilgi','Bu yer firma kartıyla eşleşmedi; Firmalar alanından eşleştirin.'));
     if(l&&window.Depo&&window.Depo.onDoldur){
       var FF=UI.firma(l.fid), fa=FF?UI.firmaAd(FF):(rec?rec.ad:''), mg=fa+(l.sube?' '+l.sube:''), tr=bg.slice(8,10)+'.'+bg.slice(5,7)+'.'+bg.slice(0,4);
