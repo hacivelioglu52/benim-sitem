@@ -1116,3 +1116,7 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 
 ## v98 — Evrak oku (2/3: ziyaret tespit)
 - Ziyaret formunda tespit kutusunun altında "Dosyadan tespit oku": olası tespit satırları işaretlenir, tespit alanına eklenir (`EvrakOku.oneriler`). Test geçti.
+
+## v99 — Evrak oku (3/3: katılım + kaza)
+- Katılım formunda "Katılımcıları dosyadan oku" (ad;görev satırları), kaza kaydında "Tutanak veya notu dosyadan oku" (olay alanına eklenir). Tüm okuma düğmeleri ortak `EvrakOku.pencere` kullanır.
+- Kalan: slayt metni kontrolü, iş koluna göre konu seçimi, Aşama 4 (fotoğraf analizi). PDF/fotoğraf gerçek dosyayla denenmedi.

@@ -78,6 +78,9 @@ window.Katilim=(function(){
       if(!L.length){ st('Bu yerde kayıtlı personel yok.','bad'); return; }
       fKat.value=L.map(function(x){ return x.ad+' ; '+(x.gorev||''); }).join('\n'); if(!fIsy.value.trim()) fIsy.value=UI.firmaAd(b.F); st(L.length+' kişi alındı. Kişi adları PDF\'e yazılır; PDF yalnız bu cihaza iner.','ok'); });
     function fmtDate(v){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||''); return m?m[3]+'.'+m[2]+'.'+m[1]:''; }
+    if(window.EvrakOku){ var bO=E('button','dugme','Katılımcıları dosyadan oku'); bO.type='button'; fKat.parentNode.parentNode.insertBefore(bO,fKat.parentNode.nextSibling);
+      bO.addEventListener('click',function(){ window.EvrakOku.pencere(UI,'Katılımcı listesini oku','Katılımcı kutusuna aktar',function(m){ var S=[]; try{ S=window.Personel.ayristir(m); }catch(e){} var L=S.length?S.map(function(s){ return s.ad+' ; '+(s.gorev||''); }):m.split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
+        fKat.value=L.join('\n'); var kb=document.getElementById('pencere-kapat'); if(kb) kb.click(); st(L.length+' satır alındı. Kontrol edip düzeltin.','ok'); }); }); }
     function people(){ return fKat.value.split(/\n+/).map(function(l){ return l.trim(); }).filter(Boolean).map(function(l){ var a=l.split(/[;\t]/); return [(a[0]||'').trim(),(a.slice(1).join(' ')||'').trim()]; }); }
     function logoSrc(){ return cL.checked?FS_LOGO:''; }
     function loadImg(src){ return new Promise(function(ok){ var im=new Image(); im.onload=function(){ ok(im); }; im.onerror=function(){ ok(null); }; im.src=src; }); }

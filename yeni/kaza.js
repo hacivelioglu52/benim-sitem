@@ -48,6 +48,7 @@ window.Kaza=(function(){
       var fAd=alan('Kazazedenin adı soyadı','ad','text',k.ad), fGo=alan('Görevi','gorev','text',k.gorev); sK.addEventListener('change',function(){ var x=sK._L&&sK._L[+sK.value]; if(x){ fAd.value=x.ad; fGo.value=x.gorev||''; } });
       alan('Kaza tarihi','tarih','date',k.tarih||bugun()); alan('Kaza saati','saat','time',k.saat); alan('Kazanın olduğu yer / bölüm','bolum','text',k.bolum); alan('Olayın konusu (kısa)','konu','text',k.konu);
       alan('Kaza nasıl oldu?','olay','area',k.olay,5);
+      if(window.EvrakOku){ var bO=E('button','dugme','Tutanak veya notu dosyadan oku'); bO.type='button'; bO.addEventListener('click',function(){ window.EvrakOku.pencere(UI,'Kaza evrakını oku','Yazıyı olay alanına aktar',function(m){ var o=A.olay; o.value=(o.value?o.value.replace(/\s+$/,'')+'\n':'')+m.trim(); var kb=document.getElementById('pencere-kapat'); if(kb) kb.click(); st('Yazı olay alanına eklendi. Sağlık bilgisi varsa silin.','ok'); }); }); P.appendChild(bO); }
       var lS=E('label'); lS.appendChild(E('span',null,'Kazanın sonucu')); var sS=document.createElement('select'); var s0=E('option',null,'Seçilmedi'); s0.value=''; sS.appendChild(s0); SONUC.forEach(function(s){ var op=E('option',null,s); op.value=s; sS.appendChild(op); }); sS.value=k.sonuc||''; lS.appendChild(sS); P.appendChild(lS);
       alan('İş göremez gün sayısı','gun','text',k.gun);
       P.appendChild(E('h3',null,'Kök neden ve düzeltici faaliyet (DÖF)'));
