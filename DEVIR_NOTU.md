@@ -1126,3 +1126,6 @@ Kerem: "sen şu anda devam et, ben sonra bakacağım". Yalnız inceleme ve plan 
 ## v101 — Fotoğraflı saha kontrolü (Aşama 4)
 - Yeni `yeni/foto.js`: ziyaret formunda "Fotoğraflı saha kontrolü". Fotoğraf yalnız telefonda (IndexedDB `kigu-foto`), 1280 px'e küçültülür; depoya/Teksen'e/yedeğe/eşitlemeye GİTMEZ. Konu + uygun/uygun değil + not; "Uygun değil" olanlar hazır cümle olarak tespit alanına eklenir (onaylı). Yüz tanıma yok; otomatik yapay zekâ analizi yok (anahtar sızar). İstenirse fotoğraf sohbete gönderilip bakılır.
 - Test: yükleme, konu/durum, tespite ekleme, yeniden açınca fotoğrafın durması geçti (Playwright). Gerçek telefon kamerası denenmedi.
+
+## Kalıcı ilke (08.12.2026, kullanıcı): İzin ve bilgilendirme
+Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. Bu yüzden: fotoğraf/veri her zaman yalnız telefonda kalır; cihazdan dışarı çıkacak hiçbir işlem (yapay zekâ analizi dahil) kullanıcının o anki açık onayı olmadan yapılmaz; kişilerden çekim izni ve işveren/çalışan bilgilendirmesi kullanıcıdadır, uygulama bunu hatırlatır; hiçbir şey kendiliğinden kayda girmez.
