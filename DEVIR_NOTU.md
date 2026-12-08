@@ -1140,3 +1140,8 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 ## v104 — Tatbikat planı (taslak)
 - Depo şablonu `b-tatbikat` (yangın/tahliye/deprem, senaryo, toplanma yeri, ekipler, değerlendirme, akış maddeleri, imza: işveren + tatbikat sorumlusu). Evrak ekranında kutu + firma sayfasında "Tatbikat planı (taslak)" (firma/kişi önerisi dolu). PDF testi geçti.
 - **HATIRLATMA (kullanıcı istedi): Kullanıcı kendi tatbikat planı/form örneklerini sonra verecek; geldiğinde şablonu ona göre uyarla. Tür olarak deprem de eklendi; diğer türler (ilk yardım, bomba ihbarı) sonra istenirse.**
+
+## v105 — Evrak durumu: firma → şube → o şubenin belgeleri (düzen ilkesi)
+- İLKE (kullanıcı): her evrak ilgili firma/şube alanında; ne için/kim için hazırlandıysa orada görünür. Sayfalar 3–6 kutu + tek iş. Kalan sayfalar bu mantıkla sadeleştirilecek.
+- `evrak.js` yeniden yazıldı: `#evrak` (firmalar, rozet=eksik+yaklaşan) → `#evrak/<fid>` (şubeler; tek şubeliyse atlanır) → `#evrak/<fid>/<şube>` (7 belge kutusu, Şube panosu, Hazır formlar). Boş şube adı '~'. Veri/hesap değişmedi.
+- Sıradaki: Program alt sayfaları (takvim, geciken, kontrol, kaza, uyarılar), Evrak deposu/Raporlar/Yıllık plan, Eğitim alt sayfaları, Firmalar/Personel/Ayarlar/Koton.

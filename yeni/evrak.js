@@ -38,74 +38,47 @@ window.Evrak=(function(){
     if(s.fid){ var a=E('a','satir'); a.href=UI.panoAdres(s.fid,s.sube); a.appendChild(E('b',null,'Şube panosuna git ›')); a.addEventListener('click',function(){ UI.kapat(); }); p.appendChild(a); }
   }
 
+  /* Evrak: firma → şube → o şubenin belgeleri. Her belge ilgili şubesinin altında görünür. */
   function sayfa(UI,fid,sube){
     var E=UI.E, ana=document.getElementById('ana');
-    UI.sayfa('Evrak','Firma belgelerinin bugünkü durumu. Bu sayfa kayıt değiştirmez.');
-    var R=satirlar(UI);
-    if(!R.liste.length){ ana.appendChild(E('p','bilgi',R.gizlenen?'Yalnız pasif veya arşivdeki kayıtlar var; bunlar listelenmez.':'Bu tarayıcıda kayıtlı Teksen verisi yok.')); return; }
+    var R=satirlar(UI), bk=[['Evrak','#evraklar']];
+    if(!R.liste.length){ UI.sayfa('Evrak durumu','Firma belgelerinin bugünkü durumu.',bk); ana.appendChild(E('p','bilgi',R.gizlenen?'Yalnız pasif veya arşivdeki kayıtlar var; bunlar listelenmez.':'Bu tarayıcıda kayıtlı Teksen verisi yok.')); return; }
+    var firmalar={}; R.liste.forEach(function(s){ if(s.fid){ var f=firmalar[s.fid]=firmalar[s.fid]||{ad:s.firma,sube:{},say:0}; var sb=f.sube[s.sube]=f.sube[s.sube]||{say:0,satir:[]}; sb.satir.push(s); if(s.d==='eksik'||s.d==='yak'){ f.say++; sb.say++; } } });
+    function adr(f,sb){ return '#evrak/'+encodeURIComponent(f)+(sb==null?'':'/'+encodeURIComponent(sb===''?'~':sb)); }
+    var acik=!!sube; if(sube==='~'){ sube=''; acik=true; }
+    var F=firmalar[fid];
+    var tek=F&&Object.keys(F.sube).length===1?Object.keys(F.sube)[0]:null;
 
-    var kart=E('div','bilgi form evrak-sec'); ana.appendChild(kart);
-    function alan(ad){ var l=E('label'), s=E('select'); l.appendChild(E('span',null,ad)); l.appendChild(s); kart.appendChild(l); return s; }
-    function secenek(s,v,y){ var o=E('option',null,y); o.value=v; s.appendChild(o); }
-    var sF=alan('Firma'), sS=alan('Şube'), sT=alan('Belge türü');
-    var firmalar={}; R.liste.forEach(function(s){ if(s.fid) firmalar[s.fid]=s.firma; });
-    secenek(sF,'','Tüm firmalar');
-    Object.keys(firmalar).sort(function(a,b){ return firmalar[a].localeCompare(firmalar[b],'tr'); }).forEach(function(k){ secenek(sF,k,firmalar[k]); });
-    secenek(sT,'','Tüm belgeler'); H.DTYPES.forEach(function(t){ secenek(sT,t[0],t[1]); });
-    sT.value=SEC.tur;
-    /* Seçim adrese yazılır: geri dönünce aynı firma/şube açılır */
-    sF.value=firmalar[fid]?fid:'';
-    function subeDoldur(){
-      sS.textContent=''; secenek(sS,'*','Tüm şubeler'); sS.disabled=!sF.value;
-      var g={}; R.liste.forEach(function(s){ if(s.fid===sF.value&&sF.value&&g[s.sube]===undefined){ g[s.sube]=1; secenek(sS,'='+s.sube,s.sube||'Firma geneli'); } });
+    if(!F){
+      /* 1. basamak: firmalar */
+      UI.sayfa('Evrak durumu','Önce firmayı seçin. Rozet, eksik veya yaklaşan belge sayısıdır.',bk);
+      var top={}; R.liste.forEach(function(s){ top[s.d]=(top[s.d]||0)+1; });
+      ana.appendChild(E('p','not',DURUM.filter(function(d){ return top[d[0]]; }).map(function(d){ return d[1]+': '+top[d[0]]; }).join(' · ')));
+      var q=E('input','ara'); q.type='search'; q.placeholder='Firma ara'; q.setAttribute('aria-label','Firma ara'); ana.appendChild(q);
+      var g=UI.izgara(), daha=E('button','dugme','Daha fazla göster'); daha.type='button'; ana.appendChild(daha); var sinir=40;
+      var L=Object.keys(firmalar).map(function(k){ return {id:k,f:firmalar[k]}; }).sort(function(a,b){ return (b.f.say-a.f.say)||a.f.ad.localeCompare(b.f.ad,'tr'); });
+      function ciz(){ g.textContent=''; var ara=H.trd(q.value.trim()); var on=L.filter(function(x){ return !ara||H.trd(x.f.ad).indexOf(ara)>=0; });
+        on.slice(0,sinir).forEach(function(x){ var n=Object.keys(x.f.sube).length; UI.kutu(g,{sayi:x.f.say||'',ad:x.f.ad,alt:n+' şube',ton:x.f.say?'uyari':'',href:adr(x.id)}); });
+        if(!on.length) g.appendChild(E('p','bilgi','Uyan firma yok.')); daha.hidden=on.length<=sinir; }
+      q.addEventListener('input',function(){ sinir=40; ciz(); }); daha.addEventListener('click',function(){ sinir+=40; ciz(); }); ciz(); return;
     }
-    subeDoldur();
-    if(sF.value&&sube){ sS.value=sube; if(sS.value!==sube) sS.value='*'; }
-    if(sS.selectedIndex<0) sS.value='*';
-
-    var cipler=E('div','cipler'); cipler.setAttribute('role','group'); cipler.setAttribute('aria-label','Duruma göre süz'); ana.appendChild(cipler);
-    var q=E('input','ara'); q.type='search'; q.placeholder='Firma, şube veya belge ara'; q.setAttribute('aria-label','Firma, şube veya belge ara'); q.value=SEC.ara; ana.appendChild(q);
-    var sayac=E('p','not'); sayac.setAttribute('role','status'); ana.appendChild(sayac);
-    var liste=E('div','evrak-liste'); ana.appendChild(liste);
-    var daha=E('button','dugme','Daha fazla göster'); daha.type='button'; ana.appendChild(daha);
-    ana.appendChild(E('p','not','7 belge türünün hepsi listelenir. Ana sayfadaki “Belge uyarısı” yalnız temel belgeleri ve firma/şube sayısını gösterdiği için sayılar farklı olabilir.'+(R.gizlenen?' Pasif veya arşivdeki '+R.gizlenen+' kayıt listelenmedi.':'')));
-
-    var sinir=ADIM;
-    function ciz(){
-      var ara=H.trd(SEC.ara.trim());
-      var on=R.liste.filter(function(s){
-        if(sF.value&&s.fid!==sF.value) return false;
-        if(sF.value&&sS.value!=='*'&&'='+s.sube!==sS.value) return false;
-        /* belge bilgisi olmayan kayıt, tür seçilse de görünür kalır */
-        if(SEC.tur&&s.tur&&s.tur!==SEC.tur) return false;
-        return !ara||H.trd(s.yer+' '+s.firma+' '+s.ad).indexOf(ara)>=0;
-      });
-      var say={}; on.forEach(function(s){ say[s.d]=(say[s.d]||0)+1; });
-      cipler.textContent='';
-      [['','Hepsi']].concat(DURUM).forEach(function(d){
-        var b=E('button','cip'+(d[0]?' e-'+d[0]:''),d[1]+' ('+(d[0]?say[d[0]]||0:on.length)+')'); b.type='button'; b.setAttribute('aria-pressed',SEC.durum===d[0]?'true':'false');
-        b.addEventListener('click',function(){ SEC.durum=d[0]; sinir=ADIM; ciz(); var y=cipler.querySelector('[aria-pressed=true]'); if(y) y.focus(); }); cipler.appendChild(b);
-      });
-      var son=SEC.durum?on.filter(function(s){ return s.d===SEC.durum; }):on;
-      sayac.textContent=son.length+' satır'+(son.length>sinir?' · ilk '+sinir+' tanesi gösteriliyor':'');
-      liste.textContent='';
-      if(!son.length) liste.appendChild(E('p','bilgi','Bu seçime uyan kayıt yok.'));
-      son.slice(0,sinir).forEach(function(s){
-        var b=E('button','evrak-satir'); b.type='button';
-        var sol=E('span','evrak-ad'); sol.appendChild(E('b',null,s.ad)); sol.appendChild(E('small',null,s.yer)); b.appendChild(sol);
-        b.appendChild(E('span','rozet e-'+s.d,durumAdi(s.d)));
-        b.appendChild(E('span','evrak-tarih',s.last?'Son dosya '+H.vTr(s.last):'Tarih yok'));
-        b.addEventListener('click',function(){ ayrinti(UI,s); }); liste.appendChild(b);
-      });
-      daha.hidden=son.length<=sinir;
+    if(F&&!acik&&tek!=null){ sube=tek; acik=true; }
+    if(!acik||!F.sube[sube]){
+      /* 2. basamak: şubeler */
+      UI.sayfa(F.ad,'Şubeyi seçin.',[['Evrak durumu','#evrak']]);
+      var g2=UI.izgara(); Object.keys(F.sube).sort(function(a,b){ return a.localeCompare(b,'tr'); }).forEach(function(k){ var b=F.sube[k]; UI.kutu(g2,{sayi:b.say||'',ad:k||'Firma geneli',alt:b.satir.length+' belge',ton:b.say?'uyari':'',href:adr(fid,k)}); });
+      return;
     }
-    function adres(){ history.replaceState(null,'','#evrak'+(sF.value?'/'+encodeURIComponent(sF.value)+(sS.value!=='*'?'/'+encodeURIComponent(sS.value):''):'')); }
-    sF.addEventListener('change',function(){ subeDoldur(); sinir=ADIM; adres(); ciz(); });
-    sS.addEventListener('change',function(){ sinir=ADIM; adres(); ciz(); });
-    sT.addEventListener('change',function(){ SEC.tur=sT.value; sinir=ADIM; ciz(); });
-    q.addEventListener('input',function(){ SEC.ara=q.value; sinir=ADIM; ciz(); });
-    daha.addEventListener('click',function(){ sinir+=ADIM; ciz(); });
-    ciz();
+    /* 3. basamak: şubenin belgeleri */
+    var B=F.sube[sube];
+    UI.sayfa(F.ad+(sube?' · '+sube:''),'Bu şubenin belgeleri. Bir belgeye basınca ayrıntısı açılır.',[[tek!=null?'Evrak durumu':F.ad,tek!=null?'#evrak':adr(fid)]]);
+    var g3=UI.izgara(), sira={}; DURUM.forEach(function(d,i){ sira[d[0]]=i; });
+    B.satir.slice().sort(function(a,b){ return sira[a.d]-sira[b.d]; }).forEach(function(s){
+      UI.kutu(g3,{ad:s.ad,alt:durumAdi(s.d)+(s.last?' · son dosya '+H.vTr(s.last):''),ton:(s.d==='eksik'||s.d==='yak')?'uyari':'',tik:function(){ ayrinti(UI,s); }});
+    });
+    var gb=UI.izgara(); UI.kutu(gb,{ad:'Şube panosu',alt:'bilgiler ve kayıtlar',href:UI.panoAdres(fid,sube)});
+    UI.kutu(gb,{ad:'Hazır formlar',alt:'bu şube için form doldur',href:B.satir[0]&&B.satir[0].sicil?'#isler/'+encodeURIComponent(B.satir[0].sicil):'#depo'});
+    ana.appendChild(E('p','not','Dosyanın kendisi bu uygulamada yoktur; Teksen’den alınan ad ve tarih gösterilir. Bu sayfa kayıt değiştirmez.'));
   }
 
   return {sayfa:sayfa};
