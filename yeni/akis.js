@@ -152,7 +152,7 @@ window.Akis=(function(){
       s4.appendChild(E('p','akis-baslik',U.ad+' · '+evrakYazi(D)));
       if(!U.recs.length) s4.appendChild(E('p','not','Bu şubeye bağlı Teksen kaydı yok; belge durumu gösterilemiyor.'));
       U.recs.forEach(function(r){
-        if(U.recs.length>1) s4.appendChild(E('h3',null,(r.ad||'(adsız)')+(r.sube?' · '+r.sube:'')));
+        if(U.recs.length>1) s4.appendChild(E('h3',null,window.Hesap.yerAd(r)));
         belgeler(V,r).forEach(function(b){
           var h=hedef(UI,F,U.sube,r,b.k);
           var o={ad:b.ad,alt:b.msg+(b.last?' · son dosya '+H.vTr(b.last):'')+(h?' · '+h.yazi+' ›':''),rozet:DAD[b.d],sinif:SINIF[b.d]};

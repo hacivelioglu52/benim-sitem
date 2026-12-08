@@ -19,7 +19,7 @@ window.Program=(function(){
   function gunEkle(iso,n){ return new Date(Date.UTC(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10)+n)).toISOString().slice(0,10); }
   function sonrakiAy(ym){ var y=+ym.slice(0,4), m=+ym.slice(5,7)+1; if(m>12){ m=1; y++; } return y+'-'+('0'+m).slice(-2); }
   function ayAd(ym){ return (AY[+ym.slice(5)-1]||ym.slice(5))+' '+ym.slice(0,4); }
-  function recAd(r){ return (r.ad||'(adsız)')+(r.sube?' · '+r.sube:''); }
+  function recAd(r){ return H.yerAd(r); }
 
   function planOku(metas){
     var gunler={}, adlar={}, t=0;

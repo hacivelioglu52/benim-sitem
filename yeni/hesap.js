@@ -82,5 +82,8 @@ window.Hesap=(function(){
       return {rows:arr, c:{kyen:arr.filter(function(m){return m.kyen;}).length, gec:arr.filter(function(m){return m.v.state==='gec';}).length, yok:arr.filter(function(m){return m.v.state==='yok';}).length, ug:arr.filter(function(m){return m.ug>0;}).length, doc:arr.filter(function(m){return m.docBad>0;}).length, pers:arr.filter(function(m){return m.st&&m.st.pers.length;}).length, egy:arr.filter(function(m){return m.eyok;}).length, eyen:arr.filter(function(m){return m.eyen;}).length}};
     }
     function ozet(data,baglanti,bugun){ DATA=data; LK=baglanti; return summaryData(data,bugun); }
-    return {ozet:ozet,today:today,trd:trd,vTr:vTr,visitStats:visitStats,docEval:docEval,staffStats:staffStats,DTYPES:DTYPES,CORE:CORE,EGY:EGY,dayNum:dayNum};
+    /* Teksen listesindeki “Şube” sütunu çoğu zaman İL'dir (İstanbul). Şube ayrımı Firma Adresi ile yapılır. */
+    function yerSube(r){ if(!r) return ''; var b=function(s){ return String(s==null?'':s).replace(/\s+/g,' ').trim(); }, s=b(r.sube); if(s&&trd(s)===trd(r.il||'')) s=''; if(!s) s=b(r.adres).slice(0,40); return s; }
+    function yerAd(r){ var s=yerSube(r); return (r.ad||'(adsız)')+(s?' · '+s:''); }
+    return {yerSube:yerSube,yerAd:yerAd,ozet:ozet,today:today,trd:trd,vTr:vTr,visitStats:visitStats,docEval:docEval,staffStats:staffStats,DTYPES:DTYPES,CORE:CORE,EGY:EGY,dayNum:dayNum};
 })();

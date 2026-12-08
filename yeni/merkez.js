@@ -28,9 +28,9 @@ window.Merkez=(function(){
     UI.sayfa('Program','Ziyaret ve takip işleri.');
     var g=UI.izgara();
     UI.kutu(g,{ad:'Bugün',alt:window.Hazirlik.durumYazi(V),href:'#bugun'});
-    UI.kutu(g,{ad:'Yeni ziyaret',alt:'plan dışı veya yeni şube/firma',href:'#ziyaret'});
+    UI.kutu(g,{ad:'Yeni ziyaret',alt:'yeni firma veya şube için yapılacaklar',href:'#yeni'});
     UI.kutu(g,{ad:'Takvim',alt:'hafta ve ay görünümü',href:'#takvim'});
-    UI.kutu(g,{ad:'Geciken ziyaretler',alt:'gecikenler ve sıradakiler',href:'#program'});
+    UI.kutu(g,{ad:'Ziyaret listesi',alt:'Teksen kayıtlarına göre sıra ve plan',href:'#program'});
     UI.kutu(g,{ad:'Kontrol ve ölçüm',alt:window.Kontrol.durumYazi(V),href:'#kontrol'});
     UI.kutu(g,{ad:'İş kazası',alt:window.Kaza.durumYazi(),href:'#kaza'});
     UI.kutu(g,{ad:'Uyarılar',alt:'hangi firmada ne bekliyor',href:'#uyarilar'});
@@ -45,17 +45,55 @@ window.Merkez=(function(){
     var E=UI.E, V=UI.veri(), ana=document.getElementById('ana'), bg=H.today();
     UI.sayfa('Bugün',tarihYazi(bg),[['Program','#prog']]);
     if(!V.data.f.length){ ana.appendChild(E('p','bilgi','Bu tarayıcıda kayıtlı Teksen verisi yok. Önce Teksen alanından veri alın.')); return; }
-    var B=bugunYerleri(V,bg), yerler=B.yerler, ortak=window.Hazirlik.hazirVeri(V,bg);
+    var B=bugunYerleri(V,bg), yerler=B.yerler.slice(), ortak=window.Hazirlik.hazirVeri(V,bg);
+    var ek=ekstraOku(bg), var_={}; yerler.forEach(function(x){ var_[x.sicil]=1; });
+    ek.forEach(function(s){ if(var_[s]) return; V.data.f.forEach(function(r){ if(r.sicil===s) yerler.push({sicil:s,ad:H.yerAd(r),ekstra:true}); }); });
     if(!yerler.length){
       ana.appendChild(E('p','bilgi',B.L.plansizAy.length?'Bu ayın Teksen ziyaret planı bu cihazda yok. Teksen alanından “Aylık ziyaret planını al”a basın.':'Teksen planına göre bugün ziyaret edilecek yer yok.'));
-      return;
-    }
-    if(yerler.every(function(x){ return x.tahmin; })) ana.appendChild(E('p','not','Bu ayın planı bu cihazda yok; yerler son hizmet kaydına göre tahmin edildi.'));
+    } else if(yerler.every(function(x){ return x.tahmin; })) ana.appendChild(E('p','not','Bu ayın planı bu cihazda yok; yerler son hizmet kaydına göre tahmin edildi.'));
     var gz=UI.izgara();
     yerler.forEach(function(x){
       var M=null; try{ var hz=window.Hazirlik.hazirlik(V,x.sicil,bg,bg,ortak); M=hz?hz.maddeler:null; }catch(e){}
       var eksik=M?M.filter(function(m){ return m.b==='hazirla'||m.b==='yerinde'; }).length:0;
-      UI.kutu(gz,{sayi:M?eksik:'',ad:x.ad||x.sicil,alt:eksik?'yapılacak iş':'',ton:eksik?'uyari':'',href:'#isler/'+encodeURIComponent(x.sicil)});
+      UI.kutu(gz,{sayi:M?eksik:'',ad:x.ad||x.sicil,alt:(x.ekstra?'ekstra ziyaret':(eksik?'yapılacak iş':'')),ton:eksik?'uyari':'',href:'#isler/'+encodeURIComponent(x.sicil)});
+    });
+    UI.kutu(gz,{ad:'Ekstra ziyaret ekle',alt:'sistemden firma seç',tik:function(){ ekstraPencere(UI,V,bg); }});
+  }
+  var EK='kigu-ekstra';
+  function ekstraOku(bg){ try{ var o=JSON.parse(localStorage.getItem(EK)||'{}'); return (o[bg]||[]).slice(); }catch(e){ return []; } }
+  function ekstraYaz(bg,L){ try{ var o=JSON.parse(localStorage.getItem(EK)||'{}'); Object.keys(o).forEach(function(k){ if(k<bg) delete o[k]; }); o[bg]=L; localStorage.setItem(EK,JSON.stringify(o)); }catch(e){} }
+  function ekstraPencere(UI,V,bg){
+    var E=UI.E, p=UI.pencere('Ekstra ziyaret ekle');
+    p.appendChild(E('p','not','Bugünün listesine eklenir; Teksen planı değişmez. Yalnız bu telefonda durur.'));
+    var q=E('input','ara'); q.type='search'; q.placeholder='Firma veya şube ara'; q.setAttribute('aria-label','Firma veya şube ara'); p.appendChild(q);
+    var li=E('div'); p.appendChild(li);
+    function ciz(){ li.textContent=''; var a=H.trd(q.value.trim()), n=0;
+      V.data.f.slice().sort(function(x,y){ return H.yerAd(x).localeCompare(H.yerAd(y),'tr'); }).forEach(function(r){
+        if(n>=30) return; var ad=H.yerAd(r); if(a&&H.trd(ad).indexOf(a)<0) return; n++;
+        var b=E('button','dugme',ad); b.type='button'; b.style.display='block'; b.style.margin='4px 0';
+        b.addEventListener('click',function(){ var L=ekstraOku(bg); if(L.indexOf(r.sicil)<0) L.push(r.sicil); ekstraYaz(bg,L); var kb=document.getElementById('pencere-kapat'); if(kb) kb.click(); window.dispatchEvent(new HashChangeEvent('hashchange')); });
+        li.appendChild(b); });
+      if(!n) li.appendChild(E('p','not','Uyan yer yok.')); }
+    q.addEventListener('input',ciz); ciz();
+  }
+
+  /* ---- Yeni ziyaret: yeni firma / şube için yapılacaklar ---- */
+  var YK='kigu-yeni';
+  var ADIM=[['Firma kartını aç ve Teksen’le eşleştir','#firmalar'],['Adres, çalışan sayısı ve tehlike sınıfını yaz',''],['İşyeri hekimi bilgisini al',''],['Çalışan temsilcisini belirle','#depo'],['Acil durum ekiplerini belirle','#depo'],['Personel listesini al','#personel'],['İşbaşı eğitimini ver','#icerik/isbasi'],['Hazır evrakları kontrol et (risk analizi, acil durum, çalışma ve eğitim planı)','#evraklar'],['İlk ziyaret tarihini yaz','']];
+  function yeniOku(){ try{ return JSON.parse(localStorage.getItem(YK)||'[]')||[]; }catch(e){ return []; } }
+  function yeniYaz(L){ try{ localStorage.setItem(YK,JSON.stringify(L)); }catch(e){} }
+  function yeni(UI){
+    var E=UI.E, ana=document.getElementById('ana'), L=yeniOku();
+    UI.sayfa('Yeni ziyaret','Yeni açılan firma veya şube için yapılacaklar. İşaretlediklerin bu telefonda saklanır.',[['Program','#prog']]);
+    var f=E('div','bilgi form'); ana.appendChild(f); var l=E('label'); l.appendChild(E('span',null,'Yeni firma veya şube adı')); var q=E('input'); q.placeholder='Örnek: Koton Finans Merkezi'; l.appendChild(q); f.appendChild(l);
+    var b=E('button','dugme ana','Listeye ekle'); b.type='button'; f.appendChild(b);
+    b.addEventListener('click',function(){ var ad=q.value.trim(); if(!ad) return; L.push({id:'y'+Date.now().toString(36),ad:ad,t:H.today(),a:{}}); yeniYaz(L); window.dispatchEvent(new HashChangeEvent('hashchange')); });
+    if(!L.length) ana.appendChild(E('p','not','Henüz yeni işyeri eklenmedi.'));
+    L.forEach(function(y,yi){
+      var d=E('details','prog-grup'), n=Object.keys(y.a).filter(function(k){ return y.a[k]; }).length; d.appendChild(E('summary',null,y.ad+' ('+n+'/'+ADIM.length+')'));
+      ADIM.forEach(function(a,i){ var r=E('label','secim'), c=document.createElement('input'); c.type='checkbox'; c.checked=!!y.a[i]; c.addEventListener('change',function(){ y.a[i]=c.checked; yeniYaz(L); }); r.appendChild(c); r.appendChild(document.createTextNode(' '+a[0]+' ')); if(a[1]){ var k=E('a',null,'›'); k.href=a[1]; r.appendChild(k); } d.appendChild(r); });
+      var s=E('button','dugme','Bu işyerini listeden kaldır'); s.type='button'; s.addEventListener('click',function(){ if(!confirm('Bu satır listeden kaldırılsın mı?')) return; L.splice(yi,1); yeniYaz(L); window.dispatchEvent(new HashChangeEvent('hashchange')); }); d.appendChild(s);
+      ana.appendChild(d);
     });
   }
 
@@ -64,13 +102,13 @@ window.Merkez=(function(){
   function firma(UI,sicil){
     var E=UI.E, V=UI.veri(), ana=document.getElementById('ana'), bg=H.today(), l=V.lk.byRec[sicil];
     var rec=null; V.data.f.forEach(function(r){ if(r.sicil===sicil) rec=r; });
-    UI.sayfa(rec?(rec.ad+(rec.sube?' · '+rec.sube:'')):'Firma',tarihYazi(bg),[['Bugün','#bugun']]);
+    UI.sayfa(rec?H.yerAd(rec):'Firma',tarihYazi(bg),[['Bugün','#bugun']]);
     var g=UI.izgara();
     if(l){
       UI.kutu(g,{ad:'Ziyareti başlat',alt:'adım adım sihirbaz',href:'#ziyaret/'+encodeURIComponent(l.fid)+'/'+encodeURIComponent(l.sube||'')});
       UI.kutu(g,{ad:'Firma panosu',alt:'şube bilgileri ve kayıtlar',href:UI.panoAdres(l.fid,l.sube)});
       UI.kutu(g,{ad:'Personel',alt:'liste ve eğitim durumu',href:'#personel/'+encodeURIComponent(l.fid)+'/'+encodeURIComponent(l.sube||'')});
-      if(window.Siklik&&rec){ var sg=window.Siklik.gun(sicil); UI.kutu(g,{ad:'Ziyaret sıklığı',alt:sg?window.Siklik.etiket(sg)+' (senin ayarın)':'Teksen: '+(rec.periyot||'bilinmiyor'),tik:function(){ window.Siklik.pencere(UI,sicil,rec.periyot,function(){ firma_yenile(); }); }}); }
+      if(window.Siklik&&rec){ var sg=window.Siklik.gun(sicil); UI.kutu(g,{ad:'Ziyaret sıklığı',alt:sg?window.Siklik.etiket(sg)+' (senin ayarın)':'Teksen: '+(rec.periyot||'bilinmiyor'),tik:function(){ var tum=[]; V.data.f.forEach(function(r){ var lr=V.lk.byRec[r.sicil]; if(lr&&lr.fid===l.fid) tum.push(r.sicil); }); window.Siklik.pencere(UI,sicil,rec.periyot,function(){ firma_yenile(); },tum); }}); }
     } else ana.appendChild(E('p','bilgi','Bu yer firma kartıyla eşleşmedi; Firmalar alanından eşleştirin.'));
     if(l&&window.Depo&&window.Depo.onDoldur){
       var FF=UI.firma(l.fid), fa=FF?UI.firmaAd(FF):(rec?rec.ad:''), mg=fa+(l.sube?' '+l.sube:''), tr=bg.slice(8,10)+'.'+bg.slice(5,7)+'.'+bg.slice(0,4);
@@ -134,5 +172,5 @@ window.Merkez=(function(){
       {ad:'Cihaz farkı',alt:'iki cihazı karşılaştır, eksikleri ekle',href:'#fark'}]);
   }
 
-  return {prog:prog,bugun:bugun,firma:firma,evrak:evrak,egitim:egitim,teksen:teksen};
+  return {yeni:yeni,prog:prog,bugun:bugun,firma:firma,evrak:evrak,egitim:egitim,teksen:teksen};
 })();

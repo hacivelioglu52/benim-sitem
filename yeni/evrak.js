@@ -16,7 +16,7 @@ window.Evrak=(function(){
     V.data.f.forEach(function(r){
       var l=V.lk.byRec[r.sicil]||null, F=l?UI.firma(l.fid):null;
       if(gizli(F,l&&l.sube)){ gizlenen++; return; }
-      var yer=(r.ad||'(adsız)')+(r.sube?' · '+r.sube:''), dd=dM[r.sicil];
+      var yer=H.yerAd(r), dd=dM[r.sicil];
       var ortak={sicil:r.sicil,yer:yer,fid:F?l.fid:'',sube:F?l.sube:'',firma:F?UI.firmaAd(F):''};
       if(!dd||!Object.keys(dd).length){ out.push(Object.assign({tur:'',ad:'Belge bilgisi',d:'verisiz',msg:'Bu kaydın belge bilgisi alınmamış',last:'',dosya:''},ortak)); return; }
       H.DTYPES.forEach(function(t){

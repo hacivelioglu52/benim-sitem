@@ -1153,3 +1153,8 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 ## v107 — Ziyaret sıklığı kullanıcı ayarı
 - Yeni `yeni/siklik.js` (`window.Siklik`, localStorage `kigu-siklik`, anahtar=sicil, değer=gün). Firma sayfasında "Ziyaret sıklığı" kutusu: Haftada/15 gün/Her ay/2-3-4-6 ay/Yılda bir/özel gün. `Hesap.visitStats` önce kullanıcı değerini kullanır, yoksa Teksen `periyotGun`. Teksen'e yazılmaz; Teksen verisi alınınca silinmez; cihazlar arası eşitlenmez (henüz).
 - AÇIK (kullanıcıya soruldu): (1) gecikmeyi aylık plandan hesaplama, (2) "Ekstra ziyaret" (Bugün'de sistemden ekleme) ve "Yeni ziyaret" (yeni firma/şube kurulum listesi) ayrımı.
+
+## v108 — Şube adı düzeltmesi, Ekstra ziyaret, Yeni ziyaret, toplu sıklık
+- BULGU: Teksen listesindeki "Şube" sütunu İL'dir (İstanbul); gerçek şube ayrımı "Firma Adresi" (BUYAKA AVM, CAPITOL AVM...). `Hesap.yerSube(r)/yerAd(r)`: sube=il ise adres[0:40] kullanılır. recAd/evrak/merkez/akis/karne/ziyaret görünümleri buna geçti (veri/eşleştirme değişmedi; kayit.js zaten adresi kullanıyordu).
+- Bugün: "Ekstra ziyaret ekle" kutusu (sistemden firma/şube ara; localStorage `kigu-ekstra`, günlük, plan değişmez). Program: "Yeni ziyaret" = `#yeni` (yeni firma/şube yapılacaklar listesi, `kigu-yeni`, 9 adım); eski "Geciken ziyaretler" kutusu "Ziyaret listesi" adını aldı. Plan-bazlı gecikme kullanıcı tarafından İPTAL edildi (yapılmayacak).
+- Ziyaret sıklığı penceresine "Bu firmanın tüm şubelerine uygula".

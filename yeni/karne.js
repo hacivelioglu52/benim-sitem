@@ -92,7 +92,7 @@ window.Karne=(function(){
     H.staffStats(tum,bugun).forEach(function(s){ sM[s.f.sicil]=s; });
     V.data.u.forEach(function(u){ var g=uM[u.sicil]||(uM[u.sicil]={varMi:false,l:[],isaretli:[]}); g.varMi=true; if(u.state==='acik') g.l.push(u); if(u.elle||u.elleKontrol) g.isaretli.push(u); });
     V.data.d.forEach(function(x){ dM[x.sicil]=x.docs; });
-    function recAd(r){ return (r.ad||'(adsız)')+(r.sube?' · '+r.sube:''); }
+    function recAd(r){ return window.Hesap.yerAd(r); }
     function akkurtKayit(r){ return akkurt(r.ad)||akkurt(r.sube)||bizim(r.sicil); }
     function birim(ad,recs,kisiler,adres){
       var o={ad:ad,adres:adres,konu:{},teksenYok:!recs.length};

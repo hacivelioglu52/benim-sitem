@@ -114,7 +114,7 @@ window.Ziyaret=(function(){
     if(!recs.length) return o;
     var tum={f:recs,h:V.data.h,u:V.data.u,d:V.data.d}, dM={}; V.data.d.forEach(function(x){ dM[x.sicil]=x.docs; });
     recs.forEach(function(r){
-      var on=cok?(r.sube||r.ad)+': ':'';
+      var on=cok?(H.yerSube(r)||r.ad)+': ':'';
       var TS={aztehlikeli:'az tehlikeli',tehlikeli:'tehlikeli',coktehlikeli:'çok tehlikeli'};
       ekle(['i_nace','i_sure'],on+'Teksen: '+(TS[r.tehlike]||r.tehlike||'tehlike sınıfı yok')+(r.sure?' · kayıtlı süre: '+r.sure:''));
       ekle(['p_kurul'],on+'Teksen’deki çalışan sayısı: '+(r.calisan||'bilinmiyor'),r.calisan>=50);
@@ -124,9 +124,9 @@ window.Ziyaret=(function(){
       belge('risk_analizi_dosya','Risk Analizi',['i_risk']); belge('acil_durum_dosya','Acil Durum Planı',['i_adep']); belge('calisma_plani_dosya','Çalışma Planı',['i_calisma']); belge('egitim_plani_dosya','Eğitim Planı',['i_egplan']);
       H.DTYPES.forEach(function(t){ var e=H.docEval(t[0],dd[t[0]],r.tehlike,bugun); if(e.s!=='ok') ekle(['p_klasor'],on+t[1]+': '+e.msg,true); });
     });
-    H.visitStats(tum,bugun).forEach(function(v){ ekle(['p_hareket'],(cok?(v.f.sube||v.f.ad)+': ':'')+'Teksen’deki son ziyaret: '+(v.last?H.vTr(v.last):'kayıt yok')); });
+    H.visitStats(tum,bugun).forEach(function(v){ ekle(['p_hareket'],(cok?(H.yerSube(v.f)||v.f.ad)+': ':'')+'Teksen’deki son ziyaret: '+(v.last?H.vTr(v.last):'kayıt yok')); });
     H.staffStats(tum,bugun).forEach(function(x){
-      var on=cok?(x.f.sube||x.f.ad)+': ':'';
+      var on=cok?(H.yerSube(x.f)||x.f.ad)+': ':'';
       x.pers.forEach(function(p){ ekle(['i_atama','p_cikis'],on+p.t+': görevli '+p.mev+', gereken '+p.gerekli+' (Teksen)',true); });
       if(x.egitim&&x.egEski) ekle(['i_egitim','p_giris'],on+'Teksen’e göre eğitim yenilenmeli (son '+H.vTr(x.egitim.d)+')',true);
       if(x.egitim&&x.egitim.eksik>0) ekle(['i_egitim','p_giris'],on+'Teksen’e göre eğitim almayan: '+x.egitim.eksik,true);
