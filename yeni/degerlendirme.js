@@ -155,6 +155,7 @@ window.Degerlendirme=(function(){
     UI.sayfa('Yıllık değerlendirme raporu','EK-2 düzeninde rapor. Yazdıklarınız bu cihazda saklanır ve yedeğe girer; iki cihaz arasında eşitlenmez.');
     var kap=E('div'); kap.id='degerlendirme'; ana.appendChild(kap);
     var Y=yerler(UI);
+    if(window.DegerlendirmeOn){ SEC.yer=window.DegerlendirmeOn; window.DegerlendirmeOn=null; }
     if(!Y.length){ kap.appendChild(E('p','not','Rapor hazırlanabilecek kayıtlı firma yok.')); return; }
     var f=E('div','form'); kap.appendChild(f);
     function etiket(ad,i,yer){ var l=E('label'); l.appendChild(E('span',null,ad)); l.appendChild(i); (yer||f).appendChild(l); return i; }

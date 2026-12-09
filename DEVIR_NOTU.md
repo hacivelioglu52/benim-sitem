@@ -1215,3 +1215,7 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 
 ## v125 — Eğitim formları şubeden
 - Evrak durumu şube sayfasında "Eğitim katılım formu" ve "Sınav hazırla" kutuları: firma/şube ve (varsa) personel önceden seçili açılır (`KatilimOn`, `SinavOn`). Sertifika ve Değerlendirme sayfaları sonra.
+
+## v126 — Yıllık değerlendirme şubeden
+- Evrak şube sayfasında "Yıllık değerlendirme raporu" kutusu: firma/şube önceden seçili (`DegerlendirmeOn`). Sertifika sayfası eski uygulama (iframe) olduğu için şubeye bağlanmadı.
+- Kerem: Olay Değerlendirme Formu ve İSG-L.11 örneklerini ve risk analizi/acil durum planı şablonlarını kendisi verecek (bekleniyor). Bu iki ad eski notlarımdan geliyordu; içerikleri bilinmiyor.
