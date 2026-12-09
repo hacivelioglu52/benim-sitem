@@ -1219,3 +1219,6 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 ## v126 — Yıllık değerlendirme şubeden
 - Evrak şube sayfasında "Yıllık değerlendirme raporu" kutusu: firma/şube önceden seçili (`DegerlendirmeOn`). Sertifika sayfası eski uygulama (iframe) olduğu için şubeye bağlanmadı.
 - Kerem: Olay Değerlendirme Formu ve İSG-L.11 örneklerini ve risk analizi/acil durum planı şablonlarını kendisi verecek (bekleniyor). Bu iki ad eski notlarımdan geliyordu; içerikleri bilinmiyor.
+
+## v127 — Personel giriş sayfası
+- `#personel` artık firma (grup) kutuları → şube kutuları → kişi listesi; "Tüm kişiler" kutusu `#personel/tum` (arama). Kişi sayısı çok olan firma üstte. Firmalar sayfası zaten kutu düzeninde; Ayarlar sonra.

@@ -181,7 +181,33 @@ window.Personel=(function(){
   }
 
   /* ---- sayfa. fid verilirse yalnız o firma/şube ---- */
+  /* Giriş: firma (grup) → şube → kişiler. Tüm kişilerde arama ayrı kutudur. */
+  function giris(U,gk){
+    var E=U.E, V=U.veri(), H=window.Hesap;
+    var Fs=V.firmalar.filter(function(f){ return !f.pasif&&!f.arsiv&&!K.akkurt(f.name); });
+    var gh=H.grupHarita(Fs.map(function(f){ return U.firmaAd(f); })), GR={}, ks=[];
+    Fs.forEach(function(f){ var k=gh(U.firmaAd(f)); if(!GR[k]){ GR[k]=[]; ks.push(k); } GR[k].push(f); });
+    function say(f){ var n=0; U.birimler(f).forEach(function(u){ n+=(V.kisiler[f.id+'|'+u.sube]||[]).length; }); return n; }
+    function ad(k){ return GR[k].map(function(f){ return U.firmaAd(f); }).sort(function(a,b){ return a.length-b.length; })[0]; }
+    if(!gk){
+      U.sayfa('Personel','Önce firmayı seçin.',[]);
+      var g=U.izgara();
+      U.kutu(g,{ad:'Tüm kişiler',alt:'ad, görev veya firmaya göre ara',href:'#personel/tum'});
+      function top(k){ var n=0; GR[k].forEach(function(f){ n+=say(f); }); return n; }
+      ks.sort(function(a,b){ return (top(b)-top(a))||ad(a).localeCompare(ad(b),'tr'); });
+      ks.forEach(function(k){ var n=top(k); U.kutu(g,{sayi:n||'',ad:ad(k),alt:GR[k].reduce(function(t,f){ return t+U.birimler(f).length; },0)+' şube',href:'#personel/'+encodeURIComponent('g~'+k)}); });
+      return;
+    }
+    var k=gk.slice(2); if(!GR[k]){ location.replace('#personel'); return; }
+    U.sayfa(ad(k),'Şubeyi seçin.',[['Personel','#personel']]);
+    var g2=U.izgara();
+    GR[k].forEach(function(f){ U.birimler(f).forEach(function(u){ var n=(V.kisiler[f.id+'|'+u.sube]||[]).length; U.kutu(g2,{sayi:n||'',ad:u.sube||'Firma geneli',alt:GR[k].length>1?U.firmaAd(f):(n?n+' kişi':'kayıtlı kişi yok'),href:'#personel/'+encodeURIComponent(f.id)+'/'+encodeURIComponent(u.sube||'')}); }); });
+  }
+
   function sayfa(U,fid,sb){
+    if(!fid&&!(window.AraOn&&window.AraOn.s==='personel')){ giris(U,null); return; }
+    if(fid&&fid.indexOf('g~')===0){ giris(U,fid); return; }
+    if(fid==='tum') fid='';
     var E=U.E, F=fid?U.firma(fid):null; if(fid&&!F){ location.replace('#personel'); return; }
     var yer=fid+'|'+(sb||''); if(yer!==SON){ SON=yer; SUZ=''; ARA=''; SINIR=60; }
     U.sayfa(F?'Personel: '+(sb||'Firma geneli'):'Personel',F?U.firmaAd(F)+' kişileri ve eğitim durumları.':'Tüm kişileri bulun, eğitim durumlarını görün.',F?[['Şube panosu',U.panoAdres(fid,sb)],['Tüm personel','#personel']]:null);
