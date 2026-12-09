@@ -85,7 +85,11 @@ window.Hesap=(function(){
     /* Teksen listesindeki “Şube” sütunu çoğu zaman İL'dir (İstanbul). Şube ayrımı Firma Adresi ile yapılır. */
     function yerSube(r){ if(!r) return ''; var b=function(s){ return String(s==null?'':s).replace(/\s+/g,' ').trim(); }, s=b(r.sube); if(s&&trd(s)===trd(r.il||'')) s=''; if(!s) s=b(r.adres).slice(0,40); return s; }
     var ATLA={san:1,sanayi:1,ve:1,tic:1,ticaret:1,as:1,a:1,s:1,anonim:1,sirketi:1,ltd:1,sti:1,limited:1,paz:1,pazarlama:1,sirket:1};
-    function grupAnahtar(ad){ var d=trd(ad||'').replace(/ı/g,'i').replace(/[çğöşü]/g,function(c){ return 'cgosu'['çğöşü'.indexOf(c)]; }); return d.replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(function(t){ return t&&!ATLA[t]; }).join(' ')||d; }
+    function grupAnahtar(ad){ var d=String(ad==null?'':ad).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ı/g,'i'); var k=d.replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(function(t){ return t&&!ATLA[t]; }).join(' '); return k||d.replace(/[^a-z0-9]+/g,' ').trim(); }
+    /* Ad listesinden grup eşlemesi: bir anahtar, başka bir anahtarın baş sözcükleriyse aynı gruptur (ipekyol / ipekyol giyim). */
+    function grupHarita(adlar){ var ks={}; (adlar||[]).forEach(function(a){ var k=grupAnahtar(a); ks[k]=1; }); var L=Object.keys(ks).sort(function(a,b){ return a.split(' ').length-b.split(' ').length||a.length-b.length; }), kok={};
+      L.forEach(function(k){ var asil=k; for(var i=0;i<L.length;i++){ var m=L[i]; if(m===k) break; if(kok[m]===m&&(k===m||k.indexOf(m+' ')===0)){ asil=m; break; } } kok[k]=asil; });
+      return function(ad){ var k=grupAnahtar(ad); return kok[k]||k; }; }
     function yerAd(r){ var s=yerSube(r); return (r.ad||'(adsız)')+(s?' · '+s:''); }
-    return {grupAnahtar:grupAnahtar,yerSube:yerSube,yerAd:yerAd,ozet:ozet,today:today,trd:trd,vTr:vTr,visitStats:visitStats,docEval:docEval,staffStats:staffStats,DTYPES:DTYPES,CORE:CORE,EGY:EGY,dayNum:dayNum};
+    return {grupHarita:grupHarita,grupAnahtar:grupAnahtar,yerSube:yerSube,yerAd:yerAd,ozet:ozet,today:today,trd:trd,vTr:vTr,visitStats:visitStats,docEval:docEval,staffStats:staffStats,DTYPES:DTYPES,CORE:CORE,EGY:EGY,dayNum:dayNum};
 })();

@@ -71,8 +71,8 @@ window.Merkez=(function(){
   function ekstraPencere(UI,V,bg){
     var E=UI.E, p=UI.pencere('Ziyaret ekle');
     p.appendChild(E('p','not','Bugünün listesine eklenir; Teksen planı değişmez. Yalnız bu telefonda durur.'));
-    var G={}, sira=[];
-    V.data.f.forEach(function(r){ var l=V.lk.byRec[r.sicil], F=l?UI.firma(l.fid):null, ad=F?UI.firmaAd(F):(r.ad||'(adsız)'), k=H.grupAnahtar(ad);
+    var G={}, sira=[], gh=H.grupHarita(V.firmalar.map(function(f){ return UI.firmaAd(f); }));
+    V.data.f.forEach(function(r){ var l=V.lk.byRec[r.sicil], F=l?UI.firma(l.fid):null, ad=F?UI.firmaAd(F):(r.ad||'(adsız)'), k=gh(ad);
       if(!G[k]){ G[k]={ad:ad,L:[]}; sira.push(k); } G[k].L.push(r); });
     sira.sort(function(x,y){ return G[x].ad.localeCompare(G[y].ad,'tr'); });
     var ust=E('div'); p.appendChild(ust); var li=E('div'); p.appendChild(li);

@@ -1184,3 +1184,8 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 ## v116–v117 — Aynı firmayı tek satırda göster (yalnız GÖRÜNÜM)
 - `Hesap.grupAnahtar(ad)`: ünvan eklerini (SAN., VE, TİC., A.Ş., SANAYİ, TİCARET, ANONİM, ŞİRKETİ, PAZ., LTD…) yok sayar. Firmalar sayfası (akis.js): onay kutusu "Aynı firmayı tek satırda göster" (varsayılan açık, `kigu-grup`); kardeş kartların şubeleri 2. sütuna eklenir (kendi fid'lerine bağlı); kayıtlar birleşmez. Ziyaret sıklıkları ve Ziyaret ekle de grup anahtarıyla gruplanır. Evrak durumu henüz fid bazlı (gruplanmadı).
 - Farklı firma aynı ada çıkarsa: kutuyu kapat (kayıtlar ayrı olduğundan veri karışmaz).
+
+## v118–v119 — Gruplama sağlamlaştırıldı
+- v118: grupAnahtar Unicode NFD ile ayrışık İ/ç/ş vb. işaretlerini temizler (Teksen'den gelen "İ" = I + U+0307 olabilir).
+- v119: `Hesap.grupHarita(adlar)`: bir anahtar başka anahtarın baş sözcükleriyse aynı grup (ipekyol / ipekyol giyim). Firmalar, Ziyaret sıklıkları, Ziyaret ekle bunu kullanır.
+- Kullanıcı (telefon): Adil Işık düzeldi, İpekyol kartları ayrı kalmıştı (gerçek veriyle neden belirlenemedi; v118–v119 ile giderilmesi bekleniyor, sonuç sorulacak). Silme cihazlar arası EŞİTLENMİYOR (kullanıcı: sorun olacaksa yansımasın; öneri: elle, her cihazda bir kez).

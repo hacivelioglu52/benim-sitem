@@ -10,7 +10,7 @@ window.Akis=(function(){
   function duz(x){ return H.trd(x).replace(/ı/g,'i').replace(/[çğöşü]/g,function(c){ return 'cgosu'['çğöşü'.indexOf(c)]; }); }
   /* Aynı firma Teksen'de farklı yazılmış olabilir (SAN.VE TİC.A.Ş. / SANAYİ VE TİCARET ANONİM ŞİRKETİ). Yalnız GÖRÜNÜMDE birleştirilir; kayıtlar ayrı kalır. */
   var ATLA={san:1,sanayi:1,ve:1,tic:1,ticaret:1,as:1,a:1,s:1,anonim:1,sirketi:1,ltd:1,sti:1,limited:1,paz:1,pazarlama:1,sirket:1};
-  function grupAnahtar(ad){ return duz(ad||'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(function(t){ return t&&!ATLA[t]; }).join(' ')||duz(ad||''); }
+  function grupAnahtar(ad){ return H.grupAnahtar(ad); }
   function grupAcik(){ try{ return localStorage.getItem('kigu-grup')!=='0'; }catch(e){ return true; } }
   function adres(fid,sb){ return '#firmalar/'+encodeURIComponent(fid)+(sb==null?'':'/'+encodeURIComponent(sb)); }
 
@@ -106,8 +106,8 @@ window.Akis=(function(){
       if(!ak) b.forEach(function(u){ if(incele(UI,f,u,OY).eksik.length) n++; });
       return {f:f,ad:UI.firmaAd(f),b:b,ak:ak,n:n,gm:secenek.gorunmeyen.firmalar.indexOf(f)>=0};
     }).sort(function(a,b){ return a.ad.localeCompare(b.ad,'tr'); });
-    var GR={}; hepsi.forEach(function(x){ x.k=grupAnahtar(x.f.name||x.ad); (GR[x.k]=GR[x.k]||[]).push(x); });
-    function kardes(f){ var k=grupAnahtar(f.name||''); return grupAcik()?(GR[k]||[]).filter(function(x){ return x.f.id!==f.id; }):[]; }
+    var gh=H.grupHarita(hepsi.map(function(x){ return x.f.name||x.ad; })), GR={}; hepsi.forEach(function(x){ x.k=gh(x.f.name||x.ad); (GR[x.k]=GR[x.k]||[]).push(x); });
+    function kardes(f){ var k=gh(f.name||''); return grupAcik()?(GR[k]||[]).filter(function(x){ return x.f.id!==f.id; }):[]; }
     function firmaCiz(){
       fl.textContent=''; var s=duz(ARA).trim(), ac=grupAcik();
       var l=hepsi.filter(function(x){ var m=!s||duz(x.ad+' '+(x.f.name||'')+' '+x.b.map(function(u){ return u.ad; }).join(' ')).indexOf(s)>=0; if(!ac) return m;

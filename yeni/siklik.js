@@ -24,7 +24,8 @@ window.Siklik=(function(){
   /* Sayfa: firma → şubeler → sıklık ayarı */
   function sayfa(UI,fid){
     var E=UI.E, V=UI.veri(), H=window.Hesap, ana=document.getElementById('ana'), G={}, sira=[];
-    V.data.f.forEach(function(r){ var l=V.lk.byRec[r.sicil]; if(!l) return; var F=UI.firma(l.fid); if(!F) return; var gk=H.grupAnahtar(UI.firmaAd(F)); if(!G[gk]){ G[gk]={ad:UI.firmaAd(F),L:[]}; sira.push(gk); } G[gk].L.push(r); });
+    var gh=H.grupHarita(V.firmalar.map(function(f){ return UI.firmaAd(f); }));
+    V.data.f.forEach(function(r){ var l=V.lk.byRec[r.sicil]; if(!l) return; var F=UI.firma(l.fid); if(!F) return; var gk=gh(UI.firmaAd(F)); if(!G[gk]){ G[gk]={ad:UI.firmaAd(F),L:[]}; sira.push(gk); } G[gk].L.push(r); });
     sira.sort(function(a,b){ return G[a].ad.localeCompare(G[b].ad,'tr'); });
     function alt(r){ var g=gun(r.sicil); return g?etiket(g)+' (senin ayarın)':'Teksen: '+(r.periyot||'bilinmiyor'); }
     if(!fid||!G[fid]){
