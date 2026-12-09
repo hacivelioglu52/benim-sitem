@@ -50,6 +50,15 @@ window.Evrak=(function(){
     function adr(f,sb){ return '#evrak/'+encodeURIComponent(f)+(sb==null?'':'/'+encodeURIComponent(sb===''?'~':sb)); }
     var acik=!!sube; if(sube==='~'){ sube=''; acik=true; }
     var F=firmalar[fid];
+    var grupAcik=true; try{ grupAcik=localStorage.getItem('kigu-grup')!=='0'; }catch(e){}
+    var gh=H.grupHarita(Object.keys(firmalar).map(function(k){ return firmalar[k].ad; })), GR={};
+    if(grupAcik) Object.keys(firmalar).forEach(function(k){ var a=gh(firmalar[k].ad); (GR[a]=GR[a]||[]).push(k); });
+    if(!F&&fid&&fid.indexOf('g~')===0){
+      var gk=fid.slice(2), ids=GR[gk]||[];
+      UI.sayfa(ids.length?firmalar[ids[0]].ad:'Firma grubu','Firmayı seçin.',[['Evrak durumu','#evrak']]);
+      var gg=UI.izgara(); ids.forEach(function(k){ var x=firmalar[k], n=Object.keys(x.sube).length; UI.kutu(gg,{sayi:x.say||'',ad:x.ad,alt:n+' şube',ton:x.say?'uyari':'',href:adr(k)}); });
+      return;
+    }
     var tek=F&&Object.keys(F.sube).length===1?Object.keys(F.sube)[0]:null;
 
     if(!F){
@@ -61,8 +70,9 @@ window.Evrak=(function(){
       var g=UI.izgara(), daha=E('button','dugme','Daha fazla göster'); daha.type='button'; ana.appendChild(daha); var sinir=40;
       var L=Object.keys(firmalar).map(function(k){ return {id:k,f:firmalar[k]}; }).sort(function(a,b){ return (b.f.say-a.f.say)||a.f.ad.localeCompare(b.f.ad,'tr'); });
       function ciz(){ g.textContent=''; var ara=H.trd(q.value.trim()); var on=L.filter(function(x){ return !ara||H.trd(x.f.ad).indexOf(ara)>=0; });
-        on.slice(0,sinir).forEach(function(x){ var n=Object.keys(x.f.sube).length; UI.kutu(g,{sayi:x.f.say||'',ad:x.f.ad,alt:n+' şube',ton:x.f.say?'uyari':'',href:adr(x.id)}); });
-        if(!on.length) g.appendChild(E('p','bilgi','Uyan firma yok.')); daha.hidden=on.length<=sinir; }
+        var goster=[], gor={}; on.forEach(function(x){ var a=grupAcik?gh(x.f.ad):null, ids=a&&GR[a]; if(ids&&ids.length>1){ if(gor[a]) return; gor[a]=1; var top=0,sb=0; ids.forEach(function(k){ top+=firmalar[k].say; sb+=Object.keys(firmalar[k].sube).length; }); var en=ids.map(function(k){ return firmalar[k].ad; }).sort(function(p,q){ return p.length-q.length; })[0]; goster.push({say:top,ad:en,alt:ids.length+' firma · '+sb+' şube',href:'#evrak/'+encodeURIComponent('g~'+a)}); } else goster.push({say:x.f.say,ad:x.f.ad,alt:Object.keys(x.f.sube).length+' şube',href:adr(x.id)}); });
+        goster.slice(0,sinir).forEach(function(x){ UI.kutu(g,{sayi:x.say||'',ad:x.ad,alt:x.alt,ton:x.say?'uyari':'',href:x.href}); });
+        if(!on.length) g.appendChild(E('p','bilgi','Uyan firma yok.')); daha.hidden=goster.length<=sinir; }
       q.addEventListener('input',function(){ sinir=40; ciz(); }); daha.addEventListener('click',function(){ sinir+=40; ciz(); }); ciz(); return;
     }
     if(F&&!acik&&tek!=null){ sube=tek; acik=true; }

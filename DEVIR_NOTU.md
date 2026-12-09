@@ -1199,3 +1199,7 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - Evrak durumu: eksik/yaklaşan belgede "Hazırla: …" bağlantısı; tatbikat planı → `b-tatbikat` taslağı (firma, mağaza, tarih önceden dolu). İSG Katip sözleşmesi uygulamada hazırlanmaz (İSG-Katip'ten yüklenir).
 - Firma sayfası "Yapılması gerekenler": tatbikat satırı taslak formu açar.
 - Açık: Kerem'den örnek form beklenen: tatbikat planı, Olay Değerlendirme Formu, İSG-L.11 eğitim soruları (+ istenirse çalışma/eğitim/değerlendirme/acil durum planı örnekleri).
+
+## v122 — Evrak durumu firma grubuna göre
+- `#evrak` ilk sayfada aynı grubun firmaları tek kutu (İpekyol 2 firma · 15 şube); kutu `#evrak/g~<anahtar>` açar → firma → şube → belge. Gruplama anahtarı `kigu-grup` ile aynı.
+- Sıradaki: Raporlar sayfası firma/şube kutuları düzeni. Kerem örnek formları 09.12 akşam 17:00 sonrası verecek.
