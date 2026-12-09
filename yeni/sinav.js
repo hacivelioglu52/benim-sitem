@@ -18,6 +18,7 @@ window.Sinav=(function(){
     var fKat=alan('Sınava girecekler (her satır: Ad Soyad ; Görev). Boş bırakırsanız boş sınav kâğıdı çıkar.','area',''); fKat.rows=8;
     var isl=E('div','islemler alt'), bP=E('button','dugme','Şube personelini al'), bPdf=E('button','dugme ana','Sınav kâğıtları (PDF)'); bP.type=bPdf.type='button'; isl.appendChild(bP); isl.appendChild(bPdf); kap.appendChild(isl); kap.appendChild(durum);
     sB.addEventListener('change',function(){ var b=birimler[+sB.value]; if(b&&!fFirma.value.trim()) fFirma.value=UI.firmaAd(b.F); });
+    if(window.SinavOn){ var on=window.SinavOn; window.SinavOn=null; birimler.forEach(function(b,i){ if(b.u.fid===on.fid&&b.u.sube===on.sube){ sB.value=String(i); if(!fFirma.value.trim()) fFirma.value=UI.firmaAd(b.F); } }); }
     bP.addEventListener('click',function(){ var b=birimler[+sB.value]; if(!b){ st('Önce firma / şube seçin.','bad'); return; }
       var L=(V.kisiler[b.u.fid+'|'+b.u.sube]||[]).slice().sort(function(x,y){ return String(x.ad).localeCompare(String(y.ad),'tr'); }).filter(function(x){ return x.ad; });
       if(!L.length){ st('Bu yerde kayıtlı personel yok.','bad'); return; }

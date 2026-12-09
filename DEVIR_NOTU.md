@@ -1212,3 +1212,6 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - Kerem 20 tatbikat örneği verdi (ÇYS-F.06/İSG-F.22 raporu, tutanaklar, senaryo, ekip şablonu). "Belli format yok, yönetmeliğe uygun olsun." Örnek dosyalar depoya KONMADI (firma/kişi bilgisi içerir).
 - `b-tatbikat` → "Acil Durum Tatbikat Planı ve Raporu": amaç/hedef, süre, senaryo, katılanlar ve görevleri, tahliye süresi, haberli/habersiz, izlenim ve değerlendirme, sonuç ve öneriler; imza: hazırlayan + onaylayan.
 - Açık: Olay Değerlendirme Formu ve İSG-L.11 eğitim soruları örnekleri hâlâ bekleniyor. Sıradaki: Eğitim alt sayfaları.
+
+## v125 — Eğitim formları şubeden
+- Evrak durumu şube sayfasında "Eğitim katılım formu" ve "Sınav hazırla" kutuları: firma/şube ve (varsa) personel önceden seçili açılır (`KatilimOn`, `SinavOn`). Sertifika ve Değerlendirme sayfaları sonra.

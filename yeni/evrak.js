@@ -90,6 +90,8 @@ window.Evrak=(function(){
       UI.kutu(g3,{ad:s.ad,alt:durumAdi(s.d)+(s.last?' · son dosya '+H.vTr(s.last):''),ton:(s.d==='eksik'||s.d==='yak')?'uyari':'',tik:function(){ ayrinti(UI,s); }});
     });
     var gb=UI.izgara(); UI.kutu(gb,{ad:'Şube panosu',alt:'bilgiler ve kayıtlar',href:UI.panoAdres(fid,sube)});
+    UI.kutu(gb,{ad:'Eğitim katılım formu',alt:'bu şube personeliyle',tik:function(){ var d=H.today(); window.KatilimOn={fid:fid,sube:sube,adlar:((UI.veri().kisiler||{})[fid+'|'+sube]||[]).filter(function(k){ return k&&k.ad; }).map(function(k){ return k.ad+' ; '+(k.gorev||''); }),tarih:d}; location.hash='#katilim'; }});
+    UI.kutu(gb,{ad:'Sınav hazırla',alt:'bu şube personeliyle',tik:function(){ window.SinavOn={fid:fid,sube:sube}; location.hash='#sinav'; }});
     UI.kutu(gb,{ad:'Hazır formlar',alt:'bu şube için form doldur',href:B.satir[0]&&B.satir[0].sicil?'#isler/'+encodeURIComponent(B.satir[0].sicil):'#depo'});
     ana.appendChild(E('p','not','Dosyanın kendisi bu uygulamada yoktur; Teksen’den alınan ad ve tarih gösterilir. Bu sayfa kayıt değiştirmez.'));
   }
