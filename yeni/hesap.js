@@ -84,6 +84,8 @@ window.Hesap=(function(){
     function ozet(data,baglanti,bugun){ DATA=data; LK=baglanti; return summaryData(data,bugun); }
     /* Teksen listesindeki “Şube” sütunu çoğu zaman İL'dir (İstanbul). Şube ayrımı Firma Adresi ile yapılır. */
     function yerSube(r){ if(!r) return ''; var b=function(s){ return String(s==null?'':s).replace(/\s+/g,' ').trim(); }, s=b(r.sube); if(s&&trd(s)===trd(r.il||'')) s=''; if(!s) s=b(r.adres).slice(0,40); return s; }
+    var ATLA={san:1,sanayi:1,ve:1,tic:1,ticaret:1,as:1,a:1,s:1,anonim:1,sirketi:1,ltd:1,sti:1,limited:1,paz:1,pazarlama:1,sirket:1};
+    function grupAnahtar(ad){ var d=trd(ad||'').replace(/ı/g,'i').replace(/[çğöşü]/g,function(c){ return 'cgosu'['çğöşü'.indexOf(c)]; }); return d.replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(function(t){ return t&&!ATLA[t]; }).join(' ')||d; }
     function yerAd(r){ var s=yerSube(r); return (r.ad||'(adsız)')+(s?' · '+s:''); }
-    return {yerSube:yerSube,yerAd:yerAd,ozet:ozet,today:today,trd:trd,vTr:vTr,visitStats:visitStats,docEval:docEval,staffStats:staffStats,DTYPES:DTYPES,CORE:CORE,EGY:EGY,dayNum:dayNum};
+    return {grupAnahtar:grupAnahtar,yerSube:yerSube,yerAd:yerAd,ozet:ozet,today:today,trd:trd,vTr:vTr,visitStats:visitStats,docEval:docEval,staffStats:staffStats,DTYPES:DTYPES,CORE:CORE,EGY:EGY,dayNum:dayNum};
 })();

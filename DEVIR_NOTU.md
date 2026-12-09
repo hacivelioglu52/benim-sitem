@@ -1180,3 +1180,7 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - v114: Bugün sayfasında gün seçimi: "‹ Önceki gün / Sonraki gün ›", tarih seçici, "Bugün"e dönüş; rota `#bugun/YYYY-MM-DD` (geçmiş günlerde yapılan/kaçan da görünür; Ziyaret ekle seçili güne eklenir).
 - v115: Firmalar sayfasında "Teksen'de görünmeyenleri sil" (toplu; K.yerSil → Silinenler, 30 gün geri alınır; onay + yedek uyarısı). Kullanıcı kararı: Teksen'de görünmeyen kartlar (firma arşivledi/başka uzmana geçti) silinecek; birleştirme İSTENMEDİ. Test kartıyla denendi; gerçek 18 firma/13 şube kullanıcı tarafından silinecek.
 - AÇIK: Teksen'de farklı yazılmış aynı tüzel kişi (ADİL IŞIK ... SAN.VE TİC.A.Ş. / ... ANONİM ŞİRKETİ; İPEKYOL ×N) Teksen bağlı olduğu için silinemez; kullanıcı "aynı tüzel kişilik" dedi; çözüm (görünümde gruplama / ad eşleme) sorulacak.
+
+## v116–v117 — Aynı firmayı tek satırda göster (yalnız GÖRÜNÜM)
+- `Hesap.grupAnahtar(ad)`: ünvan eklerini (SAN., VE, TİC., A.Ş., SANAYİ, TİCARET, ANONİM, ŞİRKETİ, PAZ., LTD…) yok sayar. Firmalar sayfası (akis.js): onay kutusu "Aynı firmayı tek satırda göster" (varsayılan açık, `kigu-grup`); kardeş kartların şubeleri 2. sütuna eklenir (kendi fid'lerine bağlı); kayıtlar birleşmez. Ziyaret sıklıkları ve Ziyaret ekle de grup anahtarıyla gruplanır. Evrak durumu henüz fid bazlı (gruplanmadı).
+- Farklı firma aynı ada çıkarsa: kutuyu kapat (kayıtlar ayrı olduğundan veri karışmaz).
