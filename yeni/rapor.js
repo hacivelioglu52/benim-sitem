@@ -614,9 +614,42 @@ window.Rapor=(function(){
     Object.keys(h[1]).forEach(function(k){ var v=h[1][k]; S[k]=v&&typeof v==='object'?JSON.parse(JSON.stringify(v)):v; });
   }
 
-  function sayfa(UI){
+  /* Raporlar girişi: önce firma/şube, sonra rapor seçenekleri. Seçim hiçbir kaydı değiştirmez. */
+  function sayfa(UI,a,b){
     var E=UI.E, V=UI.veri(), ana=document.getElementById('ana');
-    UI.sayfa('Raporlar','Kayıtlı Teksen verisinden seçtiğiniz bölümlerle PDF, Excel veya Word raporu alın.');
+    var L=birimler(V,false).liste;
+    function sec(f){ S.cikarilan={}; L.forEach(function(o){ if(!f(o)) S.cikarilan[o.sicil]=true; }); S.hazirAd=''; }
+    if(!V.data.f.length||!L.length){ form(UI); return; }
+    var gh=H.grupHarita(L.map(function(o){ return o.ad; })), GR={}, ks=[];
+    L.forEach(function(o){ var k=gh(o.ad); if(!GR[k]){ GR[k]=[]; ks.push(k); } GR[k].push(o); });
+    function ad(k){ return GR[k].map(function(o){ return o.ad; }).sort(function(p,q){ return p.length-q.length; })[0]; }
+    if(!a){
+      UI.sayfa('Raporlar','Raporun hangi firma için olacağını seçin.');
+      var g=UI.izgara();
+      UI.kutu(g,{ad:'Tüm firmalar',alt:L.length+' şube · seçenekleri sonra daralt',tik:function(){ sec(function(){ return true; }); form(UI,[['Raporlar','#raporlar']]); }});
+      UI.kutu(g,{ad:'Bir firma veya şube',alt:'önce firmayı seçin',href:'#raporlar/firma'});
+      return;
+    }
+    if(a==='firma'){
+      UI.sayfa('Rapor: firma seçin','Firmayı seçin.',[['Raporlar','#raporlar']]);
+      var q=E('input','ara'); q.type='search'; q.placeholder='Firma ara'; ana.appendChild(q);
+      var g2=UI.izgara(); function ciz(){ g2.textContent=''; var t=H.trd(q.value.trim()); ks.filter(function(k){ return !t||H.trd(ad(k)).indexOf(t)>=0; }).forEach(function(k){ UI.kutu(g2,{ad:ad(k),alt:GR[k].length+' şube',href:'#raporlar/g/'+encodeURIComponent(k)}); }); }
+      q.addEventListener('input',ciz); ciz(); return;
+    }
+    if(a==='g'&&GR[b]){
+      var back=[['Firma seçimi','#raporlar/firma']];
+      UI.sayfa(ad(b),'Tüm şubeler için ya da tek şube için rapor alın.',back);
+      var g3=UI.izgara();
+      UI.kutu(g3,{ad:'Tüm şubeler',alt:GR[b].length+' şube',tik:function(){ sec(function(o){ return gh(o.ad)===b; }); form(UI,[[ad(b),'#raporlar/g/'+encodeURIComponent(b)]]); }});
+      GR[b].forEach(function(o){ var l=V.lk.byRec[o.sicil], Hs=H.yerSube?H.yerSube(o.r):o.sube; UI.kutu(g3,{ad:Hs||o.sube||'Firma geneli',alt:o.ad,tik:function(){ sec(function(x){ return x.sicil===o.sicil; }); form(UI,[[ad(b),'#raporlar/g/'+encodeURIComponent(b)]]); }}); });
+      return;
+    }
+    UI.sayfa('Raporlar','',[]); ana.appendChild(E('p','bilgi','Firma bulunamadı.'));
+  }
+
+  function form(UI,geri){
+    var E=UI.E, V=UI.veri(), ana=document.getElementById('ana');
+    UI.sayfa('Raporlar','Kayıtlı Teksen verisinden seçtiğiniz bölümlerle PDF, Excel veya Word raporu alın.',geri||[]);
     if(!V.data.f.length){ ana.appendChild(E('p','bilgi','Bu tarayıcıda kayıtlı Teksen verisi yok. Önce Ana sayfadan “Teksen verisi al” işlemini yapın.')); return; }
     ana.appendChild(E('p','not','Önce neler olacağını, sonra firma/şubeleri ve dönemi seçin. Rapor hiçbir kaydı değiştirmez. Akkurtlar rapora girmez.'));
     var kap=E('div','bilgi secimler'); ana.appendChild(kap);
@@ -625,7 +658,7 @@ window.Rapor=(function(){
 
     kap.appendChild(E('h3',null,'Hazır raporlar'));
     var hz=E('div','cipler'); kap.appendChild(hz);
-    HAZIR.forEach(function(h){ var b=dugme(h[0],function(){ alanSil(); var y=window.scrollY; hazirUygula(h[0]); sayfa(UI); window.scrollTo(0,y); },'cip'); b.setAttribute('aria-pressed',S.hazirAd===h[0]?'true':'false'); hz.appendChild(b); });
+    HAZIR.forEach(function(h){ var b=dugme(h[0],function(){ alanSil(); var y=window.scrollY; hazirUygula(h[0]); form(UI,geri); window.scrollTo(0,y); },'cip'); b.setAttribute('aria-pressed',S.hazirAd===h[0]?'true':'false'); hz.appendChild(b); });
     kap.appendChild(E('p','not','Hazır rapor aşağıdaki seçimleri doldurur; sonra değiştirebilirsiniz. Firma/şube seçiminiz, il ve tehlike süzgeci aynı kalır. Kişi adı ve irtibat kapanır.'));
 
     kap.appendChild(E('h3',null,'A. Raporda neler olsun?'));
@@ -743,7 +776,7 @@ window.Rapor=(function(){
     var gn=E('p','dikkat','Firma adı çıkarılsa da şube adı, adres, SGK sicil no ve uygunsuzluk metni firmayı belli edebilir.'); st.appendChild(gn); altlar.push({d:gn,goster:function(){ return !!S.gizli.Firma; }});
     var sd=E('details'), so=E('summary',null,'Diğer sütunlar (listeyi aç)'); sd.open=S.sutunAcik; sd.addEventListener('toggle',function(){ S.sutunAcik=sd.open; }); sd.appendChild(so); st.appendChild(sd);
     var sl=E('div'), sutunImza=null; sd.appendChild(E('p','not','Kişi adlarını yukarıdaki “Kişi adları da girsin” kutusu belirler.')); sd.appendChild(sl);
-    sd.appendChild(dugme('Tüm sütunları geri aç',function(){ alanSil(); S.gizli={}; S.hazirAd=''; sayfa(UI); }));
+    sd.appendChild(dugme('Tüm sütunları geri aç',function(){ alanSil(); S.gizli={}; S.hazirAd=''; form(UI,geri); }));
     /* Sütun listesi, seçilen bölümlerde gerçekten bulunan sütunlardan oluşur; yalnız liste değişince yeniden çizilir */
     function sutunCiz(R){
       var G={}, sira=[];

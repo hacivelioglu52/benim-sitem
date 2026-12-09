@@ -1203,3 +1203,7 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 ## v122 — Evrak durumu firma grubuna göre
 - `#evrak` ilk sayfada aynı grubun firmaları tek kutu (İpekyol 2 firma · 15 şube); kutu `#evrak/g~<anahtar>` açar → firma → şube → belge. Gruplama anahtarı `kigu-grup` ile aynı.
 - Sıradaki: Raporlar sayfası firma/şube kutuları düzeni. Kerem örnek formları 09.12 akşam 17:00 sonrası verecek.
+
+## v123 — Raporlar firma/şube girişi
+- `#raporlar` artık giriş sayfası: "Tüm firmalar" veya "Bir firma veya şube" → `#raporlar/firma` → `#raporlar/g/<grup>` (Tüm şubeler + tek şube kutuları) → seçim önceden yapılmış rapor formu (`Rapor.sayfa(UI,a,b)` → `form`). Seçim hiçbir kaydı değiştirmez.
+- Sıradaki: Eğitim alt sayfaları (Katılım, Sınav, Sertifika, Değerlendirme). Örnek formlar 09.12 17:00 sonrası.
