@@ -127,7 +127,7 @@ window.Koton=(function(){
   function magazalar(V){
     var ad={}; V.firmalar.forEach(function(F){ ad[F.id]=F.name||''; });
     return V.data.f.filter(function(r){ var l=V.lk.byRec[r.sicil]; return /KOTON/i.test((r.ad||'')+' '+(l?ad[l.fid]:'')); })
-      .map(function(r){ var l=V.lk.byRec[r.sicil]; return {r:r,sicil:r.sicil,ad:r.sube||(l&&l.sube)||r.ad||r.sicil}; })
+      .map(function(r){ var l=V.lk.byRec[r.sicil]; return {r:r,sicil:r.sicil,ad:(window.Hesap.yerSube?window.Hesap.yerSube(r):'')||r.sube||(l&&l.sube)||r.ad||r.sicil}; })
       .sort(function(a,b){ return a.ad.localeCompare(b.ad,'tr'); });
   }
   function teksenden(V,m,yil){
@@ -348,6 +348,7 @@ window.Koton=(function(){
   /* ---- ekran ---- */
   function sayfa(UI){
     var E=UI.E, V=UI.veri(), ana=document.getElementById('ana');
+    if(window.KotonOn){ SEC.sicil=window.KotonOn; window.KotonOn=null; SEC.mod=''; }
     UI.sayfa('Koton yıl sonu raporu','Teksen verisi ve yüklediğiniz periyodik kontrol sonuçlarıyla Koton’un Excel formunu doldurur.');
     var kok=E('div','form'); ana.appendChild(kok);
     kok.appendChild(E('p','bilgi','Koton’un talimatı: Formun başlıkları değiştirilmez. Sağlık bölümünü hekim ayrıca doldurur; uygulama oraya yazmaz. Her mağaza için ayrı rapor, Aralık sonuna kadar: uygulamada son kontrolü yapıp onaylayın, Excel’i indirin, kaşe ve imza atıp tarayın, bölge müdürünün imzası için mağazada bırakın, sonra Koton’un yazılım sistemindeki “Yıllık Değerlendirme Raporu” bölümüne ekleyin.'));

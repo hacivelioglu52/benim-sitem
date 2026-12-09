@@ -1222,3 +1222,7 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 
 ## v127 — Personel giriş sayfası
 - `#personel` artık firma (grup) kutuları → şube kutuları → kişi listesi; "Tüm kişiler" kutusu `#personel/tum` (arama). Kişi sayısı çok olan firma üstte. Firmalar sayfası zaten kutu düzeninde; Ayarlar sonra.
+
+## v128 — Koton yıl sonu raporu şubeden
+- Koton şubesinin Evrak sayfasında "Koton yıl sonu raporu" kutusu: mağaza önceden seçili (`KotonOn`). Koton mağaza adları Teksen "Şube" sütunundaki il yerine adresten (`Hesap.yerSube`) alınır.
+- Ayarlar sayfası zaten 5 kutu; değiştirilmedi.

@@ -91,6 +91,7 @@ window.Evrak=(function(){
     });
     var gb=UI.izgara(); UI.kutu(gb,{ad:'Şube panosu',alt:'bilgiler ve kayıtlar',href:UI.panoAdres(fid,sube)});
     UI.kutu(gb,{ad:'Eğitim katılım formu',alt:'bu şube personeliyle',tik:function(){ var d=H.today(); window.KatilimOn={fid:fid,sube:sube,adlar:((UI.veri().kisiler||{})[fid+'|'+sube]||[]).filter(function(k){ return k&&k.ad; }).map(function(k){ return k.ad+' ; '+(k.gorev||''); }),tarih:d}; location.hash='#katilim'; }});
+    if(/koton/i.test(F.ad)&&B.satir[0]&&B.satir[0].sicil&&window.Koton) UI.kutu(gb,{ad:'Koton yıl sonu raporu',alt:'bu mağaza için Koton Excel formu',tik:function(){ window.KotonOn=B.satir[0].sicil; location.hash='#koton'; }});
     UI.kutu(gb,{ad:'Yıllık değerlendirme raporu',alt:'bu şube için EK-2',tik:function(){ window.DegerlendirmeOn=fid+'|'+sube; location.hash='#degerlendirme'; }});
     UI.kutu(gb,{ad:'Sınav hazırla',alt:'bu şube personeliyle',tik:function(){ window.SinavOn={fid:fid,sube:sube}; location.hash='#sinav'; }});
     UI.kutu(gb,{ad:'Hazır formlar',alt:'bu şube için form doldur',href:B.satir[0]&&B.satir[0].sicil?'#isler/'+encodeURIComponent(B.satir[0].sicil):'#depo'});
