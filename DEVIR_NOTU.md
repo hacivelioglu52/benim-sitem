@@ -1207,3 +1207,8 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 ## v123 — Raporlar firma/şube girişi
 - `#raporlar` artık giriş sayfası: "Tüm firmalar" veya "Bir firma veya şube" → `#raporlar/firma` → `#raporlar/g/<grup>` (Tüm şubeler + tek şube kutuları) → seçim önceden yapılmış rapor formu (`Rapor.sayfa(UI,a,b)` → `form`). Seçim hiçbir kaydı değiştirmez.
 - Sıradaki: Eğitim alt sayfaları (Katılım, Sınav, Sertifika, Değerlendirme). Örnek formlar 09.12 17:00 sonrası.
+
+## v124 — Tatbikat formu örneklere göre
+- Kerem 20 tatbikat örneği verdi (ÇYS-F.06/İSG-F.22 raporu, tutanaklar, senaryo, ekip şablonu). "Belli format yok, yönetmeliğe uygun olsun." Örnek dosyalar depoya KONMADI (firma/kişi bilgisi içerir).
+- `b-tatbikat` → "Acil Durum Tatbikat Planı ve Raporu": amaç/hedef, süre, senaryo, katılanlar ve görevleri, tahliye süresi, haberli/habersiz, izlenim ve değerlendirme, sonuç ve öneriler; imza: hazırlayan + onaylayan.
+- Açık: Olay Değerlendirme Formu ve İSG-L.11 eğitim soruları örnekleri hâlâ bekleniyor. Sıradaki: Eğitim alt sayfaları.

@@ -141,7 +141,7 @@ window.Merkez=(function(){
       var FF=UI.firma(l.fid), fa=FF?UI.firmaAd(FF):(rec?rec.ad:''), mg=fa+(l.sube?' '+l.sube:''), tr=bg.slice(8,10)+'.'+bg.slice(5,7)+'.'+bg.slice(0,4);
       ana.appendChild(E('h2',null,'Atama yazıları')); ana.appendChild(E('p','not','Firma bilgisi gelir; kişi, imza ve yetkili alanları boş kalır, sen yazarsın. PDF yalnız telefona iner.'));
       var ga=UI.izgara();
-      [['Çalışan temsilcisi','b-temsatama'],['Destek elemanı (acil durum)','b-destek'],['Acil durum ekipleri','b-acilekip'],['Engelli refakatçi','b-refe'],['Gebe refakatçi','b-gebe'],['Risk değerlendirme ekibi','b-riskekip'],['Tatbikat planı (taslak)','b-tatbikat']].forEach(function(x){
+      [['Çalışan temsilcisi','b-temsatama'],['Destek elemanı (acil durum)','b-destek'],['Acil durum ekipleri','b-acilekip'],['Engelli refakatçi','b-refe'],['Gebe refakatçi','b-gebe'],['Risk değerlendirme ekibi','b-riskekip'],['Tatbikat planı ve raporu','b-tatbikat']].forEach(function(x){
         UI.kutu(ga,{ad:x[0],alt:'hazır form',tik:function(){ window.Depo.onDoldur(x[1],{'Firma adı':fa,'Firma / işyeri adı':fa,'Mağaza adı':mg,'Tarih':tr,'Hazırlanma tarihi':tr},(V.kisiler[l.fid+'|'+(l.sube||'')]||[]).filter(function(k){ return k&&k.ad; })); location.hash='#depo/sablon/'+encodeURIComponent(x[1]); }});
       });
     }
@@ -163,7 +163,7 @@ window.Merkez=(function(){
     liste(UI,'Firma evrakları',[
       {ad:'Evrak durumu',alt:'firma belgelerinin durumu',href:'#evrak'},
       {ad:'Evrak deposu',alt:'hazır formlar, kendi evraklarınız, form şablonları',href:'#depo'},
-      {ad:'Tatbikat planı (taslak)',alt:'yangın, tahliye veya deprem; firma sayfasından firma bilgisi dolu açılır',href:'#depo/sablon/b-tatbikat'},
+      {ad:'Tatbikat planı ve raporu',alt:'yangın, tahliye veya deprem; firma sayfasından firma bilgisi dolu açılır',href:'#depo/sablon/b-tatbikat'},
       {ad:'Evrak oku',alt:'PDF, fotoğraf veya Excel oku; düzelt; personel listesi veya tespit olarak kullan',href:'#evrakoku'},
       {ad:'Resimden yazıya',alt:'fotoğraftan metin çıkarma (rapor, liste)',href:'#ocr'}]);
     liste(UI,'Hazırlanacak evraklar',[
