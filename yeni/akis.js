@@ -34,7 +34,11 @@ window.Akis=(function(){
     if(key==='acil_durum_dosya') return {href:'#acilrehber',yazi:'Acil durum rehberi'};
     if(key==='calisma_plani_dosya') return plan('cal');
     if(key==='egitim_plani_dosya') return plan('egt');
-    if(key==='tatbikat_plani_dosya') return plan('');
+    if(key==='tatbikat_plani_dosya'){
+      var bg=H.today(), tr=bg.slice(8,10)+'.'+bg.slice(5,7)+'.'+bg.slice(0,4), fa=UI.firmaAd(F), mg=fa+(sube?' '+sube:'');
+      return {href:'#depo/sablon/b-tatbikat',yazi:'Tatbikat planı (taslak)',once:function(){ if(window.Depo&&window.Depo.onDoldur) window.Depo.onDoldur('b-tatbikat',{'Firma adı':fa,'Mağaza adı':mg,'Tarih':tr},(V.kisiler[F.id+'|'+(sube||'')]||[]).filter(function(k){ return k&&k.ad; })); }};
+    }
+    if(key==='sozlesme_dosya') return null;
     if(key==='degerlendirme_plani_dosya'){
       var m=r&&window.Koton.magazalar(V).filter(function(x){ return x.sicil===r.sicil; })[0];
       if(m) return {href:'#koton',once:function(){ window.Koton.sec(m.sicil); },yazi:'Koton son kontrol'};

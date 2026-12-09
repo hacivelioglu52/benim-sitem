@@ -152,6 +152,7 @@ window.Merkez=(function(){
     var d=E('div','bilgi'); ana.appendChild(d);
     L.forEach(function(m){
       var a=E('a','satir'); a.href=l?window.Sihirbaz.hedef(UI,m,l.fid,l.sube||''):'#evrak'; a.appendChild(E('b',null,m.tur||'Eksik'));
+      if(l&&/tatbikat/i.test((m.tur||'')+' '+(m.m||''))){ a.href='#depo/sablon/b-tatbikat'; a.addEventListener('click',function(){ var F=UI.firma&&UI.firma(l.fid), fa=F?UI.firmaAd(F):'', bg=H.today(); if(window.Depo&&window.Depo.onDoldur) window.Depo.onDoldur('b-tatbikat',{'Firma adı':fa,'Mağaza adı':fa+(l.sube?' '+l.sube:''),'Tarih':bg.slice(8,10)+'.'+bg.slice(5,7)+'.'+bg.slice(0,4)},((UI.veri().kisiler||{})[l.fid+'|'+(l.sube||'')]||[]).filter(function(k){return k&&k.ad;})); }); }
       var mm=m.tur&&m.m.indexOf(m.tur+': ')===0?m.m.slice(m.tur.length+2):m.m; a.appendChild(E('span',null,(m.b==='yerinde'?'Yerinde bakılacak: ':m.b==='yaklasan'?'Yaklaşıyor: ':'')+mm)); d.appendChild(a);
     });
   }

@@ -1194,3 +1194,8 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - `sayfa()` (uygulama.js): yol verilen her sayfada belirgin "‹ Geri" düğmesi (history.back; geçmiş yoksa üst sayfaya) + "↑ Üst sayfa" bağlantısı. (Ana sayfa hariç.)
 - Evrak durumu → belge → "Hazırla: …" (Akis.hedef: Risk, Acil durum rehberi, Yıllık plan çalışma/eğitim, Değerlendirme/Koton); firma/şube seçili açılır.
 - KULLANICI ÖNCELİĞİ: eksik evrakların hazırlanması. Sıradaki: eksik evrak türlerine göre hazırlama araçlarını güçlendirmek (Teksen belge listesindeki türler ↔ araçlar eşlemesi; araçsız türler için taslak form).
+
+## v121 — Eksik evrak "Hazırla" bağlantıları
+- Evrak durumu: eksik/yaklaşan belgede "Hazırla: …" bağlantısı; tatbikat planı → `b-tatbikat` taslağı (firma, mağaza, tarih önceden dolu). İSG Katip sözleşmesi uygulamada hazırlanmaz (İSG-Katip'ten yüklenir).
+- Firma sayfası "Yapılması gerekenler": tatbikat satırı taslak formu açar.
+- Açık: Kerem'den örnek form beklenen: tatbikat planı, Olay Değerlendirme Formu, İSG-L.11 eğitim soruları (+ istenirse çalışma/eğitim/değerlendirme/acil durum planı örnekleri).
