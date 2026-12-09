@@ -1189,3 +1189,8 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - v118: grupAnahtar Unicode NFD ile ayrışık İ/ç/ş vb. işaretlerini temizler (Teksen'den gelen "İ" = I + U+0307 olabilir).
 - v119: `Hesap.grupHarita(adlar)`: bir anahtar başka anahtarın baş sözcükleriyse aynı grup (ipekyol / ipekyol giyim). Firmalar, Ziyaret sıklıkları, Ziyaret ekle bunu kullanır.
 - Kullanıcı (telefon): Adil Işık düzeldi, İpekyol kartları ayrı kalmıştı (gerçek veriyle neden belirlenemedi; v118–v119 ile giderilmesi bekleniyor, sonuç sorulacak). Silme cihazlar arası EŞİTLENMİYOR (kullanıcı: sorun olacaksa yansımasın; öneri: elle, her cihazda bir kez).
+
+## v120 — Geri düğmesi + eksik evrak "Hazırla"
+- `sayfa()` (uygulama.js): yol verilen her sayfada belirgin "‹ Geri" düğmesi (history.back; geçmiş yoksa üst sayfaya) + "↑ Üst sayfa" bağlantısı. (Ana sayfa hariç.)
+- Evrak durumu → belge → "Hazırla: …" (Akis.hedef: Risk, Acil durum rehberi, Yıllık plan çalışma/eğitim, Değerlendirme/Koton); firma/şube seçili açılır.
+- KULLANICI ÖNCELİĞİ: eksik evrakların hazırlanması. Sıradaki: eksik evrak türlerine göre hazırlama araçlarını güçlendirmek (Teksen belge listesindeki türler ↔ araçlar eşlemesi; araçsız türler için taslak form).

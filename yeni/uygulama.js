@@ -46,7 +46,9 @@
   function sayfa(baslik,aciklama,yol){
     ana.textContent='';
     if((!yol||!yol.length)&&location.hash&&!/^#(ana)?(\/|$)/.test(location.hash)) yol=[['Ana sayfa','#ana']];
-    if(yol&&yol.length){ var n=E('nav','yol'); yol.forEach(function(y){ var a=E('a',null,'‹ '+y[0]); a.href=y[1]; n.appendChild(a); }); ana.appendChild(n); }
+    if(yol&&yol.length){ var n=E('nav','yol'); var gb=E('button','dugme geri','‹ Geri'); gb.type='button'; gb.setAttribute('aria-label','Önceki sayfaya dön');
+      gb.addEventListener('click',function(){ var h0=location.hash; history.back(); setTimeout(function(){ if(location.hash===h0) location.hash=yol[0][1]; },350); }); n.appendChild(gb);
+      yol.forEach(function(y){ var a=E('a',null,'↑ '+y[0]); a.href=y[1]; a.title='Üst sayfa'; n.appendChild(a); }); ana.appendChild(n); }
     ana.appendChild(E('h1',null,baslik)); ana.appendChild(E('p','aciklama',aciklama));
     V.hata.forEach(function(h){ ana.appendChild(E('p','bilgi uyari',h)); });
     if(!K.onayli()&&/^#?(ana|firmalar|firma|pano|personel)?(\/|$)/.test(location.hash)) onayKutusu();

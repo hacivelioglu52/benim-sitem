@@ -35,6 +35,9 @@ window.Evrak=(function(){
       var d=E('div','satir'); d.appendChild(E('b',null,x[0])); d.appendChild(E('span',null,x[1])); p.appendChild(d);
     });
     p.appendChild(E('p','not','Dosyanın kendisi bu uygulamada yoktur; Teksen’den alınan ad ve tarih gösterilir.'));
+    if(s.fid&&(s.d==='eksik'||s.d==='yak'||s.d==='kontrol')&&window.Akis){ var Fh=UI.firma(s.fid), rh=null; UI.veri().data.f.forEach(function(x){ if(x.sicil===s.sicil) rh=x; }); var h=null; try{ h=Fh&&window.Akis.hedef(UI,Fh,s.sube,rh,s.tur); }catch(er){}
+      if(h){ var ah=E('a','satir ana'); ah.href=h.href; ah.appendChild(E('b',null,'Hazırla: '+h.yazi+' ›')); ah.addEventListener('click',function(){ if(h.once) h.once(); UI.kapat(); }); p.appendChild(ah); }
+      else p.appendChild(E('p','not','Bu belge için uygulamada hazır bir araç yok; belgeyi Teksen’e yükleyin.')); }
     if(s.fid){ var a=E('a','satir'); a.href=UI.panoAdres(s.fid,s.sube); a.appendChild(E('b',null,'Şube panosuna git ›')); a.addEventListener('click',function(){ UI.kapat(); }); p.appendChild(a); }
   }
 
