@@ -1,0 +1,142 @@
+/* Risk analizi taslağı (Fine-Kinney): şube için tehlike satırları, puan/sınıf hesabı, ekip alanı, PDF. Kayıtlar bu cihazda durur; hiçbir şey sizin eklemeniz dışında yazılmaz. Taslaktır: değerlendirmeyi ekip şubede kontrol edip onaylar. */
+window.Risk=(function(){
+  var ANAHTAR='kigu-risk-v1';
+  var OLAS=[['0,2','Beklenmez'],['0,5','Mümkün ama beklenmez'],['1','Düşük olasılık'],['3','Olası'],['6','Yüksek / oldukça mümkün'],['10','Beklenir, kesin']];
+  var FREK=[['0,5','Çok seyrek (yılda bir veya daha seyrek)'],['1','Seyrek (yılda birkaç defa)'],['2','Sık değil (ayda bir veya birkaç defa)'],['3','Ara sıra (haftada bir veya birkaç defa)'],['6','Sıklıkla (günde bir veya birkaç defa)'],['10','Hemen hemen sürekli (saatte birkaç defa)']];
+  var SIDD=[['1','Ucuz atlatma, zarar yok'],['3','Küçük hasar / dahili ilk yardım'],['7','Önemli hasar / dış ilk yardım'],['15','Kalıcı hasar, iş kaybı'],['40','Öldürücü kaza'],['100','Birden fazla ölümlü kaza']];
+  var SINIF={'Az tehlikeli':6,'Tehlikeli':4,'Çok tehlikeli':2};
+  var EKIP=['İşveren / işveren vekili','İş güvenliği uzmanı','İşyeri hekimi','Çalışan temsilcisi','Destek elemanı','Riskler hakkında bilgi sahibi çalışan'];
+  /* Mağaza için başlangıç listesi: öneridir, her satır şubede gözlemle kontrol edilip düzeltilir. [bölüm, tehlike, risk, sonuç, önlem, O, F, Ş] */
+  var MAGAZA=[
+    ['Elektrik','Elektrik panosuna yetkisiz erişim, kapağın açık olması','Elektrik çarpması, yangın','Yaralanma, ölüm','Pano kapağı kapalı ve kilitli olmalı, yetkili kişi bilgisi asılmalı, önü boş bırakılmalı.',3,6,15],
+    ['Elektrik','Elektrik tesisatı ve topraklama periyodik kontrol raporunun olmaması','Kaçak akım, yangın, elektrik çarpması','Yaralanma, ölüm, yangın','Tesisat ve topraklama yılda bir yetkili kişilerce ölçülüp raporlanmalı, rapor dosyada saklanmalı.',3,3,40],
+    ['Elektrik','Çoğaltma kablosu / çoklu priz kullanımı','Aşırı yüklenme ve ısınma kaynaklı yangın','Yangın, can ve mal kaybı','Kalıcı gereksinim için sabit priz çekilmeli, çoklu priz ve zincirleme uzatma kullanılmamalı.',3,6,15],
+    ['Elektrik','Açıkta veya hasarlı kablo, kırık priz','Elektrik çarpması, yangın','Yaralanma, yangın','Hasarlı kablo ve prizler değiştirilmeli, kablolar kanal içine alınmalı.',3,3,15],
+    ['Elektrik','Elektrik odasında uygun söndürücünün bulunmaması','Elektrik kaynaklı yangına geç müdahale','Yangın, can kaybı','Elektrik odası ve panolar yakınında CO₂ tipi söndürücü bulundurulmalı.',3,1,40],
+    ['Yangın','Yangın söndürücülerin bakım ve doluluk kontrolünün yapılmaması','Yangına müdahale edilememesi','Yangın, yaralanma, ölüm','Söndürücüler yetkili firmaya kontrol ettirilmeli, etiketlenmeli, kolay ulaşılır yerde asılı durmalı.',3,6,15],
+    ['Yangın','Yangın algılama ve alarm sisteminin periyodik kontrolünün olmaması','Alarmın çalışmaması, geç tahliye','Yaralanma, ölüm','Sistem yılda bir yetkili firmaca kontrol edilmeli, raporu saklanmalı, çalışma durumu düzenli izlenmeli.',3,3,40],
+    ['Yangın','Yangın merdiveni ve acil çıkış yollarında malzeme istiflenmesi','Tahliyenin gecikmesi, takılma','Yaralanma, ölüm','Kaçış yolları ve acil çıkış kapıları her zaman açık ve boş tutulmalı, depo malzemesi yola konmamalı.',3,6,15],
+    ['Acil durum','Acil durum eylem planı, ekipleri ve iletişim listesinin eksik olması','Acil durumda karışıklık','Yaralanma, ölüm','Acil durum planı hazırlanmalı, ekipler görevlendirilmeli, görevli listesi ve acil numaralar asılmalı.',3,1,40],
+    ['Acil durum','Acil durum tatbikatının yapılmaması','Çalışanların ne yapacağını bilmemesi','Yaralanma, ölüm','Yılda en az bir tatbikat yapılmalı, rapor edilmeli, eksikler giderilmeli.',3,1,15],
+    ['Acil durum','Toplanma yerinin ve tahliye planının belirlenmemesi veya işaretlenmemesi','Tahliyenin düzensiz olması','Yaralanma, ölüm','Toplanma noktası belirlenmeli ve işaretlenmeli, tahliye planı görünür yere asılmalı.',3,1,40],
+    ['Acil durum','Binanın deprem dayanımının bilinmemesi, sabitlenmemiş raf ve ekipman','Devrilme, yapısal hasar','Yaralanma, ölüm','Bina için etüt/rapor kayıtları istenmeli; raflar, ekranlar ve dolaplar sabitlenmeli.',1,1,40],
+    ['İlk yardım','İlk yardım malzemesinin eksik veya tarihi geçmiş olması','İlk müdahalenin gecikmesi','Yaralanmanın ağırlaşması','Dolap ihtiyaca uygun malzemeyle tamamlanmalı, son kullanma tarihleri düzenli kontrol edilmeli.',3,3,7],
+    ['İlk yardım','Yeterli sayıda sertifikalı ilk yardımcının bulunmaması','Yaralıya zamanında müdahale edilememesi','Yaralanmanın ağırlaşması, ölüm','Tehlike sınıfı ve çalışan sayısına göre sertifikalı ilk yardımcı görevlendirilmeli.',3,1,15],
+    ['Eğitim','Temel İSG eğitiminin verilmemesi veya kayıtlarının bulunmaması','Bilinçsiz çalışma','İş kazası, yaralanma','Eğitimler tehlike sınıfına göre planlanıp verilmeli, katılım ve sertifikalar saklanmalı.',3,6,7],
+    ['Sağlık','İşe giriş ve periyodik sağlık muayenelerinin yapılmaması','İşe uygunluğun belirlenememesi','Meslek hastalığı, iş kazası','Muayeneler tehlike sınıfına göre yaptırılmalı, raporlar özlük/İSG dosyasında tutulmalı.',3,1,15],
+    ['Depo','Depoda raf ve yüklerin devrilmesi, düzensiz istif','Malzeme düşmesi, ezilme','Yaralanma','Raflar yere sabitlenmeli, taşıma kapasitesi yazılmalı, ağır yükler alt rafa konmalı, istif yüksekliği sınırlanmalı.',3,6,7],
+    ['Depo','Merdiven veya tabure ile yüksek rafa çıkılması','Düşme','Yaralanma','Platformlu uygun merdiven kullanılmalı, sandalye veya koli üzerine çıkılmamalı.',3,3,15],
+    ['Depo','Ağır yükün elle taşınması','Bel ve sırt rahatsızlıkları','Kas-iskelet hastalığı','Elle taşıma eğitimi verilmeli, arabalar kullanılmalı, ağır yükte yardım alınmalı.',3,6,7],
+    ['Satış alanı','Kayma, takılma ve düşme (ıslak zemin, kablo, kutu)','Düşme, takılma','Yaralanma','Zemin temiz ve kuru tutulmalı, ıslak zemin uyarısı kullanılmalı, geçiş yolları kutu ve kablodan arındırılmalı.',3,6,7],
+    ['Satış alanı','Vitrin, ayna ve cam yüzeylerin kırılması','Kesik, ezilme','Yaralanma','Camlar sağlam monte edilmeli, kırık veya çatlak olanlar değiştirilmeli, cam yüzeyler işaretlenmeli.',1,2,15],
+    ['Satış alanı','Dekor, vitrin ve ürün askılarının düşmesi','Çarpma, ezilme','Yaralanma','Askı sistemleri ve dekor ürünleri sabitlenmeli, yüksek dekor işlerinde uygun ekipman kullanılmalı.',1,3,15],
+    ['Kasa','Uzun süre ayakta çalışma, oturma alanı bulunmaması','Bel, bacak ve damar rahatsızlıkları','Kas-iskelet ve dolaşım hastalığı','Oturma/tabure sağlanmalı, ara dinlenme verilmeli, uygun zemin paspası kullanılmalı.',3,6,3],
+    ['Kasa','Müşteri kaynaklı şiddet, tehdit veya hırsızlık','Fiziksel/psikolojik zarar','Yaralanma, stres','Olay bildirim ve güvenlik prosedürü belirlenmeli, çalışanlara bilgilendirme yapılmalı.',1,3,15],
+    ['Genel','Soyunma, yemek ve tuvalet alanlarının kadın/erkek için uygun ve hijyenik olmaması','Bulaşıcı hastalık, uygunsuz çalışma koşulu','Hastalık, memnuniyetsizlik','Ayrı ve temiz soyunma alanı, dolaplar, sabun ve havlu sağlanmalı, temizlik takibi yapılmalı.',3,6,3],
+    ['Genel','Temizlik kimyasallarının uygunsuz kullanımı ve karıştırılması','Zehirlenme, cilt ve solunum tahrişi','Yaralanma, hastalık','Kimyasallar orijinal ambalajında saklanmalı, güvenlik bilgi formu bulundurulmalı, çamaşır suyu ve asit karıştırılmamalı.',3,3,7],
+    ['Genel','Havalandırma, aydınlatma ve ısı konforunun yetersizliği','Baş ağrısı, göz yorgunluğu, kas ağrısı','Sağlık sorunları','Havalandırma ve klima bakımı yapılmalı, aydınlatma yeterli ve arızasız olmalı.',3,6,3],
+    ['Genel','Uyarı, yönlendirme ve güvenlik işaretlerinin eksik olması','Tehlikenin fark edilmemesi','Yaralanma','Yönetmeliğe uygun uyarı ve yönlendirme levhaları görünür yerlere konulmalı.',3,6,3]
+  ];
+  function coz(ham){ var o=null; try{ o=ham?JSON.parse(ham):null; }catch(e){} if(!o||typeof o.y!=='object'||!o.y) o={v:1,y:{}}; return o; }
+  function oku(){ return coz(localStorage.getItem(ANAHTAR)); }
+  function yaz(o){ try{ localStorage.setItem(ANAHTAR,JSON.stringify(o)); }catch(e){ throw new Error('Kaydedilemedi: tarayıcının veri alanı dolu olabilir.'); } if(window.Esitle&&window.Esitle.degisti) window.Esitle.degisti(); }
+  function say(v){ return parseFloat(String(v).replace(',','.'))||0; }
+  function puan(o,f,s){ return Math.round(say(o)*say(f)*say(s)*100)/100; }
+  function sinifi(r){ if(!r) return ''; if(r>400) return 'Tolerans gösterilemez'; if(r>200) return 'Esaslı risk'; if(r>70) return 'Önemli risk'; if(r>20) return 'Olası risk'; return 'Önemsiz risk'; }
+  function sayiYaz(r){ return String(r).replace('.',','); }
+  function bugun(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+  function tr(v){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||''); return m?m[3]+'.'+m[2]+'.'+m[1]:(v||''); }
+  function gecerlilik(t,sinif){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(t||''); var y=SINIF[sinif]; if(!m||!y) return ''; return tr((+m[1]+y)+'-'+m[2]+'-'+m[3]); }
+  function bosKayit(){ return {tarih:bugun(),sinif:'Az tehlikeli',sgk:'',ekip:{},rows:[]}; }
+  function yeniSatir(b){ return {id:'r'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36),bolum:(b&&b[0])||'',faaliyet:'',tehlike:(b&&b[1])||'',risk:(b&&b[2])||'',sonuc:(b&&b[3])||'',etk:'Çalışanlar, müşteriler',mevcut:'',onlem:(b&&b[4])||'',sorumlu:'İşveren / işveren vekili',termin:'',o:b?String(b[5]).replace('.',','):'3',f:b?String(b[6]).replace('.',','):'3',s:b?String(b[7]).replace('.',','):'7',o2:'1',f2:b?String(b[6]).replace('.',','):'3',s2:b?String(b[7]).replace('.',','):'7'}; }
+
+  function sayfa(UI,fid,sube){
+    var E=UI.E, ana=document.getElementById('ana'), F=fid?UI.firma(fid):null;
+    if(!F){ location.replace('#evrak'); return; }
+    var yer=fid+'|'+(sube||''), ad=UI.firmaAd(F)+(sube?' · '+sube:'');
+    UI.sayfa('Risk analizi taslağı','Fine-Kinney yöntemi: '+ad+'. Satırları şubede gözlemle kontrol edip düzeltin; onay ekibindedir.',[['Şube evrakları','#evrak/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')]]);
+    function K(){ var o=oku(); if(!o.y[yer]) o.y[yer]=bosKayit(); return o; }
+    function kaydet(o){ try{ yaz(o); durum.textContent=''; }catch(e){ durum.textContent=e.message; } }
+    var durum=E('p','not'); durum.setAttribute('role','status');
+    ana.appendChild(E('p','bilgi','Bu bir taslaktır: puanları ve önlemleri şubedeki gözlemlerinize göre siz belirlersiniz. Kayıtlar yalnızca bu cihazda tutulur. Hukuki bir değerlendirme değildir; Risk Değerlendirmesi Yönetmeliği gereği değerlendirme, ekip tarafından işyerinde yapılır ve imzalanır.'));
+    var ust=E('div','form'); ana.appendChild(ust);
+    function alan(yer2,ad2,el){ var l=E('label','alt-alan'); l.appendChild(E('span',null,ad2)); l.appendChild(el); yer2.appendChild(l); return el; }
+    var r0=K().y[yer];
+    var iT=document.createElement('input'); iT.type='date'; iT.value=r0.tarih||''; alan(ust,'Hazırlanma tarihi',iT);
+    var sS=document.createElement('select'); Object.keys(SINIF).forEach(function(k){ var op=E('option',null,k); op.value=k; if(k===r0.sinif) op.selected=true; sS.appendChild(op); }); alan(ust,'Tehlike sınıfı',sS);
+    var iG=document.createElement('input'); iG.value=r0.sgk||''; iG.placeholder='SGK sicil no (isteğe bağlı)'; alan(ust,'SGK sicil no',iG);
+    var gec=E('p','not'); ust.appendChild(gec);
+    function gecYaz(){ var g=gecerlilik(iT.value,sS.value); gec.textContent=g?'Azami yenileme tarihi: '+g+' (yönetmelikte '+SINIF[sS.value]+' yıl).':''; }
+    function ustKaydet(){ var o=K(); var k=o.y[yer]; k.tarih=iT.value; k.sinif=sS.value; k.sgk=iG.value.trim(); kaydet(o); gecYaz(); }
+    [iT,sS,iG].forEach(function(e){ e.addEventListener('change',ustKaydet); }); gecYaz();
+
+    var bar=E('div','islemler'); ana.appendChild(bar); ana.appendChild(durum);
+    function dugme(ad2,fn,sn){ var b=E('button',sn||'dugme',ad2); b.type='button'; b.addEventListener('click',fn); bar.appendChild(b); return b; }
+    var kutuHazir=E('details','depo-grup'); kutuHazir.appendChild(E('summary',null,'Hazır mağaza tehlikelerinden ekle')); ana.appendChild(kutuHazir);
+    var liste=E('div'); ana.appendChild(liste);
+    function hazirCiz(){
+      kutuHazir.querySelectorAll('.hz').forEach(function(x){ x.remove(); });
+      var kap=E('div','form hz'); kutuHazir.appendChild(kap);
+      kap.appendChild(E('p','not','Şubede gördüğünüz veya kontrol etmek istediğiniz tehlikeleri işaretleyin. Puanlar öneridir, eklendikten sonra düzenlenir.'));
+      var secili={}, bolum='';
+      MAGAZA.forEach(function(b,i){
+        if(b[0]!==bolum){ bolum=b[0]; kap.appendChild(E('h3',null,bolum)); }
+        var l=E('label','secim'), c=document.createElement('input'); c.type='checkbox'; c.addEventListener('change',function(){ secili[i]=c.checked; });
+        l.appendChild(c); l.appendChild(E('span',null,' '+b[1])); kap.appendChild(l);
+      });
+      var ekle=E('button','dugme ana','İşaretlileri ekle'); ekle.type='button'; kap.appendChild(ekle);
+      ekle.addEventListener('click',function(){ var o=K(), k=o.y[yer], n=0; Object.keys(secili).forEach(function(i){ if(secili[i]){ k.rows.push(yeniSatir(MAGAZA[+i])); n++; } }); if(!n){ durum.textContent='Önce eklenecek tehlikeleri işaretleyin.'; return; } kaydet(o); kutuHazir.open=false; hazirCiz(); satirlar(); durum.textContent=n+' satır eklendi. Puanları ve önlemleri şubenize göre kontrol edin.'; });
+    }
+    hazirCiz();
+    dugme('Boş satır ekle',function(){ var o=K(); o.y[yer].rows.push(yeniSatir(null)); kaydet(o); satirlar(); });
+    dugme('PDF al',function(){ var k=K().y[yer]; if(!k.rows.length){ durum.textContent='Önce satır ekleyin.'; return; } yazdir(ad,k); },'dugme ana');
+
+    var ekipK=E('details','depo-grup'); ekipK.appendChild(E('summary',null,'Risk değerlendirme ekibi (PDF imza alanı)')); ana.appendChild(ekipK);
+    var ekipI=E('div','form'); ekipK.appendChild(ekipI);
+    EKIP.forEach(function(g){ var i=document.createElement('input'); i.value=(r0.ekip||{})[g]||''; i.placeholder='Ad soyad (isteğe bağlı)'; alan(ekipI,g,i); i.addEventListener('change',function(){ var o=K(); o.y[yer].ekip[g]=i.value.trim(); kaydet(o); }); });
+
+    function secim(tablo,deger,ad2,hedef,fn){ var s=document.createElement('select'); tablo.forEach(function(t){ var op=E('option',null,t[0]+' · '+t[1]); op.value=t[0]; if(t[0]===String(deger)) op.selected=true; s.appendChild(op); }); s.addEventListener('change',fn); alan(hedef,ad2,s); return s; }
+    function satirlar(){
+      liste.textContent=''; var k=K().y[yer];
+      if(!k.rows.length){ liste.appendChild(E('p','not','Henüz satır yok. Hazır listeden ekleyin ya da boş satır açın.')); return; }
+      k.rows.forEach(function(r,idx){
+        var d=E('details','depo-grup'), sm=E('summary'); d.appendChild(sm);
+        var ic=E('div','form'); d.appendChild(ic);
+        function ozet(){ var p=puan(r.o,r.f,r.s), p2=puan(r.o2,r.f2,r.s2); sm.textContent=(idx+1)+'. '+(r.tehlike||'(tehlike yazılmadı)')+' — '+sayiYaz(p)+' '+sinifi(p)+' → '+sayiYaz(p2)+' '+sinifi(p2); }
+        function kay(){ var o=K(); var h=o.y[yer].rows.filter(function(x){ return x.id===r.id; })[0]; if(h){ Object.keys(r).forEach(function(a){ h[a]=r[a]; }); kaydet(o); } ozet(); }
+        function metin(a,ad2,uzun){ var e=document.createElement(uzun?'textarea':'input'); if(uzun) e.rows=3; e.value=r[a]||''; alan(ic,ad2,e); e.addEventListener('change',function(){ r[a]=e.value.trim(); kay(); }); return e; }
+        metin('bolum','Bölüm'); metin('faaliyet','Faaliyet'); metin('tehlike','Tehlike',true); metin('risk','Tespit edilen risk',true); metin('sonuc','Tehlikenin sonucu'); metin('etk','Etkilenecek kişiler'); metin('mevcut','Mevcut durum (şubede gördüğünüz)',true); metin('onlem','Düzeltici ve önleyici tedbirler',true); metin('sorumlu','Sorumlu kişi / bölüm');
+        var t=document.createElement('input'); t.type='date'; t.value=r.termin||''; alan(ic,'Termin tarihi',t); t.addEventListener('change',function(){ r.termin=t.value; kay(); });
+        ic.appendChild(E('h3',null,'Mevcut durum puanı'));
+        secim(OLAS,r.o,'Olasılık',ic,function(){ r.o=this.value; kay(); }); secim(FREK,r.f,'Frekans',ic,function(){ r.f=this.value; kay(); }); secim(SIDD,r.s,'Şiddet',ic,function(){ r.s=this.value; kay(); });
+        ic.appendChild(E('h3',null,'Önlem sonrası puan'));
+        secim(OLAS,r.o2,'Olasılık',ic,function(){ r.o2=this.value; kay(); }); secim(FREK,r.f2,'Frekans',ic,function(){ r.f2=this.value; kay(); }); secim(SIDD,r.s2,'Şiddet',ic,function(){ r.s2=this.value; kay(); });
+        var sil=E('button','dugme','Bu satırı sil'); sil.type='button'; sil.addEventListener('click',function(){ if(!window.confirm('Bu satır silinsin mi?')) return; var o=K(); o.y[yer].rows=o.y[yer].rows.filter(function(x){ return x.id!==r.id; }); kaydet(o); satirlar(); }); ic.appendChild(sil);
+        ozet(); liste.appendChild(d);
+      });
+    }
+    satirlar();
+  }
+
+  function yazdir(ad,k){
+    var y=document.getElementById('yazdir'); if(!y){ y=document.createElement('div'); y.id='yazdir'; document.body.appendChild(y); }
+    y.textContent=''; y.className='risk';
+    function el(t,v,yer){ var e=document.createElement(t); if(v!=null) e.textContent=String(v); (yer||y).appendChild(e); return e; }
+    el('h1','Risk Değerlendirmesi (Fine-Kinney) - Taslak');
+    el('p',ad+' · Tehlike sınıfı: '+k.sinif+' · Hazırlanma: '+tr(k.tarih)+' · Azami yenileme: '+gecerlilik(k.tarih,k.sinif)+(k.sgk?' · SGK sicil: '+k.sgk:''));
+    el('p','Risk = Olasılık x Frekans x Şiddet. 400 üstü tolerans gösterilemez, 200-400 esaslı, 70-200 önemli, 20-70 olası, 20 altı önemsiz risk.');
+    var t=el('table','sik'), th=el('tr',null,el('thead',null,t));
+    ['No','Bölüm / faaliyet','Tehlike','Risk ve sonuç','Etkilenen','Mevcut durum','O','F','Ş','Risk','Sınıf','Düzeltici ve önleyici tedbirler','Sorumlu / termin','O','F','Ş','Risk','Sınıf'].forEach(function(h){ el('th',h,th); });
+    var tb=el('tbody',null,t);
+    k.rows.slice().sort(function(a,b){ return puan(b.o,b.f,b.s)-puan(a.o,a.f,a.s); }).forEach(function(r,i){
+      var tr1=el('tr',null,tb), p=puan(r.o,r.f,r.s), p2=puan(r.o2,r.f2,r.s2);
+      [i+1,[r.bolum,r.faaliyet].filter(Boolean).join(' / '),r.tehlike,[r.risk,r.sonuc].filter(Boolean).join('; '),r.etk,r.mevcut,r.o,r.f,r.s,sayiYaz(p),sinifi(p),r.onlem,[r.sorumlu,tr(r.termin)].filter(Boolean).join(' / '),r.o2,r.f2,r.s2,sayiYaz(p2),sinifi(p2)].forEach(function(v){ el('td',v,tr1); });
+    });
+    el('h2','Risk değerlendirme ekibi');
+    var te=el('table'), ht=el('tr',null,el('thead',null,te)); ['Görev','Ad soyad','İmza'].forEach(function(h){ el('th',h,ht); });
+    var tb2=el('tbody',null,te); EKIP.forEach(function(g){ var r1=el('tr',null,tb2); el('td',g,r1); el('td',(k.ekip||{})[g]||'',r1); el('td','',r1).style.height='28px'; });
+    var onceki=document.title; document.title='Risk analizi - '+ad; window.print(); document.title=onceki;
+  }
+  window.addEventListener('hashchange',function(){ var y=document.getElementById('yazdir'); if(y&&y.className==='risk') y.remove(); });
+  return {sayfa:sayfa,coz:coz,MAGAZA:MAGAZA,puan:puan,sinifi:sinifi};
+})();

@@ -1226,3 +1226,9 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 ## v128 — Koton yıl sonu raporu şubeden
 - Koton şubesinin Evrak sayfasında "Koton yıl sonu raporu" kutusu: mağaza önceden seçili (`KotonOn`). Koton mağaza adları Teksen "Şube" sütunundaki il yerine adresten (`Hesap.yerSube`) alınır.
 - Ayarlar sayfası zaten 5 kutu; değiştirilmedi.
+
+## v129 — Risk analizi taslağı (Fine-Kinney, mağaza)
+- Yeni `yeni/risk.js` (`window.Risk`), rota `#risk/<fid>/<şube|~>`; şube Evrak sayfasında "Risk analizi taslağı" kutusu. Kayıt: localStorage `kigu-risk-v1` (yedeğe ve eşitlemeye dahil: yedek.js).
+- Skala: olasılık 0,2–10, frekans 0,5–10, şiddet 1–100; >400 tolerans gösterilemez, 200–400 esaslı, 70–200 önemli, 20–70 olası, <20 önemsiz. Geçerlilik: az tehlikeli 6, tehlikeli 4, çok tehlikeli 2 yıl.
+- 29 satırlık mağaza tehlike listesi (kendi cümlelerim; örneklerden kopya yok); kullanıcı işaretleyip ekler, puanlar öneridir. PDF A4 yatay (`@page risk`). Ekip imza alanı.
+- Kerem'in verdiği örnek dosyalar (FLO mağaza, 2M, Servis, Yem fabrikası, Sahra vb.) depoya KONMADI. Sonraki: Ofis, fabrika, şantiye, yemekhane listeleri; acil durum planı örnekleri (COSMO, ACİL_DURUM_PLANI) henüz okunmadı.
