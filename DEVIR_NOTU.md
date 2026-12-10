@@ -1240,3 +1240,10 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - ÖNEMLİ BULGU: Tesseract kullanıcının eğri / ekrandan çekilmiş fotoğraflarını okuyamadı (isimler bozuk). Güvenilir yol: fotoğrafı sohbette Claude'a gönderip "Ad ; Görev" listesi almak, uygulamaya yapıştırmak. Fotoğraflar ve isimler depoya konmadı.
 - Test: /tmp/t81.py (Koton KAVACIK; ayrıştırma, karşılaştırma, ekleme, çıkarma, sonuç paneli çalıştı, JS hatası yok).
 - Cihazda denenmedi: gerçek fotoğraf okuma, telefon ekranı.
+
+## v131 — Acil durum planı taslağı (mağaza)
+- Yeni `yeni/acildurum.js`, rota `#acildurum/<fid>/<şube|~>`, şube Evrak sayfasında "Acil durum planı taslağı" kutusu (Risk analizinin yanında). Kayıt `kigu-acil-v1` (yedek.js'e eklendi).
+- Örnek planlar (COSMO, SUAT GEMİ) yapıyı gösterdi: amaç, kapsam/işyeri bilgileri, uygulama, acil durumlar (tanım / önleyici tedbir / acil eylem), ekipler (sorumlu, söndürme, kurtarma, ilk yardım), kroki, acil iletişim. Metinler kopyalanmadı, genel öneri olarak yeniden yazıldı; 12 acil durum türü (mağazaya göre, işaretle-çıkar).
+- Ekranda: işyeri bilgileri (SGK/adres/sınıf Teksen kaydından önerilir), tür seçimi, 5 ekip (Personelden seç + boş satır), PDF (A4 dikey; kroki için boş çerçeve, imza alanı).
+- Test: /tmp/t82.py çalıştı, JS hatası yok. Cihazda PDF sığması denenmedi. Ekip sayıları kullanıcıya bırakıldı; yönetmelik oranları taslakta yazılmadı (kontrol notu var).
+- Sırada: ofis/yemekhane risk listeleri; Teksen formatı sorusu (Teksen formmgz formları depoda var; tatbikat, risk, acil durum, ekip listesi genel düzen).

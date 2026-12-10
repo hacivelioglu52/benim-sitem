@@ -4,7 +4,7 @@ window.Yedek=(function(){
   var BK=[['firms','isg-firms-v1'],['logo','isg-logo-v1'],['stamps','isg-kase-v2'],['risk','risk-olusturucu-v1'],['cert','cert-olusturucu-v1'],['log','isg-log-v1'],['ctr','isg-ctr-v2'],['qcustom','isg-qcustom-v1'],['defs','isg-defs-v1'],
     ['edp','isg-edp-v1','raw'],['evrak','isg-evrak-v1','raw'],['evrakp','isg-evrakp-v1','raw'],['evrakps','isg-evrakp-set-v1','raw'],['plan','isg-plan-v2','raw'],['hz','isg-hz-v1','raw'],['osgbfo','osgb-folders','raw'],['osgbfm','osgb-forms','raw'],
     /* Yalnız yeni uygulamanın kaydı: eski uygulama bunu yedeğe almaz, geri yüklerken de dokunmaz */
-    ['ziyaret','kigu-ziyaret-v1','raw'],['kontrol','kigu-kontrol-v1','raw'],['uygkapat','kigu-uygkapat-v1','raw'],['kaza','kigu-kaza-v1','raw'],['risk','kigu-risk-v1','raw'],['deger','kigu-deger-v1','raw'],['koton','kigu-koton-v1','raw'],['sube','kigu-sube-v1','raw'],['belge','kigu-belge-v1','raw']];
+    ['ziyaret','kigu-ziyaret-v1','raw'],['kontrol','kigu-kontrol-v1','raw'],['uygkapat','kigu-uygkapat-v1','raw'],['kaza','kigu-kaza-v1','raw'],['risk','kigu-risk-v1','raw'],['acil','kigu-acil-v1','raw'],['deger','kigu-deger-v1','raw'],['koton','kigu-koton-v1','raw'],['sube','kigu-sube-v1','raw'],['belge','kigu-belge-v1','raw']];
   var TAKIP={ad:'teksen-takip',tablo:{firms:'sicil',hizmet:'id',uyg:'id',docs:'sicil',meta:'k'}}, OSGB={ad:'teksen-osgb',tablo:{files:'id'}}, KOTON={ad:'kigu-koton',tablo:{dosya:'id'}}, FORM={ad:'kigu-form',tablo:{dosya:'id'}};
 
   /* Okuma: veri deposu yoksa oluşturulmaz */
@@ -76,6 +76,7 @@ window.Yedek=(function(){
     if(o.data.kontrol){ try{ s.push(window.Kontrol.coz(o.data.kontrol).list.filter(function(k){ return !k.silindi; }).length+' kontrol/ölçüm kaydı'); }catch(e){} }
     if(o.data.uygkapat){ try{ s.push(window.UygKapat.coz(o.data.uygkapat).list.filter(function(k){ return !k.silindi; }).length+' uygunsuzluk işareti'); }catch(e){} }
     if(o.data.risk){ try{ s.push(Object.keys(window.Risk.coz(o.data.risk).y).length+' risk analizi taslağı'); }catch(e){} }
+    if(o.data.acil){ try{ s.push(Object.keys(window.AcilDurum.coz(o.data.acil).y).length+' acil durum planı taslağı'); }catch(e){} }
     if(o.data.deger){ try{ s.push(window.Degerlendirme.coz(o.data.deger).list.length+' değerlendirme raporu'); }catch(e){} }
     if(o.data.koton){ try{ s.push(Object.keys(window.Koton.coz(o.data.koton).yer).length+' Koton mağaza kaydı'); }catch(e){} }
     if(o.data.sube){ try{ s.push(Object.keys(window.Ortak.coz(o.data.sube).yer).length+' şube ortak bilgisi'); }catch(e){} }
@@ -99,6 +100,7 @@ window.Yedek=(function(){
     if(o.data.kontrol!=null){ try{ window.Kontrol.coz(o.data.kontrol); }catch(e){ bozuk(); } }
     if(o.data.uygkapat!=null){ try{ window.UygKapat.coz(o.data.uygkapat); }catch(e){ bozuk(); } }
     if(o.data.risk!=null){ try{ window.Risk.coz(o.data.risk); }catch(e){ bozuk(); } }
+    if(o.data.acil!=null){ try{ window.AcilDurum.coz(o.data.acil); }catch(e){ bozuk(); } }
     if(o.data.deger!=null){ try{ window.Degerlendirme.coz(o.data.deger); }catch(e){ bozuk(); } }
     if(o.data.koton!=null){ try{ window.Koton.coz(o.data.koton); }catch(e){ bozuk(); } }
     if(o.data.sube!=null){ try{ window.Ortak.coz(o.data.sube); }catch(e){ bozuk(); } }
