@@ -1258,3 +1258,7 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 ## v134 — Acil durum planında işyeri türü (mağaza / ofis / yemekhane)
 - `acildurum.js`: "İşyeri türü" seçici; seçince (onayla sorar) acil durum işaretleri ve faaliyet alanı önerilir. Yeni tür "Mutfakta yağ yangını ve haşlanma" (yalnız yemekhanede açık). Eski kayıtlarda eksik anahtarlar sektör ön ayarından gelir (`sec()`).
 - Test /tmp/t85.py geçti (mağaza 12, yemekhane 11 işaretli).
+
+## v135 — Eksik belge "Hazırla" bağlantıları yeni araçlara (TARAYICIDA DENENMEDİ)
+- `akis.js` hedef(): Risk Analizi → `#risk/<fid>/<şube|~>`, Acil Durum Planı → `#acildurum/<fid>/<şube|~>` (eskiden eski uygulamadaki #risk / #acilrehber'e gidiyordu). Yalnız sözdizimi denendi; Koton Kavacık'ta Belgeler penceresinden tıklayıp denenmeli (/tmp/t86.py yarım kaldı).
+- Sonraki oturumda: önce bunu dene, sonra Sertifika sayfası taşıma sorusu (cevap yok), fabrika/şantiye risk listeleri (isteğe bağlı), kullanıcı telefon denemeleri (v129–v134) ve Teksen'den örnek formlar bekleniyor. Fotoğraftan personel için güvenilir yol: fotoğrafı sohbette Claude'a göndermek.
