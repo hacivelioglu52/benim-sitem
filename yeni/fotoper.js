@@ -87,19 +87,11 @@ window.FotoPer=(function(){
   function resimYukle(file){
     return new Promise(function(ok,hata){ var u=URL.createObjectURL(file), i=new Image(); i.onload=function(){ ok({i:i,u:u}); }; i.onerror=function(){ URL.revokeObjectURL(u); hata(new Error('Fotoğraf açılamadı. JPG veya PNG deneyin.')); }; i.src=u; });
   }
-  function hazirla(file,aci){
-    return resimYukle(file).then(function(r){
-      var w=r.i.naturalWidth, h=r.i.naturalHeight, m=Math.max(w,h), o=m<1600?1800/m:(m>2400?2400/m:1), W=Math.round(w*o), Hh=Math.round(h*o);
-      var c=document.createElement('canvas'), q=aci%180?[Hh,W]:[W,Hh]; c.width=q[0]; c.height=q[1];
-      var x=c.getContext('2d'); try{ x.filter='grayscale(1) contrast(1.35)'; }catch(e){}
-      x.translate(c.width/2,c.height/2); x.rotate(aci*Math.PI/180); x.drawImage(r.i,-W/2,-Hh/2,W,Hh); URL.revokeObjectURL(r.u); return c;
-    });
-  }
-  function oku(file,aci,durum){
+  function okuKanvas(c,durum){
     durum('Okuma motoru hazırlanıyor… (ilk seferde bir dakika sürebilir)');
-    return motor().then(function(){ return hazirla(file,aci); }).then(function(c){
+    return motor().then(function(){
       return window.Tesseract.createWorker('tur+eng',1,{logger:function(m){ if(m&&m.status==='recognizing text') durum('Okunuyor… %'+Math.round((m.progress||0)*100)); }}).then(function(w){
-        return w.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'}).then(function(){ return w.recognize(c); }).then(function(r){ return w.terminate().then(function(){ return (r&&r.data&&r.data.text)||''; },function(){ return (r&&r.data&&r.data.text)||''; }); });
+        return w.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'}).then(function(){ return w.recognize(c); }).then(function(r){ var t=(r&&r.data&&r.data.text)||''; return w.terminate().then(function(){ return t; },function(){ return t; }); });
       });
     });
   }
@@ -143,7 +135,7 @@ window.FotoPer=(function(){
     /* Sürükle-bırak ve yapıştır: bırakılan fotoğraf tarayıcıda yeni sekmede açılmasın, bu ekrana alınsın */
     var bolge=E('div','not','Fotoğrafı buraya sürükleyip bırakabilir, ya da panodaki görüntüyü Ctrl+V ile yapıştırabilirsiniz.'); bolge.style.cssText='border:2px dashed #888;border-radius:8px;padding:14px;text-align:center;margin:6px 0';
     form.insertBefore(bolge,form.firstChild);
-    function dosyaAl(fl){ if(!fl||!fl.length) return; var f=fl[0]; if(!/^image\//.test(f.type||'image/')){ durum.textContent='Bu bir fotoğraf değil. JPG veya PNG seçin.'; return; } try{ var dt=new DataTransfer(); dt.items.add(f); dosya.files=dt.files; durum.textContent='Fotoğraf alındı: '+(f.name||'yapıştırılan görüntü')+'. “Fotoğraftan oku”ya basın.'; }catch(e){ durum.textContent='Fotoğraf alınamadı, “Dosya seç” düğmesiyle seçin.'; } }
+    function dosyaAl(fl){ if(!fl||!fl.length) return; var f=fl[0]; if(!/^image\//.test(f.type||'image/')){ durum.textContent='Bu bir fotoğraf değil. JPG veya PNG seçin.'; return; } try{ var dt=new DataTransfer(); dt.items.add(f); dosya.files=dt.files; durum.textContent='Fotoğraf alındı: '+(f.name||'yapıştırılan görüntü')+'. Okunacak alanı çerçeveleyip “Fotoğraftan oku”ya basın.'; yukle(f); }catch(e){ durum.textContent='Fotoğraf alınamadı, “Dosya seç” düğmesiyle seçin.'; } }
     alFn=dosyaAl;
     function yapistir(e){ var it=(e.clipboardData&&e.clipboardData.files)||[]; if(it.length&&/^image\//.test(it[0].type)){ e.preventDefault(); dosyaAl(it); } }
     document.addEventListener('paste',yapistir);
@@ -151,14 +143,43 @@ window.FotoPer=(function(){
     var aci=document.createElement('select'); [['0','Düz'],['90','90° sağa'],['180','Ters'],['270','90° sola']].forEach(function(a){ var op=E('option',null,a[1]); op.value=a[0]; aci.appendChild(op); }); alan('Fotoğraf yönü',aci);
     var durum=E('p','not'); durum.setAttribute('role','status');
     var bOku=E('button','dugme','Fotoğraftan oku'); bOku.type='button'; form.appendChild(bOku); form.appendChild(durum);
+    /* Önizleme ve çerçeve: yalnız isim/görev sütunu okunursa sonuç çok daha temiz olur */
+    var IMG=null, calis=null, kes=null, bas=null;
+    var kv=document.createElement('canvas'); kv.style.cssText='display:none;max-width:100%;touch-action:none;cursor:crosshair;border:1px solid #888;border-radius:6px;margin:6px 0';
+    var ipucu=E('p','not','Fotoğrafta yalnız isim ve görev yazan alanı (sütun) fareyle ya da parmakla çerçeveleyin. Çerçeve seçmezseniz tüm fotoğraf okunur.'); ipucu.style.display='none';
+    var bTemiz=E('button','dugme','Çerçeveyi temizle'); bTemiz.type='button'; bTemiz.style.display='none';
+    form.insertBefore(ipucu,bOku); form.insertBefore(kv,bOku); form.insertBefore(bTemiz,bOku);
+    function ciz(){
+      if(!calis){ kv.style.display=ipucu.style.display=bTemiz.style.display='none'; return; }
+      var r=Math.min(1,700/calis.width); kv.style.display='block'; ipucu.style.display='block'; bTemiz.style.display=kes?'inline-block':'none';
+      kv.width=Math.round(calis.width*r); kv.height=Math.round(calis.height*r); kv._r=r; var x=kv.getContext('2d'); x.drawImage(calis,0,0,kv.width,kv.height);
+      if(kes){ x.fillStyle='rgba(0,0,0,.5)'; x.fillRect(0,0,kv.width,kv.height); x.drawImage(calis,kes.x,kes.y,kes.w,kes.h,kes.x*r,kes.y*r,kes.w*r,kes.h*r); x.strokeStyle='#e60'; x.lineWidth=2; x.strokeRect(kes.x*r,kes.y*r,kes.w*r,kes.h*r); }
+    }
+    function kur(){
+      if(!IMG) return; var w=IMG.naturalWidth, h=IMG.naturalHeight, m=Math.max(w,h), o=m>3200?3200/m:1, W=Math.round(w*o), Hh=Math.round(h*o), a=+aci.value;
+      var c=document.createElement('canvas'), q=a%180?[Hh,W]:[W,Hh]; c.width=q[0]; c.height=q[1]; var x=c.getContext('2d'); x.translate(c.width/2,c.height/2); x.rotate(a*Math.PI/180); x.drawImage(IMG,-W/2,-Hh/2,W,Hh);
+      calis=c; kes=null; ciz();
+    }
+    function yukle(f){ resimYukle(f).then(function(r){ IMG=r.i; kur(); }).catch(function(e){ durum.textContent=e.message||String(e); }); }
+    function nokta(e){ var b=kv.getBoundingClientRect(), r=kv._r||1; return {x:Math.max(0,Math.min(calis.width,(e.clientX-b.left)*(kv.width/b.width)/r)),y:Math.max(0,Math.min(calis.height,(e.clientY-b.top)*(kv.height/b.height)/r))}; }
+    kv.addEventListener('pointerdown',function(e){ if(!calis) return; try{ kv.setPointerCapture(e.pointerId); }catch(x){} e.preventDefault(); bas=nokta(e); kes=null; });
+    kv.addEventListener('pointermove',function(e){ if(!bas) return; var p=nokta(e); kes={x:Math.min(bas.x,p.x),y:Math.min(bas.y,p.y),w:Math.abs(bas.x-p.x),h:Math.abs(bas.y-p.y)}; ciz(); });
+    kv.addEventListener('pointerup',function(){ bas=null; if(kes&&(kes.w<40||kes.h<40)) kes=null; ciz(); });
+    bTemiz.addEventListener('click',function(){ kes=null; ciz(); });
+    aci.addEventListener('change',kur);
+    dosya.addEventListener('change',function(){ if(dosya.files&&dosya.files[0]) yukle(dosya.files[0]); });
+    function okunacak(){
+      var sx=kes?kes.x:0, sy=kes?kes.y:0, sw=kes?kes.w:calis.width, sh=kes?kes.h:calis.height, k=sw<500?3:(sw<1000?2:(sw<1800?1.2:1));
+      var c=document.createElement('canvas'); c.width=Math.round(sw*k); c.height=Math.round(sh*k); var x=c.getContext('2d'); x.imageSmoothingQuality='high'; try{ x.filter='grayscale(1)'; }catch(e){} x.drawImage(calis,sx,sy,sw,sh,0,0,c.width,c.height); return c;
+    }
     var ta=document.createElement('textarea'); ta.rows=8; ta.placeholder='AYŞE YILMAZ ; SATIŞ DANIŞMANI\nMEHMET KAYA ; MAĞAZA MÜDÜRÜ'; alan('Liste (okunan ya da yazdığınız)',ta,'Okunan satırları buradan düzeltebilirsiniz. Saat, sayı ve başlık satırları karşılaştırmada yok sayılır.');
     var bKars=E('button','dugme ana','Karşılaştır'); bKars.type='button'; form.appendChild(bKars);
     var alt=E('div'); ana.appendChild(alt);
     if(BEKLE){ var bf=BEKLE; BEKLE=null; dosyaAl([bf]); }
 
     bOku.addEventListener('click',function(){
-      var f=dosya.files&&dosya.files[0]; if(!f){ durum.textContent='Önce bir fotoğraf seçin.'; return; }
-      bOku.disabled=true; oku(f,+aci.value,function(m){ durum.textContent=m; }).then(function(t){
+      if(!calis){ durum.textContent='Önce bir fotoğraf seçin ya da bırakın.'; return; }
+      bOku.disabled=true; okuKanvas(okunacak(),function(m){ durum.textContent=m; }).then(function(t){
         var tz=temizle(t), s={length:tz.adet}; ta.value=tz.metin;
         durum.textContent=s.length>=2?s.length+' satır okundu. Hatalı isimleri düzeltin, sonra “Karşılaştır”a basın.':'Fotoğraf güvenilir okunamadı ('+s.length+' satır). Daha düz ve yakın çekin, yönü değiştirin ya da listeyi yazın.';
       }).catch(function(e){ durum.textContent=e.message||String(e); }).then(function(){ bOku.disabled=false; });
