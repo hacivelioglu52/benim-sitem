@@ -1254,3 +1254,7 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 ## v133 — Risk analizinde ofis ve yemekhane/mutfak listeleri
 - `risk.js`: "Hazır tehlike listelerinden ekle" içinde liste seçici (Mağaza / Ofis / Yemekhane-mutfak). Ortak bölümler (elektrik, yangın, acil durum, ilk yardım, eğitim, sağlık, genel) her listede; ofis +10, yemekhane +12 sektöre özel satır (kendi cümlelerimle, puanlar öneri). Test /tmp/t84.py geçti.
 - Sırada: fabrika/şantiye listeleri (isteğe bağlı), acil durum planında sektöre göre tür seçimi (ofis/yemekhane), Sertifika sayfası taşıma (kullanıcıya soruldu, cevap yok).
+
+## v134 — Acil durum planında işyeri türü (mağaza / ofis / yemekhane)
+- `acildurum.js`: "İşyeri türü" seçici; seçince (onayla sorar) acil durum işaretleri ve faaliyet alanı önerilir. Yeni tür "Mutfakta yağ yangını ve haşlanma" (yalnız yemekhanede açık). Eski kayıtlarda eksik anahtarlar sektör ön ayarından gelir (`sec()`).
+- Test /tmp/t85.py geçti (mağaza 12, yemekhane 11 işaretli).

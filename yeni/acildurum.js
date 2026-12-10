@@ -45,10 +45,18 @@ window.AcilDurum=(function(){
     ['kimyasal','Kimyasal madde dökülmesi','Temizlik maddelerinin dökülmesi, birbirine karışması ya da solunması.',
       ['Kimyasallar orijinal ambalajında, kapalı ve çocuk/müşteri erişimi dışında saklansın; güvenlik bilgi formu (SDS) bulunsun.','Çamaşır suyu ve asit gibi maddeler birbirine karıştırılmasın.','Uygun eldiven ve gerekli koruyucular bulundurulsun.'],
       ['Alanı havalandırın, çevredekileri uzaklaştırın, dökülen yere basılmasını engelleyin.','Eldiven takarak emici malzemeyle toplayın; atığı uygun şekilde atın.','Cilt ya da göze temas ederse bol suyla yıkayın; zehirlenme şüphesinde 114 (Ulusal Zehir Danışma) ya da 112\'yi arayın.']],
+    ['mutfak','Mutfakta yağ yangını ve haşlanma','Pişirme sırasında yağın tutuşması, sıcak sıvı ve buharla yanma-haşlanma.',
+      ['Davlumbaz ve yağ süzgeçleri düzenli temizlensin; kızgın yağ başında görevli bulunsun.','Mutfak tipi yangın battaniyesi ve uygun söndürücü kolay ulaşılır yerde olsun.','Gaz tesisatı ve tüpler yetkili kişilerce kontrol edilsin, ocak kapatma ve gaz kesme düzeni uygulansın.'],
+      ['Yağ yangınında suyla müdahale etmeyin; ocağı ve gazı kapatın, kapağı ya da yangın battaniyesini üzerine örtün.','Yangın büyürse alarmı çalıştırın, 112\'yi arayın ve herkesi tahliye edin.','Yanık ve haşlanmada bölgeyi uzun süre akan temiz suyla soğutun, yapışan giysiyi çıkarmayın, gerekirse 112\'yi arayın.']],
     ['asansor','Asansörde veya yürüyen merdivende mahsur kalma','Asansörün durması ya da merdivende yaralanma.',
       ['Asansör ve yürüyen merdivenlerin periyodik kontrolünün yapıldığından emin olun (bina yönetimi).','Mahsur kalma ve acil durdurma konusunda çalışanlara bilgi verin.'],
       ['Asansörde kalan kişiyi sakinleştirin, zorla açmaya çalışmayın; bina yönetimi ya da asansör firmasını arayın.','Sağlık sorunu varsa 112\'yi arayın.','Yürüyen merdivende yaralanma olursa acil durdurma düğmesine basın ve ilk yardım uygulayın.']]
   ];
+  var SEKTOR={
+    'Mağaza':{faaliyet:'Perakende mağazacılık',kapali:['mutfak']},
+    'Ofis':{faaliyet:'Ofis / büro faaliyetleri',kapali:['mutfak','soygun','kimyasal']},
+    'Yemekhane / mutfak':{faaliyet:'Yemek ve mutfak hizmetleri',kapali:['soygun','asansor']}
+  };
   var SABIT=[['112','Acil çağrı merkezi'],['110','İtfaiye'],['155','Polis imdat'],['156','Jandarma'],['114','Ulusal zehir danışma'],['122','AFAD'],['186','Elektrik arıza'],['187','Doğal gaz acil'],['185','Su arıza']];
 
   function coz(ham){ var o=null; try{ o=ham?JSON.parse(ham):null; }catch(e){} if(!o||typeof o.y!=='object'||!o.y) o={v:1,y:{}}; return o; }
@@ -57,8 +65,9 @@ window.AcilDurum=(function(){
   function bugun(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
   function tr(v){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||''); return m?m[3]+'.'+m[2]+'.'+m[1]:(v||''); }
   function gecerlilik(t,sinif){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(t||''), y=SINIF[sinif]; if(!m||!y) return ''; return tr((+m[1]+y)+'-'+m[2]+'-'+m[3]); }
-  function bos(info){ var s={}; TURLER.forEach(function(t){ s[t[0]]=true; }); var e={}; EKIPLER.forEach(function(x){ e[x[0]]=[]; });
-    return {tarih:bugun(),sinif:(info&&info.sinif)||'Az tehlikeli',sgk:(info&&info.sgk)||'',faaliyet:'Perakende mağazacılık',adres:(info&&info.adres)||'',isveren:'',igu:'',toplanma:'',hastane:'',yonetim:'',ek:'',secili:s,ekip:e}; }
+  function sec(k,kod){ var v=(k.secili||{})[kod]; if(v===undefined) return SEKTOR[k.sektor||'Mağaza'].kapali.indexOf(kod)<0; return !!v; }
+  function bos(info){ var s={}; TURLER.forEach(function(t){ s[t[0]]=SEKTOR['Mağaza'].kapali.indexOf(t[0])<0; }); var e={}; EKIPLER.forEach(function(x){ e[x[0]]=[]; });
+    return {tarih:bugun(),sinif:(info&&info.sinif)||'Az tehlikeli',sgk:(info&&info.sgk)||'',faaliyet:'Perakende mağazacılık',sektor:'Mağaza',adres:(info&&info.adres)||'',isveren:'',igu:'',toplanma:'',hastane:'',yonetim:'',ek:'',secili:s,ekip:e}; }
 
   function sayfa(UI,fid,sube){
     var E=UI.E, ana=document.getElementById('ana'), F=fid?UI.firma(fid):null, V=UI.veri();
@@ -78,6 +87,8 @@ window.AcilDurum=(function(){
     function girdi(tur,deger,ph){ var i=document.createElement('input'); i.type=tur||'text'; i.value=deger||''; if(ph) i.placeholder=ph; return i; }
 
     var b1=bolum('1. İşyeri bilgileri',true), f1=E('div','form'); b1.appendChild(f1);
+    var sK=document.createElement('select'); Object.keys(SEKTOR).forEach(function(n){ var op=E('option',null,n); op.value=n; if(n===(k0.sektor||'Mağaza')) op.selected=true; sK.appendChild(op); }); alan(f1,'İşyeri türü (acil durum seçimini ve faaliyet alanını önerir)',sK);
+    sK.addEventListener('change',function(){ var P=SEKTOR[sK.value], o=K(), k=o.y[yer]; if(!confirm('Acil durum seçimleri ve faaliyet alanı '+sK.value+' için yeniden önerilsin mi? Elle yaptığınız işaretler değişir.')){ sK.value=k.sektor||'Mağaza'; return; } k.sektor=sK.value; k.faaliyet=P.faaliyet; TURLER.forEach(function(t){ k.secili[t[0]]=P.kapali.indexOf(t[0])<0; }); kaydet(o); UI.ciz(); });
     var iT=alan(f1,'Hazırlanma tarihi',girdi('date',k0.tarih));
     var sS=document.createElement('select'); Object.keys(SINIF).forEach(function(s){ var op=E('option',null,s); op.value=s; if(s===k0.sinif) op.selected=true; sS.appendChild(op); }); alan(f1,'Tehlike sınıfı',sS);
     var iG=alan(f1,'SGK sicil no',girdi('text',k0.sgk));
@@ -95,7 +106,7 @@ window.AcilDurum=(function(){
     [iT,sS,iG,iF,iA,iI,iU,iTo,iH,iY,iE].forEach(function(e){ e.addEventListener('change',ust); }); gecYaz();
 
     var b2=bolum('2. Planda yer alacak acil durumlar',false); b2.appendChild(E('p','not','Şubede geçerli olmayanların işaretini kaldırın. Her birinin tanım, önlem ve eylem metni PDF\'e girer.'));
-    TURLER.forEach(function(t){ var l=E('label','alt-alan'), c=document.createElement('input'); c.type='checkbox'; c.checked=k0.secili[t[0]]!==false; c.addEventListener('change',function(){ var o=K(); o.y[yer].secili[t[0]]=c.checked; kaydet(o); }); l.appendChild(c); l.appendChild(E('span',null,' '+t[1])); b2.appendChild(l); });
+    TURLER.forEach(function(t){ var l=E('label','alt-alan'), c=document.createElement('input'); c.type='checkbox'; c.checked=sec(k0,t[0]); c.addEventListener('change',function(){ var o=K(); o.y[yer].secili[t[0]]=c.checked; kaydet(o); }); l.appendChild(c); l.appendChild(E('span',null,' '+t[1])); b2.appendChild(l); });
 
     var b3=bolum('3. Acil durum ekipleri',true);
     b3.appendChild(E('p','not','Ekip sayısını ve görevlendirmeyi yönetmeliğe ve çalışan sayısına göre siz belirlersiniz. İlk yardımcı sayısı için İlk Yardım Yönetmeliği\'ndeki oranı kontrol edin (az tehlikeli, tehlikeli, çok tehlikeli sınıfa göre değişir). Kişiyi önce Personel listesinden seçebilirsiniz.'));
@@ -135,7 +146,7 @@ window.AcilDurum=(function(){
     el('h2','3. Uygulama');
     liste(['Acil durum koordinasyonu işveren ya da görevlendirdiği kişi tarafından yürütülür.','Acil durum ekipleri belirlenir, görev ve iletişim bilgileri herkesin görebileceği yerde asılır.','Çalışanlara acil durum bilgilendirmesi ve ilgili ekiplere özel eğitim verilir; kayıtlar saklanır.','Tatbikat, yönetmelikte belirtilen sıklıkta yapılır; sonuçlar raporlanır, aksayan yönler giderilir.','Söndürücü, alarm, acil aydınlatma, elektrik ve topraklama gibi ekipmanların periyodik kontrolleri yaptırılır.','Acil çıkışlar ve kaçış yolları her zaman açık, aydınlık ve boş tutulur; ilk yardım dolabı eksiksiz bulundurulur.']);
     el('h2','4. Acil durumlar');
-    TURLER.forEach(function(t,i){ if(k.secili[t[0]]===false) return; el('h3',t[1]); el('p',t[2]); el('h4','Önleyici tedbirler'); liste(t[3]); el('h4','Acil eylemler'); liste(t[4]); });
+    TURLER.forEach(function(t,i){ if(!sec(k,t[0])) return; el('h3',t[1]); el('p',t[2]); el('h4','Önleyici tedbirler'); liste(t[3]); el('h4','Acil eylemler'); liste(t[4]); });
     var h5=el('h2','5. Acil durum ekipleri'); h5.style.breakBefore='page';
     el('p','Toplanma yeri: '+(k.toplanma||'……………………………………………'));
     EKIPLER.forEach(function(ek){ el('h3',ek[1]); liste(ek[2]); var L=(k.ekip[ek[0]]||[]).slice(); while(L.length<3) L.push({ad:'',alan:'',gorev:'',tel:''}); tablo(L.map(function(r,i){ return [i+1,r.ad,r.alan,r.gorev,r.tel,'']; }),['S','Ad soyad','Sorumluluk alanı','Ekipteki görevi','Telefon','İmza']); });
