@@ -1250,3 +1250,7 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 
 ## v132 — Eğitim katılım formunda birkaç konuyu bir arada ver
 - `katilim.js`: "Birkaç konuyu bir arada ver" bölümü; işaretlenen konuların adı " / " ile, içeriği başlıklarıyla birleşir (Teksen formmgz009.2 boş form mantığı). Kullanıcı Teksen'den gelen 17+9 form PDF'inin hepsinin zaten uygulamada olduğunu doğruladı (formlar.json / depo / katilim / sinav).
+
+## v133 — Risk analizinde ofis ve yemekhane/mutfak listeleri
+- `risk.js`: "Hazır tehlike listelerinden ekle" içinde liste seçici (Mağaza / Ofis / Yemekhane-mutfak). Ortak bölümler (elektrik, yangın, acil durum, ilk yardım, eğitim, sağlık, genel) her listede; ofis +10, yemekhane +12 sektöre özel satır (kendi cümlelerimle, puanlar öneri). Test /tmp/t84.py geçti.
+- Sırada: fabrika/şantiye listeleri (isteğe bağlı), acil durum planında sektöre göre tür seçimi (ofis/yemekhane), Sertifika sayfası taşıma (kullanıcıya soruldu, cevap yok).

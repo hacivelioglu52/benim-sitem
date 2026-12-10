@@ -37,6 +37,35 @@ window.Risk=(function(){
     ['Genel','Havalandırma, aydınlatma ve ısı konforunun yetersizliği','Baş ağrısı, göz yorgunluğu, kas ağrısı','Sağlık sorunları','Havalandırma ve klima bakımı yapılmalı, aydınlatma yeterli ve arızasız olmalı.',3,6,3],
     ['Genel','Uyarı, yönlendirme ve güvenlik işaretlerinin eksik olması','Tehlikenin fark edilmemesi','Yaralanma','Yönetmeliğe uygun uyarı ve yönlendirme levhaları görünür yerlere konulmalı.',3,6,3]
   ];
+  /* Ortak bölümler (elektrik, yangın, acil durum, ilk yardım, eğitim, sağlık, genel) her listede kullanılır; sektöre özel satırlar eklenir. */
+  var ORTAK=MAGAZA.filter(function(b){ return ['Elektrik','Yangın','Acil durum','İlk yardım','Eğitim','Sağlık','Genel'].indexOf(b[0])>=0; });
+  var OFIS=ORTAK.concat([
+    ['Ofis','Ekranlı araçla uzun süre çalışma, uygunsuz masa-sandalye düzeni','Göz yorgunluğu, bel-boyun-bilek rahatsızlıkları','Kas-iskelet ve göz sağlığı sorunları','Ayarlanabilir sandalye, doğru ekran yüksekliği ve aydınlatma sağlanmalı; düzenli ara verilmeli, ergonomi bilgilendirmesi yapılmalı.',6,6,3],
+    ['Ofis','Kablo, çanta ve kutuların yürüme yollarında bulunması','Takılma ve düşme','Yaralanma','Kablolar kanal içine alınmalı, geçiş yolları boş tutulmalı, kutu ve çanta geçişe konmamalı.',3,6,7],
+    ['Ofis','Çekmece, dolap ve arşiv raflarının devrilmesi veya açık bırakılması','Çarpma, ezilme, devrilme','Yaralanma','Dolaplar duvara sabitlenmeli, çekmeceler kullanım sonrası kapatılmalı, ağır dosyalar alt rafa konmalı.',3,3,7],
+    ['Ofis','Arşivde yüksek rafa tabure veya sandalyeyle çıkılması','Düşme','Yaralanma','Platformlu merdiven kullanılmalı, sandalye ve masaya çıkılmamalı.',3,3,15],
+    ['Ofis','Yazıcı, fotokopi ve toner kullanımı (sıcak yüzey, toz, kağıt kesiği)','Yanık, kesik, solunum tahrişi','Hafif yaralanma, tahriş','Cihazlar havalandırılan yerde kullanılmalı, toner değişimi bilgi sahibi kişince yapılmalı, kullanım talimatı bulundurulmalı.',3,6,3],
+    ['Ofis','Havalandırma ve klima filtrelerinin bakımının yapılmaması','Solunum rahatsızlığı, bulaşıcı hastalık','Hastalık','Klima ve havalandırma bakımı düzenli yapılmalı, filtreler temizlenmeli.',3,6,3],
+    ['Ofis','Yetersiz aydınlatma ve ekran yansıması','Göz yorgunluğu, baş ağrısı','Sağlık sorunları','Aydınlatma yeterli düzeyde olmalı, ekran yansımaları perde ya da yerleşimle azaltılmalı.',3,6,3],
+    ['Ofis','Mutfak/çay ocağında sıcak su ve elektrikli cihaz kullanımı','Haşlanma, yanık, elektrik çarpması','Yaralanma, yangın','Elektrikli cihazlar kontrol edilmeli, kullanılmadığında fişten çekilmeli, çay ocağında söndürücü bulundurulmalı.',3,6,7],
+    ['Ofis','Psikososyal risk (iş yükü, stres, taciz, mobbing)','Stres, motivasyon kaybı','Psikolojik rahatsızlık','Görev tanımları açık olmalı, iş yükü dengelenmeli, şikayet ve bildirim yolu belirlenmeli.',3,6,3],
+    ['Ofis','Servis ve iş seyahatleri sırasında trafik kazası','Trafik kazası','Yaralanma, ölüm','Araç bakımı yapılmalı, sürücüye kurallara uyma bilgisi verilmeli, uzun yolda mola planlanmalı.',1,3,40]
+  ]);
+  var YEMEK=ORTAK.concat([
+    ['Mutfak','Doğal gaz ve LPG tesisatı, tüp kullanımı','Gaz kaçağı, patlama, yangın','Yaralanma, ölüm, yangın','Tesisat yetkili kişilerce kontrol edilmeli, gaz alarmı ve kesme vanası bulunmalı, tüpler sabitlenmeli.',1,6,40],
+    ['Mutfak','Yağlı yüzeyler ve ocak/fırında yağ yangını','Yangın, yanık','Yaralanma, yangın','Davlumbaz ve yağ süzgeçleri düzenli temizlenmeli, mutfak tipi (K sınıfı) yangın battaniyesi ve söndürücü bulundurulmalı.',3,6,15],
+    ['Mutfak','Sıcak yüzeyler, kaynar su ve yağ','Yanık, haşlanma','Yaralanma','Uygun eldiven ve önlük kullanılmalı, kapların sapları dışa çevrilmemeli, kayma önleyici ayakkabı giyilmeli.',6,6,7],
+    ['Mutfak','Kesici aletler (bıçak, dilimleme makinesi, kıyma makinesi)','Kesik, ezilme, uzuv kaybı','Yaralanma, uzuv kaybı','Makinelerin koruyucuları takılı olmalı, kesici-koruyucu eldiven kullanılmalı, bıçaklar uygun yerde saklanmalı.',3,6,15],
+    ['Mutfak','Islak ve yağlı zeminde kayma','Düşme, kayma','Yaralanma','Zemin kaymaz kaplama olmalı, dökülenler anında silinmeli, kaymaz ayakkabı giyilmeli.',6,6,7],
+    ['Mutfak','Ağır tencere, tepsi ve gıda kolilerinin elle taşınması','Bel ve sırt rahatsızlığı','Kas-iskelet hastalığı','Taşıma araçları kullanılmalı, ağır yük paylaşılmalı, elle taşıma eğitimi verilmeli.',3,6,7],
+    ['Gıda güvenliği','Soğuk zincir ve depolama sıcaklıklarına uyulmaması','Gıda zehirlenmesi','Hastalık, toplu zehirlenme','Buzdolabı ve dondurucu sıcaklıkları kayıt altında izlenmeli, çapraz bulaşmayı önleyen ayrı saklama sağlanmalı.',3,6,15],
+    ['Gıda güvenliği','Personel hijyeni (el yıkama, saç-önlük, sağlık raporu/portör muayenesi)','Gıda kaynaklı hastalık bulaşması','Hastalık','Hijyen eğitimi verilmeli, el yıkama alanı ve sabun bulundurulmalı, ilgili sağlık muayeneleri yaptırılmalı.',3,6,15],
+    ['Gıda güvenliği','Alerjen bilgisinin yetersizliği','Alerjik reaksiyon','Yaralanma, ölüm','Alerjen listesi hazırlanıp görevlilere öğretilmeli, ürün ve menü bilgisi açık olmalı.',1,6,15],
+    ['Temizlik','Temizlik kimyasallarının karıştırılması ve uygunsuz saklanması','Zehirlenme, yanık','Yaralanma, hastalık','Kimyasallar orijinal kapta saklanmalı, SDS bulundurulmalı, eldiven ve gerekirse gözlük kullanılmalı.',3,3,7],
+    ['Havalandırma','Mutfakta ısı, buhar ve duman, yetersiz havalandırma','Isı stresi, solunum rahatsızlığı','Sağlık sorunları','Davlumbaz ve havalandırma bakımı yapılmalı, sıcak ortamda mola ve su sağlanmalı.',6,6,3],
+    ['Zararlı','Haşere ve kemirgen','Gıda bulaşması, hastalık','Hastalık','İlaçlama sözleşmesi ve kayıtları bulunmalı, giriş noktaları kapatılmalı, atıklar kapalı kaplarda tutulmalı.',3,6,7]
+  ]);
+  var LISTELER=[['Mağaza',MAGAZA],['Ofis',OFIS],['Yemekhane / mutfak',YEMEK]];
   function coz(ham){ var o=null; try{ o=ham?JSON.parse(ham):null; }catch(e){} if(!o||typeof o.y!=='object'||!o.y) o={v:1,y:{}}; return o; }
   function oku(){ return coz(localStorage.getItem(ANAHTAR)); }
   function yaz(o){ try{ localStorage.setItem(ANAHTAR,JSON.stringify(o)); }catch(e){ throw new Error('Kaydedilemedi: tarayıcının veri alanı dolu olabilir.'); } if(window.Esitle&&window.Esitle.degisti) window.Esitle.degisti(); }
@@ -72,20 +101,22 @@ window.Risk=(function(){
 
     var bar=E('div','islemler'); ana.appendChild(bar); ana.appendChild(durum);
     function dugme(ad2,fn,sn){ var b=E('button',sn||'dugme',ad2); b.type='button'; b.addEventListener('click',fn); bar.appendChild(b); return b; }
-    var kutuHazir=E('details','depo-grup'); kutuHazir.appendChild(E('summary',null,'Hazır mağaza tehlikelerinden ekle')); ana.appendChild(kutuHazir);
+    var kutuHazir=E('details','depo-grup'); kutuHazir.appendChild(E('summary',null,'Hazır tehlike listelerinden ekle')); ana.appendChild(kutuHazir);
+    var secL=document.createElement('select'); LISTELER.forEach(function(x,i){ var op=E('option',null,x[0]); op.value=String(i); secL.appendChild(op); }); var lSec=E('label'); lSec.appendChild(E('span',null,'Liste')); lSec.appendChild(secL); kutuHazir.appendChild(lSec); secL.addEventListener('change',function(){ hazirCiz(); });
     var liste=E('div'); ana.appendChild(liste);
     function hazirCiz(){
       kutuHazir.querySelectorAll('.hz').forEach(function(x){ x.remove(); });
       var kap=E('div','form hz'); kutuHazir.appendChild(kap);
       kap.appendChild(E('p','not','Şubede gördüğünüz veya kontrol etmek istediğiniz tehlikeleri işaretleyin. Puanlar öneridir, eklendikten sonra düzenlenir.'));
       var secili={}, bolum='';
-      MAGAZA.forEach(function(b,i){
+      var AKT=LISTELER[+secL.value][1];
+      AKT.forEach(function(b,i){
         if(b[0]!==bolum){ bolum=b[0]; kap.appendChild(E('h3',null,bolum)); }
         var l=E('label','secim'), c=document.createElement('input'); c.type='checkbox'; c.addEventListener('change',function(){ secili[i]=c.checked; });
         l.appendChild(c); l.appendChild(E('span',null,' '+b[1])); kap.appendChild(l);
       });
       var ekle=E('button','dugme ana','İşaretlileri ekle'); ekle.type='button'; kap.appendChild(ekle);
-      ekle.addEventListener('click',function(){ var o=K(), k=o.y[yer], n=0; Object.keys(secili).forEach(function(i){ if(secili[i]){ k.rows.push(yeniSatir(MAGAZA[+i])); n++; } }); if(!n){ durum.textContent='Önce eklenecek tehlikeleri işaretleyin.'; return; } kaydet(o); kutuHazir.open=false; hazirCiz(); satirlar(); durum.textContent=n+' satır eklendi. Puanları ve önlemleri şubenize göre kontrol edin.'; });
+      ekle.addEventListener('click',function(){ var o=K(), k=o.y[yer], n=0; Object.keys(secili).forEach(function(i){ if(secili[i]){ k.rows.push(yeniSatir(AKT[+i])); n++; } }); if(!n){ durum.textContent='Önce eklenecek tehlikeleri işaretleyin.'; return; } kaydet(o); kutuHazir.open=false; hazirCiz(); satirlar(); durum.textContent=n+' satır eklendi. Puanları ve önlemleri şubenize göre kontrol edin.'; });
     }
     hazirCiz();
     dugme('Boş satır ekle',function(){ var o=K(); o.y[yer].rows.push(yeniSatir(null)); kaydet(o); satirlar(); });
@@ -138,5 +169,5 @@ window.Risk=(function(){
     var onceki=document.title; document.title='Risk analizi - '+ad; window.print(); document.title=onceki;
   }
   window.addEventListener('hashchange',function(){ var y=document.getElementById('yazdir'); if(y&&y.className==='risk') y.remove(); });
-  return {sayfa:sayfa,coz:coz,MAGAZA:MAGAZA,puan:puan,sinifi:sinifi};
+  return {sayfa:sayfa,coz:coz,MAGAZA:MAGAZA,OFIS:OFIS,YEMEK:YEMEK,puan:puan,sinifi:sinifi};
 })();
