@@ -1262,3 +1262,7 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 ## v135 — Eksik belge "Hazırla" bağlantıları yeni araçlara (denendi)
 - `akis.js` hedef(): Risk Analizi → `#risk/<fid>/<şube|~>`, Acil Durum Planı → `#acildurum/<fid>/<şube|~>` (eskiden eski uygulamadaki #risk / #acilrehber'e gidiyordu). Doğrulandı: Akis.hedef risk ve acil durum için doğru adresi veriyor (/tmp/t89.py), şube ve firma geneli (~) için de.
 - Sonraki oturumda: önce bunu dene, sonra Sertifika sayfası taşıma sorusu (cevap yok), fabrika/şantiye risk listeleri (isteğe bağlı), kullanıcı telefon denemeleri (v129–v134) ve Teksen'den örnek formlar bekleniyor. Fotoğraftan personel için güvenilir yol: fotoğrafı sohbette Claude'a göndermek.
+
+## v136 — Fotoğraftan personel: sürükle-bırak ve Ctrl+V
+- Kullanıcı fotoğrafı sayfaya sürükleyince tarayıcı file:// ile yeni sekmede açtı. `fotoper.js`: sayfaya bırakma ve panodan yapıştırma eklendi (dosya girişine aktarılır). Test /tmp/t90.py geçti. Telefon dosya seçici etkilenmedi.
+- Sertifika taşıma (kullanıcı "taşı" dedi) BAŞLANDI, kod yok: eski üretici ../index.html içinde (makeList, store `cert-olusturucu-v1`, satır alanları ad, tarih, gorev, proje + nosign/nologo/noek/projeon). Plan: yeni `sertifika.js` ile firma→şube→kişi seç (personel listesinden) → seçilenleri bu store'a yazıp eski üreticiyi iframe'de aç (Eski.sayfa 'cert'); üretici bozulmayacak.

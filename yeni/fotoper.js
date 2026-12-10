@@ -104,6 +104,16 @@ window.FotoPer=(function(){
     var form=E('div','form'); ana.appendChild(form);
     function alan(ad,el,not){ var l=E('label'); l.appendChild(E('span',null,ad)); l.appendChild(el); if(not) l.appendChild(E('small',null,not)); form.appendChild(l); return el; }
     var dosya=document.createElement('input'); dosya.type='file'; dosya.accept='image/*'; alan('Liste fotoğrafı (isteğe bağlı)',dosya,'Kağıt çıktıyı düz ve yakından çekin; sadece isim sütunları görünsün.');
+    /* Sürükle-bırak ve yapıştır: bırakılan fotoğraf tarayıcıda yeni sekmede açılmasın, bu ekrana alınsın */
+    var bolge=E('div','not','Fotoğrafı buraya sürükleyip bırakabilir, ya da panodaki görüntüyü Ctrl+V ile yapıştırabilirsiniz.'); bolge.style.cssText='border:2px dashed #888;border-radius:8px;padding:14px;text-align:center;margin:6px 0';
+    form.insertBefore(bolge,form.firstChild);
+    function dosyaAl(fl){ if(!fl||!fl.length) return; var f=fl[0]; if(!/^image\//.test(f.type||'image/')){ durum.textContent='Bu bir fotoğraf değil. JPG veya PNG seçin.'; return; } try{ var dt=new DataTransfer(); dt.items.add(f); dosya.files=dt.files; durum.textContent='Fotoğraf alındı: '+(f.name||'yapıştırılan görüntü')+'. “Fotoğraftan oku”ya basın.'; }catch(e){ durum.textContent='Fotoğraf alınamadı, “Dosya seç” düğmesiyle seçin.'; } }
+    function dur(e){ e.preventDefault(); }
+    function birak(e){ e.preventDefault(); dosyaAl(e.dataTransfer&&e.dataTransfer.files); }
+    function yapistir(e){ var it=(e.clipboardData&&e.clipboardData.files)||[]; if(it.length&&/^image\//.test(it[0].type)){ e.preventDefault(); dosyaAl(it); } }
+    ['dragover','drop'].forEach(function(n){ window.addEventListener(n,function(e){ if(location.hash.indexOf('#fotoper')===0) e.preventDefault(); }); });
+    ana.addEventListener('dragover',dur); ana.addEventListener('drop',birak); document.addEventListener('paste',yapistir);
+    window.addEventListener('hashchange',function h(){ document.removeEventListener('paste',yapistir); window.removeEventListener('hashchange',h); });
     var aci=document.createElement('select'); [['0','Düz'],['90','90° sağa'],['180','Ters'],['270','90° sola']].forEach(function(a){ var op=E('option',null,a[1]); op.value=a[0]; aci.appendChild(op); }); alan('Fotoğraf yönü',aci);
     var durum=E('p','not'); durum.setAttribute('role','status');
     var bOku=E('button','dugme','Fotoğraftan oku'); bOku.type='button'; form.appendChild(bOku); form.appendChild(durum);
