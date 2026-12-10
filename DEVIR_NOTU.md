@@ -1272,3 +1272,7 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - Asıl sorun: Personel > "Dosyadan oku" (EvrakOku.pencere) ham OCR satırlarının hepsini kişi yapıyordu (ekranda çöp satırlar). v138: `FotoPer.temizle()` OCR metnini yalnız "AD ; GÖREV" satırlarına indirir (görevi bulunan satırlar; yapılandırılmış ';'/tab metinlere dokunmaz); personel.js ve evrakoku.js bu çıktıyı KisiOn'a verir. Ayrıştırıcıya bozuk belirteç atma, görev anahtar sözcükleri (ft, görsel sunum...) eklendi.
 - Sınır: ekran fotoğrafında bazı isimler eksik/yanlış çıkar (örn. "Gil Görsel ; Sunum Uzman" gibi). Okuma motoru zayıf; kullanıcı önizlemede düzeltir. Güvenilir yol: fotoğrafı Claude'a göndermek.
 - Test: /tmp/t92.py (OCR benzeri metin → 5 temiz satır).
+
+## v139 — Bırakma uyarısı kalktı, çöp satırlar ayıklanıyor
+- Kullanıcı her sayfada "Fotoğrafı bir şubenin sayfasına bırakın" uyarısı aldı: `fotoper.js` artık alert vermez; şube bağlamı yoksa `#fotoper` açılır, firma+şube seçtirir ("Devam"), bırakılan fotoğraf yeni ekrana otomatik alınır (BEKLE; durum alanı hazır olduktan sonra). Test /tmp/t93.py: #firmalar ve #evrak'a bırakma → seçici → fotoğraf yüklendi.
+- Kullanıcının gerçek fotoğrafı (Koton Atlaspark): Fotoğraftan personel ekranı v138'de 10 satır verdi, 4'ü çöp ("ENT YAK ;" gibi). `temizle()` artık bu ekranda da kullanılıyor (görevi olmayan çöp satırlar düşer), ayrıca "bozuk ad + görev sözcüğü" satırı önceki görevsiz adın görevi olur (Görsel Sunum Uzmanı). Ad hataları (HİL SEVİM KUÜCE gibi) kalır; kullanıcı düzeltir.
