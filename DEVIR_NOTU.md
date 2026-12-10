@@ -1232,3 +1232,11 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - Skala: olasılık 0,2–10, frekans 0,5–10, şiddet 1–100; >400 tolerans gösterilemez, 200–400 esaslı, 70–200 önemli, 20–70 olası, <20 önemsiz. Geçerlilik: az tehlikeli 6, tehlikeli 4, çok tehlikeli 2 yıl.
 - 29 satırlık mağaza tehlike listesi (kendi cümlelerim; örneklerden kopya yok); kullanıcı işaretleyip ekler, puanlar öneridir. PDF A4 yatay (`@page risk`). Ekip imza alanı.
 - Kerem'in verdiği örnek dosyalar (FLO mağaza, 2M, Servis, Yem fabrikası, Sahra vb.) depoya KONMADI. Sonraki: Ofis, fabrika, şantiye, yemekhane listeleri; acil durum planı örnekleri (COSMO, ACİL_DURUM_PLANI) henüz okunmadı.
+
+## v130 — Fotoğraftan personel güncelle (şube ilk sayfası)
+- Yeni `yeni/fotoper.js`, rota `#fotoper/<fid>/<şube|~>`, şube (pano) sayfasının en üstünde "Fotoğraftan personel güncelle" kutusu.
+- Akış: fotoğraf (Tesseract, en iyi çaba) ya da yapıştırılan liste → "Ad ; Görev" satırları → kayıtlı personelle karşılaştırma: Yeni / Benzer isim (aynı kişi mi?) / Görevi farklı / Listede yok / Aynı. Her şey işaretlenerek uygulanır, kendiliğinden yazılmaz. Çıkarma `Kayit.kisiSil` ile (30 gün geri alınır).
+- Sonrasında: yeni kişiler için eğitim katılım formu (KatilimOn), acil durum ekip listesi (#depo/sablon/b-ekiplist), personel listesi bağlantıları.
+- ÖNEMLİ BULGU: Tesseract kullanıcının eğri / ekrandan çekilmiş fotoğraflarını okuyamadı (isimler bozuk). Güvenilir yol: fotoğrafı sohbette Claude'a gönderip "Ad ; Görev" listesi almak, uygulamaya yapıştırmak. Fotoğraflar ve isimler depoya konmadı.
+- Test: /tmp/t81.py (Koton KAVACIK; ayrıştırma, karşılaştırma, ekleme, çıkarma, sonuç paneli çalıştı, JS hatası yok).
+- Cihazda denenmedi: gerçek fotoğraf okuma, telefon ekranı.

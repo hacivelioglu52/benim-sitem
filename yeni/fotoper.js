@@ -1,0 +1,172 @@
+/* Fotoğraftan personel güncelleme: ziyarette çekilen liste fotoğrafı (ya da yapıştırılan liste) şubenin kayıtlı personeliyle karşılaştırılır.
+   Hiçbir şey kendiliğinden yazılmaz: yeni kişiler, görev değişiklikleri ve listeden çıkarmalar kullanıcının işaretlemesiyle uygulanır.
+   Fotoğraf cihazdan çıkmaz ve kaydedilmez; yalnız okuma motoru internetten indirilir. */
+window.FotoPer=(function(){
+  var H=window.Hesap, K=window.Kayit;
+  var SON=null; /* uygulama sonrası gösterilecek özet */
+
+  function sade(x){ return H.trd(String(x==null?'':x)).replace(/ı/g,'i').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
+  function buyuk(x){ return String(x||'').replace(/\s+/g,' ').trim().toLocaleUpperCase('tr'); }
+  function sirali(x){ return sade(x).split(' ').sort().join(' '); }
+  function lev(a,b){
+    if(Math.abs(a.length-b.length)>2) return 9; var p=[],i,j; for(j=0;j<=b.length;j++) p[j]=j;
+    for(i=1;i<=a.length;i++){ var c=[i]; for(j=1;j<=b.length;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; }
+    return p[b.length];
+  }
+
+  /* ---- metni satırlara ayırma: "AD SOYAD ; GÖREV" ---- */
+  var BASLIK=/^(yonetim|kasa|reyon|depo|satis ekibi|satis|toplam|gunluk|haftalik|giris|cikis|mola|calisan|adi|soyadi|adi soyadi|ad soyad|adi soyadi|gorevi|gorev|acilis|kapanis|calisan sayisi|plan yok|calisma yok|toplu islem|pazartesi|sali|carsamba|persembe|cuma|cumartesi|pazar|toplam calisan|vardiya|personel|ekip|ekibi|yonetim ekibi)$/;
+  var GOREV=/^(mudur|muduru|magaza|satis|danisman|danismani|kasiyer|uzman|yonetici|asistan|kidemli|yardimci|yardimcisi|sorumlu|sorumlusu|temizlik|guvenlik|sef|usta|stajyer|reyon|operator|gorevli|personel|vm|mm|mmy|mmy|sd|ekip|lideri|depo|depocu|vitrinci|muhasebe|insan|kaynaklari|isci|tekniker|muhendis|doktor|hemsire|garson|asci|kurye|sofor|temsilcisi|temsilci|elemani|eleman|pt)$/;
+  var ATLA=/^(hi|hizni|izni|gn|full|part|time|h)$/;
+  function ayristir(metin){
+    var out=[];
+    String(metin||'').split(/\r?\n/).forEach(function(l){
+      var t=l.replace(/[\t;|,]+/g,' ').replace(/\d{1,2}\s*[:.]\s*\d{2}/g,' ').replace(/\b\d+([.,]\d+)?\b/g,' ').replace(/[^A-Za-zÇĞİıÖŞÜçğöşü.\s'-]/g,' ').replace(/\s+/g,' ').trim();
+      if(!t) return;
+      var tk=t.split(' ').map(function(x){ return x.replace(/^[.'-]+|[-']+$/g,''); }).filter(function(x){ return x&&sade(x.replace(/\./g,'')).length>0; });
+      tk=tk.filter(function(x){ return !ATLA.test(sade(x.replace(/\./g,''))); });
+      if(!tk.length) return;
+      if(BASLIK.test(sade(tk.join(' ')))) return;
+      if(tk.every(function(x){ return BASLIK.test(sade(x.replace(/\./g,''))); })) return;
+      var gor=function(x){ return GOREV.test(sade(x.replace(/\./g,''))); };
+      /* yalnız görev yazan satır: öncekinin görevi boşsa ona eklenir */
+      if(gor(tk[0])&&tk.length<=4){ var s=out[out.length-1]; if(s&&!s.gorev) s.gorev=buyuk(tk.join(' ')); return; }
+      if(tk.length<2) return;
+      var j=-1; for(var i=2;i<tk.length;i++){ if(gor(tk[i])){ j=i; break; } }
+      var ad, gorev=''; if(j>0){ ad=tk.slice(0,j); gorev=tk.slice(j).join(' '); } else { ad=tk.slice(0,4); gorev=tk.slice(4).join(' '); }
+      if(ad.some(function(x){ return sade(x).length<2; })&&ad.length<3) return;
+      out.push({ad:buyuk(ad.join(' ')),gorev:buyuk(gorev)});
+    });
+    return out;
+  }
+
+  /* ---- karşılaştırma ---- */
+  function karsilastir(satirlar,L){
+    var tam={}, sir={}, kullanilan={}; L.forEach(function(p){ tam[sade(p.ad)]=p; sir[sirali(p.ad)]=p; });
+    var gorulen={}, yeni=[], ayni=[], benzer=[];
+    satirlar.forEach(function(s){
+      var k=sade(s.ad); if(!k||gorulen[sirali(s.ad)]) return; gorulen[sirali(s.ad)]=1;
+      var p=tam[k]||sir[sirali(s.ad)];
+      if(p){ kullanilan[p.id]=1; ayni.push({s:s,p:p}); return; }
+      var en=null, ek=k.replace(/ /g,'');
+      L.forEach(function(q){ if(kullanilan[q.id]) return; var d=lev(ek,sade(q.ad).replace(/ /g,'')); if(ek.length>=6&&d<=2&&(!en||d<en.d)) en={q:q,d:d}; });
+      if(en){ kullanilan[en.q.id]=1; benzer.push({s:s,p:en.q}); } else yeni.push({s:s});
+    });
+    return {yeni:yeni,ayni:ayni,benzer:benzer,yok:L.filter(function(p){ return !kullanilan[p.id]; })};
+  }
+
+  /* ---- fotoğraf okuma (en iyi çaba) ---- */
+  function motor(){
+    if(window.Tesseract) return Promise.resolve();
+    return new Promise(function(ok,hata){ var s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'; s.onload=ok; s.onerror=function(){ hata(new Error('Okuma motoru indirilemedi. İnternet bağlantısını kontrol edin ya da listeyi yazın/yapıştırın.')); }; document.head.appendChild(s); });
+  }
+  function resimYukle(file){
+    return new Promise(function(ok,hata){ var u=URL.createObjectURL(file), i=new Image(); i.onload=function(){ ok({i:i,u:u}); }; i.onerror=function(){ URL.revokeObjectURL(u); hata(new Error('Fotoğraf açılamadı. JPG veya PNG deneyin.')); }; i.src=u; });
+  }
+  function hazirla(file,aci){
+    return resimYukle(file).then(function(r){
+      var w=r.i.naturalWidth, h=r.i.naturalHeight, m=Math.max(w,h), o=m<1600?1800/m:(m>2400?2400/m:1), W=Math.round(w*o), Hh=Math.round(h*o);
+      var c=document.createElement('canvas'), q=aci%180?[Hh,W]:[W,Hh]; c.width=q[0]; c.height=q[1];
+      var x=c.getContext('2d'); try{ x.filter='grayscale(1) contrast(1.35)'; }catch(e){}
+      x.translate(c.width/2,c.height/2); x.rotate(aci*Math.PI/180); x.drawImage(r.i,-W/2,-Hh/2,W,Hh); URL.revokeObjectURL(r.u); return c;
+    });
+  }
+  function oku(file,aci,durum){
+    durum('Okuma motoru hazırlanıyor… (ilk seferde bir dakika sürebilir)');
+    return motor().then(function(){ return hazirla(file,aci); }).then(function(c){
+      return window.Tesseract.createWorker('tur+eng',1,{logger:function(m){ if(m&&m.status==='recognizing text') durum('Okunuyor… %'+Math.round((m.progress||0)*100)); }}).then(function(w){
+        return w.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'}).then(function(){ return w.recognize(c); }).then(function(r){ return w.terminate().then(function(){ return (r&&r.data&&r.data.text)||''; },function(){ return (r&&r.data&&r.data.text)||''; }); });
+      });
+    });
+  }
+
+  /* ---- sayfa ---- */
+  function sayfa(UI,fid,sb){
+    var E=UI.E, ana=document.getElementById('ana'), F=fid?UI.firma(fid):null;
+    if(!F){ location.replace('#firmalar'); return; }
+    sb=sb==='~'?'':(sb||'');
+    var key=fid+'|'+sb, yerAd=UI.firmaAd(F)+(sb?' · '+sb:''), enc=encodeURIComponent;
+    UI.sayfa('Fotoğraftan personel',yerAd+' · ziyarette çektiğiniz listeyi kayıtlı personelle karşılaştırın.',[[sb||'Firma geneli',UI.panoAdres(fid,sb)]]);
+    function liste(){ return ((UI.veri().kisiler||{})[key]||[]).filter(function(x){ return x&&x.ad; }); }
+
+    if(SON){
+      var o=SON; SON=null; var kutuS=E('div','bilgi'); kutuS.appendChild(E('b',null,'Güncelleme yapıldı')); kutuS.appendChild(E('p',null,o.yazi));
+      var gr=E('div','islemler alt'); kutuS.appendChild(gr);
+      function bag(ad,fn,ana2){ var b=E('button','dugme'+(ana2?' ana':''),ad); b.type='button'; b.addEventListener('click',fn); gr.appendChild(b); }
+      if(o.yeni.length) bag('Yeni '+o.yeni.length+' kişi için eğitim katılım formu hazırla',function(){ window.KatilimOn={fid:fid,sube:sb,adlar:o.yeni.map(function(k){ return k.ad+' ; '+(k.gorev||''); }),tarih:H.today()}; location.hash='#katilim'; },true);
+      if(o.yeni.length||o.cikan) bag('Acil durum ekip listesini güncelle',function(){ location.hash='#depo/sablon/b-ekiplist'; });
+      bag('Personel listesini aç',function(){ location.hash='#personel/'+enc(fid)+'/'+enc(sb||'~'); });
+      if(o.cikan) kutuS.appendChild(E('p','not','Listeden çıkarılanlar “Silinenler” alanında 30 gün durur, Personel sayfasından geri alınabilir. Ekip listelerinde (acil durum, risk ekibi) bu kişi varsa elle güncelleyin.'));
+      ana.appendChild(kutuS);
+    }
+
+    ana.appendChild(E('p','bilgi','Hiçbir şey kendiliğinden kaydedilmez. Fotoğraf cihazdan çıkmaz ve saklanmaz. Okuma motoru basit olduğu için eğri, bulanık ya da ekrandan çekilmiş fotoğrafları iyi okuyamaz; o zaman listeyi aşağıya yazın ya da yapıştırın. Her satır: Ad soyad ; Görev'));
+    var form=E('div','form'); ana.appendChild(form);
+    function alan(ad,el,not){ var l=E('label'); l.appendChild(E('span',null,ad)); l.appendChild(el); if(not) l.appendChild(E('small',null,not)); form.appendChild(l); return el; }
+    var dosya=document.createElement('input'); dosya.type='file'; dosya.accept='image/*'; alan('Liste fotoğrafı (isteğe bağlı)',dosya,'Kağıt çıktıyı düz ve yakından çekin; sadece isim sütunları görünsün.');
+    var aci=document.createElement('select'); [['0','Düz'],['90','90° sağa'],['180','Ters'],['270','90° sola']].forEach(function(a){ var op=E('option',null,a[1]); op.value=a[0]; aci.appendChild(op); }); alan('Fotoğraf yönü',aci);
+    var durum=E('p','not'); durum.setAttribute('role','status');
+    var bOku=E('button','dugme','Fotoğraftan oku'); bOku.type='button'; form.appendChild(bOku); form.appendChild(durum);
+    var ta=document.createElement('textarea'); ta.rows=8; ta.placeholder='AYŞE YILMAZ ; SATIŞ DANIŞMANI\nMEHMET KAYA ; MAĞAZA MÜDÜRÜ'; alan('Liste (okunan ya da yazdığınız)',ta,'Okunan satırları buradan düzeltebilirsiniz. Saat, sayı ve başlık satırları karşılaştırmada yok sayılır.');
+    var bKars=E('button','dugme ana','Karşılaştır'); bKars.type='button'; form.appendChild(bKars);
+    var alt=E('div'); ana.appendChild(alt);
+
+    bOku.addEventListener('click',function(){
+      var f=dosya.files&&dosya.files[0]; if(!f){ durum.textContent='Önce bir fotoğraf seçin.'; return; }
+      bOku.disabled=true; oku(f,+aci.value,function(m){ durum.textContent=m; }).then(function(t){
+        var s=ayristir(t); ta.value=s.map(function(x){ return x.ad+' ; '+x.gorev; }).join('\n');
+        durum.textContent=s.length>=2?s.length+' satır okundu. Hatalı isimleri düzeltin, sonra “Karşılaştır”a basın.':'Fotoğraf güvenilir okunamadı ('+s.length+' satır). Daha düz ve yakın çekin, yönü değiştirin ya da listeyi yazın.';
+      }).catch(function(e){ durum.textContent=e.message||String(e); }).then(function(){ bOku.disabled=false; });
+    });
+
+    bKars.addEventListener('click',function(){
+      alt.textContent=''; var S=ayristir(ta.value);
+      if(!S.length){ alt.appendChild(E('p','hata','Okunabilir satır yok. En az “Ad Soyad” yazan satırlar gerekir.')); return; }
+      var L=liste(), R=karsilastir(S,L), sec={yeni:[],benzer:[],gorev:[],cikar:[]};
+      function bolum(bas,ac){ var d=E('details','depo-grup'); d.open=!!ac; d.appendChild(E('summary',null,bas)); alt.appendChild(d); return d; }
+      function satir(kap,cb,metin,not){ var d=E('div','onizle'); if(cb) d.appendChild(cb); kap.appendChild(d); return d; }
+      function kutucuk(on){ var c=document.createElement('input'); c.type='checkbox'; c.checked=!!on; return c; }
+      function yaziKutusu(v,ph,etiket){ var x=document.createElement('input'); x.value=v||''; x.placeholder=ph; x.setAttribute('aria-label',etiket); return x; }
+      alt.appendChild(E('p','bilgi uyari','Henüz kaydedilmedi. Okunan '+S.length+' satır: '+R.yeni.length+' yeni, '+R.benzer.length+' benzer isim, '+R.ayni.length+' aynı, '+R.yok.length+' kayıtlı kişi listede yok.'));
+
+      var d1=bolum('Listede yeni görünenler ('+R.yeni.length+')',R.yeni.length>0);
+      if(!R.yeni.length) d1.appendChild(E('p','not','Yeni kişi yok.'));
+      R.yeni.forEach(function(r){ var c=kutucuk(true), a=yaziKutusu(r.s.ad,'Ad soyad','Ad soyad'), g=yaziKutusu(r.s.gorev,'Görev','Görev'); var d=satir(d1,c); d.appendChild(a); d.appendChild(g); sec.yeni.push({c:c,a:a,g:g}); });
+
+      var d2=bolum('Kayıtlı bir kişiye benziyor ('+R.benzer.length+')',R.benzer.length>0);
+      if(!R.benzer.length) d2.appendChild(E('p','not','Benzer isim yok.'));
+      R.benzer.forEach(function(r){ var s=document.createElement('select'); [['ayni','Aynı kişi (ekleme)'],['yeni','Yeni kişi olarak ekle']].forEach(function(o){ var op=E('option',null,o[1]); op.value=o[0]; s.appendChild(op); }); s.setAttribute('aria-label','Aynı kişi mi'); var d=satir(d2); d.appendChild(E('span',null,'Fotoğrafta: '+r.s.ad+' → kayıtta: '+r.p.ad)); d.appendChild(s); sec.benzer.push({s:s,r:r}); });
+
+      var gf=R.ayni.filter(function(r){ return r.s.gorev&&sade(r.s.gorev)!==sade(r.p.gorev||''); });
+      var d3=bolum('Görevi farklı görünenler ('+gf.length+')',gf.length>0);
+      if(!gf.length) d3.appendChild(E('p','not','Görev farkı yok.'));
+      gf.forEach(function(r){ var c=kutucuk(false), g=yaziKutusu(r.s.gorev,'Yeni görev','Yeni görev'); var d=satir(d3,c); d.appendChild(E('span',null,r.p.ad+' · kayıtta: '+(r.p.gorev||'(boş)')+' → ')); d.appendChild(g); sec.gorev.push({c:c,g:g,p:r.p}); });
+
+      var d4=bolum('Kayıtlı ama listede olmayanlar ('+R.yok.length+')',R.yok.length>0);
+      if(!R.yok.length) d4.appendChild(E('p','not','Hepsi listede var.'));
+      else d4.appendChild(E('p','not','İzinli, raporlu ya da o gün vardiyada olmayan kişi de burada çıkar. İşten ayrıldığını biliyorsanız işaretleyin; hiçbiri kendiliğinden çıkarılmaz.'));
+      R.yok.forEach(function(p){ var c=kutucuk(false); var d=satir(d4,c); d.appendChild(E('span',null,p.ad+(p.gorev?' · '+p.gorev:'')+' → listeden çıkar')); sec.cikar.push({c:c,p:p}); });
+
+      var d5=bolum('Aynı olanlar ('+R.ayni.length+')',false); R.ayni.forEach(function(r){ d5.appendChild(E('div','not',r.p.ad+(r.p.gorev?' · '+r.p.gorev:''))); });
+
+      var hata=E('p','hata'); hata.setAttribute('role','alert'); var bU=E('button','dugme ana','İşaretlenenleri uygula'); bU.type='button'; alt.appendChild(hata); alt.appendChild(bU);
+      bU.addEventListener('click',async function(){
+        hata.textContent=''; bU.disabled=true;
+        var eklenecek=sec.yeni.filter(function(x){ return x.c.checked&&x.a.value.trim(); }).map(function(x){ return {ad:x.a.value,gorev:x.g.value}; });
+        sec.benzer.forEach(function(x){ if(x.s.value==='yeni') eklenecek.push({ad:x.r.s.ad,gorev:x.r.s.gorev}); });
+        var gorevler=sec.gorev.filter(function(x){ return x.c.checked&&x.g.value.trim(); }), cikar=sec.cikar.filter(function(x){ return x.c.checked; });
+        if(!eklenecek.length&&!gorevler.length&&!cikar.length){ hata.textContent='İşaretli değişiklik yok.'; bU.disabled=false; return; }
+        if(cikar.length&&!confirm(cikar.length+' kişi listeden çıkarılsın mı? 30 gün içinde Personel sayfasından geri alabilirsiniz.')){ bU.disabled=false; return; }
+        var eklenen=0, atlanan=0, gor=0, cik=0, yeniler=[];
+        try{
+          if(eklenecek.length){ var r=K.topluEkle(fid,sb,eklenecek); eklenen=r.eklenen; atlanan=r.atlanan; var ad0={}; liste().forEach(function(p){ ad0[buyuk(p.ad)]=1; }); eklenecek.forEach(function(e){ if(!ad0[buyuk(e.ad)]) yeniler.push({ad:buyuk(e.ad),gorev:buyuk(e.gorev)}); }); }
+          gorevler.forEach(function(x){ K.kisiYaz(fid,sb,x.p.id,{ad:x.p.ad,gorev:x.g.value,giris:x.p.giris||''}); gor++; });
+          for(var i=0;i<cikar.length;i++){ await K.kisiSil(fid,sb,cikar[i].p.id,yerAd+' · fotoğraf güncellemesi'); cik++; }
+        }catch(e){ hata.textContent=(e&&e.message)||String(e); bU.disabled=false; if(eklenen||gor||cik){ SON={yazi:'Hata olmadan önce yapılanlar: '+eklenen+' eklendi, '+gor+' görev, '+cik+' çıkarıldı.',yeni:yeniler,cikan:cik}; UI.yenile(); } return; }
+        SON={yazi:[eklenen?eklenen+' kişi eklendi':'',atlanan?atlanan+' satır atlandı (aynı ad)':'',gor?gor+' kişinin görevi güncellendi':'',cik?cik+' kişi listeden çıkarıldı':''].filter(Boolean).join(' · ')+'.',yeni:yeniler,cikan:cik};
+        UI.yenile();
+      });
+    });
+  }
+  return {sayfa:sayfa,ayristir:ayristir,karsilastir:karsilastir};
+})();
