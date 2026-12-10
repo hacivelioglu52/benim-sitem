@@ -216,7 +216,7 @@ window.Personel=(function(){
     if(K.onayli()&&!(F&&K.akkurt(F.name))){
       U.islem('+ Kişi ekle',function(){ kisiEkle(U,fid,sb); });
       U.islem('Toplu ekle',function(){ topluEkle(U,fid,sb); });
-      if(window.EvrakOku) U.islem('Dosyadan oku',function(){ window.EvrakOku.pencere(U,'Personel listesini dosyadan oku','Okunan listeyi karşılaştır',function(m){ window.KisiOn=m; topluEkle(U,fid,sb); }); });
+      if(window.EvrakOku) U.islem('Dosyadan oku',function(){ window.EvrakOku.pencere(U,'Personel listesini dosyadan oku','Okunan listeyi karşılaştır',function(m){ var t=window.FotoPer?window.FotoPer.temizle(m):{metin:m,temiz:false}; if(t.temiz&&!t.adet){ alert('Fotoğraftan ad ve görev okunamadı. Fotoğrafı düz ve yakın çekin ya da listeyi yazın.'); return; } window.KisiOn=t.metin; topluEkle(U,fid,sb); }); });
       if(F&&(U.veri().kisiler[yer]||[]).length) U.islem('Toplu eğitim tarihi',function(){ topluEgitim(U,fid,sb||''); });
     }
     var kaynak=topla(U).filter(function(p){ return F?(p.fid===fid&&p.sb===(sb||'')):true; });

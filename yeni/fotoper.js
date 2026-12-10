@@ -4,6 +4,18 @@
 window.FotoPer=(function(){
   var H=window.Hesap, K=window.Kayit;
   var SON=null; /* uygulama sonrası gösterilecek özet */
+  var alFn=null, BEKLE=null;
+  /* Fotoğraf sayfaya bırakılınca tarayıcı yeni sekmede açmasın: şube sayfasındaysa Fotoğraftan personel ekranına alınır */
+  function dosyaMi(e){ var d=e.dataTransfer; if(!d) return false; var t=d.types?Array.prototype.slice.call(d.types):[]; return t.indexOf('Files')>=0; }
+  window.addEventListener('dragover',function(e){ if(dosyaMi(e)) e.preventDefault(); });
+  window.addEventListener('drop',function(e){
+    if(e.defaultPrevented||!dosyaMi(e)) return; e.preventDefault();
+    var fl=e.dataTransfer.files, f=fl&&fl[0]; if(!f||!/^image\//.test(f.type||'')) return;
+    if(alFn){ alFn(fl); return; }
+    var m=/^#(?:pano|evrak)\/([^/]+)\/([^/]*)/.exec(location.hash||'');
+    if(m){ BEKLE=f; location.hash='#fotoper/'+m[1]+'/'+(m[2]||'~'); }
+    else alert('Fotoğrafı bir şubenin sayfasına bırakın; “Fotoğraftan personel” ekranı açılır.');
+  });
 
   function sade(x){ return H.trd(String(x==null?'':x)).replace(/ı/g,'i').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
   function buyuk(x){ return String(x||'').replace(/\s+/g,' ').trim().toLocaleUpperCase('tr'); }
@@ -16,8 +28,8 @@ window.FotoPer=(function(){
 
   /* ---- metni satırlara ayırma: "AD SOYAD ; GÖREV" ---- */
   var BASLIK=/^(yonetim|kasa|reyon|depo|satis ekibi|satis|toplam|gunluk|haftalik|giris|cikis|mola|calisan|adi|soyadi|adi soyadi|ad soyad|adi soyadi|gorevi|gorev|acilis|kapanis|calisan sayisi|plan yok|calisma yok|toplu islem|pazartesi|sali|carsamba|persembe|cuma|cumartesi|pazar|toplam calisan|vardiya|personel|ekip|ekibi|yonetim ekibi)$/;
-  var GOREV=/^(mudur|muduru|magaza|satis|danisman|danismani|kasiyer|uzman|yonetici|asistan|kidemli|yardimci|yardimcisi|sorumlu|sorumlusu|temizlik|guvenlik|sef|usta|stajyer|reyon|operator|gorevli|personel|vm|mm|mmy|mmy|sd|ekip|lideri|depo|depocu|vitrinci|muhasebe|insan|kaynaklari|isci|tekniker|muhendis|doktor|hemsire|garson|asci|kurye|sofor|temsilcisi|temsilci|elemani|eleman|pt)$/;
-  var ATLA=/^(hi|hizni|izni|gn|full|part|time|h)$/;
+  var GOREV=/^(mudur|muduru|magaza|satis|danisman|danismani|kasiyer|uzman|yonetici|asistan|kidemli|yardimci|yardimcisi|sorumlu|sorumlusu|temizlik|guvenlik|sef|usta|stajyer|reyon|operator|gorevli|personel|vm|mm|mmy|mmy|sd|ekip|lideri|depo|depocu|vitrinci|muhasebe|insan|kaynaklari|isci|tekniker|muhendis|doktor|hemsire|garson|asci|kurye|sofor|temsilcisi|temsilci|elemani|eleman|pt|ft|gorsel|sunum|yoneticisi|uzmani|sorumlusu)$/;
+  var ATLA=/^(hi|hizni|izni|izin|gn|full|part|time|h)$/;
   function ayristir(metin){
     var out=[];
     String(metin||'').split(/\r?\n/).forEach(function(l){
@@ -30,16 +42,28 @@ window.FotoPer=(function(){
       if(tk.every(function(x){ return BASLIK.test(sade(x.replace(/\./g,''))); })) return;
       var gor=function(x){ return GOREV.test(sade(x.replace(/\./g,''))); };
       /* yalnız görev yazan satır: öncekinin görevi boşsa ona eklenir */
-      if(gor(tk[0])&&tk.length<=4){ var s=out[out.length-1]; if(s&&!s.gorev) s.gorev=buyuk(tk.join(' ')); return; }
+      var gecerli=function(x){ var z=x.replace(/\./g,''); return /^[A-Za-zÇĞİıÖŞÜçğöşü'-]{3,}$/.test(z)&&/[aeıioöuüAEIİOÖUÜ]/.test(z); };
+      while(tk.length&&!gor(tk[0])&&!gecerli(tk[0])) tk.shift();
+      if(!tk.length) return;
+      if(gor(tk[0])&&tk.length<=5){ var s=out[out.length-1]; var gg=[]; for(var z=0;z<tk.length&&gor(tk[z]);z++) gg.push(tk[z]); if(s&&!s.gorev) s.gorev=buyuk(gg.join(' ')); return; }
       if(tk.length<2) return;
       var j=-1; for(var i=2;i<tk.length;i++){ if(gor(tk[i])){ j=i; break; } }
-      var ad, gorev=''; if(j>0){ ad=tk.slice(0,j); gorev=tk.slice(j).join(' '); } else { ad=tk.slice(0,4); gorev=tk.slice(4).join(' '); }
-      if(ad.some(function(x){ return sade(x).length<2; })&&ad.length<3) return;
+      var ad, gorev='';
+      if(j>0){ ad=tk.slice(0,j); var gt=[]; for(var q=j;q<tk.length&&gt.length<4;q++){ if(gor(tk[q])||gt.length===0) gt.push(tk[q]); else break; } gorev=gt.join(' '); }
+      else { ad=[]; for(var w=0;w<tk.length&&ad.length<4;w++){ if(gecerli(tk[w])) ad.push(tk[w]); else break; } }
+      if(ad.length<2||!ad.every(gecerli)) return;
       out.push({ad:buyuk(ad.join(' ')),gorev:buyuk(gorev)});
     });
     return out;
   }
 
+  /* OCR çıktısını yalnız "AD ; GÖREV" satırlarına indirger (yapılandırılmış Excel/metinlere dokunmaz). Görevi bulunan satırlar tutulur. */
+  function temizle(metin){
+    var L=String(metin||'').split(/\r?\n/).filter(function(x){ return x.trim(); }), yap=L.filter(function(x){ return /[;\t]/.test(x); }).length;
+    if(yap>=L.length/2) return {metin:metin,temiz:false,adet:L.length};
+    var r=ayristir(metin), g=r.filter(function(x){ return x.gorev; }); if(g.length) r=g;
+    return {metin:r.map(function(x){ return x.ad+' ; '+x.gorev; }).join('\n'),temiz:true,adet:r.length};
+  }
   /* ---- karşılaştırma ---- */
   function karsilastir(satirlar,L){
     var tam={}, sir={}, kullanilan={}; L.forEach(function(p){ tam[sade(p.ad)]=p; sir[sirali(p.ad)]=p; });
@@ -108,12 +132,11 @@ window.FotoPer=(function(){
     var bolge=E('div','not','Fotoğrafı buraya sürükleyip bırakabilir, ya da panodaki görüntüyü Ctrl+V ile yapıştırabilirsiniz.'); bolge.style.cssText='border:2px dashed #888;border-radius:8px;padding:14px;text-align:center;margin:6px 0';
     form.insertBefore(bolge,form.firstChild);
     function dosyaAl(fl){ if(!fl||!fl.length) return; var f=fl[0]; if(!/^image\//.test(f.type||'image/')){ durum.textContent='Bu bir fotoğraf değil. JPG veya PNG seçin.'; return; } try{ var dt=new DataTransfer(); dt.items.add(f); dosya.files=dt.files; durum.textContent='Fotoğraf alındı: '+(f.name||'yapıştırılan görüntü')+'. “Fotoğraftan oku”ya basın.'; }catch(e){ durum.textContent='Fotoğraf alınamadı, “Dosya seç” düğmesiyle seçin.'; } }
-    function dur(e){ e.preventDefault(); }
-    function birak(e){ e.preventDefault(); dosyaAl(e.dataTransfer&&e.dataTransfer.files); }
+    alFn=dosyaAl;
+    if(BEKLE){ var bf=BEKLE; BEKLE=null; dosyaAl([bf]); }
     function yapistir(e){ var it=(e.clipboardData&&e.clipboardData.files)||[]; if(it.length&&/^image\//.test(it[0].type)){ e.preventDefault(); dosyaAl(it); } }
-    ['dragover','drop'].forEach(function(n){ window.addEventListener(n,function(e){ if(location.hash.indexOf('#fotoper')===0) e.preventDefault(); }); });
-    ana.addEventListener('dragover',dur); ana.addEventListener('drop',birak); document.addEventListener('paste',yapistir);
-    window.addEventListener('hashchange',function h(){ document.removeEventListener('paste',yapistir); window.removeEventListener('hashchange',h); });
+    document.addEventListener('paste',yapistir);
+    window.addEventListener('hashchange',function h(){ document.removeEventListener('paste',yapistir); window.removeEventListener('hashchange',h); alFn=null; });
     var aci=document.createElement('select'); [['0','Düz'],['90','90° sağa'],['180','Ters'],['270','90° sola']].forEach(function(a){ var op=E('option',null,a[1]); op.value=a[0]; aci.appendChild(op); }); alan('Fotoğraf yönü',aci);
     var durum=E('p','not'); durum.setAttribute('role','status');
     var bOku=E('button','dugme','Fotoğraftan oku'); bOku.type='button'; form.appendChild(bOku); form.appendChild(durum);
@@ -178,5 +201,5 @@ window.FotoPer=(function(){
       });
     });
   }
-  return {sayfa:sayfa,ayristir:ayristir,karsilastir:karsilastir};
+  return {sayfa:sayfa,ayristir:ayristir,temizle:temizle,karsilastir:karsilastir};
 })();

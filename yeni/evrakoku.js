@@ -61,7 +61,7 @@ window.EvrakOku=(function(){
     });
     dg('Personel listesi olarak kullan',function(){
       if(!ta.value.trim()){ durum.textContent='Önce yazı olmalı.'; return; }
-      window.KisiOn=ta.value; location.hash='#personel';
+      var t=window.FotoPer?window.FotoPer.temizle(ta.value):{metin:ta.value,temiz:false}; if(t.temiz&&!t.adet){ durum.textContent='Ad ve görev okunamadı.'; return; } window.KisiOn=t.metin; location.hash='#personel';
     },true);
     dg('Tespit önerisi çıkar',function(){
       sonuc.textContent=''; var S=ta.value.split(/\n+/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length>6&&ANAHTAR.test(x); });

@@ -1266,3 +1266,9 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 ## v136 — Fotoğraftan personel: sürükle-bırak ve Ctrl+V
 - Kullanıcı fotoğrafı sayfaya sürükleyince tarayıcı file:// ile yeni sekmede açtı. `fotoper.js`: sayfaya bırakma ve panodan yapıştırma eklendi (dosya girişine aktarılır). Test /tmp/t90.py geçti. Telefon dosya seçici etkilenmedi.
 - Sertifika taşıma (kullanıcı "taşı" dedi) BAŞLANDI, kod yok: eski üretici ../index.html içinde (makeList, store `cert-olusturucu-v1`, satır alanları ad, tarih, gorev, proje + nosign/nologo/noek/projeon). Plan: yeni `sertifika.js` ile firma→şube→kişi seç (personel listesinden) → seçilenleri bu store'a yazıp eski üreticiyi iframe'de aç (Eski.sayfa 'cert'); üretici bozulmayacak.
+
+## v137–v138 — Fotoğraf bırakma ve okunan listeden yalnız ad+görev
+- v137: `fotoper.js` sayfa genelinde sürükle-bırak: şube sayfasına (pano/evrak) bırakılan fotoğraf Fotoğraftan personel ekranına alınır (BEKLE), başka sayfada uyarı verir; tarayıcı yeni sekmede açmaz. Sayfa içi bırakma/Ctrl+V çalışır. (Kullanıcı v136'da hâlâ yeni sekmede açıldığını bildirdi; v137 genel pencere dinleyicisiyle düzeltildi, gerçek tarayıcıda DENENMEDİ.)
+- Asıl sorun: Personel > "Dosyadan oku" (EvrakOku.pencere) ham OCR satırlarının hepsini kişi yapıyordu (ekranda çöp satırlar). v138: `FotoPer.temizle()` OCR metnini yalnız "AD ; GÖREV" satırlarına indirir (görevi bulunan satırlar; yapılandırılmış ';'/tab metinlere dokunmaz); personel.js ve evrakoku.js bu çıktıyı KisiOn'a verir. Ayrıştırıcıya bozuk belirteç atma, görev anahtar sözcükleri (ft, görsel sunum...) eklendi.
+- Sınır: ekran fotoğrafında bazı isimler eksik/yanlış çıkar (örn. "Gil Görsel ; Sunum Uzman" gibi). Okuma motoru zayıf; kullanıcı önizlemede düzeltir. Güvenilir yol: fotoğrafı Claude'a göndermek.
+- Test: /tmp/t92.py (OCR benzeri metin → 5 temiz satır).
