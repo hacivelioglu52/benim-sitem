@@ -1247,3 +1247,6 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - Ekranda: işyeri bilgileri (SGK/adres/sınıf Teksen kaydından önerilir), tür seçimi, 5 ekip (Personelden seç + boş satır), PDF (A4 dikey; kroki için boş çerçeve, imza alanı).
 - Test: /tmp/t82.py çalıştı, JS hatası yok. Cihazda PDF sığması denenmedi. Ekip sayıları kullanıcıya bırakıldı; yönetmelik oranları taslakta yazılmadı (kontrol notu var).
 - Sırada: ofis/yemekhane risk listeleri; Teksen formatı sorusu (Teksen formmgz formları depoda var; tatbikat, risk, acil durum, ekip listesi genel düzen).
+
+## v132 — Eğitim katılım formunda birkaç konuyu bir arada ver
+- `katilim.js`: "Birkaç konuyu bir arada ver" bölümü; işaretlenen konuların adı " / " ile, içeriği başlıklarıyla birleşir (Teksen formmgz009.2 boş form mantığı). Kullanıcı Teksen'den gelen 17+9 form PDF'inin hepsinin zaten uygulamada olduğunu doğruladı (formlar.json / depo / katilim / sinav).
