@@ -141,7 +141,7 @@ window.Depo=(function(){
     var forms=lj('osgb-forms',[]), cur=null;
     var p2=el('div','panel'); p2.appendChild(el('h2',null,'Teksen OSGB form şablonları'));
     p2.appendChild(el('p','hint','Hazır Teksen OSGB formlarını seçip alanları doldurun, PDF alın. Kendi şablonunuzu da tanımlayabilirsiniz: ad yazın, alanları her satıra bir tane yazın; uzun yazı alanı için alanın sonuna (uzun) ekleyin. Eğitim katılım listeleri ve sınav için “Eğitim” bölümündeki Katılım formu ve Sınav hazırla sekmelerini kullanın.'));
-    var tr=el('div','row-actions'); var tSel=document.createElement('select'); tSel.setAttribute('aria-label','Şablon'); tSel.style.cssText='flex:1 1 180px'; var tNew=el('button','btn','Yeni şablon'); tNew.type='button'; var tCopy=el('button','btn quiet','Kopyasını düzenle'); tCopy.type='button'; tCopy.hidden=true; tr.appendChild(tSel); tr.appendChild(tNew); tr.appendChild(tCopy); p2.appendChild(tr);
+    var tr=el('div','row-actions'); var tSel=document.createElement('select'); tSel.setAttribute('aria-label','Şablon'); tSel.style.cssText='flex:1 1 180px'; var tNew=el('button','btn','Yeni şablon'); tNew.type='button'; var tCopy=el('button','btn quiet','Kopyasını düzenle'); tCopy.type='button'; tCopy.hidden=true; tr.appendChild(tSel); tr.appendChild(tNew); tr.appendChild(tCopy); p2.appendChild(tr); K.tr=tr;
     var edit=el('div'); edit.hidden=true; var eN=document.createElement('input'); eN.type='text'; eN.placeholder='Şablon adı (örn. Ziyaret Tutanağı)'; eN.setAttribute('aria-label','Şablon adı'); eN.style.cssText='width:100%;margin:8px 0'; var eF=document.createElement('textarea'); eF.rows=7; eF.placeholder='Firma adı\nTarih\nKonu\nAçıklama (uzun)\nDüzenleyen'; eF.setAttribute('aria-label','Alanlar'); eF.style.cssText='width:100%'; var er=el('div','row-actions'); var eS=el('button','btn primary','Şablonu kaydet'), eD=el('button','btn quiet','Şablonu sil'); [eS,eD].forEach(function(b){ b.type='button'; er.appendChild(b); }); edit.appendChild(eN); edit.appendChild(eF); edit.appendChild(er); p2.appendChild(edit);
     var fill=el('div'); p2.appendChild(fill); var ok2=el('div','row-actions'); var bPdf=el('button','btn primary','PDF al'); bPdf.type='button'; ok2.appendChild(bPdf); ok2.hidden=true; p2.appendChild(ok2); fRoot.appendChild(p2);
     function parse(txt){ return String(txt||'').split(/\r?\n/).map(function(l){ return l.trim(); }).filter(Boolean).map(function(l){ var lg=/\(uzun\)\s*$/i.test(l); if(l.charAt(0)==='#') return {l:l.slice(1).trim(),h:true,long:false,def:''}; return {l:l.replace(/\s*\(uzun\)\s*$/i,''),long:lg,def:''}; }); }
@@ -221,7 +221,7 @@ window.Depo=(function(){
     return v?String(v):'';
   };
   K.uygula=function(cur,inputs){ if(!cur||(!K.bilgi&&!K.kisi&&!K.ref)) return; cur.fields.forEach(function(f,ix){ var i=inputs[ix]; if(!i||i.g||f.h) return; var v=K.deger(cur.id,f.l); if(v) i.value=v; }); };
-  K.panel=function(UI){
+  K.panel=function(UI,bg){
     var E=UI.E, V=UI.veri(), ak=function(a){ return /AKKURT/i.test(a||''); }, bizim=window.Teksen.akkurtSiciller(V.firmalar,{firms:V.data.f,meta:V.data.meta}), br=[];
     V.firmalar.filter(function(f){ return !f.pasif&&!f.arsiv&&!ak(f.name); }).forEach(function(F){ UI.birimler(F).forEach(function(u){ if(u.recs.some(function(r){ return ak(r.ad)||ak(r.sube)||bizim(r.sicil); })) return; br.push({F:F,u:u,ad:UI.firmaAd(F)+(u.sube?' · '+u.sube:'')}); }); });
     br.sort(function(a,b){ return a.ad.localeCompare(b.ad,'tr'); });
@@ -241,6 +241,7 @@ window.Depo=(function(){
     sK.addEventListener('change',function(){ K.kisi=sK.value===''?null:{ad:kl[+sK.value].ad,gorev:kl[+sK.value].gorev||''}; ayniKisi(); K.yenile(); });
     sR.addEventListener('change',function(){ K.ref=(sR.value===''||ayniKisi())?null:{ad:kl[+sR.value].ad,gorev:kl[+sR.value].gorev||''}; K.yenile(); });
     K.f.insertBefore(box,K.f.firstChild);
+    if(bg){ var ix=-1; br.forEach(function(x,i){ if(x.F.id===bg.fid&&(x.u.sube||'')===(bg.sube||'')) ix=i; }); if(ix>=0){ sB.value=String(ix); sB.dispatchEvent(new Event('change')); sB.hidden=true; var h2=box.querySelector('h2'); if(h2) h2.textContent='Bu şube için doldur'; } }
   };
   function sayfa(UI){
     if(/^#depo\/?$/.test(location.hash)||location.hash==='#depo'){
@@ -251,17 +252,19 @@ window.Depo=(function(){
       var ana0=document.getElementById('ana'); var n=document.createElement('p'); n.className='not'; n.textContent='Firmaya özel atama yazıları firma sayfasında (Program → Bugün → firma) bulunur. Kendi evrakları bu cihazda durur; internete veya depoya yüklenmez.'; ana0.appendChild(n);
       return;
     }
-    UI.sayfa('Evrak deposu','Hazır Teksen OSGB formları, kendi evraklarınız ve doldurulabilir form şablonları. Kendi evrakları bu cihazda durur; internete veya depoya yüklenmez.',[['Evrak deposu','#depo']]);
+    var bg=K.bg||null; K.bg=null;
+    if(bg) UI.sayfa('Evrak hazırla',bg.ad+' · bu şubenin evrakı. Firma bilgisi gelir; kişi, imza ve yetkili alanlarını sen yazarsın. PDF yalnız telefona iner.',[[bg.ad,bg.geri||'#evrak']]);
+    else UI.sayfa('Evrak deposu','Hazır Teksen OSGB formları, kendi evraklarınız ve doldurulabilir form şablonları. Kendi evrakları bu cihazda durur; internete veya depoya yüklenmez.',[['Evrak deposu','#depo']]);
     var ana=document.getElementById('ana'), kap=el('div'); kap.id='depo'; ana.appendChild(kap);
     var sek=el('div','islemler'); var b1=el('button','dugme ana','Evrak deposu'), b2=el('button','dugme','Form şablonları'); b1.type=b2.type='button'; sek.appendChild(b1); sek.appendChild(b2); kap.appendChild(sek);
     K.durum=el('p','not'); K.durum.setAttribute('role','status'); kap.appendChild(K.durum);
     K.d=el('div'); K.f=el('div'); K.f.hidden=true; kap.appendChild(K.d); kap.appendChild(K.f);
     function sec(i){ K.d.hidden=i!==0; K.f.hidden=i!==1; b1.className='dugme'+(i===0?' ana':''); b2.className='dugme'+(i===1?' ana':''); }
     b1.addEventListener('click',function(){ sec(0); }); b2.addEventListener('click',function(){ sec(1); });
-    sek.hidden=true; K.sec=sec; kur(); K.panel(UI); K.yukle();
+    sek.hidden=true; K.sec=sec; kur(); K.panel(UI,bg); K.yukle(); if(bg&&K.tr) K.tr.hidden=true;
     if(location.hash.indexOf('#depo/sablon')===0){ sec(1); var hp=location.hash.split('/'); if(hp[2]) try{ K.sablon(decodeURIComponent(hp[2])); }catch(e){} }
   }
-  K.onDoldur=function(id,map,kisiler){ K.on={id:id,map:map,kisiler:kisiler||[]}; };
+  K.onDoldur=function(id,map,kisiler,bg){ K.on={id:id,map:map,kisiler:kisiler||[]}; K.bg=bg||null; };
   function ara(q){ return K.yukle().then(function(){ return (K.liste||[]).map(function(x){ return x.n; }).filter(function(n){ return n.toLocaleLowerCase('tr').indexOf(q)>=0; }); },function(){ return []; }); }
   return {sayfa:sayfa,onDoldur:K.onDoldur,ara:ara};
 })();

@@ -142,7 +142,7 @@ window.Merkez=(function(){
       ana.appendChild(E('h2',null,'Atama yazıları')); ana.appendChild(E('p','not','Firma bilgisi gelir; kişi, imza ve yetkili alanları boş kalır, sen yazarsın. PDF yalnız telefona iner.'));
       var ga=UI.izgara();
       [['Çalışan temsilcisi','b-temsatama'],['Destek elemanı (acil durum)','b-destek'],['Acil durum ekipleri','b-acilekip'],['Engelli refakatçi','b-refe'],['Gebe refakatçi','b-gebe'],['Risk değerlendirme ekibi','b-riskekip'],['Tatbikat planı ve raporu','b-tatbikat']].forEach(function(x){
-        UI.kutu(ga,{ad:x[0],alt:'hazır form',tik:function(){ window.Depo.onDoldur(x[1],{'Firma adı':fa,'Firma / işyeri adı':fa,'Mağaza adı':mg,'Tarih':tr,'Hazırlanma tarihi':tr},(V.kisiler[l.fid+'|'+(l.sube||'')]||[]).filter(function(k){ return k&&k.ad; })); location.hash='#depo/sablon/'+encodeURIComponent(x[1]); }});
+        UI.kutu(ga,{ad:x[0],alt:'hazır form',tik:function(){ window.Depo.onDoldur(x[1],{'Firma adı':fa,'Firma / işyeri adı':fa,'Mağaza adı':mg,'Tarih':tr,'Hazırlanma tarihi':tr},(V.kisiler[l.fid+'|'+(l.sube||'')]||[]).filter(function(k){ return k&&k.ad; }),{fid:l.fid,sube:l.sube||'',geri:location.hash,ad:fa+(l.sube?' · '+l.sube:'')}); location.hash='#depo/sablon/'+encodeURIComponent(x[1]); }});
       });
     }
     var M=null; try{ var ortak=window.Hazirlik.hazirVeri(V,bg), hz=window.Hazirlik.hazirlik(V,sicil,bg,bg,ortak); M=hz?hz.maddeler:null; }catch(e){}
@@ -152,7 +152,7 @@ window.Merkez=(function(){
     var d=E('div','bilgi'); ana.appendChild(d);
     L.forEach(function(m){
       var a=E('a','satir'); a.href=l?window.Sihirbaz.hedef(UI,m,l.fid,l.sube||''):'#evrak'; a.appendChild(E('b',null,m.tur||'Eksik'));
-      if(l&&/tatbikat/i.test((m.tur||'')+' '+(m.m||''))){ a.href='#depo/sablon/b-tatbikat'; a.addEventListener('click',function(){ var F=UI.firma&&UI.firma(l.fid), fa=F?UI.firmaAd(F):'', bg=H.today(); if(window.Depo&&window.Depo.onDoldur) window.Depo.onDoldur('b-tatbikat',{'Firma adı':fa,'Mağaza adı':fa+(l.sube?' '+l.sube:''),'Tarih':bg.slice(8,10)+'.'+bg.slice(5,7)+'.'+bg.slice(0,4)},((UI.veri().kisiler||{})[l.fid+'|'+(l.sube||'')]||[]).filter(function(k){return k&&k.ad;})); }); }
+      if(l&&/tatbikat/i.test((m.tur||'')+' '+(m.m||''))){ a.href='#depo/sablon/b-tatbikat'; a.addEventListener('click',function(){ var F=UI.firma&&UI.firma(l.fid), fa=F?UI.firmaAd(F):'', bg=H.today(); if(window.Depo&&window.Depo.onDoldur) window.Depo.onDoldur('b-tatbikat',{'Firma adı':fa,'Mağaza adı':fa+(l.sube?' '+l.sube:''),'Tarih':bg.slice(8,10)+'.'+bg.slice(5,7)+'.'+bg.slice(0,4)},((UI.veri().kisiler||{})[l.fid+'|'+(l.sube||'')]||[]).filter(function(k){return k&&k.ad;}),{fid:l.fid,sube:l.sube||'',geri:location.hash,ad:fa+(l.sube?' · '+l.sube:'')}); }); }
       var mm=m.tur&&m.m.indexOf(m.tur+': ')===0?m.m.slice(m.tur.length+2):m.m; a.appendChild(E('span',null,(m.b==='yerinde'?'Yerinde bakılacak: ':m.b==='yaklasan'?'Yaklaşıyor: ':'')+mm)); d.appendChild(a);
     });
   }
