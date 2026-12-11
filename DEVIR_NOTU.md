@@ -1350,3 +1350,6 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - `yeni/evraktakim.js`, rota `#evraktakim/fid/şube`: atama yazıları/ekipler (temsilci, destek, acil ekipler EK-1, ekip listesi, risk ekibi, refakatçi x2), eğitim/tatbikat/tutanaklar (temsilci eğitimi, tatbikat, tespit, kaza, kök neden, araştırma, işe dönüş, teslim), ziyaret formları (mağaza tanıtım, saha, puantaj, faaliyet). Hepsi Depo şablonu; firma/şube/personel/tarih önceden dolu, geri → şube evrakları. Eski "Firma evrak takımı" kutusu kalktı.
 - Personel evrakları: her kişinin yanında isteğe bağlı T.C. kutusu (kaydedilmez, yalnız PDF'e basılır). Kullanıcı kararı: T.C. personel listesinde tutulmayacak.
 - Sıradaki: Acil durum eylem planı + Risk değerlendirme raporu (eski biçim) — yeni taslaklarla birleştirme; sonra rehber/afiş. Test: /tmp/t107.py.
+
+## v157 — Risk ve Acil durum: tek giriş, iki yol
+- Şube sayfası "Diğer araçlar"da dört ayrı kutu (iki taslak + iki eski biçim) yerine iki kutu: "Risk analizi hazırla", "Acil durum planı hazırla" → `#hazirla/risk|acil/fid/şube` (`yeni/hazirla.js`): "Yeni taslak (önerilen)" ya da "Eski biçim" (eski programın rapor/plan sayfası). İki biçim henüz içerik olarak birleştirilmedi; hangisinin tutulacağını kullanıcı telefonda deneyip söyleyecek. Zorunlu evraklardan "Hazırla" doğrudan yeni taslağa gider. Test: /tmp/t108.py.
