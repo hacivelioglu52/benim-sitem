@@ -1329,3 +1329,8 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 
 ## v151 — Çıkan kişi için atama yazısı düğmeleri
 - Çıkan kişi uyarısına: çalışan temsilcisi, destek elemanı, acil durum ekipleri, risk ekibi atama yazıları (güncel personel listesiyle, şube bağlamlı). Atama yazılarında kayıtlı isim tutulmadığı için "uyarı" değil "yeniden hazırla" düğmesi.
+
+## v152 — Eski (sertifika) programın evrakları şube sayfasından açılır
+- Şube sayfası "Diğer araçlar": Firma evrak takımı, Personel evrakları, Acil durum eylem planı (eski biçim), Risk değerlendirme raporu (eski biçim), Acil durum rehberi, Görsel afiş. Rota `#eskievrak/<sekme>/<fid>/<şube|~>`; eski sayfa (iframe) açılınca firma seçili gelir (`isg-firms-v1.cur`), şube seçici varsa şube de seçilmeye çalışılır (yalnız evt/evp; edp/rdr'de şube serbest metin). Geri → o şubenin evrak sayfası.
+- Henüz yerel (yeni uygulama içi) yazılmadı; biçim aynen eski programdan. Tam yerelleştirme istenirse sıradaki iş: edp/rdr/evt'yi yeni arayüze taşımak (büyük).
+- Test: /tmp/t105.py. Şube önseçimi gerçek veriyle denenmedi.
