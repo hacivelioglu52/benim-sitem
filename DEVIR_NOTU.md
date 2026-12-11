@@ -1334,3 +1334,8 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - Şube sayfası "Diğer araçlar": Firma evrak takımı, Personel evrakları, Acil durum eylem planı (eski biçim), Risk değerlendirme raporu (eski biçim), Acil durum rehberi, Görsel afiş. Rota `#eskievrak/<sekme>/<fid>/<şube|~>`; eski sayfa (iframe) açılınca firma seçili gelir (`isg-firms-v1.cur`), şube seçici varsa şube de seçilmeye çalışılır (yalnız evt/evp; edp/rdr'de şube serbest metin). Geri → o şubenin evrak sayfası.
 - Henüz yerel (yeni uygulama içi) yazılmadı; biçim aynen eski programdan. Tam yerelleştirme istenirse sıradaki iş: edp/rdr/evt'yi yeni arayüze taşımak (büyük).
 - Test: /tmp/t105.py. Şube önseçimi gerçek veriyle denenmedi.
+
+## v153 — Yeni kişiler için personel evrakları düğmesi; yeniden yazma sırası kararı
+- Personel güncellemesi özetinde yeni kişi varsa "işbaşı eğitimi ve talimat evrakları" (eski programın Personel evrakları sayfası, şubeli) düğmesi.
+- Karar (kullanıcı: "sıralamaya sen karar ver"): Eski programın evrakları telefonda denendikten sonra, işe yarayanlar yeniden yazılacak. Sıra: 1) Personel evrakları (işbaşı/oryantasyon katılım formu + İSG talimat ve taahhütnamesi, kişi başına PDF/ZIP; yeni kişi akışına bağlı), 2) Firma evrak takımı (ekip listesi, destek elemanı, risk ekibi, çalışan temsilcisi atama/eğitim, tatbikat tutanağı), 3) Acil durum eylem planı + Risk değerlendirme raporu (eski biçim; yeni taslaklarla birleştirme), 4) rehber/afiş.
+- Kaynak kod: kök index.html (evp satır ~5228 `isbasi`/`talimat`, evt ~4927-4946).
