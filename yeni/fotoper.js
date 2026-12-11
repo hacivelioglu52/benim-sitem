@@ -117,6 +117,15 @@ window.FotoPer=(function(){
     });
   }
 
+  /* Çıkan kişi acil durum ekibinde / risk ekibinde yazılı mı? (yalnız okur, hiçbir şeyi değiştirmez) */
+  function ekiplerde(fid,sb,adlar){
+    var yer=fid+'|'+(sb||''), hit={}, hn=adlar.map(function(a){ return {a:a,k:sade(a)}; });
+    function bak(kim,yerAd){ var k=sade(kim); if(!k) return; hn.forEach(function(h){ if(h.k===k||lev(h.k,k)<=1){ (hit[h.a]=hit[h.a]||[]).push(yerAd); } }); }
+    try{ var a=JSON.parse(localStorage.getItem('kigu-acil-v1')||'null'), k=a&&a.y&&a.y[yer]; if(k&&k.ekip){ ((window.AcilDurum&&window.AcilDurum.EKIPLER)||[]).forEach(function(e){ (k.ekip[e[0]]||[]).forEach(function(r){ bak(r&&r.ad,'Acil durum planı · '+e[1]); }); }); } }catch(e){}
+    try{ var r=JSON.parse(localStorage.getItem('kigu-risk-v1')||'null'), q=r&&r.y&&r.y[yer]; if(q&&q.ekip){ Object.keys(q.ekip).forEach(function(g){ bak(q.ekip[g],'Risk ekibi · '+g); }); } }catch(e){}
+    return hit;
+  }
+
   /* ---- sayfa ---- */
   function sayfa(UI,fid,sb){
     var E=UI.E, ana=document.getElementById('ana'), F=fid?UI.firma(fid):null;
@@ -143,7 +152,11 @@ window.FotoPer=(function(){
       var gr=E('div','islemler alt'); kutuS.appendChild(gr);
       function bag(ad,fn,ana2){ var b=E('button','dugme'+(ana2?' ana':''),ad); b.type='button'; b.addEventListener('click',fn); gr.appendChild(b); }
       if(o.yeni.length) bag('Yeni '+o.yeni.length+' kişi için eğitim katılım formu hazırla',function(){ window.KatilimOn={fid:fid,sube:sb,adlar:o.yeni.map(function(k){ return k.ad+' ; '+(k.gorev||''); }),tarih:H.today()}; location.hash='#katilim'; },true);
-      if(o.yeni.length||o.cikan) bag('Acil durum ekip listesini güncelle',function(){ var fa=UI.firmaAd(UI.firma(fid)), mg=fa+(sb?' '+sb:''); if(window.Depo&&window.Depo.onDoldur) window.Depo.onDoldur('b-ekiplist',{'Firma adı':fa,'Mağaza adı':mg,'Tarih':H.today().slice(8,10)+'.'+H.today().slice(5,7)+'.'+H.today().slice(0,4)},liste(),{fid:fid,sube:sb||'',geri:location.hash,ad:mg}); location.hash='#depo/sablon/b-ekiplist'; });
+      if(o.yeni.length) bag('Yeni kişiler için sertifika hazırla',function(){ window.Sertifika.on={adlar:o.yeni.map(function(k){ return k.ad; })}; location.hash='#sertifika/'+enc(fid)+'/'+enc(sb||'~'); });
+      if(o.yeni.length) bag('Yeni kişiler için sınav hazırla',function(){ window.SinavOn={fid:fid,sube:sb}; location.hash='#sinav'; });
+      var ch=(o.cikanlar&&o.cikanlar.length)?ekiplerde(fid,sb,o.cikanlar):{}, chA=Object.keys(ch);
+      if(o.cikan){ var uy=E('div','bilgi'); uy.appendChild(E('b',null,'Ekip listesi uyarısı')); if(chA.length){ uy.appendChild(E('p',null,'Çıkarılan kişiler ekiplerde yazılı görünüyor; yerlerine başkası atanmalı:')); chA.forEach(function(a){ uy.appendChild(E('div','not',a+' → '+ch[a].join(', '))); }); } else uy.appendChild(E('p',null,'Çıkarılan kişiler bu cihazdaki acil durum/risk ekiplerinde görünmüyor. Yine de asılı ekip listesinde ve ekip kararlarında kontrol edin.')); kutuS.appendChild(uy); if(chA.length) bag('Acil durum planındaki ekipleri düzelt',function(){ location.hash='#acildurum/'+enc(fid)+'/'+enc(sb||'~'); },true); }
+      if(o.yeni.length||o.cikan) bag('Güncel acil durum ekip listesini hazırla',function(){ var fa=UI.firmaAd(UI.firma(fid)), mg=fa+(sb?' '+sb:''); if(window.Depo&&window.Depo.onDoldur) window.Depo.onDoldur('b-ekiplist',{'Firma adı':fa,'Mağaza adı':mg,'Tarih':H.today().slice(8,10)+'.'+H.today().slice(5,7)+'.'+H.today().slice(0,4)},liste(),{fid:fid,sube:sb||'',geri:location.hash,ad:mg}); location.hash='#depo/sablon/b-ekiplist'; });
       bag('Personel listesini aç',function(){ location.hash='#personel/'+enc(fid)+'/'+enc(sb||'~'); });
       if(o.cikan) kutuS.appendChild(E('p','not','Listeden çıkarılanlar “Silinenler” alanında 30 gün durur, Personel sayfasından geri alınabilir. Ekip listelerinde (acil durum, risk ekibi) bu kişi varsa elle güncelleyin.'));
       ana.appendChild(kutuS);
@@ -244,13 +257,13 @@ window.FotoPer=(function(){
         var gorevler=sec.gorev.filter(function(x){ return x.c.checked&&x.g.value.trim(); }), cikar=sec.cikar.filter(function(x){ return x.c.checked; });
         if(!eklenecek.length&&!gorevler.length&&!cikar.length){ hata.textContent='İşaretli değişiklik yok.'; bU.disabled=false; return; }
         if(cikar.length&&!confirm(cikar.length+' kişi listeden çıkarılsın mı? 30 gün içinde Personel sayfasından geri alabilirsiniz.')){ bU.disabled=false; return; }
-        var eklenen=0, atlanan=0, gor=0, cik=0, yeniler=[];
+        var eklenen=0, atlanan=0, gor=0, cik=0, yeniler=[], cikanlar=[];
         try{
           if(eklenecek.length){ var r=K.topluEkle(fid,sb,eklenecek); eklenen=r.eklenen; atlanan=r.atlanan; var ad0={}; liste().forEach(function(p){ ad0[buyuk(p.ad)]=1; }); eklenecek.forEach(function(e){ if(!ad0[buyuk(e.ad)]) yeniler.push({ad:buyuk(e.ad),gorev:buyuk(e.gorev)}); }); }
           gorevler.forEach(function(x){ K.kisiYaz(fid,sb,x.p.id,{ad:x.p.ad,gorev:x.g.value,giris:x.p.giris||''}); gor++; });
-          for(var i=0;i<cikar.length;i++){ await K.kisiSil(fid,sb,cikar[i].p.id,yerAd+' · fotoğraf güncellemesi'); cik++; }
-        }catch(e){ hata.textContent=(e&&e.message)||String(e); bU.disabled=false; if(eklenen||gor||cik){ SON={yazi:'Hata olmadan önce yapılanlar: '+eklenen+' eklendi, '+gor+' görev, '+cik+' çıkarıldı.',yeni:yeniler,cikan:cik}; UI.yenile(); } return; }
-        SON={yazi:[eklenen?eklenen+' kişi eklendi':'',atlanan?atlanan+' satır atlandı (aynı ad)':'',gor?gor+' kişinin görevi güncellendi':'',cik?cik+' kişi listeden çıkarıldı':''].filter(Boolean).join(' · ')+'.',yeni:yeniler,cikan:cik};
+          for(var i=0;i<cikar.length;i++){ await K.kisiSil(fid,sb,cikar[i].p.id,yerAd+' · fotoğraf güncellemesi'); cik++; cikanlar.push(cikar[i].p.ad); }
+        }catch(e){ hata.textContent=(e&&e.message)||String(e); bU.disabled=false; if(eklenen||gor||cik){ SON={yazi:'Hata olmadan önce yapılanlar: '+eklenen+' eklendi, '+gor+' görev, '+cik+' çıkarıldı.',yeni:yeniler,cikan:cik,cikanlar:cikanlar}; UI.yenile(); } return; }
+        SON={yazi:[eklenen?eklenen+' kişi eklendi':'',atlanan?atlanan+' satır atlandı (aynı ad)':'',gor?gor+' kişinin görevi güncellendi':'',cik?cik+' kişi listeden çıkarıldı':''].filter(Boolean).join(' · ')+'.',yeni:yeniler,cikan:cik,cikanlar:cikanlar};
         UI.yenile();
       });
     });

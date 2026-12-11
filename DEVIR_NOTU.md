@@ -1321,3 +1321,8 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - Şube sayfası iki bölüm: "Zorunlu evraklar" (7 Teksen belgesi; eksik/yaklaşan/kontrol önce; eksik olana basınca doğrudan "hazırla" sayfası açılır — risk, acil durum, plan, değerlendirme, tatbikat; Katip sözleşmesi için ayrıntı penceresi) ve "Diğer araçlar" (pano, sertifika, katılım, sınav, hazır formlar…).
 - Kararım (kullanıcı: "kalanlar için sıralamaya sen karar ver"): zorunlu = Teksen'deki 7 belge; formatlar mevcut Teksen/uygulama taslakları (risk/acil durum için Teksen formu yok).
 - Test: /tmp/t102.py.
+
+## v150 — Personel güncellemesinden sonra: yeni kişi evrakları, çıkan kişi ekip uyarısı
+- Fotoğraftan personel uygulandıktan sonra özet panelinde: yeni kişiler için katılım formu, sertifika (yalnız yeni kişiler işaretli gelir, `Sertifika.on`), sınav; çıkarılan kişi varsa "Ekip listesi uyarısı": acil durum planı ekiplerinde (`kigu-acil-v1`) ve risk ekibinde (`kigu-risk-v1`) adı geçiyorsa listelenir + "Acil durum planındaki ekipleri düzelt" düğmesi; "Güncel acil durum ekip listesini hazırla" (b-ekiplist, güncel personelle dolu, şube bağlamlı).
+- Hiçbir ekip kaydı kendiliğinden değişmez; yalnız okunur ve uyarılır.
+- Test: /tmp/t103.py, t104.py (5 yeni kişi işaretli, uyarı görüldü).

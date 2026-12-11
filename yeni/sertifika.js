@@ -14,7 +14,8 @@ window.Sertifika=(function(){
     var tk=E('label','alt-alan'); tk.appendChild(E('span',null,'Eğitim tarihi')); tk.appendChild(tl); ana.appendChild(tk);
     var pr=document.createElement('input'); pr.type='text'; pr.value=String(UI.firmaAd(F)||'').trim().split(/\s+/)[0].toLocaleUpperCase('tr'); var pl=E('label','alt-alan'); pl.appendChild(E('span',null,'Çalıştığı proje (firmanın ilk adı; sertifikaya basılır; boş bırakırsanız basılmaz)')); pl.appendChild(pr); ana.appendChild(pl);
     var kap=E('div','form'), kut=[];
-    L.forEach(function(k){ var l=E('label','alt-alan'); var c=document.createElement('input'); c.type='checkbox'; c.checked=true; l.appendChild(c); l.appendChild(E('span',null,' '+k.ad+(k.gorev?' · '+k.gorev:''))); kap.appendChild(l); kut.push({c:c,k:k}); });
+    var ON=window.Sertifika.on; window.Sertifika.on=null; var onK=ON&&ON.adlar?ON.adlar.map(function(a){ return String(a).toLocaleUpperCase('tr'); }):null;
+    L.forEach(function(k){ var l=E('label','alt-alan'); var c=document.createElement('input'); c.type='checkbox'; c.checked=onK?onK.indexOf(String(k.ad).toLocaleUpperCase('tr'))>=0:true; l.appendChild(c); l.appendChild(E('span',null,' '+k.ad+(k.gorev?' · '+k.gorev:''))); kap.appendChild(l); kut.push({c:c,k:k}); });
     var hep=E('button','btn quiet','Hepsini kaldır / seç'); hep.type='button'; hep.addEventListener('click',function(){ var h=kut.every(function(x){ return x.c.checked; }); kut.forEach(function(x){ x.c.checked=!h; }); });
     ana.appendChild(hep); ana.appendChild(kap);
     var git=E('button','btn primary','Sertifika sayfasına aktar'); git.type='button';
@@ -25,5 +26,5 @@ window.Sertifika=(function(){
     });
     ana.appendChild(git);
   }
-  return {sayfa:sayfa};
+  return {sayfa:sayfa,on:null};
 })();
