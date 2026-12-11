@@ -122,7 +122,7 @@ window.FotoPer=(function(){
       var gr=E('div','islemler alt'); kutuS.appendChild(gr);
       function bag(ad,fn,ana2){ var b=E('button','dugme'+(ana2?' ana':''),ad); b.type='button'; b.addEventListener('click',fn); gr.appendChild(b); }
       if(o.yeni.length) bag('Yeni '+o.yeni.length+' kişi için eğitim katılım formu hazırla',function(){ window.KatilimOn={fid:fid,sube:sb,adlar:o.yeni.map(function(k){ return k.ad+' ; '+(k.gorev||''); }),tarih:H.today()}; location.hash='#katilim'; },true);
-      if(o.yeni.length||o.cikan) bag('Acil durum ekip listesini güncelle',function(){ location.hash='#depo/sablon/b-ekiplist'; });
+      if(o.yeni.length||o.cikan) bag('Acil durum ekip listesini güncelle',function(){ var fa=UI.firmaAd(UI.firma(fid)), mg=fa+(sb?' '+sb:''); if(window.Depo&&window.Depo.onDoldur) window.Depo.onDoldur('b-ekiplist',{'Firma adı':fa,'Mağaza adı':mg,'Tarih':H.today().slice(8,10)+'.'+H.today().slice(5,7)+'.'+H.today().slice(0,4)},liste(),{fid:fid,sube:sb||'',geri:location.hash,ad:mg}); location.hash='#depo/sablon/b-ekiplist'; });
       bag('Personel listesini aç',function(){ location.hash='#personel/'+enc(fid)+'/'+enc(sb||'~'); });
       if(o.cikan) kutuS.appendChild(E('p','not','Listeden çıkarılanlar “Silinenler” alanında 30 gün durur, Personel sayfasından geri alınabilir. Ekip listelerinde (acil durum, risk ekibi) bu kişi varsa elle güncelleyin.'));
       ana.appendChild(kutuS);

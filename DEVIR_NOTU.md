@@ -1295,3 +1295,6 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 
 ## v143 — Sertifikada proje alanı şubeden otomatik dolar
 - "Sertifika hazırla" sayfasında "Çalıştığı proje" kutusu firma+şube adıyla gelir (değiştirilebilir); doluysa sertifikada proje satırı basılır (`projeon`).
+
+## v144 — Şube dışı bağlantı taraması
+- Tarama sonucu: şube sayfalarından genel sayfaya giden tek kalan bağlantı "Fotoğraftan sonra acil durum ekip listesi" idi; artık şube bağlamıyla (`Depo.onDoldur` 4. parametre) açılır ve geri şubeye döner. Diğer bağlantılar (katılım, sınav, atama, tatbikat, risk, acil durum, sertifika) zaten şubeye bağlı. Tek istisna: şubede kayıt (sicil) yoksa "Hazır formlar" genel Evrak deposuna gider (kayıtsız şubede açacak şube işi yok).
