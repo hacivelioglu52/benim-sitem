@@ -1326,3 +1326,6 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - Fotoğraftan personel uygulandıktan sonra özet panelinde: yeni kişiler için katılım formu, sertifika (yalnız yeni kişiler işaretli gelir, `Sertifika.on`), sınav; çıkarılan kişi varsa "Ekip listesi uyarısı": acil durum planı ekiplerinde (`kigu-acil-v1`) ve risk ekibinde (`kigu-risk-v1`) adı geçiyorsa listelenir + "Acil durum planındaki ekipleri düzelt" düğmesi; "Güncel acil durum ekip listesini hazırla" (b-ekiplist, güncel personelle dolu, şube bağlamlı).
 - Hiçbir ekip kaydı kendiliğinden değişmez; yalnız okunur ve uyarılır.
 - Test: /tmp/t103.py, t104.py (5 yeni kişi işaretli, uyarı görüldü).
+
+## v151 — Çıkan kişi için atama yazısı düğmeleri
+- Çıkan kişi uyarısına: çalışan temsilcisi, destek elemanı, acil durum ekipleri, risk ekibi atama yazıları (güncel personel listesiyle, şube bağlamlı). Atama yazılarında kayıtlı isim tutulmadığı için "uyarı" değil "yeniden hazırla" düğmesi.
