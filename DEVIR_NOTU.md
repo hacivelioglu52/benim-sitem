@@ -1345,3 +1345,8 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - Şube sayfasında "Diğer araçlar > Personel evrakları"; personel güncellemesi özetindeki yeni kişi düğmesi yalnız yeni kişileri işaretli açar (`PersonelEvrak.on`).
 - Bilinçli fark: eski programdaki "Eğitim formlarına ve sertifikaya gönder" ve T.C. No yok (T.C. alanı boş basılır, elle yazılır). Ayarlar (yer/veren) saklanmaz, her seferinde girilir.
 - Sıradaki: Firma evrak takımı (ekip listesi, destek elemanı, risk ekibi, çalışan temsilcisi atama/eğitim, tatbikat tutanağı). Test: /tmp/t106.py.
+
+## v156 — Firma evrak takımı yeni uygulamada; T.C. kutucuğu (kaydedilmez)
+- `yeni/evraktakim.js`, rota `#evraktakim/fid/şube`: atama yazıları/ekipler (temsilci, destek, acil ekipler EK-1, ekip listesi, risk ekibi, refakatçi x2), eğitim/tatbikat/tutanaklar (temsilci eğitimi, tatbikat, tespit, kaza, kök neden, araştırma, işe dönüş, teslim), ziyaret formları (mağaza tanıtım, saha, puantaj, faaliyet). Hepsi Depo şablonu; firma/şube/personel/tarih önceden dolu, geri → şube evrakları. Eski "Firma evrak takımı" kutusu kalktı.
+- Personel evrakları: her kişinin yanında isteğe bağlı T.C. kutusu (kaydedilmez, yalnız PDF'e basılır). Kullanıcı kararı: T.C. personel listesinde tutulmayacak.
+- Sıradaki: Acil durum eylem planı + Risk değerlendirme raporu (eski biçim) — yeni taslaklarla birleştirme; sonra rehber/afiş. Test: /tmp/t107.py.

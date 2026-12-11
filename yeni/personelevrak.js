@@ -25,16 +25,16 @@ window.PersonelEvrak=(function(){
     ana.appendChild(E('h2',null,'Kişiler'));
     var onK=ON&&ON.adlar?ON.adlar.map(function(a){ return String(a).toLocaleUpperCase('tr'); }):null, kut=[];
     var hep=E('button','btn quiet','Hepsini seç / kaldır'); hep.type='button'; hep.addEventListener('click',function(){ var h=kut.every(function(x){ return x.c.checked; }); kut.forEach(function(x){ x.c.checked=!h; }); }); ana.appendChild(hep);
-    L.forEach(function(k){ var l=E('label','alt-alan'); var c=document.createElement('input'); c.type='checkbox'; c.checked=onK?onK.indexOf(String(k.ad).toLocaleUpperCase('tr'))>=0:true; l.appendChild(c); l.appendChild(E('span',null,' '+k.ad+(k.gorev?' · '+k.gorev:''))); ana.appendChild(l); kut.push({c:c,k:k}); });
+    L.forEach(function(k){ var l=E('label','alt-alan'); var c=document.createElement('input'); c.type='checkbox'; c.checked=onK?onK.indexOf(String(k.ad).toLocaleUpperCase('tr'))>=0:true; l.appendChild(c); l.appendChild(E('span',null,' '+k.ad+(k.gorev?' · '+k.gorev:''))); var tc=document.createElement('input'); tc.type='text'; tc.inputMode='numeric'; tc.maxLength=11; tc.placeholder='T.C. No (isteğe bağlı, kaydedilmez)'; tc.style.cssText='display:block;margin-top:4px;width:100%'; l.appendChild(tc); ana.appendChild(l); kut.push({c:c,k:k,tc:tc}); });
     var ms=E('p','not',''), bt=E('button','btn primary','Seçili kişiler için indir'); bt.type='button';
     async function uret(k,id){
       var O=window.__OSGB, t, v, ad;
-      if(id==='isbasi'){ t=bul('b-isbasi'); v={'Firma adı':isim,'Eğitim tarihi':trD(eT.value),'Eğitim süresi':eS.value,'Eğitim yeri':eY.value,'Eğitimi veren (ad soyad / kurum)':eV.value,'Eğitim alan personelin adı soyadı':k.ad,'T.C. No':'','Görevi':k.gorev||'','Eğitim şekli (örgün / online)':eK.value==='online'?'Online':'Örgün'}; ad='İşbaşı Eğitim Katılım Formu - '+guv(k.ad)+'.pdf'; }
+      if(id==='isbasi'){ t=bul('b-isbasi'); v={'Firma adı':isim,'Eğitim tarihi':trD(eT.value),'Eğitim süresi':eS.value,'Eğitim yeri':eY.value,'Eğitimi veren (ad soyad / kurum)':eV.value,'Eğitim alan personelin adı soyadı':k.ad,'T.C. No':k.tc||'','Görevi':k.gorev||'','Eğitim şekli (örgün / online)':eK.value==='online'?'Online':'Örgün'}; ad='İşbaşı Eğitim Katılım Formu - '+guv(k.ad)+'.pdf'; }
       else { var b=bul('b-talimat'), oz=TAL.OZEL[eTur.value]||'', af=b.after||''; if(oz) af=af.replace('#GÜNCELLEME VE GERİ BİLDİRİM',oz+'\n#GÜNCELLEME VE GERİ BİLDİRİM'); t=Object.assign({},b,{after:af}); v={'Firma / işyeri adı':isim,'Çalışanın adı soyadı':k.ad,'Görevi':k.gorev||'','Tarih':trD(k.giris||eT.value)}; ad='İSG Talimatı ve Taahhütname - '+guv(k.ad)+'.pdf'; }
       var r=await O.formPdf(t,O.virt(t,v)); return {name:ad,blob:r.blob};
     }
     bt.addEventListener('click',async function(){
-      var ks=kut.filter(function(x){ return x.c.checked; }).map(function(x){ return x.k; }), ds=D.filter(function(d){ return dsec[d[0]].checked; }).map(function(d){ return d[0]; });
+      var ks=kut.filter(function(x){ return x.c.checked; }).map(function(x){ return Object.assign({},x.k,{tc:(x.tc.value||'').replace(/\D/g,'')}); }), ds=D.filter(function(d){ return dsec[d[0]].checked; }).map(function(d){ return d[0]; });
       if(!ks.length||!ds.length){ alert('En az bir kişi ve bir evrak seçin.'); return; }
       try{ await window.Depo.motor(); }catch(e){}
       if(!window.__OSGB||!bul('b-isbasi')||!bul('b-talimat')){ ms.textContent='Form motoru hazır değil; sayfayı yenileyip tekrar deneyin.'; return; }
