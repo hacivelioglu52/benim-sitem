@@ -1292,3 +1292,6 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - Şube evrak sayfasında "Sertifika hazırla": şubenin personelinden kişi seç + eğitim tarihi → eski sertifika üreticisine satır olarak aktarılır (`yeni/sertifika.js`, `Eski.on` → `__certAddMany`). Üst/geri bağlantısı aynı şubeye döner (`#sertifikaeski/fid/şube`). Genel `#sertifika` eskisi gibi çalışır.
 - Fotoğraftan personel: çerçeve seçilince görev yazmayan satırlar da (yalnız isim) tabloya gelir.
 - Test: /tmp/t96.py (kişi aktarımı ok). Gerçek telefon denemesi kullanıcıda.
+
+## v143 — Sertifikada proje alanı şubeden otomatik dolar
+- "Sertifika hazırla" sayfasında "Çalıştığı proje" kutusu firma+şube adıyla gelir (değiştirilebilir); doluysa sertifikada proje satırı basılır (`projeon`).
