@@ -1339,3 +1339,9 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - Personel güncellemesi özetinde yeni kişi varsa "işbaşı eğitimi ve talimat evrakları" (eski programın Personel evrakları sayfası, şubeli) düğmesi.
 - Karar (kullanıcı: "sıralamaya sen karar ver"): Eski programın evrakları telefonda denendikten sonra, işe yarayanlar yeniden yazılacak. Sıra: 1) Personel evrakları (işbaşı/oryantasyon katılım formu + İSG talimat ve taahhütnamesi, kişi başına PDF/ZIP; yeni kişi akışına bağlı), 2) Firma evrak takımı (ekip listesi, destek elemanı, risk ekibi, çalışan temsilcisi atama/eğitim, tatbikat tutanağı), 3) Acil durum eylem planı + Risk değerlendirme raporu (eski biçim; yeni taslaklarla birleştirme), 4) rehber/afiş.
 - Kaynak kod: kök index.html (evp satır ~5228 `isbasi`/`talimat`, evt ~4927-4946).
+
+## v155 — Personel evrakları yeni uygulamanın içinde (yeniden yazıldı)
+- `yeni/personelevrak.js` + rota `#personelevrak/fid/şube`: şubenin personelinden kişi seç; işbaşı/oryantasyon eğitim katılım formu + İSG talimat ve taahhütnamesi (işyeri türüne göre özel kurallar, Teksen formmgz004.2 metni) kişi başına PDF; birden fazlaysa ZIP. `Depo.motor()` form motorunu (`__OSGB`) Evrak deposu açılmadan kurar.
+- Şube sayfasında "Diğer araçlar > Personel evrakları"; personel güncellemesi özetindeki yeni kişi düğmesi yalnız yeni kişileri işaretli açar (`PersonelEvrak.on`).
+- Bilinçli fark: eski programdaki "Eğitim formlarına ve sertifikaya gönder" ve T.C. No yok (T.C. alanı boş basılır, elle yazılır). Ayarlar (yer/veren) saklanmaz, her seferinde girilir.
+- Sıradaki: Firma evrak takımı (ekip listesi, destek elemanı, risk ekibi, çalışan temsilcisi atama/eğitim, tatbikat tutanağı). Test: /tmp/t106.py.

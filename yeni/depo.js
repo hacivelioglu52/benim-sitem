@@ -264,8 +264,9 @@ window.Depo=(function(){
     sek.hidden=true; K.sec=sec; kur(); K.panel(UI,bg); K.yukle(); if(bg&&onVar&&K.tr) K.tr.hidden=true;
     if(location.hash.indexOf('#depo/sablon')===0){ sec(1); var hp=location.hash.split('/'); if(hp[2]) try{ K.sablon(decodeURIComponent(hp[2])); }catch(e){} }
   }
+  K.motor=function(){ if(window.__OSGB) return Promise.resolve(); K.durum=null; K.d=document.createElement('div'); K.f=document.createElement('div'); try{ kur(); }catch(e){} return Promise.resolve(); };
   K.bagla=function(bg){ K.bg=bg||null; };
   K.onDoldur=function(id,map,kisiler,bg){ K.on={id:id,map:map,kisiler:kisiler||[]}; K.bg=bg||null; };
   function ara(q){ return K.yukle().then(function(){ return (K.liste||[]).map(function(x){ return x.n; }).filter(function(n){ return n.toLocaleLowerCase('tr').indexOf(q)>=0; }); },function(){ return []; }); }
-  return {sayfa:sayfa,onDoldur:K.onDoldur,bagla:K.bagla,ara:ara};
+  return {sayfa:sayfa,onDoldur:K.onDoldur,bagla:K.bagla,motor:K.motor,ara:ara};
 })();
