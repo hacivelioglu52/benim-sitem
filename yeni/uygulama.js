@@ -206,7 +206,8 @@
     var kat=V.data.f.length?kategoriler().filter(function(x){ return x.sayi; }).length:0;
     kutu(g,{ad:'Program',alt:window.Hazirlik.durumYazi(V),href:'#prog'});
     kutu(g,{ad:'Firmalar',alt:nF+' firma · şube, personel ve evraklar',href:'#firmalar'});
-    kutu(g,{ad:'Evrak',alt:'firma evrakları, hazır formlar, raporlar',href:'#evraklar'});
+    var eo={eksik:0,yak:0}; try{ eo=window.Evrak.ozet(UI); }catch(x){}
+    kutu(g,{ad:'Evrak',alt:(eo.eksik||eo.yak)?eo.eksik+' eksik · '+eo.yak+' yaklaşan belge':'firma evrakları, hazır formlar, raporlar',ton:eo.eksik?'uyari':'',href:'#evraklar'});
     kutu(g,{ad:'Eğitim',alt:window.Personel.say(UI)+' kişi · yönetmelik ve işe özel',href:'#egitim'});
     kutu(g,{ad:'Teksen',alt:sonTeksen(),href:'#tek'});
     kutu(g,{ad:'Ayarlar',alt:yedekGec?'yedek alın · '+yedekYazi():yedekYazi(),ton:yedekGec?'uyari':'',href:'#ayarlar'});

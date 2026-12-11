@@ -1361,3 +1361,6 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 
 ## v159 — Zorunlu evrak kutularında yenileme tarihi/açıklama
 - Kutu altı artık `docEval` açıklamasını gösterir (ör. "Yenileme tarihi 19.12.2031", "Sözleşme dosyası aylık yenilenmeli", "45 gün sonra yenilenmeli (…)"); Şube özeti tablosuna "Açıklama" sütunu eklendi.
+
+## v160 — Ana sayfa Evrak kutusunda eksik/yaklaşan sayısı
+- `Evrak.ozet(UI)` → {eksik, yak}; Ana sayfadaki "Evrak" kutusu "N eksik · M yaklaşan belge" yazar (eksik varsa uyarı rengi). Tıklayınca eskisi gibi #evraklar. Test verisinde 326 eksik (çoğu "dosya yüklenmemiş"): gerçek veride sayı, Teksen'den gelen belge bilgisine göre değişir.

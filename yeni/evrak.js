@@ -118,5 +118,6 @@ window.Evrak=(function(){
     ana.appendChild(E('p','not','Dosyanın kendisi bu uygulamada yoktur; Teksen’den alınan ad ve tarih gösterilir. Bu sayfa kayıt değiştirmez.'));
   }
 
-  return {sayfa:sayfa};
+  function ozet(UI){ var e=0,y=0; try{ satirlar(UI).liste.forEach(function(s){ if(!s.fid||s.tur==='') return; if(s.d==='eksik') e++; else if(s.d==='yak') y++; }); }catch(x){ } return {eksik:e,yak:y}; }
+  return {sayfa:sayfa,ozet:ozet};
 })();
