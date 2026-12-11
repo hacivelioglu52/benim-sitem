@@ -87,11 +87,32 @@ window.FotoPer=(function(){
   function resimYukle(file){
     return new Promise(function(ok,hata){ var u=URL.createObjectURL(file), i=new Image(); i.onload=function(){ ok({i:i,u:u}); }; i.onerror=function(){ URL.revokeObjectURL(u); hata(new Error('Fotoğraf açılamadı. JPG veya PNG deneyin.')); }; i.src=u; });
   }
+  /* Yerel uyarlamalı eşik: ekran/gölge/bulanık fotoğraflarda yazıyı belirginleştirir (resim dışarı gitmez) */
+  function esikle(c){
+    var w=c.width, h=c.height, o=document.createElement('canvas'); o.width=w; o.height=h;
+    var x=c.getContext('2d'), d=x.getImageData(0,0,w,h).data, W=w+1, I=new Float64Array(W*(h+1)), y, k;
+    for(y=0;y<h;y++){ var sat=0; for(k=0;k<w;k++){ var p=(y*w+k)*4; sat+=d[p]*0.299+d[p+1]*0.587+d[p+2]*0.114; I[(y+1)*W+k+1]=I[y*W+k+1]+sat; } }
+    var r=Math.max(15,Math.round(Math.min(w,h)/40)), out=o.getContext('2d'), im=out.createImageData(w,h), q=im.data;
+    for(y=0;y<h;y++){ var y0=Math.max(0,y-r), y1=Math.min(h,y+r+1);
+      for(k=0;k<w;k++){ var x0=Math.max(0,k-r), x1=Math.min(w,k+r+1), n=(x1-x0)*(y1-y0), m=(I[y1*W+x1]-I[y0*W+x1]-I[y1*W+x0]+I[y0*W+x0])/n, p2=(y*w+k)*4, g=d[p2]*0.299+d[p2+1]*0.587+d[p2+2]*0.114, v=g<m-12?0:255; q[p2]=q[p2+1]=q[p2+2]=v; q[p2+3]=255; } }
+    out.putImageData(im,0,0); return o;
+  }
   function okuKanvas(c,durum){
     durum('Okuma motoru hazırlanıyor… (ilk seferde bir dakika sürebilir)');
+    var etiket='Okunuyor…';
     return motor().then(function(){
-      return window.Tesseract.createWorker('tur+eng',1,{logger:function(m){ if(m&&m.status==='recognizing text') durum('Okunuyor… %'+Math.round((m.progress||0)*100)); }}).then(function(w){
-        return w.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'}).then(function(){ return w.recognize(c); }).then(function(r){ var t=(r&&r.data&&r.data.text)||''; return w.terminate().then(function(){ return t; },function(){ return t; }); });
+      return window.Tesseract.createWorker('tur+eng',1,{logger:function(m){ if(m&&m.status==='recognizing text') durum(etiket+' %'+Math.round((m.progress||0)*100)); }}).then(function(w){
+        var A='';
+        function bitir(t){ return w.terminate().then(function(){ return t; },function(){ return t; }); }
+        return w.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'}).then(function(){ etiket='1/2 okunuyor…'; return w.recognize(c); }).then(function(r){
+          A=(r&&r.data&&r.data.text)||'';
+          var e; try{ e=esikle(c); }catch(er){ return bitir(A); }
+          return w.setParameters({tessedit_pageseg_mode:'4'}).then(function(){ etiket='2/2 okunuyor…'; return w.recognize(e); }).then(function(r2){
+            var B=(r2&&r2.data&&r2.data.text)||'', LA=A.split(/\n/).map(sade).filter(Boolean), ek=[];
+            B.split(/\n/).forEach(function(l){ var s2=sade(l); if(s2.length<5) return; var var_=LA.some(function(a){ return lev(a,s2)<=Math.max(3,Math.round(s2.length*0.3)); }); if(!var_){ LA.push(s2); ek.push(l); } });
+            return bitir(A+'\n'+ek.join('\n'));
+          },function(){ return bitir(A); });
+        },function(er){ return w.terminate().then(function(){ throw er; },function(){ throw er; }); });
       });
     });
   }
@@ -234,5 +255,5 @@ window.FotoPer=(function(){
       });
     });
   }
-  return {sayfa:sayfa,ayristir:ayristir,temizle:temizle,karsilastir:karsilastir};
+  return {sayfa:sayfa,ayristir:ayristir,temizle:temizle,karsilastir:karsilastir,okuKanvas:okuKanvas,esikle:esikle};
 })();
