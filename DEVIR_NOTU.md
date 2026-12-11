@@ -1353,3 +1353,8 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 
 ## v157 — Risk ve Acil durum: tek giriş, iki yol
 - Şube sayfası "Diğer araçlar"da dört ayrı kutu (iki taslak + iki eski biçim) yerine iki kutu: "Risk analizi hazırla", "Acil durum planı hazırla" → `#hazirla/risk|acil/fid/şube` (`yeni/hazirla.js`): "Yeni taslak (önerilen)" ya da "Eski biçim" (eski programın rapor/plan sayfası). İki biçim henüz içerik olarak birleştirilmedi; hangisinin tutulacağını kullanıcı telefonda deneyip söyleyecek. Zorunlu evraklardan "Hazırla" doğrudan yeni taslağa gider. Test: /tmp/t108.py.
+
+## v158 — Şube özeti (yazdır) + firma adı düzeltmesi
+- Şube evrak sayfası "Diğer araçlar > Şube özeti (yazdır)": tek sayfa — firma/şube/tarih, kayıtlı personel sayısı, zorunlu evrak durumu tablosu, sorumluluk notu. Hiçbir şey kaydedilmez (yalnız mevcut verilerden üretilir; "bugün yapılanlar" kaydı bilinçli olarak YAPILMADI: otomatik kayıt ilkesine aykırı).
+- Hata düzeltildi: evrak.js şube bölümünde `UI.firmaAd(F)` özet nesnesiyle çağrılıyordu → "adsız firma" (Hazır formlar bağlamı dahil). Artık `UI.firma(fid)`.
+- Test: /tmp/t109.py.

@@ -97,6 +97,15 @@ window.Evrak=(function(){
     UI.kutu(gb,{ad:'Risk analizi hazırla',alt:'yeni taslak ya da eski rapor biçimi',href:'#hazirla/risk/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')});
     UI.kutu(gb,{ad:'Sertifika hazırla',alt:'bu şubenin personelinden',href:'#sertifika/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')});
     UI.kutu(gb,{ad:'Acil durum planı hazırla',alt:'yeni taslak ya da eski plan biçimi',href:'#hazirla/acil/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')});
+    UI.kutu(gb,{ad:'Şube özeti (yazdır)',alt:'evrak durumu ve personel sayısı, tek sayfa',tik:function(){
+      var y=document.getElementById('yazdir'); if(!y){ y=document.createElement('div'); y.id='yazdir'; document.body.appendChild(y); } y.textContent=''; y.className='acil';
+      function el(t,v,yer){ var x=document.createElement(t); if(v!=null) x.textContent=String(v); (yer||y).appendChild(x); return x; }
+      var td=H.today(), trT=td.slice(8,10)+'.'+td.slice(5,7)+'.'+td.slice(0,4), kn=((UI.veri().kisiler||{})[fid+'|'+(sube||'')]||[]).filter(function(k){ return k&&k.ad; }).length;
+      el('h1','ŞUBE ÖZETİ'); el('p',UI.firmaAd(UI.firma(fid))+(sube?' · '+sube:'')+' · '+trT); el('p','Kayıtlı personel: '+kn+' kişi');
+      el('h3','Zorunlu evrak durumu'); var t=el('table'), hd=el('tr',null,el('thead',null,t)); ['Evrak','Durum','Son dosya'].forEach(function(b){ el('th',b,hd); }); var tb=el('tbody',null,t);
+      B.satir.slice().sort(function(a,b){ return sira[a.d]-sira[b.d]; }).forEach(function(s){ var r=el('tr',null,tb); el('td',s.ad,r); el('td',durumAdi(s.d),r); el('td',s.last?H.vTr(s.last):'-',r); });
+      el('p','Bu özet uygulamadaki kayıtlara göre hazırlanmıştır; sorumluluk İSG uzmanındadır, işyerindeki fiili durum yerinde kontrol edilmelidir.');
+      window.print(); }});
     UI.kutu(gb,{ad:'Personel evrakları',alt:'işbaşı eğitimi ve talimat, kişi başına PDF',href:'#personelevrak/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')});
     UI.kutu(gb,{ad:'Firma evrak takımı',alt:'atama yazıları, ekipler, tutanaklar',href:'#evraktakim/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')});
     [['acilrehber','Acil durum rehberi','ne yapılır, nasıl yapılır'],['afis','Görsel afiş','personel bilgilendirme afişi']].forEach(function(x){ UI.kutu(gb,{ad:x[1],alt:x[2],href:'#eskievrak/'+x[0]+'/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')}); });
@@ -104,7 +113,7 @@ window.Evrak=(function(){
     if(/koton/i.test(F.ad)&&B.satir[0]&&B.satir[0].sicil&&window.Koton) UI.kutu(gb,{ad:'Koton yıl sonu raporu',alt:'bu mağaza için Koton Excel formu',tik:function(){ window.KotonOn=B.satir[0].sicil; location.hash='#koton'; }});
     UI.kutu(gb,{ad:'Yıllık değerlendirme raporu',alt:'bu şube için EK-2',tik:function(){ window.DegerlendirmeOn=fid+'|'+sube; location.hash='#degerlendirme'; }});
     UI.kutu(gb,{ad:'Sınav hazırla',alt:'bu şube personeliyle',tik:function(){ window.SinavOn={fid:fid,sube:sube}; location.hash='#sinav'; }});
-    UI.kutu(gb,{ad:'Hazır formlar',alt:'bu şube için form doldur',href:B.satir[0]&&B.satir[0].sicil?'#isler/'+encodeURIComponent(B.satir[0].sicil):null,tik:B.satir[0]&&B.satir[0].sicil?null:function(){ window.Depo.bagla({fid:fid,sube:sube||'',geri:location.hash,ad:UI.firmaAd(F)+(sube?' '+sube:'')}); location.hash='#depo/sablon'; }});
+    UI.kutu(gb,{ad:'Hazır formlar',alt:'bu şube için form doldur',href:B.satir[0]&&B.satir[0].sicil?'#isler/'+encodeURIComponent(B.satir[0].sicil):null,tik:B.satir[0]&&B.satir[0].sicil?null:function(){ window.Depo.bagla({fid:fid,sube:sube||'',geri:location.hash,ad:UI.firmaAd(UI.firma(fid))+(sube?' '+sube:'')}); location.hash='#depo/sablon'; }});
     UI.kutu(gb,{ad:'Yıllık çalışma ve eğitim planı',alt:'firma planı, bu şubeden açılır',tik:function(){ window.Plan.hedef={fid:fid,geri:['Şube evrakları',location.hash]}; location.hash='#plan'; }});
     ana.appendChild(E('p','not','Dosyanın kendisi bu uygulamada yoktur; Teksen’den alınan ad ve tarih gösterilir. Bu sayfa kayıt değiştirmez.'));
   }
