@@ -1316,3 +1316,8 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 
 ## v148 — Fotoğraf okuma: ikinci geçişteki benzer (tekrar) satırlar elenir
 - Kullanıcı v147 sonucu: "biraz daha iyi çıktı" (6 satır, 2 tekrar). Karşılaştırma ilk 14 karakterle, lev≤3. Başka fotoğraflarla deneme sonra yapılacak (kullanıcı kararı).
+
+## v149 — Şube evrak sayfası: önce zorunlu evraklar
+- Şube sayfası iki bölüm: "Zorunlu evraklar" (7 Teksen belgesi; eksik/yaklaşan/kontrol önce; eksik olana basınca doğrudan "hazırla" sayfası açılır — risk, acil durum, plan, değerlendirme, tatbikat; Katip sözleşmesi için ayrıntı penceresi) ve "Diğer araçlar" (pano, sertifika, katılım, sınav, hazır formlar…).
+- Kararım (kullanıcı: "kalanlar için sıralamaya sen karar ver"): zorunlu = Teksen'deki 7 belge; formatlar mevcut Teksen/uygulama taslakları (risk/acil durum için Teksen formu yok).
+- Test: /tmp/t102.py.

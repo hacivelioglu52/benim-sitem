@@ -85,10 +85,14 @@ window.Evrak=(function(){
     /* 3. basamak: şubenin belgeleri */
     var B=F.sube[sube];
     UI.sayfa(F.ad+(sube?' · '+sube:''),'Bu şubenin belgeleri. Bir belgeye basınca ayrıntısı açılır.',[[tek!=null?'Evrak durumu':F.ad,tek!=null?'#evrak':adr(fid)]]);
+    ana.appendChild(E('h2',null,'Zorunlu evraklar'));
     var g3=UI.izgara(), sira={}; DURUM.forEach(function(d,i){ sira[d[0]]=i; });
+    function hedefAl(s){ if(!(s.fid&&(s.d==='eksik'||s.d==='yak'||s.d==='kontrol')&&window.Akis)) return null; var Fh=UI.firma(s.fid), rh=null; UI.veri().data.f.forEach(function(x){ if(x.sicil===s.sicil) rh=x; }); try{ return Fh&&window.Akis.hedef(UI,Fh,s.sube,rh,s.tur); }catch(er){ return null; } }
     B.satir.slice().sort(function(a,b){ return sira[a.d]-sira[b.d]; }).forEach(function(s){
-      UI.kutu(g3,{ad:s.ad,alt:durumAdi(s.d)+(s.last?' · son dosya '+H.vTr(s.last):''),ton:(s.d==='eksik'||s.d==='yak')?'uyari':'',tik:function(){ ayrinti(UI,s); }});
+      var h=hedefAl(s), ek=(s.d==='eksik'||s.d==='yak'), alt=durumAdi(s.d)+(s.last?' · son dosya '+H.vTr(s.last):'')+(h?' · hazırla ›':'');
+      UI.kutu(g3,{ad:s.ad,alt:alt,ton:ek?'uyari':'',tik:function(){ if(h){ if(h.once) h.once(); location.hash=h.href; } else ayrinti(UI,s); }});
     });
+    ana.appendChild(E('h2',null,'Diğer araçlar'));
     var gb=UI.izgara(); UI.kutu(gb,{ad:'Şube panosu',alt:'bilgiler ve kayıtlar',href:UI.panoAdres(fid,sube)});
     UI.kutu(gb,{ad:'Risk analizi taslağı',alt:'Fine-Kinney, bu şube için',href:'#risk/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')});
     UI.kutu(gb,{ad:'Sertifika hazırla',alt:'bu şubenin personelinden',href:'#sertifika/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')});
