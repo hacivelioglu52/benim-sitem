@@ -5,7 +5,8 @@ window.Sinav=(function(){
   function akkurt(ad){ return /AKKURT/i.test(ad||''); }
   function sayfa(UI){
     var E=UI.E, ana=document.getElementById('ana'), V=UI.veri();
-    UI.sayfa('Sınav hazırla','Teksen sınav kâğıdı hazır gelir (sorular Teksen formundaki gibidir). Kişi başına bir sayfa üretilir; ad, görev, firma, yer ve tarih forma yazılır. Çıktı PDF olarak bu cihaza iner.');
+    var g0=window.SinavOn, gy=(g0&&g0.fid&&UI.firma(g0.fid))?[['Şube evrakları','#evrak/'+encodeURIComponent(g0.fid)+'/'+encodeURIComponent(g0.sube||'~')]]:undefined;
+    UI.sayfa('Sınav hazırla','Teksen sınav kâğıdı hazır gelir (sorular Teksen formundaki gibidir). Kişi başına bir sayfa üretilir; ad, görev, firma, yer ve tarih forma yazılır. Çıktı PDF olarak bu cihaza iner.',gy);
     var kap=E('div','form'); kap.id='sinav'; ana.appendChild(kap);
     var durum=E('p','not'); durum.setAttribute('role','status'); function st(m,k){ durum.textContent=m||''; durum.className='not'+(k==='bad'?' hata':''); }
     function alan(ad,tip,deger){ var l=E('label'); l.appendChild(E('span',null,ad)); var i=document.createElement(tip==='area'?'textarea':'input'); if(tip!=='area') i.type=tip||'text'; i.value=deger||''; l.appendChild(i); kap.appendChild(l); return i; }

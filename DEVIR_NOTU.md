@@ -1304,3 +1304,7 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - "Hazır formlar" kayıtsız şubede `Depo.bagla()` ile şubeye bağlı Evrak hazırla sayfasını açar.
 - Sertifika "Çalıştığı proje" = firma adının ilk kelimesi, büyük harf (KOTON).
 - Test: /tmp/t98.py, t99.py.
+
+## v146 — Katılım formu ve Sınav sayfası: geri bağlantısı şubeye döner
+- `KatilimOn`/`SinavOn` şubeden geldiyse üst bağlantı "Şube evrakları" (`#evrak/fid/şube`).
+- AÇIK: kullanıcı "resim okuma hala olmadı" dedi (v145 sonrası); hangi sayfa/hata belirsiz, sorulacak.

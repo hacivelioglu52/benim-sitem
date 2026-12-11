@@ -52,7 +52,8 @@ window.Katilim=(function(){
   function akkurt(ad){ return /AKKURT/i.test(ad||''); }
   function sayfa(UI,tur){
     var E=UI.E, ana=document.getElementById('ana'), V=UI.veri();
-    UI.sayfa('Eğitim katılım formu','Eğitim türünü seçin; adı ve içeriği hazır gelir, isterseniz değiştirin. Katılımcıları her satıra bir kişi (Ad Soyad ; Görev) yazın ya da şube personelinden alın. Çıktı PDF olarak bu cihaza iner; kayıt değişmez.');
+    var g0=window.KatilimOn, gy=(g0&&g0.fid&&UI.firma(g0.fid))?[['Şube evrakları','#evrak/'+encodeURIComponent(g0.fid)+'/'+encodeURIComponent(g0.sube||'~')]]:undefined;
+    UI.sayfa('Eğitim katılım formu','Eğitim türünü seçin; adı ve içeriği hazır gelir, isterseniz değiştirin. Katılımcıları her satıra bir kişi (Ad Soyad ; Görev) yazın ya da şube personelinden alın. Çıktı PDF olarak bu cihaza iner; kayıt değişmez.',gy);
     var kap=E('div','form'); kap.id='katilim'; ana.appendChild(kap);
     var durum=E('p','not'); durum.setAttribute('role','status'); function st(m,k){ durum.textContent=m||''; durum.className='not'+(k==='bad'?' hata':''); }
     function alan(ad,tip,deger){ var l=E('label'); l.appendChild(E('span',null,ad)); var i=document.createElement(tip==='area'?'textarea':'input'); if(tip!=='area') i.type=tip||'text'; i.value=deger||''; l.appendChild(i); kap.appendChild(l); return i; }
