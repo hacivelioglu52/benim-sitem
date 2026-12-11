@@ -1287,3 +1287,8 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - Test /tmp/t95.py: önizleme ve çerçeve çizimi çalıştı (gerçek Tesseract CDN'den iner, sandbox'ta denenemedi). Kullanıcı gerçek telefonda/bilgisayarda deneyecek.
 - Açık işler: (1) v141'i kullanıcı denesin (çerçeve ile okuma, "Karşılaştır" akışı); (2) Sertifika sayfasını yeni düzene taşı (kullanıcı "taşı" dedi; plan: firma→şube→kişi seç, seçilenleri eski üretici store'una `cert-olusturucu-v1` (alanlar ad, tarih, gorev, proje) yazıp eski üreticiyi iframe'de aç; üretici bozulmayacak); (3) şube dışına çıkan başka bağlantılar için genel tarama (ilke: geçiş yalnız aynı şube; v140'ta atama yazıları düzeltildi); (4) telefonda PDF denemeleri (risk, acil durum, tatbikat) kullanıcıda; (5) Teksen'den risk/acil durum/tatbikat formu örneği gelirse uyarla; (6) 009.2 Teksen oryantasyon formunun gerçek hali gelirse.
 - Yeni sohbette "devam et" denince önce DEVIR_NOTU.md'nin son bölümlerini oku; sunucu: `cd /home/claude/benim-sitem && nohup python3 -m http.server 8766 &`.
+
+## v142 — Sertifika şubenin sayfasından; fotoğrafta çerçeve modunda görevsiz isimler de gelir
+- Şube evrak sayfasında "Sertifika hazırla": şubenin personelinden kişi seç + eğitim tarihi → eski sertifika üreticisine satır olarak aktarılır (`yeni/sertifika.js`, `Eski.on` → `__certAddMany`). Üst/geri bağlantısı aynı şubeye döner (`#sertifikaeski/fid/şube`). Genel `#sertifika` eskisi gibi çalışır.
+- Fotoğraftan personel: çerçeve seçilince görev yazmayan satırlar da (yalnız isim) tabloya gelir.
+- Test: /tmp/t96.py (kişi aktarımı ok). Gerçek telefon denemesi kullanıcıda.

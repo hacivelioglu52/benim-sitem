@@ -58,10 +58,10 @@ window.FotoPer=(function(){
   }
 
   /* OCR çıktısını yalnız "AD ; GÖREV" satırlarına indirger (yapılandırılmış Excel/metinlere dokunmaz). Görevi bulunan satırlar tutulur. */
-  function temizle(metin){
+  function temizle(metin,hepsi){
     var L=String(metin||'').split(/\r?\n/).filter(function(x){ return x.trim(); }), yap=L.filter(function(x){ return /[;\t]/.test(x); }).length;
     if(yap>=L.length/2) return {metin:metin,temiz:false,adet:L.length};
-    var r=ayristir(metin), g=r.filter(function(x){ return x.gorev; }); if(g.length) r=g;
+    var r=ayristir(metin), g=r.filter(function(x){ return x.gorev; }); if(g.length&&!hepsi) r=g;
     return {metin:r.map(function(x){ return x.ad+' ; '+x.gorev; }).join('\n'),temiz:true,adet:r.length};
   }
   /* ---- karşılaştırma ---- */
@@ -180,7 +180,7 @@ window.FotoPer=(function(){
     bOku.addEventListener('click',function(){
       if(!calis){ durum.textContent='Önce bir fotoğraf seçin ya da bırakın.'; return; }
       bOku.disabled=true; okuKanvas(okunacak(),function(m){ durum.textContent=m; }).then(function(t){
-        var tz=temizle(t), s={length:tz.adet}; ta.value=tz.metin;
+        var tz=temizle(t,!!kes), s={length:tz.adet}; ta.value=tz.metin;
         durum.textContent=s.length>=2?s.length+' satır okundu. Hatalı isimleri düzeltin, sonra “Karşılaştır”a basın.':'Fotoğraf güvenilir okunamadı ('+s.length+' satır). Daha düz ve yakın çekin, yönü değiştirin ya da listeyi yazın.';
       }).catch(function(e){ durum.textContent=e.message||String(e); }).then(function(){ bOku.disabled=false; });
     });

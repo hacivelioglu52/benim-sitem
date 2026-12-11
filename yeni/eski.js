@@ -1,10 +1,11 @@
 /* Risk (RD) ve Sertifika (İSG): eski uygulamadaki bölüm, formatı aynen korunarak yeni uygulamanın içinde açılır.
    Eski uygulama aynı adreste durduğu için firma, kaşe/imza ve ayarlar ortaktır; ayrıca kopyalanmaz. */
 window.Eski=(function(){
-  function sayfa(UI,sekme){
+  function sayfa(UI,sekme,geri){
+    var ON=window.Eski.on; window.Eski.on=null;
     var E=UI.E, ana=document.getElementById('ana');
     var ad={cert:'Sertifika (İSG)',risk:'Risk değerlendirme (RD)',acilrehber:'Acil durum rehberi',afis:'Görsel afiş',ocr:'Resimden yazıya'}[sekme]||sekme;
-    UI.sayfa(ad,'Bu bölüm eski uygulamadaki biçimiyle çalışır; firma ve kaşe/imza ortaktır. Belgeler Teksen/Akkurtlar örneklerinden üretilir.');
+    UI.sayfa(ad,'Bu bölüm eski uygulamadaki biçimiyle çalışır; firma ve kaşe/imza ortaktır. Belgeler Teksen/Akkurtlar örneklerinden üretilir.', geri?[geri]:undefined);
     var durum=E('p','not'); durum.textContent='Yükleniyor…'; ana.appendChild(durum);
     var f=document.createElement('iframe'); f.title=ad; f.src='../index.html?gom='+sekme+'&t='+Date.now();
     f.style.cssText='width:100%;border:0;min-height:80vh;background:transparent;display:block';
@@ -20,6 +21,7 @@ window.Eski=(function(){
           d.head.appendChild(s);
         }
         if(t.getAttribute('aria-selected')!=='true') t.click();
+        if(ON&&ON.length&&typeof w.__certAddMany==='function'){ var vs=ON; ON=null; try{ w.__certAddMany(vs); }catch(e){} }
         var h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight); f.style.height=Math.max(h+20,window.innerHeight*0.8)+'px';
         durum.textContent=''; durum.style.display='none';
         return true;
@@ -27,5 +29,5 @@ window.Eski=(function(){
     }
     f.addEventListener('load',function(){ var n=0; clearInterval(tm); tm=setInterval(function(){ n++; if(!document.body.contains(f)){ clearInterval(tm); return; } hazirla(); if(n>7200) clearInterval(tm); },500); });
   }
-  return {sayfa:sayfa};
+  return {sayfa:sayfa,on:null};
 })();
