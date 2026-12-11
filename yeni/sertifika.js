@@ -12,7 +12,7 @@ window.Sertifika=(function(){
     if(!L.length){ ana.appendChild(E('p','not','Bu şubede kayıtlı personel yok. Önce Personel listesini güncelleyin.')); var g=UI.izgara(); UI.kutu(g,{ad:'Personel listesi',alt:'bu şube',href:'#personel/'+enc(fid)+'/'+enc(sube||'~')}); return; }
     var tl=document.createElement('input'); tl.type='date'; tl.value=(window.Hesap&&Hesap.today?Hesap.today():new Date().toISOString().slice(0,10));
     var tk=E('label','alt-alan'); tk.appendChild(E('span',null,'Eğitim tarihi')); tk.appendChild(tl); ana.appendChild(tk);
-    var pr=document.createElement('input'); pr.type='text'; pr.value=(sube?UI.firmaAd(F)+' '+sube:UI.firmaAd(F)); var pl=E('label','alt-alan'); pl.appendChild(E('span',null,'Çalıştığı proje / şube (sertifikaya basılır; boş bırakırsanız basılmaz)')); pl.appendChild(pr); ana.appendChild(pl);
+    var pr=document.createElement('input'); pr.type='text'; pr.value=String(UI.firmaAd(F)||'').trim().split(/\s+/)[0].toLocaleUpperCase('tr'); var pl=E('label','alt-alan'); pl.appendChild(E('span',null,'Çalıştığı proje (firmanın ilk adı; sertifikaya basılır; boş bırakırsanız basılmaz)')); pl.appendChild(pr); ana.appendChild(pl);
     var kap=E('div','form'), kut=[];
     L.forEach(function(k){ var l=E('label','alt-alan'); var c=document.createElement('input'); c.type='checkbox'; c.checked=true; l.appendChild(c); l.appendChild(E('span',null,' '+k.ad+(k.gorev?' · '+k.gorev:''))); kap.appendChild(l); kut.push({c:c,k:k}); });
     var hep=E('button','btn quiet','Hepsini kaldır / seç'); hep.type='button'; hep.addEventListener('click',function(){ var h=kut.every(function(x){ return x.c.checked; }); kut.forEach(function(x){ x.c.checked=!h; }); });

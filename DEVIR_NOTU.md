@@ -1298,3 +1298,9 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 
 ## v144 — Şube dışı bağlantı taraması
 - Tarama sonucu: şube sayfalarından genel sayfaya giden tek kalan bağlantı "Fotoğraftan sonra acil durum ekip listesi" idi; artık şube bağlamıyla (`Depo.onDoldur` 4. parametre) açılır ve geri şubeye döner. Diğer bağlantılar (katılım, sınav, atama, tatbikat, risk, acil durum, sertifika) zaten şubeye bağlı. Tek istisna: şubede kayıt (sicil) yoksa "Hazır formlar" genel Evrak deposuna gider (kayıtsız şubede açacak şube işi yok).
+
+## v145 — Plan ve Hazır formlar şubede kalır; sertifika projesi = firmanın ilk adı
+- Şube evrak sayfasında "Yıllık çalışma ve eğitim planı" kutusu; eksik Çalışma/Eğitim Planı "Hazırla" bağlantısı da aynı yola gider. Plan sayfası şubeden gelince firma seçici gizli, üst bağlantı "Şube evrakları" (`Plan.hedef.geri`).
+- "Hazır formlar" kayıtsız şubede `Depo.bagla()` ile şubeye bağlı Evrak hazırla sayfasını açar.
+- Sertifika "Çalıştığı proje" = firma adının ilk kelimesi, büyük harf (KOTON).
+- Test: /tmp/t98.py, t99.py.

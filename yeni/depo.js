@@ -252,7 +252,7 @@ window.Depo=(function(){
       var ana0=document.getElementById('ana'); var n=document.createElement('p'); n.className='not'; n.textContent='Firmaya özel atama yazıları firma sayfasında (Program → Bugün → firma) bulunur. Kendi evrakları bu cihazda durur; internete veya depoya yüklenmez.'; ana0.appendChild(n);
       return;
     }
-    var bg=K.bg||null; K.bg=null;
+    var bg=K.bg||null; K.bg=null; var onVar=!!K.on;
     if(bg) UI.sayfa('Evrak hazırla',bg.ad+' · bu şubenin evrakı. Firma bilgisi gelir; kişi, imza ve yetkili alanlarını sen yazarsın. PDF yalnız telefona iner.',[[bg.ad,bg.geri||'#evrak']]);
     else UI.sayfa('Evrak deposu','Hazır Teksen OSGB formları, kendi evraklarınız ve doldurulabilir form şablonları. Kendi evrakları bu cihazda durur; internete veya depoya yüklenmez.',[['Evrak deposu','#depo']]);
     var ana=document.getElementById('ana'), kap=el('div'); kap.id='depo'; ana.appendChild(kap);
@@ -261,10 +261,11 @@ window.Depo=(function(){
     K.d=el('div'); K.f=el('div'); K.f.hidden=true; kap.appendChild(K.d); kap.appendChild(K.f);
     function sec(i){ K.d.hidden=i!==0; K.f.hidden=i!==1; b1.className='dugme'+(i===0?' ana':''); b2.className='dugme'+(i===1?' ana':''); }
     b1.addEventListener('click',function(){ sec(0); }); b2.addEventListener('click',function(){ sec(1); });
-    sek.hidden=true; K.sec=sec; kur(); K.panel(UI,bg); K.yukle(); if(bg&&K.tr) K.tr.hidden=true;
+    sek.hidden=true; K.sec=sec; kur(); K.panel(UI,bg); K.yukle(); if(bg&&onVar&&K.tr) K.tr.hidden=true;
     if(location.hash.indexOf('#depo/sablon')===0){ sec(1); var hp=location.hash.split('/'); if(hp[2]) try{ K.sablon(decodeURIComponent(hp[2])); }catch(e){} }
   }
+  K.bagla=function(bg){ K.bg=bg||null; };
   K.onDoldur=function(id,map,kisiler,bg){ K.on={id:id,map:map,kisiler:kisiler||[]}; K.bg=bg||null; };
   function ara(q){ return K.yukle().then(function(){ return (K.liste||[]).map(function(x){ return x.n; }).filter(function(n){ return n.toLocaleLowerCase('tr').indexOf(q)>=0; }); },function(){ return []; }); }
-  return {sayfa:sayfa,onDoldur:K.onDoldur,ara:ara};
+  return {sayfa:sayfa,onDoldur:K.onDoldur,bagla:K.bagla,ara:ara};
 })();

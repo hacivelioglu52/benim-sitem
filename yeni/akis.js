@@ -29,7 +29,7 @@ window.Akis=(function(){
   /* Belge satırından gidilecek sayfa; firma/şube mümkünse seçili açılır */
   function hedef(UI,F,sube,r,key){
     var V=UI.veri(), ak=K.akkurt(F.name);
-    function plan(tur){ return {href:'#plan',once:function(){ if(!ak) window.Plan.hedef={fid:F.id,tur:tur}; },yazi:'Yıllık plan'}; }
+    function plan(tur){ return {href:'#plan',once:function(){ if(!ak) window.Plan.hedef={fid:F.id,tur:tur,geri:['Şube evrakları',location.hash]}; },yazi:'Yıllık plan'}; }
     var yolu=encodeURIComponent(F.id)+'/'+encodeURIComponent(sube||'~');
     if(key==='risk_analizi_dosya') return {href:'#risk/'+yolu,yazi:'Risk analizi taslağı'};
     if(key==='acil_durum_dosya') return {href:'#acildurum/'+yolu,yazi:'Acil durum planı taslağı'};

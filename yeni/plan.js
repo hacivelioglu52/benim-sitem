@@ -3,7 +3,8 @@
 window.Plan=(function(){
   function sayfa(UI){
     var E=UI.E, ana=document.getElementById('ana');
-    UI.sayfa('Yıllık plan','Yıllık eğitim planı ve yıllık çalışma planı. Firma seçin; plan ayarları firma başına bu cihazda saklanır.');
+    var HD0=window.Plan.hedef;
+    UI.sayfa('Yıllık plan','Yıllık eğitim planı ve yıllık çalışma planı. '+(HD0&&HD0.geri?'Plan firma düzeyindedir; ayarlar firma başına bu cihazda saklanır.':'Firma seçin; plan ayarları firma başına bu cihazda saklanır.'),HD0&&HD0.geri?[HD0.geri]:undefined);
     var kap=E('div'); kap.id='depo'; ana.appendChild(kap);
     var fsel=document.createElement('select'); fsel.id='firm-sel'; fsel.setAttribute('aria-label','Firma'); var lf=E('label','field'); lf.appendChild(E('span',null,'Firma')); lf.appendChild(fsel); kap.appendChild(lf);
     var root=E('div'); root.id='p-plan'; kap.appendChild(root);
@@ -12,7 +13,7 @@ window.Plan=(function(){
     if(!FM.list.length){ root.appendChild(E('p','hint','Kayıtlı firma yok. Önce Firmalar sayfasından firma ekleyin veya yedeği geri yükleyin.')); return; }
     /* Firmalar ekranından gelindiyse o firma ve plan türü seçili açılır (bir kez) */
     var HD=window.Plan.hedef; window.Plan.hedef=null; if(HD&&FM.list.some(function(f){ return f.id===HD.fid; })) FM.cur=HD.fid;
-    if(!FM.list.some(function(f){ return f.id===FM.cur; })) FM.cur=FM.list[0].id; fsel.value=FM.cur;
+    if(!FM.list.some(function(f){ return f.id===FM.cur; })) FM.cur=FM.list[0].id; fsel.value=FM.cur; if(HD&&HD.geri) lf.hidden=true;
     fsel.addEventListener('change',function(){ FM.cur=fsel.value; });
     function F(){ return FM.list.filter(function(f){ return f.id===FM.cur; })[0]; }
     function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
