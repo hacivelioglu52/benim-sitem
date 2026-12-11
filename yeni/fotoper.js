@@ -109,7 +109,7 @@ window.FotoPer=(function(){
           var e; try{ e=esikle(c); }catch(er){ return bitir(A); }
           return w.setParameters({tessedit_pageseg_mode:'4'}).then(function(){ etiket='2/2 okunuyor…'; return w.recognize(e); }).then(function(r2){
             var B=(r2&&r2.data&&r2.data.text)||'', LA=A.split(/\n/).map(sade).filter(Boolean), ek=[];
-            B.split(/\n/).forEach(function(l){ var s2=sade(l); if(s2.length<5) return; var var_=LA.some(function(a){ return lev(a,s2)<=Math.max(3,Math.round(s2.length*0.3)); }); if(!var_){ LA.push(s2); ek.push(l); } });
+            B.split(/\n/).forEach(function(l){ var s2=sade(l); if(s2.length<5) return; var k2=s2.slice(0,14), var_=LA.some(function(a){ return lev(a.slice(0,14),k2)<=3; }); if(!var_){ LA.push(s2); ek.push(l); } });
             return bitir(A+'\n'+ek.join('\n'));
           },function(){ return bitir(A); });
         },function(er){ return w.terminate().then(function(){ throw er; },function(){ throw er; }); });

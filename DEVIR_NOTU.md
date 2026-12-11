@@ -1313,3 +1313,6 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - `okuKanvas`: önce gri/büyütülmüş görüntü (psm 6), sonra yerel uyarlamalı eşikli kopya (psm 4); ikinci geçişte yalnız ilkinde olmayan satırlar eklenir. Resim cihazdan çıkmaz.
 - Yerel deneme (kullanıcının ekran fotoğrafı): eşikleme kabul edilen satırı 6→11-18'e çıkardı ama isimler hâlâ bozuk; sorun fotoğrafın kendisi (ekranın kameradan çekilmesi, moiré). En iyi sonuç: ekran görüntüsü (Win+Shift+S / telefon ekran görüntüsü) ya da kâğıt liste; ekran fotoğrafında listeyi yakından, düz ve çerçeveyle çek.
 - Gerçek tarayıcıda Tesseract denenemedi (sandbox CDN'e ulaşamıyor); kullanıcı telefonda deneyecek. Sahte motorla birleştirme testi geçti (/tmp/t101.py).
+
+## v148 — Fotoğraf okuma: ikinci geçişteki benzer (tekrar) satırlar elenir
+- Kullanıcı v147 sonucu: "biraz daha iyi çıktı" (6 satır, 2 tekrar). Karşılaştırma ilk 14 karakterle, lev≤3. Başka fotoğraflarla deneme sonra yapılacak (kullanıcı kararı).
