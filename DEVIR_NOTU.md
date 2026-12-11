@@ -1364,3 +1364,12 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 
 ## v160 — Ana sayfa Evrak kutusunda eksik/yaklaşan sayısı
 - `Evrak.ozet(UI)` → {eksik, yak}; Ana sayfadaki "Evrak" kutusu "N eksik · M yaklaşan belge" yazar (eksik varsa uyarı rengi). Tıklayınca eskisi gibi #evraklar. Test verisinde 326 eksik (çoğu "dosya yüklenmemiş"): gerçek veride sayı, Teksen'den gelen belge bilgisine göre değişir.
+
+## BEKLEYENLER (v160 sonrası, yeni sohbet için)
+Kullanıcı telefonda deneyip bildirecek; o zamana kadar yeni özellik açılmadı:
+1. Risk analizi ve Acil durum planı: yeni taslak ile eski biçim PDF karşılaştırması → hangisi kalacak/birleştirilecek (`#hazirla/risk|acil`).
+2. Fotoğraftan personel (v148): başka fotoğraflarla deneme; ekran fotoğrafı zayıf, ekran görüntüsü/kâğıt liste daha iyi.
+3. Personel evrakları ZIP'i, Firma evrak takımı formları, Şube özeti yazdırma, kutu altı yenileme yazıları: telefonda görünüm/sığma.
+4. Rehber ve afiş (eski biçim) şimdilik kalıyor; sonra kaldırılabilir.
+5. Evrak firma listesi zaten "en çok eksiği olan önce" sıralı ve rozetli (kontrol edildi, değişiklik gerekmedi).
+Kurallar: sade Türkçe; kısa plan, "yap" deyince yap, rapor; kişisel veri depoya konmaz; hiçbir şey kendiliğinden kaydedilmez/gönderilmez; mesaj sonunda numaralı onay soruları; commit sonuna Co-Authored-By ve Claude-Session satırları.
