@@ -89,7 +89,7 @@ window.Evrak=(function(){
     var g3=UI.izgara(), sira={}; DURUM.forEach(function(d,i){ sira[d[0]]=i; });
     function hedefAl(s){ if(!(s.fid&&(s.d==='eksik'||s.d==='yak'||s.d==='kontrol')&&window.Akis)) return null; var Fh=UI.firma(s.fid), rh=null; UI.veri().data.f.forEach(function(x){ if(x.sicil===s.sicil) rh=x; }); try{ return Fh&&window.Akis.hedef(UI,Fh,s.sube,rh,s.tur); }catch(er){ return null; } }
     B.satir.slice().sort(function(a,b){ return sira[a.d]-sira[b.d]; }).forEach(function(s){
-      var h=hedefAl(s), ek=(s.d==='eksik'||s.d==='yak'), alt=durumAdi(s.d)+(s.last?' · son dosya '+H.vTr(s.last):'')+(h?' · hazırla ›':'');
+      var h=hedefAl(s), ek=(s.d==='eksik'||s.d==='yak'), alt=(s.msg&&s.msg!=='Güncel'?s.msg:durumAdi(s.d))+(s.last?' · son dosya '+H.vTr(s.last):'')+(h?' · hazırla ›':'');
       UI.kutu(g3,{ad:s.ad,alt:alt,ton:ek?'uyari':'',tik:function(){ if(h){ if(h.once) h.once(); location.hash=h.href; } else ayrinti(UI,s); }});
     });
     ana.appendChild(E('h2',null,'Diğer araçlar'));
@@ -102,8 +102,8 @@ window.Evrak=(function(){
       function el(t,v,yer){ var x=document.createElement(t); if(v!=null) x.textContent=String(v); (yer||y).appendChild(x); return x; }
       var td=H.today(), trT=td.slice(8,10)+'.'+td.slice(5,7)+'.'+td.slice(0,4), kn=((UI.veri().kisiler||{})[fid+'|'+(sube||'')]||[]).filter(function(k){ return k&&k.ad; }).length;
       el('h1','ŞUBE ÖZETİ'); el('p',UI.firmaAd(UI.firma(fid))+(sube?' · '+sube:'')+' · '+trT); el('p','Kayıtlı personel: '+kn+' kişi');
-      el('h3','Zorunlu evrak durumu'); var t=el('table'), hd=el('tr',null,el('thead',null,t)); ['Evrak','Durum','Son dosya'].forEach(function(b){ el('th',b,hd); }); var tb=el('tbody',null,t);
-      B.satir.slice().sort(function(a,b){ return sira[a.d]-sira[b.d]; }).forEach(function(s){ var r=el('tr',null,tb); el('td',s.ad,r); el('td',durumAdi(s.d),r); el('td',s.last?H.vTr(s.last):'-',r); });
+      el('h3','Zorunlu evrak durumu'); var t=el('table'), hd=el('tr',null,el('thead',null,t)); ['Evrak','Durum','Son dosya','Açıklama'].forEach(function(b){ el('th',b,hd); }); var tb=el('tbody',null,t);
+      B.satir.slice().sort(function(a,b){ return sira[a.d]-sira[b.d]; }).forEach(function(s){ var r=el('tr',null,tb); el('td',s.ad,r); el('td',durumAdi(s.d),r); el('td',s.last?H.vTr(s.last):'-',r); el('td',s.msg||'',r); });
       el('p','Bu özet uygulamadaki kayıtlara göre hazırlanmıştır; sorumluluk İSG uzmanındadır, işyerindeki fiili durum yerinde kontrol edilmelidir.');
       window.print(); }});
     UI.kutu(gb,{ad:'Personel evrakları',alt:'işbaşı eğitimi ve talimat, kişi başına PDF',href:'#personelevrak/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')});

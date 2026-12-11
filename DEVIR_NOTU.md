@@ -1358,3 +1358,6 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - Şube evrak sayfası "Diğer araçlar > Şube özeti (yazdır)": tek sayfa — firma/şube/tarih, kayıtlı personel sayısı, zorunlu evrak durumu tablosu, sorumluluk notu. Hiçbir şey kaydedilmez (yalnız mevcut verilerden üretilir; "bugün yapılanlar" kaydı bilinçli olarak YAPILMADI: otomatik kayıt ilkesine aykırı).
 - Hata düzeltildi: evrak.js şube bölümünde `UI.firmaAd(F)` özet nesnesiyle çağrılıyordu → "adsız firma" (Hazır formlar bağlamı dahil). Artık `UI.firma(fid)`.
 - Test: /tmp/t109.py.
+
+## v159 — Zorunlu evrak kutularında yenileme tarihi/açıklama
+- Kutu altı artık `docEval` açıklamasını gösterir (ör. "Yenileme tarihi 19.12.2031", "Sözleşme dosyası aylık yenilenmeli", "45 gün sonra yenilenmeli (…)"); Şube özeti tablosuna "Açıklama" sütunu eklendi.
