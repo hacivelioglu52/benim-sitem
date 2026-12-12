@@ -19,3 +19,7 @@
   - Kutuya basınca pencere: "Hepsini hazırla (ZIP, PDF)" + şube şube bağlantılar (#yillik/...). Akkurtlar, pasif/arşiv ve belge verisi hiç alınmamış kayıtlar dışarıda.
   - Uyarı, Teksen'de yeni tarihli belge görünene kadar kalkmaz (işaret saklanmaz).
 - `Program.disari(V)` ve `Hesap.vDate` dışa açıldı.
+
+## v173
+- Yeni yıl planı kuralı yükleme tarihine göre: tarihi >= (gelecek yıl-1) 1 Aralık olan eğitim/çalışma planı dosyası "hazır" sayılır (değerlendirme raporu kuralıyla aynı).
+- Takvim sayfasına aynı iki yıl sonu uyarı kutusu eklendi (şube listesi, "Hazırla ›" bağlantıları, biçim seçimi, toplu ZIP). Kutular yalnız Aralık / Aralık-Ocak aylarında ve eksik varsa görünür.
