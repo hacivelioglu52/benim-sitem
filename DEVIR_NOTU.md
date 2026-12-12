@@ -1394,6 +1394,13 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - Program > Uyarılar: "Ziyaretten önce hazırlanacak evrak" kutusu (bu ay + gelecek ay, yer ve evrak sayısı). Basınca Takvim açılır, dönem otomatik seçilir (Hazirlik.evrakSayim, donemSec).
 - Bekleyen: sayfa düzeni sadeleştirme (kullanıcı "çok karışık" dedi; öneri onay bekliyor).
 
+## v166 — Sayfa düzeni sadeleştirme
+- Ortak kutu görünümü: `.ana-kart` / `.ana-izgara` (merkez.js `liste`, egitimicerik listesi). Başlık üstte, açıklama altta, eşit boy; telefonda tek sütun. Eski `.ana-oge` yalnız egitimicerik içerik blokları için kaldı.
+- Evrak merkezi: 6 sık kullanılan kutu + kapalı "Diğer araçlar (5)". Üç yıllık alan tek "Yıllık plan ve raporlar" kutusunda. Eğitim: 6 kutu, başlıksız. Teksen: başlıksız.
+- "Kayıt işlemleri kapalı" uyarısı tek satırlık şerit (`.bilgi.serit`); sayfa düğmeleri (`islem`) şeritle karışmaz.
+- Kullanıcı kuralı: "uygundur / onaylıyorum / devam et" dediğinde yüklemeye (push) izin var.
+- Sıradaki fikir: Firmalar sayfasındaki tekrarlı "Teksen verisi alınmamış" satırı; Ayarlar, Takvim ve Uyarılar sayfalarının gözden geçirilmesi.
+
 BEKLEYENLER (v161 sonrası, yeni sohbet için)
 Kullanıcı telefonda deneyip bildirecek:
 1. Yıllık planlar (`#yillik`): üç alan, ZIP ve şube şube indirme, PDF görünümü; değerlendirme raporunda "hazırlanmamış şube boş taslak" davranışı.

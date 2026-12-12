@@ -90,10 +90,10 @@ window.EgitimIcerik=(function(){
     UI.sayfa('Eğitim içerikleri','Konuyu seç: slaytlar, kısa sınav ve katılım formu.',[['Eğitim','#egitim']]);
     var GR=[['Tümü',''],['Yeni başlayan','yeni'],['Mağaza personeli','mağaza'],['Kasa ve ofis','kasa|ofis'],['Acil durum ekibi','acil durum|ilk yardımcı']];
     var lf=E('label'); lf.appendChild(E('span',null,'Kime verilecek')); var sf=document.createElement('select'); GR.forEach(function(x,i){ var o=E('option',null,x[0]); o.value=String(i); sf.appendChild(o); }); lf.appendChild(sf); ana.appendChild(lf);
-    var g=E('div','ana-liste'); ana.appendChild(g);
+    var g=E('div','ana-izgara'); ana.appendChild(g);
     function ciz(){ g.textContent=''; var re=GR[+sf.value][1]?new RegExp(GR[+sf.value][1],'i'):null;
     K.filter(function(k){ return !re||re.test(k.kim)||/^Tüm|Yeni/.test(k.kim)&&sf.value!=='1'; }).forEach(function(k){
-      var a=E('a','ana-oge'); a.href='#icerik/'+k.id;
+      var a=E('a','ana-kart'); a.href='#icerik/'+k.id;
       a.appendChild(E('b',null,k.ad)); a.appendChild(E('span',null,k.sl.length+' slayt · '+k.q.length+' soru · '+k.kim)); g.appendChild(a);
     }); }
     sf.addEventListener('change',ciz); ciz();

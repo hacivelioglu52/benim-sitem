@@ -54,11 +54,14 @@
     if(!K.onayli()&&/^#?(ana|firmalar|firma|pano|personel)?(\/|$)/.test(location.hash)) onayKutusu();
   }
   function onayKutusu(){
-    var d=E('div','bilgi uyari');
-    d.appendChild(E('p',null,'Kayıt işlemleri kapalı. Başlamak için önce yedek alın, sonra “Kayıtları başlat”a basın.'));
-    var b=E('button','dugme ana','Kayıtları başlat'); b.type='button'; b.addEventListener('click',function(){ try{ K.onayla(); yukle(); }catch(e){ alert(e.message||e); } }); var y=E('button','dugme','Önce yedek al'); y.type='button'; y.addEventListener('click',yedekPenceresi); var s=E('div','islemler'); s.appendChild(y); s.appendChild(b); d.appendChild(s); ana.appendChild(d);
+    var d=E('div','bilgi uyari serit'); d.setAttribute('role','status');
+    var p=E('p',null,'Kayıt işlemleri kapalı'); p.title='Başlamak için önce yedek alın, sonra “Kayıtları başlat”a basın.'; d.appendChild(p);
+    var b=E('button','dugme ana','Kayıtları başlat'); b.type='button'; b.addEventListener('click',function(){ try{ K.onayla(); yukle(); }catch(e){ alert(e.message||e); } });
+    var y=E('button','dugme','Önce yedek al'); y.type='button'; y.addEventListener('click',yedekPenceresi);
+    var s=E('div','islemler serit-islem'); s.appendChild(y); s.appendChild(b); d.appendChild(s);
+    ana.appendChild(d);
   }
-  function islem(ad,fn){ var b=E('button','dugme ana',ad); b.type='button'; b.addEventListener('click',fn); var s=ana.querySelector('.islemler'); if(!s){ s=E('div','islemler'); ana.insertBefore(s,ana.querySelector('.aciklama').nextSibling); } s.appendChild(b); }
+  function islem(ad,fn){ var b=E('button','dugme ana',ad); b.type='button'; b.addEventListener('click',fn); var s=ana.querySelector('.islemler:not(.serit-islem)'); if(!s){ s=E('div','islemler'); ana.insertBefore(s,ana.querySelector('.aciklama').nextSibling); } s.appendChild(b); }
   /* alanlar: [{k,ad,deger,tur,kilit,not}] ; kaydet(değerler) hata fırlatırsa pencerede gösterilir */
   function form(baslik,alanlar,kaydet){
     penB.textContent=baslik; penI.textContent='';

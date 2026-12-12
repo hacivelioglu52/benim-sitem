@@ -11,14 +11,16 @@ window.Merkez=(function(){
     return (+iso.slice(8,10))+' '+AY[+iso.slice(5,7)-1]+' '+iso.slice(0,4)+' '+GUN[d.getUTCDay()];
   }
   function oge(UI,yer,o){
-    var x=UI.E(o.href?'a':'button','ana-oge'+(o.ton?' '+o.ton:'')); if(o.href) x.href=o.href; else{ x.type='button'; x.addEventListener('click',o.tik); }
+    var x=UI.E(o.href?'a':'button','ana-kart'+(o.ton?' '+o.ton:'')); if(o.href) x.href=o.href; else{ x.type='button'; x.addEventListener('click',o.tik); }
     x.appendChild(UI.E('b',null,o.ad)); if(o.alt) x.appendChild(UI.E('span',null,o.alt)); yer.appendChild(x); return x;
   }
-  function liste(UI,baslik,ogeler,not){
-    var E=UI.E, ana=document.getElementById('ana');
-    ana.appendChild(E('h2',null,baslik));
-    if(not) ana.appendChild(E('p','not',not));
-    var l=E('div','ana-liste'); ana.appendChild(l);
+  /* baslik boşsa başlıksız; kapali=true ise "Diğer araçlar" gibi açılır grup */
+  function liste(UI,baslik,ogeler,not,kapali){
+    var E=UI.E, ana=document.getElementById('ana'), kap=ana;
+    if(kapali){ kap=E('details','ana-diger'); kap.appendChild(E('summary',null,baslik+' ('+ogeler.length+')')); ana.appendChild(kap); }
+    else if(baslik) kap.appendChild(E('h2','ana-baslik',baslik));
+    if(not) kap.appendChild(E('p','not',not));
+    var l=E('div','ana-izgara'); kap.appendChild(l);
     ogeler.forEach(function(o){ oge(UI,l,o); });
   }
 
@@ -159,42 +161,38 @@ window.Merkez=(function(){
 
   /* ---- Evrak ---- */
   function evrak(UI){
-    UI.sayfa('Evrak','Firma evrakları, hazır formlar ve raporlar.');
-    liste(UI,'Firma evrakları',[
-      {ad:'Evrak durumu',alt:'firma belgelerinin durumu',href:'#evrak'},
-      {ad:'Evrak deposu',alt:'hazır formlar, kendi evraklarınız, form şablonları',href:'#depo'},
-      {ad:'Tatbikat planı ve raporu',alt:'yangın, tahliye veya deprem; firma sayfasından firma bilgisi dolu açılır',href:'#depo/sablon/b-tatbikat'},
-      {ad:'Evrak oku',alt:'PDF, fotoğraf veya Excel oku; düzelt; personel listesi veya tespit olarak kullan',href:'#evrakoku'},
-      {ad:'Resimden yazıya',alt:'fotoğraftan metin çıkarma (rapor, liste)',href:'#ocr'}]);
-    liste(UI,'Hazırlanacak evraklar',[
-      {ad:'Risk değerlendirme (RD)',alt:'araç ve iş yeri risk belgeleri',href:'#risk'},
+    UI.sayfa('Evrak','Firma evrakları, hazırlanacak evraklar ve raporlar.');
+    liste(UI,'Sık kullanılanlar',[
+      {ad:'Evrak durumu',alt:'firma belgelerinin bugünkü durumu',href:'#evrak'},
+      {ad:'Yıllık plan ve raporlar',alt:'eğitim, çalışma, değerlendirme; PDF, Word, Excel',href:'#yillik'},
+      {ad:'Risk değerlendirme (RD)',alt:'risk analizi taslağı',href:'#risk'},
+      {ad:'Evrak deposu',alt:'hazır formlar ve kendi evraklarınız',href:'#depo'},
+      {ad:'Tatbikat planı ve raporu',alt:'yangın, tahliye veya deprem',href:'#depo/sablon/b-tatbikat'},
+      {ad:'Koton yıl sonu raporu',alt:'Koton formu, mağaza başına',href:'#koton'}]);
+    liste(UI,'Diğer araçlar',[
+      {ad:'Evrak oku',alt:'PDF, fotoğraf veya Excel oku ve düzelt',href:'#evrakoku'},
+      {ad:'Resimden yazıya',alt:'fotoğraftan metin çıkar',href:'#ocr'},
       {ad:'Acil durum rehberi',alt:'ne yapılır, nasıl yapılır',href:'#acilrehber'},
-      {ad:'Yıllık eğitim planı',alt:'firma toplu ya da şube şube; PDF, Word, Excel',href:'#yillik/egt'},
-      {ad:'Yıllık çalışma planı',alt:'firma toplu ya da şube şube; PDF, Word, Excel',href:'#yillik/cal'},
-      {ad:'Yıllık değerlendirme raporu',alt:'EK-2; firma toplu ya da şube şube; PDF, Word, Excel',href:'#yillik/deg'},
-      {ad:'Koton yıl sonu raporu',alt:'Koton formu; Teksen verisi ve periyodik kontroller',href:'#koton'},
-      {ad:'Görsel afiş',alt:'resimli bilgilendirme afişi',href:'#afis'}]);
-    liste(UI,'Raporlar',[{ad:'Raporlar',alt:'PDF, Excel veya Word raporu al',href:'#raporlar'}]);
+      {ad:'Görsel afiş',alt:'resimli bilgilendirme afişi',href:'#afis'},
+      {ad:'Raporlar',alt:'PDF, Excel veya Word raporu al',href:'#raporlar'}],null,true);
   }
 
   /* ---- Eğitim ---- */
   function egitim(UI){
-    UI.sayfa('Eğitim','İki bölüm: yönetmeliğin gerektirdiği eğitimler ve işe özel eğitimler.');
-    liste(UI,'1. Yönetmeliğin gerektirdiği',[
+    UI.sayfa('Eğitim','Personel, eğitim belgeleri ve işe özel eğitimler.');
+    liste(UI,'',[
       {ad:'Personel ve eğitim durumu',alt:window.Personel.say(UI)+' kişi · kimin eğitimi eksik',href:'#personel'},
       {ad:'Eğitim katılım formu',alt:'PDF; şube personelinden isim alınabilir',href:'#katilim'},
-      {ad:'Sınav hazırla',alt:'Teksen sınav kâğıdı; kişi başına bir sayfa',href:'#sinav'},
-      {ad:'Sertifika (İSG)',alt:'Temel İSG eğitim belgesi',href:'#sertifika'},
-      {ad:'Yıllık eğitim planı',alt:'firma toplu ya da şube şube',href:'#yillik/egt'}],
-      'Temel İSG, işe giriş ve oryantasyon, acil durum ekipleri, çalışan temsilcisi, işveren vekili.');
-    liste(UI,'2. İşe özel',[
-      {ad:'Eğitim içerikleri',alt:'hazır slayt, kısa sınav ve katılım formu · '+window.EgitimIcerik.konular.length+' konu',href:'#icerik'}]);
+      {ad:'Sınav hazırla',alt:'kişi başına bir sayfa',href:'#sinav'},
+      {ad:'Sertifika (İSG)',alt:'temel İSG eğitim belgesi',href:'#sertifika'},
+      {ad:'Yıllık eğitim planı',alt:'firma toplu ya da şube şube',href:'#yillik/egt'},
+      {ad:'Eğitim içerikleri',alt:'işe özel slayt, sınav, form · '+window.EgitimIcerik.konular.length+' konu',href:'#icerik'}]);
   }
 
   /* ---- Teksen ---- */
   function teksen(UI,tik,son){
     UI.sayfa('Teksen','Teksen’den veri alma, yapıştırma ve yükleme.');
-    liste(UI,'Veri',[
+    liste(UI,'',[
       {ad:'Teksen verisi al',alt:son,tik:tik},
       {ad:'Aylık ziyaret planını al',alt:'Bugün alanındaki ziyaret listesi bu plandan gelir',tik:function(){ window.PlanAl.pencere(UI); }},
       {ad:'Teksen eşitlemesi ve iki cihaz',alt:window.Esitle.durumYazi(),ton:window.Esitle.hataVar()?'uyari':'',href:'#esitle'},
