@@ -404,7 +404,7 @@ window.Plan=(function(){
   async function buildPdf(){
     cur(); if(st.lay==='ref') return buildRefPdf(); var rows=view(), M=meta(), W=1754,H=1240, LM=40, TW=W-80, FS='Arial, Helvetica, sans-serif';
     var cv=document.createElement('canvas'); cv.width=W; cv.height=H; var ctx=cv.getContext('2d');
-    var X=xcOn(), cols=X?[40,250,130,170,100,90,110,190]:[48,320,190,265,127], NF=cols.length; var mw=Math.floor((TW-cols.reduce(function(a,b){return a+b;},0))/12); var cw=cols.concat(Array(12).fill(mw)); var tw=cw.reduce(function(a,b){return a+b;},0);
+    var X=xcOn(), cols=X?[40,250,130,170,100,90,110,190]:[48,320,190,337,127], NF=cols.length; var mw=Math.floor((TW-cols.reduce(function(a,b){return a+b;},0))/12); var cw=cols.concat(Array(12).fill(mw)); var tw=cw.reduce(function(a,b){return a+b;},0);
     function wrap(t,font,w){ ctx.font=font; var out=[],line=''; String(t||'').split(/\s+/).filter(Boolean).forEach(function(x){ while(ctx.measureText(x).width>w && x.length>1){ var k=x.length-1; while(k>1&&ctx.measureText(x.slice(0,k)).width>w) k--; if(line){ out.push(line); line=''; } out.push(x.slice(0,k)); x=x.slice(k); } var tt=line?line+' '+x:x; if(ctx.measureText(tt).width>w&&line){ out.push(line); line=x; } else line=tt; }); if(line) out.push(line); return out; }
     var fN='19px '+FS, fG='bold 19px '+FS, fS='17px '+FS, fY='italic 15px '+FS;
     var lens=[]; var no=0;
@@ -413,7 +413,7 @@ window.Plan=(function(){
     var FOOT=150, pages=[], curp=[], y=0, first=true;
     function top(){ return 30+HEAD+(pages.length===0?infoH+14:16)+46; }
     y=top();
-    rows.forEach(function(r){ if(y+r._h>H-FOOT-20 && curp.length){ pages.push(curp); curp=[]; y=top(); } curp.push(r); y+=r._h; });
+    rows.forEach(function(r){ if(y+r._h>H-FOOT-4 && curp.length){ pages.push(curp); curp=[]; y=top(); } curp.push(r); y+=r._h; });
     if(curp.length||!pages.length) pages.push(curp);
     var li=await loadImg(logoK()), lf=await loadImg(logoF()), out=[], ksI=[], kl0=kaseList(); for(var kq=0;kq<3;kq++) ksI.push(kl0[kq]?await loadImg(kl0[kq].data):null);
     for(var pi=0;pi<pages.length;pi++){

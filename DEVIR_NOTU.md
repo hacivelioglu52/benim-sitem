@@ -1379,6 +1379,10 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - plan.js: şube bağlamı (SB, YIL0) yanlış kapsamda atanıyordu; düzeltildi. Tanımsız `saveFirms` ve `LOGO_TEKSEN` tanımlandı (varsayılan kurum logosu teksen-logo.png).
 - Plan editörü şubeden/yıllıktan açılınca artık kendiliğinden kayıt yazmıyor (tür seçimi bellekte tutulur, ilk gerçek değişiklikte kaydedilir).
 
+## v163 — Çalışma planı PDF düzeni
+- Yazı boyutu küçültülmeden yönetmelik sütunu genişletildi, sayfa kırma eşiği gevşetildi; örnek çalışma planı 3 yerine 2 sayfa.
+- Kullanıcı için "Kerem İGU kontrol şeması" (Docs) hazırlandı; kullanıcı kontrol ettikçe sonuç bildirecek. Koton: kullanıcı hatırlatana kadar hatırlatma yapılmayacak.
+
 BEKLEYENLER (v161 sonrası, yeni sohbet için)
 Kullanıcı telefonda deneyip bildirecek:
 1. Yıllık planlar (`#yillik`): üç alan, ZIP ve şube şube indirme, PDF görünümü; değerlendirme raporunda "hazırlanmamış şube boş taslak" davranışı.
