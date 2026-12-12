@@ -271,8 +271,9 @@ window.Hazirlik=(function(){
     var cipler=E('div','cipler'); cipler.setAttribute('role','group'); cipler.setAttribute('aria-label','Dönem'); ana.appendChild(cipler);
     var fm=E('div','bilgi form'), lb=E('label'); lb.appendChild(E('span',null,'Ara')); var q=E('input'); q.type='search'; q.value=SEC.ara; q.placeholder='Firma veya şube adı'; lb.appendChild(q); fm.appendChild(lb); ana.appendChild(fm);
     var yer=E('div'); ana.appendChild(yer);
-    ana.appendChild(E('p','not','Planı alınmış ayda günler Teksen aylık planındandır. Planı olmayan ayda (yarım ayda plan dışı günlerde) tarih tahminidir: son hizmet kaydı + ziyaret sıklığı; tarihi hesaplanamayan yerler bu listelerde görünmez, Teksen alanında durur.'));
-    ana.appendChild(E('p','not','Hazırlık listesi uygulamadaki kayıtlardan çıkar; Teksen’e girilip henüz alınmamış bilgiler görünmez. Süreler uygulamanın kurallarıdır, güncel mevzuattan doğrulanmadı. Akkurtlar bu sayfada yoktur.'));
+    var nd=E('details','ana-diger'); nd.appendChild(E('summary',null,'Bu sayfa nasıl çalışır')); ana.appendChild(nd);
+    nd.appendChild(E('p','not','Planı alınmış ayda günler Teksen aylık planındandır. Planı olmayan ayda (yarım ayda plan dışı günlerde) tarih tahminidir: son hizmet kaydı + ziyaret sıklığı; tarihi hesaplanamayan yerler bu listelerde görünmez, Teksen alanında durur.'));
+    nd.appendChild(E('p','not','Hazırlık listesi uygulamadaki kayıtlardan çıkar; Teksen’e girilip henüz alınmamış bilgiler görünmez. Süreler uygulamanın kurallarıdır, güncel mevzuattan doğrulanmadı. Akkurtlar bu sayfada yoktur.'));
 
     function uyan(x){ var a=H.trd(SEC.ara.trim()); return !a||H.trd(x.ad).indexOf(a)>=0; }
 

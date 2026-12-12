@@ -1401,6 +1401,12 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - Kullanıcı kuralı: "uygundur / onaylıyorum / devam et" dediğinde yüklemeye (push) izin var.
 - Sıradaki fikir: Firmalar sayfasındaki tekrarlı "Teksen verisi alınmamış" satırı; Ayarlar, Takvim ve Uyarılar sayfalarının gözden geçirilmesi.
 
+## v167 — Düzen turu 2
+- Yan menü ve üst sekme vurgusu rota gruplarına göre (Uyarılar → Program, Yıllık/Risk/Koton → Evrak, Esitle/Fark/Siklik → Teksen). Önceden bilinmeyen rota "Ana sayfa" vurgulanıyordu.
+- Uyarılar: kutulardaki tekrar eden "firma/şube" alt yazısı kalktı; sıfır sayılı kutular yeşil kenarlı.
+- Takvim: iki uzun not "Bu sayfa nasıl çalışır" kapalı bölümüne alındı.
+- Firmalar: tekrarlı "Teksen verisi alınmamış" satırı kaldırıldı; "görünmeyen" açıklaması kutu yerine küçük not.
+
 BEKLEYENLER (v161 sonrası, yeni sohbet için)
 Kullanıcı telefonda deneyip bildirecek:
 1. Yıllık planlar (`#yillik`): üç alan, ZIP ve şube şube indirme, PDF görünümü; değerlendirme raporunda "hazırlanmamış şube boş taslak" davranışı.
