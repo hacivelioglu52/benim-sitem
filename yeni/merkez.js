@@ -49,7 +49,7 @@ window.Merkez=(function(){
     var nav=E('div','islemler'); nav.setAttribute('role','group'); nav.setAttribute('aria-label','Gün seç');
     function ok(ad,yazi,hedef){ var b=E('button','dugme',yazi); b.type='button'; b.setAttribute('aria-label',ad); b.addEventListener('click',function(){ location.hash='#bugun'+(hedef===bugunIso?'':'/'+hedef); }); nav.appendChild(b); }
     ok('Önceki gün','‹ Önceki gün',gunKay(bg,-1)); if(bg!==bugunIso) ok('Bugüne dön','Bugün',bugunIso); ok('Sonraki gün','Sonraki gün ›',gunKay(bg,1));
-    var dp=document.createElement('input'); dp.type='date'; dp.value=bg; dp.setAttribute('aria-label','Tarih seç'); dp.addEventListener('change',function(){ if(dp.value) location.hash='#bugun'+(dp.value===bugunIso?'':'/'+dp.value); }); nav.appendChild(dp);
+    var dp=document.createElement('input'); dp.type='date'; dp.className='bg-tarih'; dp.value=bg; dp.setAttribute('aria-label','Tarih seç'); dp.addEventListener('change',function(){ if(dp.value) location.hash='#bugun'+(dp.value===bugunIso?'':'/'+dp.value); }); nav.appendChild(dp);
     ana.appendChild(nav);
     if(!V.data.f.length){ ana.appendChild(E('p','bilgi','Bu tarayıcıda kayıtlı Teksen verisi yok. Önce Teksen alanından veri alın.')); return; }
     var B=bugunYerleri(V,bg), yerler=B.yerler.slice(), ortak=window.Hazirlik.hazirVeri(V,bugunIso);
