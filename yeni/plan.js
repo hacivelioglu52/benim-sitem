@@ -13,7 +13,7 @@ window.Plan=(function(){
     FM.list.forEach(function(f){ var o=document.createElement('option'); o.value=f.id; o.textContent=f.name||'(adsız firma)'; fsel.appendChild(o); });
     if(!FM.list.length){ root.appendChild(E('p','hint','Kayıtlı firma yok. Önce Firmalar sayfasından firma ekleyin veya yedeği geri yükleyin.')); return; }
     /* Firmalar ekranından gelindiyse o firma ve plan türü seçili açılır (bir kez) */
-    var HD=SESSIZ?null:window.Plan.hedef; if(!SESSIZ) window.Plan.hedef=null; SB=(HD&&HD.sube)||''; if(HD&&HD.sube===undefined) SB=''; if(HD&&HD.yil) YIL0=String(HD.yil); if(HD&&FM.list.some(function(f){ return f.id===HD.fid; })) FM.cur=HD.fid;
+    var HD=SESSIZ?null:window.Plan.hedef; if(!SESSIZ) window.Plan.hedef=null; if(HD&&FM.list.some(function(f){ return f.id===HD.fid; })) FM.cur=HD.fid;
     if(!FM.list.some(function(f){ return f.id===FM.cur; })) FM.cur=FM.list[0].id; fsel.value=FM.cur; if(HD&&HD.geri) lf.hidden=true;
     fsel.addEventListener('change',function(){ FM.cur=fsel.value; });
     function F(){ return FM.list.filter(function(f){ return f.id===FM.cur; })[0]; }
@@ -201,11 +201,12 @@ window.Plan=(function(){
   }
   var KEY='isg-plan-v2';
   function load(){ var d=lsGet(KEY); return (d&&typeof d==='object')?d:{}; }
-  var st=null, ov=null, fo=null, SB='', YIL0='';
+  var st=null, ov=null, fo=null, SB=(HD&&HD.sube)||'', YIL0=(HD&&HD.yil)?String(HD.yil):'', TUR0=(HD&&HD.tur)||'';
+  function saveFirms(){ try{ localStorage.setItem('isg-firms-v1',JSON.stringify(FM)); }catch(e){} }
   function FF(){ return fo||F(); }
   function fid(){ var f=F(); return (f&&f.id||'x')+(SB?'|'+SB:''); }
-  function cur(){ if(ov){ st=ov; return st; } var all=load(); st=all[fid()]; if(!st&&SB){ var b0=all[F()&&F().id]; if(b0){ st=JSON.parse(JSON.stringify(b0)); st.f=st.f||{}; delete st.f.logo; ['adr','sgk','nace','isv','kt','kn'].forEach(function(k){ delete st.f[k]; }); st.ps='1'; delete st.hzs; delete st.emps; } } if(!st) st={type:'egt',scope:'ozet',year:String(new Date().getMonth()>=10?new Date().getFullYear()+1:new Date().getFullYear()),hz:'az',emp:'lt',xc:'1',vz:(F()&&F().vz)||'b',ps:'1',f:{},rows:{},rv:8}; if(st.rv!==8){ if(!st.ed) st.rows={}; st.rv=8; } if(!st.vz) st.vz='b'; if(!st.ps) st.ps='1'; if(!st.emp) st.emp='lt'; if(!st.xc) st.xc='0'; if(SB) birimUygula(st,F(),SB); if(YIL0) st.year=YIL0; return st; }
-  function save(){ var all=load(); all[fid()]=st; lsSet(KEY,all); YIL0=''; }
+  function cur(){ if(ov){ st=ov; return st; } var all=load(); st=all[fid()]; if(!st&&SB){ var b0=all[F()&&F().id]; if(b0){ st=JSON.parse(JSON.stringify(b0)); st.f=st.f||{}; delete st.f.logo; ['adr','sgk','nace','isv','kt','kn'].forEach(function(k){ delete st.f[k]; }); st.ps='1'; delete st.hzs; delete st.emps; } } if(!st) st={type:'egt',scope:'ozet',year:String(new Date().getMonth()>=10?new Date().getFullYear()+1:new Date().getFullYear()),hz:'az',emp:'lt',xc:'1',vz:(F()&&F().vz)||'b',ps:'1',f:{},rows:{},rv:8}; if(st.rv!==8){ if(!st.ed) st.rows={}; st.rv=8; } if(!st.vz) st.vz='b'; if(!st.ps) st.ps='1'; if(!st.emp) st.emp='lt'; if(!st.xc) st.xc='0'; if(SB) birimUygula(st,F(),SB); if(YIL0) st.year=YIL0; if(TUR0&&(TUR0==='egt'||TUR0==='cal')) st.type=TUR0; return st; }
+  function save(){ var all=load(); all[fid()]=st; lsSet(KEY,all); YIL0=''; TUR0=''; }
   function tok(s){ return String(s==null?'':s).replace(/\{(\w+)\}/g,function(x,k){ return TK[k]?TK[k][st.hz]:x; }); }
   function effM(r){ if(r.mu) return r.m; var m=r.vz?visits():((r.mh)?(r.mh[st.hz]||r.m):r.m); if(st.type==='egt'&&!r.g&&!r.vz&&(st.vz!=='a'||+st.ps>1)&&m.length<12) m=snap(m); if(!r.g&&!r.vz) m=clipS(m); return m; }
   function xcOn(){ return st.type==='egt'&&st.xc==='1'; }
@@ -277,7 +278,7 @@ window.Plan=(function(){
   refresh();
   if(SB){ fSube.parentNode.hidden=true; var sbN=el('p','bilgi','Bu plan yalnız şu şube içindir: '+SB+'. Adres, SGK, tehlike sınıfı ve ziyaret sıklığı şubenin kayıtlarından gelir; bu şubede yaptığınız değişiklikler başka şubeyi etkilemez.'); p.insertBefore(sbN,p.firstChild.nextSibling); sVz.parentNode.querySelector('span').textContent='Firma ziyaret sıklığı (“Ziyaret sıklıkları” sayfasından gelir; orada değiştirilir)'; if(sikVz(F(),SB)) sVz.disabled=true; }
   if(HD&&HD.kilit&&HD.tur){ sType.parentNode.hidden=true; }
-  if(HD&&HD.tur&&sType.value!==HD.tur){ sType.value=HD.tur; sType.dispatchEvent(new Event('change')); } var tpb=document.getElementById('tab-plan'); if(tpb) tpb.addEventListener('click',function(){ setTimeout(refresh,0); });
+  if(HD&&HD.tur&&sType.value!==HD.tur){ refresh(); } var tpb=document.getElementById('tab-plan'); if(tpb) tpb.addEventListener('click',function(){ setTimeout(refresh,0); });
   if(HD&&HD.periyodik) periyodikIsle(HD.periyodik);
   /* Onaylı periyodik raporlardaki sonraki kontrol aylarını çalışma planı satırlarına işler (kullanıcı onayıyla) */
   function periyodikIsle(P2){
@@ -301,7 +302,7 @@ window.Plan=(function(){
   function meta(){ var f=FF()||{}, t=st.type==='egt'?'YILLIK EĞİTİM PLANI':'YILLIK ÇALIŞMA PLANI'; var firm=((st.f.unv||f.name||'')+(st.f.sube&&st.f.sube.trim()?' '+st.f.sube.trim():'')).toLocaleUpperCase('tr').replace(/\s+/g,' ').trim(); return {firm:firm, title:'İŞ SAĞLIĞI VE GÜVENLİĞİ '+(st.year||'')+' YILI '+t, th:st.type==='egt'?'EĞİTİM KONUSU':'İŞİN KONUSU', dh:st.type==='egt'?'SÜRE':'PERİYOT'}; }
   function ds(v){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||''); return m?m[3]+'.'+m[2]+'.'+m[1]:(v||''); }
   function infoLines(){ var o=[], h=HZC[st.hz], f=st.f; if(f.isv) o.push('İşveren / işveren vekili: '+f.isv); if(f.sgk) o.push('SGK sicil no: '+f.sgk); if(f.adr) o.push('Adres: '+f.adr); if(+st.ps>1) o.push('Plan dönemi: '+MO[st.ps-1]+' - Aralık '+(st.year||'')+' (ilk ziyaret ayından yıl sonuna kadar)'); o.push('Tehlike sınıfı: '+h[0]+(f.nace?'  /  NACE: '+f.nace:'')); if(st.type==='egt') o.push(h[1]); if(st.emp==='ge'&&(f.kt||f.kn)) o.push('İSG kurul tarihi: '+ds(f.kt)+'   İSG kurul no: '+(f.kn||'')); if(st.type==='cal'&&st.emp!=='ge') o.push('Çalışan sayısı 50\'den az olduğundan İSG Kurulu kurulmaz; kurul görevleri işveren, İSG uzmanı ve işyeri hekimi tarafından yürütülür.'); return o; }
-  function logoK(){ var o=FF()&&FF().logos&&FF().logos.kurum; if(!o||o.mode==='none') return ''; if(o.mode==='img'&&o.data) return o.data; return LOGO_TEKSEN; }
+  function logoK(){ var o=FF()&&FF().logos&&FF().logos.kurum; if(!o||o.mode==='none') return ''; if(o.mode==='img'&&o.data) return o.data; return 'teksen-logo.png'; }
   function logoF(){ var o=FF()&&FF().logos&&FF().logos.firma; if(o&&o.mode==='img'&&o.data) return o.data; return (st&&st.f&&st.f.logo)?st.f.logo:''; }
   function loadImg(src){ return new Promise(function(ok){ if(!src) return ok(null); var im=new Image(); im.onload=function(){ ok(im); }; im.onerror=function(){ ok(null); }; im.src=src; }); }
   function kaseList(){ if(st.ks!=='1') return [null,null,null]; var stamps=lsGet('isg-kase-v2')||{}; var o=[]; ['uzman','hekim','isveren'].forEach(function(k){ var S=k==='isveren'?(FF()&&FF().isv):stamps[k]; var it=S&&S.items&&S.items[0]; o.push(it&&it.data?it:null); }); return o; }

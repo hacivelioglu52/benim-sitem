@@ -1374,7 +1374,12 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - Hazır formlar kutusu hep şube bağlamlı Evrak hazırla sayfasına gider. Hazırla/periyodik bağlantıları şubeye bağlı plan sayfasına gider (Akkurtlar eski davranış).
 - Test: jsdom ile Excel/Word çıktısı ve ZIP akışı denendi (şube bilgisi, yıl, kayıt yazılmadığı); PDF ve telefon görünümü denenmedi.
 
-## BEKLEYENLER (v161 sonrası, yeni sohbet için)
+## ## v162 — Genel kontrol
+- Rota/bağlantı taraması: bozuk bağlantı yok. Betik, önbellek (sw.js) ve sürüm numaraları tutarlı.
+- plan.js: şube bağlamı (SB, YIL0) yanlış kapsamda atanıyordu; düzeltildi. Tanımsız `saveFirms` ve `LOGO_TEKSEN` tanımlandı (varsayılan kurum logosu teksen-logo.png).
+- Plan editörü şubeden/yıllıktan açılınca artık kendiliğinden kayıt yazmıyor (tür seçimi bellekte tutulur, ilk gerçek değişiklikte kaydedilir).
+
+BEKLEYENLER (v161 sonrası, yeni sohbet için)
 Kullanıcı telefonda deneyip bildirecek:
 1. Yıllık planlar (`#yillik`): üç alan, ZIP ve şube şube indirme, PDF görünümü; değerlendirme raporunda "hazırlanmamış şube boş taslak" davranışı.
 2. Risk analizi (renk, logo, Excel) ve Acil durum planı yeni taslak ile eski biçim karşılaştırması; eski renkli Ek-1 tablosu hâlâ eski uygulamada.
