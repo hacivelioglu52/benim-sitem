@@ -169,8 +169,9 @@ window.Merkez=(function(){
     liste(UI,'Hazırlanacak evraklar',[
       {ad:'Risk değerlendirme (RD)',alt:'araç ve iş yeri risk belgeleri',href:'#risk'},
       {ad:'Acil durum rehberi',alt:'ne yapılır, nasıl yapılır',href:'#acilrehber'},
-      {ad:'Yıllık plan',alt:'yıllık eğitim ve çalışma planı (PDF, Word, Excel)',href:'#plan'},
-      {ad:'Yıllık değerlendirme raporu',alt:'EK-2 düzeninde; PDF veya Word',href:'#degerlendirme'},
+      {ad:'Yıllık eğitim planı',alt:'firma toplu ya da şube şube; PDF, Word, Excel',href:'#yillik/egt'},
+      {ad:'Yıllık çalışma planı',alt:'firma toplu ya da şube şube; PDF, Word, Excel',href:'#yillik/cal'},
+      {ad:'Yıllık değerlendirme raporu',alt:'EK-2; firma toplu ya da şube şube; PDF, Word, Excel',href:'#yillik/deg'},
       {ad:'Koton yıl sonu raporu',alt:'Koton formu; Teksen verisi ve periyodik kontroller',href:'#koton'},
       {ad:'Görsel afiş',alt:'resimli bilgilendirme afişi',href:'#afis'}]);
     liste(UI,'Raporlar',[{ad:'Raporlar',alt:'PDF, Excel veya Word raporu al',href:'#raporlar'}]);
@@ -184,7 +185,7 @@ window.Merkez=(function(){
       {ad:'Eğitim katılım formu',alt:'PDF; şube personelinden isim alınabilir',href:'#katilim'},
       {ad:'Sınav hazırla',alt:'Teksen sınav kâğıdı; kişi başına bir sayfa',href:'#sinav'},
       {ad:'Sertifika (İSG)',alt:'Temel İSG eğitim belgesi',href:'#sertifika'},
-      {ad:'Yıllık eğitim planı',alt:'yıllık eğitim ve çalışma planı',href:'#plan'}],
+      {ad:'Yıllık eğitim planı',alt:'firma toplu ya da şube şube',href:'#yillik/egt'}],
       'Temel İSG, işe giriş ve oryantasyon, acil durum ekipleri, çalışan temsilcisi, işveren vekili.');
     liste(UI,'2. İşe özel',[
       {ad:'Eğitim içerikleri',alt:'hazır slayt, kısa sınav ve katılım formu · '+window.EgitimIcerik.konular.length+' konu',href:'#icerik'}]);

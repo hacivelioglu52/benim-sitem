@@ -148,6 +148,22 @@ window.Degerlendirme=(function(){
   }
   function dosyaAdi(r,uz){ return 'Yillik-degerlendirme-'+r.yil+'-'+String(r.bilgi.unvan||'firma').replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşü]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)+'.'+uz; }
 
+  /* Excel: tek sayfa; gruplu formda grup başlıkları satır olarak yazılır, imzalar sona eklenir */
+  function excelYapi(R){
+        var b0=R.bolumler[0], satirlar=[], bos=b0.sutunlar.map(function(){ return ''; });
+      R.bolumler.forEach(function(b,i){ if(R.bolumler.length>1){ var h=bos.slice(); h[1]=b.ad; if(i) satirlar.push(bos.slice()); satirlar.push(h); } b.satirlar.forEach(function(x){ satirlar.push(x); }); });
+      satirlar.push(bos.slice()); (R.imzalar||[]).forEach(function(im){ var h=bos.slice(); h[1]=im[0]+(im[1]?': '+im[1]:' (imza)'); satirlar.push(h); });
+      return window.Rapor.excel({baslik:R.baslik,notlar:R.notlar,bolumler:[{id:'deg',ad:'Rapor',kisa:'Rapor',bos:'',sutunlar:b0.sutunlar,satirlar:satirlar}]});
+  }
+  /* Tek rapor dosyası: kayıtlı rapor varsa o, yoksa kayıtlardan boş taslak. Kaydı değiştirmez. */
+  function raporOf(UI,yer,yil){ var r=oku().list.filter(function(x){ return x.id===yer.id+'|'+yil; })[0]; return r||yeniRapor(UI,yer,yil); }
+  function hazirMi(yer,yil){ return oku().list.some(function(x){ return x.id===yer.id+'|'+yil; }); }
+  async function dosya(UI,yer,yil,uz){
+    var r=raporOf(UI,yer,yil);
+    if(tcVar(r)) throw new Error('Raporda T.C. kimlik no gibi görünen bir sayı var: '+r.bilgi.unvan);
+    var R=yapi(r), blob=uz==='pdf'?await window.PdfIndir.pdf(R):(uz==='docx'?await window.Rapor.word(R):await excelYapi(R));
+    return {name:dosyaAdi(r,uz),blob:blob,hazir:hazirMi(yer,yil)};
+  }
   /* ---- Ekran ---- */
   function sec(id){ SEC.yer=id; }
   function sayfa(UI){
@@ -277,15 +293,10 @@ window.Degerlendirme=(function(){
       cikti('PDF indir','pdf',function(R){ return window.PdfIndir.pdf(R); });
       cikti('Word indir','docx',function(R){ return window.Rapor.word(R); });
       /* Excel: tek sayfa; gruplu formda grup başlıkları satır olarak yazılır, imzalar sona eklenir */
-      cikti('Excel indir','xlsx',function(R){
-        var b0=R.bolumler[0], satirlar=[], bos=b0.sutunlar.map(function(){ return ''; });
-        R.bolumler.forEach(function(b,i){ if(R.bolumler.length>1){ var h=bos.slice(); h[1]=b.ad; if(i) satirlar.push(bos.slice()); satirlar.push(h); } b.satirlar.forEach(function(x){ satirlar.push(x); }); });
-        satirlar.push(bos.slice()); (R.imzalar||[]).forEach(function(im){ var h=bos.slice(); h[1]=im[0]+(im[1]?': '+im[1]:' (imza)'); satirlar.push(h); });
-        return window.Rapor.excel({baslik:R.baslik,notlar:R.notlar,bolumler:[{id:'deg',ad:'Rapor',kisa:'Rapor',bos:'',sutunlar:b0.sutunlar,satirlar:satirlar}]});
-      });
+      cikti('Excel indir','xlsx',excelYapi);
       govde.appendChild(is);
     }
     ciz();
   }
-  return {sec:sec,sayfa:sayfa,ANAHTAR:ANAHTAR,coz:coz,oku:oku,birlestir:birlestir,yapi:yapi,oneriler:oneriler,yerler:yerler};
+  return {sec:sec,yil:function(y){ SEC.yil=String(y); },sayfa:sayfa,dosya:dosya,hazirMi:hazirMi,ANAHTAR:ANAHTAR,coz:coz,oku:oku,birlestir:birlestir,yapi:yapi,oneriler:oneriler,yerler:yerler};
 })();

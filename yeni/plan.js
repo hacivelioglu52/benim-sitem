@@ -2,17 +2,18 @@
    Kayıt anahtarı eski uygulamayla ortaktır ('isg-plan-v2'); firma listesi 'isg-firms-v1'. Eski uygulamada değişirse burada da değişmeli. */
 window.Plan=(function(){
   function sayfa(UI){
-    var E=UI.E, ana=document.getElementById('ana');
-    var HD0=window.Plan.hedef;
-    UI.sayfa('Yıllık plan','Yıllık eğitim planı ve yıllık çalışma planı. '+(HD0&&HD0.geri?'Plan firma düzeyindedir; ayarlar firma başına bu cihazda saklanır.':'Firma seçin; plan ayarları firma başına bu cihazda saklanır.'),HD0&&HD0.geri?[HD0.geri]:undefined);
-    var kap=E('div'); kap.id='depo'; ana.appendChild(kap);
+    var SESSIZ=!!window.Plan.sessiz; window.Plan.sessiz=false;
+    var E=UI.E, ana=SESSIZ?document.createElement('div'):document.getElementById('ana');
+    var HD0=SESSIZ?null:window.Plan.hedef;
+    if(!SESSIZ) UI.sayfa('Yıllık plan','Yıllık eğitim planı ve yıllık çalışma planı. '+(HD0&&HD0.geri?'Plan firma düzeyindedir; ayarlar firma başına bu cihazda saklanır.':'Firma seçin; plan ayarları firma başına bu cihazda saklanır.'),HD0&&HD0.geri?[HD0.geri]:undefined);
+    var UI0=UI; var kap=E('div'); kap.id='depo'; ana.appendChild(kap);
     var fsel=document.createElement('select'); fsel.id='firm-sel'; fsel.setAttribute('aria-label','Firma'); var lf=E('label','field'); lf.appendChild(E('span',null,'Firma')); lf.appendChild(fsel); kap.appendChild(lf);
     var root=E('div'); root.id='p-plan'; kap.appendChild(root);
     var FM; try{ FM=JSON.parse(localStorage.getItem('isg-firms-v1')||'null'); }catch(e){ FM=null; } if(!FM||!Array.isArray(FM.list)) FM={cur:'',list:[]};
     FM.list.forEach(function(f){ var o=document.createElement('option'); o.value=f.id; o.textContent=f.name||'(adsız firma)'; fsel.appendChild(o); });
     if(!FM.list.length){ root.appendChild(E('p','hint','Kayıtlı firma yok. Önce Firmalar sayfasından firma ekleyin veya yedeği geri yükleyin.')); return; }
     /* Firmalar ekranından gelindiyse o firma ve plan türü seçili açılır (bir kez) */
-    var HD=window.Plan.hedef; window.Plan.hedef=null; if(HD&&FM.list.some(function(f){ return f.id===HD.fid; })) FM.cur=HD.fid;
+    var HD=SESSIZ?null:window.Plan.hedef; if(!SESSIZ) window.Plan.hedef=null; SB=(HD&&HD.sube)||''; if(HD&&HD.sube===undefined) SB=''; if(HD&&HD.yil) YIL0=String(HD.yil); if(HD&&FM.list.some(function(f){ return f.id===HD.fid; })) FM.cur=HD.fid;
     if(!FM.list.some(function(f){ return f.id===FM.cur; })) FM.cur=FM.list[0].id; fsel.value=FM.cur; if(HD&&HD.geri) lf.hidden=true;
     fsel.addEventListener('change',function(){ FM.cur=fsel.value; });
     function F(){ return FM.list.filter(function(f){ return f.id===FM.cur; })[0]; }
@@ -186,13 +187,25 @@ window.Plan=(function(){
   function visits(){ var s0=+st.ps||1, step={a:1,b:2,c:3}[st.vz]||2; var o=[]; for(var q=s0;q<=12;q+=step) o.push(q); return o; }
   function clipS(m){ var s0=+st.ps||1; if(s0<=1) return m; var k=m.filter(function(x){ return x>=s0; }); if(m.length>=4) return k; return k.length?k:(m.length?[s0]:[]); }
   function snap(m){ var V=visits(); var o=[]; m.forEach(function(x){ var v=V.filter(function(y){ return y>=x; })[0]||V[V.length-1]; if(o.indexOf(v)<0) o.push(v); }); return o.sort(function(a,b){ return a-b; }); }
+  /* Şubenin Teksen kaydından ve ziyaret sıklığı ayarından gelen bilgiler (yalnız okunur) */
+  function birimKayit(fm,sube){ try{ var u=UI0.birimler(fm).filter(function(x){ return x.sube===(sube||''); })[0]; return (u&&u.recs[0])||null; }catch(e){ return null; } }
+  function sikVz(fm,sube){ var r=birimKayit(fm,sube); if(!r) return null; var g=(window.Siklik&&window.Siklik.gun(r.sicil))||+r.periyotGun||0; if(!g) return null; return g<=45?'a':(g<=75?'b':'c'); }
+  function birimUygula(t,fm,sube){
+    if(!fm||t.sb0===sube&&t.sbv===1) { var v0=sikVz(fm,sube); if(v0) t.vz=v0; return; }
+    var r=birimKayit(fm,sube), inf=infoFor(fm,sube); t.f=t.f||{}; t.f.sube=sube; t.sb0=sube;
+    applyInfo(t,inf);
+    if(r){ if(!t.f.sgk&&r.sicil) t.f.sgk=String(r.sicil); if(!t.f.adr&&r.adres) t.f.adr=String(r.adres);
+      var TH={aztehlikeli:'az',tehlikeli:'te',coktehlikeli:'ct'}; if(!inf.hz&&!t.hzs&&TH[r.tehlike]) t.hz=TH[r.tehlike];
+      var n=parseInt(r.calisan,10); if(!inf.emp&&!t.emps&&n>0) t.emp=n>=50?'ge':'lt'; }
+    var v=sikVz(fm,sube); if(v) t.vz=v; t.sbv=1;
+  }
   var KEY='isg-plan-v2';
   function load(){ var d=lsGet(KEY); return (d&&typeof d==='object')?d:{}; }
-  var st=null, ov=null, fo=null;
+  var st=null, ov=null, fo=null, SB='', YIL0='';
   function FF(){ return fo||F(); }
-  function fid(){ var f=F(); return f&&f.id||'x'; }
-  function cur(){ if(ov){ st=ov; return st; } var all=load(); st=all[fid()]; if(!st) st={type:'egt',scope:'ozet',year:String(new Date().getFullYear()),hz:'az',emp:'lt',xc:'1',vz:(F()&&F().vz)||'b',ps:'1',f:{},rows:{},rv:8}; if(st.rv!==8){ if(!st.ed) st.rows={}; st.rv=8; } if(!st.vz) st.vz='b'; if(!st.ps) st.ps='1'; if(!st.emp) st.emp='lt'; if(!st.xc) st.xc='0'; return st; }
-  function save(){ var all=load(); all[fid()]=st; lsSet(KEY,all); }
+  function fid(){ var f=F(); return (f&&f.id||'x')+(SB?'|'+SB:''); }
+  function cur(){ if(ov){ st=ov; return st; } var all=load(); st=all[fid()]; if(!st&&SB){ var b0=all[F()&&F().id]; if(b0){ st=JSON.parse(JSON.stringify(b0)); st.f=st.f||{}; delete st.f.logo; ['adr','sgk','nace','isv','kt','kn'].forEach(function(k){ delete st.f[k]; }); st.ps='1'; delete st.hzs; delete st.emps; } } if(!st) st={type:'egt',scope:'ozet',year:String(new Date().getMonth()>=10?new Date().getFullYear()+1:new Date().getFullYear()),hz:'az',emp:'lt',xc:'1',vz:(F()&&F().vz)||'b',ps:'1',f:{},rows:{},rv:8}; if(st.rv!==8){ if(!st.ed) st.rows={}; st.rv=8; } if(!st.vz) st.vz='b'; if(!st.ps) st.ps='1'; if(!st.emp) st.emp='lt'; if(!st.xc) st.xc='0'; if(SB) birimUygula(st,F(),SB); if(YIL0) st.year=YIL0; return st; }
+  function save(){ var all=load(); all[fid()]=st; lsSet(KEY,all); YIL0=''; }
   function tok(s){ return String(s==null?'':s).replace(/\{(\w+)\}/g,function(x,k){ return TK[k]?TK[k][st.hz]:x; }); }
   function effM(r){ if(r.mu) return r.m; var m=r.vz?visits():((r.mh)?(r.mh[st.hz]||r.m):r.m); if(st.type==='egt'&&!r.g&&!r.vz&&(st.vz!=='a'||+st.ps>1)&&m.length<12) m=snap(m); if(!r.g&&!r.vz) m=clipS(m); return m; }
   function xcOn(){ return st.type==='egt'&&st.xc==='1'; }
@@ -261,7 +274,10 @@ window.Plan=(function(){
   function refresh(){ cur(); autoInfo(); fillSb(); sType.value=st.type; sPlan.value=st.lay==='ref'?'ref':(st.scope==='kap'?'ayr':'kisa'); if(typeof bXls!=='undefined'){ var isRef=st.lay==='ref'; bXls.disabled=bDoc.disabled=isRef; bXls.title=bDoc.title=isRef?'Resmî form planı yalnızca PDF olarak çıkar. Excel/Word için Plan şablonunu Kısa plan veya Ayrıntılı plan yapın.':''; if(refNote) refNote.hidden=!isRef; } drawRo(); sScope.value=st.scope; sHz.value=st.hz; sEmp.value=st.emp; sXc.value=st.xc; sVz.value=st.vz; sKas.value=st.ks||'0'; sPs.value=st.ps; sXc.parentNode.style.display=st.type==='egt'?'':'none';  fKt.parentNode.style.display=fKn.parentNode.style.display=(st.emp==='ge')?'':'none'; sYear.value=st.year; [fKod,fHaz,fYay,fRevN,fRevT,fUnv,fSube,fIsv,fSgk,fNace,fAdr,fKt,fKn].forEach(function(x){ x.value=st.f[x._key]||''; }); showLogo(); drawList();
     note.textContent=st.type==='egt'?('Planda yazacak not: '+HZC[st.hz][0]+' işyeri; '+HZC[st.hz][1]+' (Çalışanların İSG Eğitimlerinin Usul ve Esasları Hakkında Yönetmelik). Süre sütunu tehlike sınıfına göre otomatik gelir; konu ve ay seçimlerini İSG uzmanınız onaylamalıdır.'):'Konu, periyot ve yasal dayanakları işyerinize göre İSG uzmanınız onaylamalıdır.'; }
   var fs=document.getElementById('firm-sel'); if(fs) fs.addEventListener('change',function(){ setTimeout(refresh,0); });
-  refresh(); if(HD&&HD.tur&&sType.value!==HD.tur){ sType.value=HD.tur; sType.dispatchEvent(new Event('change')); } var tpb=document.getElementById('tab-plan'); if(tpb) tpb.addEventListener('click',function(){ setTimeout(refresh,0); });
+  refresh();
+  if(SB){ fSube.parentNode.hidden=true; var sbN=el('p','bilgi','Bu plan yalnız şu şube içindir: '+SB+'. Adres, SGK, tehlike sınıfı ve ziyaret sıklığı şubenin kayıtlarından gelir; bu şubede yaptığınız değişiklikler başka şubeyi etkilemez.'); p.insertBefore(sbN,p.firstChild.nextSibling); sVz.parentNode.querySelector('span').textContent='Firma ziyaret sıklığı (“Ziyaret sıklıkları” sayfasından gelir; orada değiştirilir)'; if(sikVz(F(),SB)) sVz.disabled=true; }
+  if(HD&&HD.kilit&&HD.tur){ sType.parentNode.hidden=true; }
+  if(HD&&HD.tur&&sType.value!==HD.tur){ sType.value=HD.tur; sType.dispatchEvent(new Event('change')); } var tpb=document.getElementById('tab-plan'); if(tpb) tpb.addEventListener('click',function(){ setTimeout(refresh,0); });
   if(HD&&HD.periyodik) periyodikIsle(HD.periyodik);
   /* Onaylı periyodik raporlardaki sonraki kontrol aylarını çalışma planı satırlarına işler (kullanıcı onayıyla) */
   function periyodikIsle(P2){
@@ -288,11 +304,25 @@ window.Plan=(function(){
   function logoK(){ var o=FF()&&FF().logos&&FF().logos.kurum; if(!o||o.mode==='none') return ''; if(o.mode==='img'&&o.data) return o.data; return LOGO_TEKSEN; }
   function logoF(){ var o=FF()&&FF().logos&&FF().logos.firma; if(o&&o.mode==='img'&&o.data) return o.data; return (st&&st.f&&st.f.logo)?st.f.logo:''; }
   function loadImg(src){ return new Promise(function(ok){ if(!src) return ok(null); var im=new Image(); im.onload=function(){ ok(im); }; im.onerror=function(){ ok(null); }; im.src=src; }); }
-  function kaseList(){ if(st.ks!=='1') return [null,null,null]; var o=[]; ['uzman','hekim','isveren'].forEach(function(k){ var S=k==='isveren'?(FF()&&FF().isv):stamps[k]; var it=S&&S.items&&S.items[0]; o.push(it&&it.data?it:null); }); return o; }
+  function kaseList(){ if(st.ks!=='1') return [null,null,null]; var stamps=lsGet('isg-kase-v2')||{}; var o=[]; ['uzman','hekim','isveren'].forEach(function(k){ var S=k==='isveren'?(FF()&&FF().isv):stamps[k]; var it=S&&S.items&&S.items[0]; o.push(it&&it.data?it:null); }); return o; }
   function fname(ext){ var f=(meta().firm||'FİRMA').replace(/[\\\/:*?"<>|_]/g,' ').replace(/\s+/g,' ').trim(); return f+' '+(st.type==='egt'?'YILLIK EĞİTİM PLANI':'YILLIK ÇALIŞMA PLANI')+' '+(st.year||'')+'.'+ext; }
   /* ---- PDF ---- */
   var PREV1=false;
   window.__planPreview=async function(fm,type,branch){ cur(); var base=JSON.parse(JSON.stringify(st)); var saveFo=fo; try{ fo=fm; ov=JSON.parse(JSON.stringify(base)); ov.type=type; ov.f.unv=fm.name; ov.f.sube=branch||''; delete ov.f.logo; ['adr','sgk','nace','isv','kt','kn'].forEach(function(k){ delete ov.f[k]; }); ov.ps='1'; if(fm.vz) ov.vz=fm.vz; applyInfo(ov,infoFor(fm,branch)); if(!ov.rows) ov.rows={}; cur(); PREV1=true; return await buildPdf(); } finally{ PREV1=false; ov=null; fo=saveFo; cur(); } };
+  /* Yıllık planı tek dosya olarak üretir: biçim pdf, docx veya xlsx. Kaydı değiştirmez. Şube kaydı yoksa firma kaydından türetilir. */
+  window.__planDosya=async function(fm,type,branch,fmt,yil){
+    var sCur=FM.cur, sSB=SB, sFo=fo, sOv=ov;
+    try{
+      FM.cur=fm.id; SB=branch||''; fo=fm; ov=null; cur();
+      var b=JSON.parse(JSON.stringify(st)); ov=b; ov.type=type; ov.f=ov.f||{}; ov.f.unv=fm.name; ov.f.sube=branch||''; delete ov.f.logo; if(yil) ov.year=String(yil);
+      if(!SB){ ov.ps=ov.ps||'1'; var v0=sikVz(fm,''); if(v0) ov.vz=v0; }
+      if(fmt!=='pdf'&&ov.lay==='ref') ov.lay='std';
+      if(!ov.rows) ov.rows={};
+      cur();
+      var blob=fmt==='pdf'?await buildPdf():(fmt==='docx'?await buildDocx():await buildXlsx());
+      return {name:fname(fmt),blob:blob};
+    } finally{ ov=sOv; fo=sFo; SB=sSB; FM.cur=sCur; ov=null; cur(); }
+  };
   window.__planBuild=async function(fm,type,branch,tpl){ cur(); var base=JSON.parse(JSON.stringify(st)); var saveFo=fo; try{ fo=fm; ov=JSON.parse(JSON.stringify(base)); ov.type=type; ov.f.unv=fm.name; ov.f.sube=branch||''; delete ov.f.logo; ['adr','sgk','nace','isv','kt','kn'].forEach(function(k){ delete ov.f[k]; }); ov.ps='1'; if(fm.vz) ov.vz=fm.vz; applyInfo(ov,infoFor(fm,branch)); if(!ov.rows) ov.rows={}; cur(); ov.lay=(tpl==='ref')?'ref':'std'; ov.scope=(tpl==='ayr')?'kap':'ozet'; cur(); return await buildPdf(); } finally{ ov=null; fo=saveFo; cur(); } };
 
   /* ---- Resmî form planı (Kartal örneği): sabit şablon, başlık/kurum bilgileri firmadan gelir ---- */
@@ -479,7 +509,7 @@ window.Plan=(function(){
   }
   bDoc.addEventListener('click',async function(){ try{ cur(); if(st.lay==='ref'){ setStatus('Resmî form planı yalnızca PDF olarak çıkar. Word için Plan şablonunu Kısa plan veya Ayrıntılı plan yapın.','warn'); return; } if(!chkHz()) return; setStatus('Word hazırlanıyor...'); await offer(fname('docx'),await buildDocx()); }catch(e){ setStatus(e.message||'Dosya hazırlanamadı.','bad'); } });
   /* ---- toplu çıkarma (birden çok firma ve şubeleri) ---- */
-  var bd=el('details','dpanel'); bd.appendChild(el('summary',null,'Toplu çıkarma: birden fazla firma ve şubeleri')); var bb=el('div','dbody'); bd.appendChild(bb); p.appendChild(bd);
+  var bd=el('details','dpanel'); bd.appendChild(el('summary',null,'Toplu çıkarma: birden fazla firma ve şubeleri')); var bb=el('div','dbody'); bd.appendChild(bb); p.appendChild(bd); if(SB) bd.hidden=true;
   bb.appendChild(el('p','hint','Her satıra bir firma yazın: Firma adı: şube1, şube2, şube3. Şubesi olmayan firmayı yalnızca adıyla yazın. Satır sonuna | tehlikeli | 50+ gibi ekleyerek o firmanın tehlike sınıfını (az, tehlikeli, çok) ve 50 ve üzeri çalışan olduğunu belirtebilirsiniz. Üstteki ayarlar (yıl, kapsam, hazırlayan, kod, tarih, sınıf) hepsine uygulanır. Firma adı kayıtlı firmalardan biriyle eşleşirse o firmanın logosu kullanılır. Firmalar sayfasında şubeleri kayıtlıysa şube yerine * yazmanız yeter (örn. KOTON: *), ya da aşağıdaki düğmeyle kayıtlı firmaları şubeleriyle listeye ekleyin.'));
   var bTa=document.createElement('textarea'); bTa.rows=8; bTa.style.cssText='width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit'; bTa.placeholder='ADİL IŞIK: Atlaspark AVM, Canpark AVM, Metropol AVM, Kadıköy Cadde, Meydan AVM\nENGLISH HOME: Buyaka AVM, Ümraniye Cadde, İstanbul Cadde\nKOTON: Metropol AVM, İstanbul Finans Merkezi, Beşiktaş Cadde, Harbiye, Canpark AVM, Capitol AVM\nŞubesi olmayan firma'; bTa.setAttribute('aria-label','Firma ve şube listesi'); bb.appendChild(bTa);
   var bOpt=el('div','row-actions'); function chk(label,on){ var l=el('label'); l.style.cssText='display:inline-flex;align-items:center;gap:6px;margin-right:12px'; var c=document.createElement('input'); c.type='checkbox'; c.checked=!!on; l.appendChild(c); l.appendChild(el('span',null,label)); bOpt.appendChild(l); c.addEventListener('change',cnt); return c; }

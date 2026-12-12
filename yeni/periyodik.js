@@ -152,7 +152,7 @@ window.Periyodik=(function(){
           b.disabled=true; (async function(){ for(var i=0;i<hazir.length;i++){ var o=hazir[i].oku; o.onay=o.t=Date.now(); await guncelle(hazir[i].id,o); } yenile(hazir.length+' rapor onaylandı.'); })().catch(function(e){ yaz(e.message,true); });
         });
         var P=planAylari(L,fid,sube);
-        if(P) dugme('Sonraki kontrol aylarını '+P.yil+' yıllık planına işle',function(){ window.Plan.hedef={fid:fid,tur:'cal',periyodik:P}; location.hash='#plan'; });
+        if(P) dugme('Sonraki kontrol aylarını '+P.yil+' yıllık planına işle',function(){ window.Plan.hedef={fid:fid,sube:P.sube||'',tur:'cal',kilit:1,periyodik:P,geri:['Periyodik kontrol',location.hash]}; location.hash='#plan'; });
         if(okunan.length){
           var rl=E('details','depo-grup'); rl.open=okunan.some(function(x){ return !x.oku.onay; }); rl.appendChild(E('summary',null,'Okunan raporlar ('+okunan.length+')')); liste.appendChild(rl);
           okunan.sort(function(a,b){ return (a.oku.onay?1:0)-(b.oku.onay?1:0)||String(a.oku.no||a.name).localeCompare(String(b.oku.no||b.name)); }).forEach(function(x){ kart(UI,rl,x,S,yenile); });

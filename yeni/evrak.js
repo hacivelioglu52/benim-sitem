@@ -111,10 +111,10 @@ window.Evrak=(function(){
     [['acilrehber','Acil durum rehberi','ne yapılır, nasıl yapılır'],['afis','Görsel afiş','personel bilgilendirme afişi']].forEach(function(x){ UI.kutu(gb,{ad:x[1],alt:x[2],href:'#eskievrak/'+x[0]+'/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')}); });
     UI.kutu(gb,{ad:'Eğitim katılım formu',alt:'bu şube personeliyle',tik:function(){ var d=H.today(); window.KatilimOn={fid:fid,sube:sube,adlar:((UI.veri().kisiler||{})[fid+'|'+sube]||[]).filter(function(k){ return k&&k.ad; }).map(function(k){ return k.ad+' ; '+(k.gorev||''); }),tarih:d}; location.hash='#katilim'; }});
     if(/koton/i.test(F.ad)&&B.satir[0]&&B.satir[0].sicil&&window.Koton) UI.kutu(gb,{ad:'Koton yıl sonu raporu',alt:'bu mağaza için Koton Excel formu',tik:function(){ window.KotonOn=B.satir[0].sicil; location.hash='#koton'; }});
-    UI.kutu(gb,{ad:'Yıllık değerlendirme raporu',alt:'bu şube için EK-2',tik:function(){ window.DegerlendirmeOn=fid+'|'+sube; location.hash='#degerlendirme'; }});
+
     UI.kutu(gb,{ad:'Sınav hazırla',alt:'bu şube personeliyle',tik:function(){ window.SinavOn={fid:fid,sube:sube}; location.hash='#sinav'; }});
-    UI.kutu(gb,{ad:'Hazır formlar',alt:'bu şube için form doldur',href:B.satir[0]&&B.satir[0].sicil?'#isler/'+encodeURIComponent(B.satir[0].sicil):null,tik:B.satir[0]&&B.satir[0].sicil?null:function(){ window.Depo.bagla({fid:fid,sube:sube||'',geri:location.hash,ad:UI.firmaAd(UI.firma(fid))+(sube?' '+sube:'')}); location.hash='#depo/sablon'; }});
-    UI.kutu(gb,{ad:'Yıllık çalışma ve eğitim planı',alt:'firma planı, bu şubeden açılır',tik:function(){ window.Plan.hedef={fid:fid,geri:['Şube evrakları',location.hash]}; location.hash='#plan'; }});
+    UI.kutu(gb,{ad:'Hazır formlar',alt:'bu şube için form doldur',tik:function(){ window.Depo.bagla({fid:fid,sube:sube||'',geri:location.hash,ad:UI.firmaAd(UI.firma(fid))+(sube?' '+sube:'')}); location.hash='#depo/sablon'; }});
+    [['egt','Yıllık eğitim planı','bu şube; PDF, Word, Excel'],['cal','Yıllık çalışma planı','bu şube; PDF, Word, Excel'],['deg','Yıllık değerlendirme raporu','bu şube, EK-2; PDF, Word, Excel']].forEach(function(x){ UI.kutu(gb,{ad:x[1],alt:x[2],href:'#yillik/'+x[0]+'/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')}); });
     ana.appendChild(E('p','not','Dosyanın kendisi bu uygulamada yoktur; Teksen’den alınan ad ve tarih gösterilir. Bu sayfa kayıt değiştirmez.'));
   }
 

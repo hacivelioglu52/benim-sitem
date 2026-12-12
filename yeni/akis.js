@@ -29,7 +29,7 @@ window.Akis=(function(){
   /* Belge satırından gidilecek sayfa; firma/şube mümkünse seçili açılır */
   function hedef(UI,F,sube,r,key){
     var V=UI.veri(), ak=K.akkurt(F.name);
-    function plan(tur){ return {href:'#plan',once:function(){ if(!ak) window.Plan.hedef={fid:F.id,tur:tur,geri:['Şube evrakları',location.hash]}; },yazi:'Yıllık plan'}; }
+    function plan(tur){ if(ak) return {href:'#plan',yazi:'Yıllık plan'}; return {href:'#yillik/'+tur+'/'+encodeURIComponent(F.id)+'/'+encodeURIComponent(sube||'~'),yazi:tur==='egt'?'Yıllık eğitim planı':'Yıllık çalışma planı'}; }
     var yolu=encodeURIComponent(F.id)+'/'+encodeURIComponent(sube||'~');
     if(key==='risk_analizi_dosya') return {href:'#risk/'+yolu,yazi:'Risk analizi taslağı'};
     if(key==='acil_durum_dosya') return {href:'#acildurum/'+yolu,yazi:'Acil durum planı taslağı'};
@@ -43,7 +43,8 @@ window.Akis=(function(){
     if(key==='degerlendirme_plani_dosya'){
       var m=r&&window.Koton.magazalar(V).filter(function(x){ return x.sicil===r.sicil; })[0];
       if(m) return {href:'#koton',once:function(){ window.Koton.sec(m.sicil); },yazi:'Koton son kontrol'};
-      return {href:'#degerlendirme',once:function(){ if(!ak) window.Degerlendirme.sec(F.id+'|'+sube); },yazi:'Yıllık değerlendirme raporu'};
+      if(ak) return {href:'#degerlendirme',yazi:'Yıllık değerlendirme raporu'};
+      return {href:'#yillik/deg/'+encodeURIComponent(F.id)+'/'+encodeURIComponent(sube||'~'),yazi:'Yıllık değerlendirme raporu'};
     }
     return null;
   }

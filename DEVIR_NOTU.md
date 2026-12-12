@@ -1365,11 +1365,22 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 ## v160 — Ana sayfa Evrak kutusunda eksik/yaklaşan sayısı
 - `Evrak.ozet(UI)` → {eksik, yak}; Ana sayfadaki "Evrak" kutusu "N eksik · M yaklaşan belge" yazar (eksik varsa uyarı rengi). Tıklayınca eskisi gibi #evraklar. Test verisinde 326 eksik (çoğu "dosya yüklenmemiş"): gerçek veride sayı, Teksen'den gelen belge bilgisine göre değişir.
 
-## BEKLEYENLER (v160 sonrası, yeni sohbet için)
-Kullanıcı telefonda deneyip bildirecek; o zamana kadar yeni özellik açılmadı:
-1. Risk analizi ve Acil durum planı: yeni taslak ile eski biçim PDF karşılaştırması → hangisi kalacak/birleştirilecek (`#hazirla/risk|acil`).
-2. Fotoğraftan personel (v148): başka fotoğraflarla deneme; ekran fotoğrafı zayıf, ekran görüntüsü/kâğıt liste daha iyi.
-3. Personel evrakları ZIP'i, Firma evrak takımı formları, Şube özeti yazdırma, kutu altı yenileme yazıları: telefonda görünüm/sığma.
-4. Rehber ve afiş (eski biçim) şimdilik kalıyor; sonra kaldırılabilir.
-5. Evrak firma listesi zaten "en çok eksiği olan önce" sıralı ve rozetli (kontrol edildi, değişiklik gerekmedi).
+## v161 — Yıllık planlar üç ayrı alan; şubeye bağlı plan; risk ve acil düzeltmeleri
+- Yeni sayfa `#yillik` (yeni/yillik.js): Yıllık eğitim planı, Yıllık çalışma planı, Yıllık değerlendirme raporu. Her alanda firma seçilir; "Seçili şubeleri toplu çıkar (ZIP)" ve şube satırından tek tek PDF/Word/Excel. Şube evrakları sayfasından `#yillik/<egt|cal|deg>/<fid>/<şube|~>` (yalnız o şube, toplu/şube geçişi yok). `~` = şubesiz firma.
+- plan.js: plan kaydı artık `fid|şube` anahtarıyla (eski firma düzeyi kayıt "firma geneli şablon" olarak kalır; şube kaydı yoksa ondan türetilir, şube bilgileri (adres, SGK, tehlike, çalışan sayısı, ziyaret sıklığı) şubenin kendisinden gelir, başka şubeninki geçmez). `window.__planDosya(firma,tür,şube,biçim,yıl)` tek dosya üretir, kayıt yazmaz. `Plan.sessiz=true; Plan.sayfa(UI)` ekranı çizmeden üreticiyi hazırlar. Ziyaret sıklığı artık "Ziyaret sıklıkları" ayarından (Siklik) okunur; yıl varsayılanı Kasım-Aralıkta gelecek yıl. Resmî form yalnız PDF; Word/Excel'de kısa plan çıkar.
+- Eski kaşe seçeneğindeki tanımsız `stamps` hatası düzeltildi.
+- degerlendirme.js: `Degerlendirme.dosya(UI,yer,yıl,pdf|docx|xlsx)`, `hazirMi`, `yil`; Excel işlevi ortak (`excelYapi`).
+- Risk (yeni taslak): renkli risk sınıfı, firma logosu, Excel indir; sınır puanları eski tabloyla aynı (20, 70, 200 ve üstü dahil). Hazır liste yazısı "A4 yatay". Acil durum planı ve Şube özeti dikey (`@page acil`).
+- Hazır formlar kutusu hep şube bağlamlı Evrak hazırla sayfasına gider. Hazırla/periyodik bağlantıları şubeye bağlı plan sayfasına gider (Akkurtlar eski davranış).
+- Test: jsdom ile Excel/Word çıktısı ve ZIP akışı denendi (şube bilgisi, yıl, kayıt yazılmadığı); PDF ve telefon görünümü denenmedi.
+
+## BEKLEYENLER (v161 sonrası, yeni sohbet için)
+Kullanıcı telefonda deneyip bildirecek:
+1. Yıllık planlar (`#yillik`): üç alan, ZIP ve şube şube indirme, PDF görünümü; değerlendirme raporunda "hazırlanmamış şube boş taslak" davranışı.
+2. Risk analizi (renk, logo, Excel) ve Acil durum planı yeni taslak ile eski biçim karşılaştırması; eski renkli Ek-1 tablosu hâlâ eski uygulamada.
+3. Fotoğraftan personel (v148): başka fotoğraflarla deneme.
+4. Personel evrakları ZIP'i, Firma evrak takımı, Şube özeti: telefonda görünüm/sığma.
+5. Koton planları: kullanıcı Aralık ziyaretleri bitince bakılacak (şimdi iş yok).
+6. Akkurtlar firmasında plan bağlantısı eski davranışta bırakıldı (kullanıcı kararı).
+7. Rehber ve afiş (eski biçim) şimdilik kalıyor.
 Kurallar: sade Türkçe; kısa plan, "yap" deyince yap, rapor; kişisel veri depoya konmaz; hiçbir şey kendiliğinden kaydedilmez/gönderilmez; mesaj sonunda numaralı onay soruları; commit sonuna Co-Authored-By ve Claude-Session satırları.

@@ -71,7 +71,7 @@ window.Risk=(function(){
   function yaz(o){ try{ localStorage.setItem(ANAHTAR,JSON.stringify(o)); }catch(e){ throw new Error('Kaydedilemedi: tarayıcının veri alanı dolu olabilir.'); } if(window.Esitle&&window.Esitle.degisti) window.Esitle.degisti(); }
   function say(v){ return parseFloat(String(v).replace(',','.'))||0; }
   function puan(o,f,s){ return Math.round(say(o)*say(f)*say(s)*100)/100; }
-  function sinifi(r){ if(!r) return ''; if(r>400) return 'Tolerans gösterilemez'; if(r>200) return 'Esaslı risk'; if(r>70) return 'Önemli risk'; if(r>20) return 'Olası risk'; return 'Önemsiz risk'; }
+  function sinifi(r){ if(!r) return ''; if(r>400) return 'Tolerans gösterilemez'; if(r>=200) return 'Esaslı risk'; if(r>=70) return 'Önemli risk'; if(r>=20) return 'Olası risk'; return 'Önemsiz risk'; }
   function sayiYaz(r){ return String(r).replace('.',','); }
   function bugun(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
   function tr(v){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||''); return m?m[3]+'.'+m[2]+'.'+m[1]:(v||''); }
@@ -120,7 +120,8 @@ window.Risk=(function(){
     }
     hazirCiz();
     dugme('Boş satır ekle',function(){ var o=K(); o.y[yer].rows.push(yeniSatir(null)); kaydet(o); satirlar(); });
-    dugme('PDF al',function(){ var k=K().y[yer]; if(!k.rows.length){ durum.textContent='Önce satır ekleyin.'; return; } yazdir(ad,k); },'dugme ana');
+    dugme('PDF al',function(){ var k=K().y[yer]; if(!k.rows.length){ durum.textContent='Önce satır ekleyin.'; return; } yazdir(ad,k,F); },'dugme ana');
+    dugme('Excel indir',function(){ var k=K().y[yer]; if(!k.rows.length){ durum.textContent='Önce satır ekleyin.'; return; } excel(ad,k).then(function(b){ window.Rapor.indir(b,'Risk analizi - '+ad.replace(/[\\\/:*?"<>|]+/g,' ')+'.xlsx'); durum.textContent='Excel indirildi.'; },function(e){ durum.textContent='Excel hazırlanamadı: '+(e&&e.message||e); }); });
 
     var ekipK=E('details','depo-grup'); ekipK.appendChild(E('summary',null,'Risk değerlendirme ekibi (PDF imza alanı)')); ana.appendChild(ekipK);
     var ekipI=E('div','form'); ekipK.appendChild(ekipI);
@@ -149,10 +150,18 @@ window.Risk=(function(){
     satirlar();
   }
 
-  function yazdir(ad,k){
+  var RENK={'Tolerans gösterilemez':['#8b0000','#fff'],'Esaslı risk':['#e53935','#fff'],'Önemli risk':['#ffb300','#000'],'Olası risk':['#fff176','#000'],'Önemsiz risk':['#a5d6a7','#000']};
+  function excel(ad,k){
+    var S=k.rows.slice().sort(function(a,b){ return puan(b.o,b.f,b.s)-puan(a.o,a.f,a.s); });
+    var sut=[['No',4],['Bölüm / faaliyet',10],['Tehlike',14],['Risk ve sonuç',12],['Etkilenen',8],['Mevcut durum',10],['O',3],['F',3],['Ş',3],['Risk',5],['Sınıf',9],['Düzeltici ve önleyici tedbirler',16],['Sorumlu / termin',8],['O',3],['F',3],['Ş',3],['Risk',5],['Sınıf',9]];
+    var satir=S.map(function(r,i){ var p=puan(r.o,r.f,r.s), p2=puan(r.o2,r.f2,r.s2); return [String(i+1),[r.bolum,r.faaliyet].filter(Boolean).join(' / '),r.tehlike||'',[r.risk,r.sonuc].filter(Boolean).join('; '),r.etk||'',r.mevcut||'',String(r.o),String(r.f),String(r.s),sayiYaz(p),sinifi(p),r.onlem||'',[r.sorumlu,tr(r.termin)].filter(Boolean).join(' / '),String(r.o2),String(r.f2),String(r.s2),sayiYaz(p2),sinifi(p2)]; });
+    return Promise.resolve(window.Rapor.excel({baslik:'Risk Değerlendirmesi (Fine-Kinney) - Taslak',notlar:[ad+' · Tehlike sınıfı: '+k.sinif+' · Hazırlanma: '+tr(k.tarih)+' · Azami yenileme: '+gecerlilik(k.tarih,k.sinif)+(k.sgk?' · SGK sicil: '+k.sgk:''),'Risk = Olasılık x Frekans x Şiddet. 400 üstü tolerans gösterilemez, 200 ve üstü esaslı, 70 ve üstü önemli, 20 ve üstü olası, 20 altı önemsiz risk.'],bolumler:[{id:'risk',ad:'Risk tablosu',kisa:'Risk tablosu',bos:'',sutunlar:sut.map(function(c){ return {ad:c[0],gen:c[1]}; }),satirlar:satir}]}));
+  }
+  function yazdir(ad,k,F){
     var y=document.getElementById('yazdir'); if(!y){ y=document.createElement('div'); y.id='yazdir'; document.body.appendChild(y); }
     y.textContent=''; y.className='risk';
     function el(t,v,yer){ var e=document.createElement(t); if(v!=null) e.textContent=String(v); (yer||y).appendChild(e); return e; }
+    var lg=F&&F.logos&&F.logos.firma; if(lg&&lg.mode==='img'&&lg.data){ var im=document.createElement('img'); im.src=lg.data; im.alt=''; im.style.cssText='max-height:42px;max-width:180px;display:block;margin-bottom:4px'; y.appendChild(im); }
     el('h1','Risk Değerlendirmesi (Fine-Kinney) - Taslak');
     el('p',ad+' · Tehlike sınıfı: '+k.sinif+' · Hazırlanma: '+tr(k.tarih)+' · Azami yenileme: '+gecerlilik(k.tarih,k.sinif)+(k.sgk?' · SGK sicil: '+k.sgk:''));
     el('p','Risk = Olasılık x Frekans x Şiddet. 400 üstü tolerans gösterilemez, 200-400 esaslı, 70-200 önemli, 20-70 olası, 20 altı önemsiz risk.');
@@ -161,7 +170,7 @@ window.Risk=(function(){
     var tb=el('tbody',null,t);
     k.rows.slice().sort(function(a,b){ return puan(b.o,b.f,b.s)-puan(a.o,a.f,a.s); }).forEach(function(r,i){
       var tr1=el('tr',null,tb), p=puan(r.o,r.f,r.s), p2=puan(r.o2,r.f2,r.s2);
-      [i+1,[r.bolum,r.faaliyet].filter(Boolean).join(' / '),r.tehlike,[r.risk,r.sonuc].filter(Boolean).join('; '),r.etk,r.mevcut,r.o,r.f,r.s,sayiYaz(p),sinifi(p),r.onlem,[r.sorumlu,tr(r.termin)].filter(Boolean).join(' / '),r.o2,r.f2,r.s2,sayiYaz(p2),sinifi(p2)].forEach(function(v){ el('td',v,tr1); });
+      [i+1,[r.bolum,r.faaliyet].filter(Boolean).join(' / '),r.tehlike,[r.risk,r.sonuc].filter(Boolean).join('; '),r.etk,r.mevcut,r.o,r.f,r.s,sayiYaz(p),sinifi(p),r.onlem,[r.sorumlu,tr(r.termin)].filter(Boolean).join(' / '),r.o2,r.f2,r.s2,sayiYaz(p2),sinifi(p2)].forEach(function(v,ix){ var td=el('td',v,tr1); var c=(ix===9||ix===10)?RENK[sinifi(p)]:((ix===16||ix===17)?RENK[sinifi(p2)]:null); if(c){ td.style.backgroundColor=c[0]; td.style.color=c[1]; td.style.fontWeight='bold'; } });
     });
     el('h2','Risk değerlendirme ekibi');
     var te=el('table'), ht=el('tr',null,el('thead',null,te)); ['Görev','Ad soyad','İmza'].forEach(function(h){ el('th',h,ht); });
