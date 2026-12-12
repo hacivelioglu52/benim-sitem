@@ -8,7 +8,10 @@ window.Hazirlik=(function(){
   var GUN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
   /* [kod, başlık, rozet rengi] */
   var BOLUM=[['hazirla','Hazırlanacak veya tamamlanacak','e-eksik'],['yerinde','Yerinde kontrol edilecek','e-yak'],['yaklasan','Yaklaşanlar','e-kontrol'],['bilgi','Bilgisi eksik: Teksen’den veya yerinde bakın','']];
-  var SEC={donem:'bugun',gun:'',ara:'',acik:{}};
+  var SEC={donem:'bugun',gun:'',ara:'',acik:{},fm:{pdf:true,docx:false,xlsx:false}};
+  /* Otomatik hazırlanabilen yıllık planlar: belge anahtarı → Yıllık alan türü */
+  var PLANTUR={calisma_plani_dosya:'cal',egitim_plani_dosya:'egt',degerlendirme_plani_dosya:'deg'};
+  var FMT=[['pdf','PDF'],['docx','Word'],['xlsx','Excel']];
 
   function gunEkle(iso,n){ return new Date(Date.UTC(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10)+n)).toISOString().slice(0,10); }
   function haftaGunu(iso){ return new Date(Date.UTC(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10))).getUTCDay(); }
@@ -63,18 +66,18 @@ window.Hazirlik=(function(){
   function hazirlik(V,sicil,gun,bugun,ortak){
     var r=ortak.f[sicil]; if(!r) return null;
     var M=[], docs=ortak.d[sicil], link=V.lk.byRec[sicil], v=ortak.v[sicil], s=ortak.s[sicil];
-    function ekle(b,tur,m,ek){ M.push({b:b,tur:tur||'',m:m,ek:ek||[]}); }
+    function ekle(b,tur,m,ek,k){ M.push({b:b,tur:tur||'',m:m,ek:ek||[],k:k||''}); }
 
     if(!docs||!Object.keys(docs).length) ekle('bilgi','Belge bilgisi alınmamış','Belge bilgisi alınmamış. Teksen’den belge bilgilerini alın.');
     else H.DTYPES.forEach(function(t){
       var e=H.docEval(t[0],docs[t[0]],r.tehlike,bugun), yazi=t[1]+': '+e.msg+(e.last?' (son dosya '+H.vTr(e.last)+')':'');
-      if(e.s==='yok'||e.s==='eski') ekle('hazirla',t[1],yazi);
+      if(e.s==='yok'||e.s==='eski') ekle('hazirla',t[1],yazi,[],t[0]);
       else if(e.s==='yak') ekle('yaklasan',t[1]+' (yaklaşıyor)',yazi);
       else if(e.s==='bil') ekle('bilgi',t[1]+' (tarih okunamadı)',yazi);
       /* Bugün güncel olup ziyaret gününe kadar süresi dolacaklar. Aylık sözleşme her ay döndüğü için bu kontrole girmez. */
       if(gun>bugun&&(e.s==='ok'||e.s==='yak')&&t[0]!=='sozlesme_dosya'){
         var z=H.docEval(t[0],docs[t[0]],r.tehlike,gun);
-        if(z.s==='eski') ekle('hazirla',t[1],t[1]+': ziyaret gününde yenilenmesi gerekecek');
+        if(z.s==='eski') ekle('hazirla',t[1],t[1]+': ziyaret gününde yenilenmesi gerekecek',[],t[0]);
       }
     });
 
@@ -207,6 +210,42 @@ window.Hazirlik=(function(){
     if(!ortak.k) ana.appendChild(E('p','bilgi uyari','Kontrol takvimi kayıtları okunamadı; kontrol ve ölçüm tarihleri listede yok.'));
     if(!ortak.z) ana.appendChild(E('p','bilgi uyari','Ziyaret formu kayıtları okunamadı; önceki formdan kalan işler listede yok.'));
     function al(x){ var k=x.sicil+'|'+x.d; if(!(k in bellek)) bellek[k]=x.sicil?hazirlik(V,x.sicil,x.d,bugun,ortak):null; return bellek[k]; }
+    /* ---- Evrak hazırlığı: eksik veya süresi geçmiş belgeler. Uyarı, belge Teksen'e yüklenip veri yeniden alınana kadar durur. ---- */
+    function evrakVar(h){ return h?h.maddeler.filter(function(k){ return k.b==='hazirla'&&k.k; }):[]; }
+    function kotonMu(sicil){ try{ return !!(window.Koton&&window.Koton.magazalar(V).some(function(m){ return m.sicil===sicil; })); }catch(e){ return false; } }
+    function istekler(x,h){
+      if(!h||!h.link||!window.Yillik||!UI.firma(h.link.fid)) return [];
+      var yil=(x.d||bugun).slice(0,4), out=[], gor={};
+      evrakVar(h).forEach(function(k){ var tur=PLANTUR[k.k]; if(!tur||gor[tur]) return; if(tur==='deg'&&kotonMu(x.sicil)) return; gor[tur]=1; out.push({fid:h.link.fid,sube:h.link.sube,tur:tur,yil:yil,ad:x.ad}); });
+      return out;
+    }
+    function gitLink(k,h,x){
+      if(!h||!h.link||!window.Akis) return null;
+      var F=UI.firma(h.link.fid); if(!F) return null;
+      var t; try{ t=window.Akis.hedef(UI,F,h.link.sube,h.r,k.k); }catch(e){ t=null; }
+      if(!t||!t.href) return null;
+      var a=E('a','haz-git',t.yazi+' ›'); a.href=t.href; if(t.once) a.addEventListener('click',function(){ try{ t.once(); }catch(e){} }); return a;
+    }
+    function fmSec(yer){
+      var d=E('div','haz-fm'); d.appendChild(E('span','not','Biçim: '));
+      FMT.forEach(function(x){ var l=E('label','secim'), c=document.createElement('input'); c.type='checkbox'; c.checked=!!SEC.fm[x[0]]; c.addEventListener('change',function(){ SEC.fm[x[0]]=c.checked; }); l.appendChild(c); l.appendChild(E('span',null,' '+x[1]+' ')); d.appendChild(l); });
+      yer.appendChild(d);
+    }
+    async function topluYap(req,btn,durum,ad){
+      var fm=FMT.map(function(x){ return x[0]; }).filter(function(k){ return SEC.fm[k]; });
+      function st(m,h){ durum.textContent=m||''; durum.className='durum'+(h?' hata':''); }
+      if(!req.length){ st('Otomatik hazırlanabilen yıllık plan yok.',true); return; }
+      if(!fm.length){ st('En az bir dosya biçimi seçin.',true); return; }
+      var bos=req.filter(function(q){ return q.tur==='deg'&&!window.Yillik.degHazirMi(UI,q.fid,q.sube,q.yil); }).length;
+      if(bos&&!confirm(bos+' yerin değerlendirme raporu henüz hazırlanmadı; bunlar boş taslak olarak çıkacak. Devam edilsin mi?')) return;
+      btn.disabled=true;
+      try{
+        var r=await window.Yillik.toplu(UI,req,fm,st);
+        if(r.blob){ window.Rapor.indir(r.blob,window.Yillik.guv(ad)+'.zip'); st(r.n+' dosya hazırlandı ve indirildi.'+(r.hata.length?' Hazırlanamayan '+r.hata.length+': '+r.hata.join(' | '):''),!!r.hata.length); }
+        else st('Hazırlanamadı: '+r.hata.join(' | '),true);
+      }catch(e){ st('Hazırlanamadı: '+(e&&e.message||e),true); }
+      btn.disabled=false;
+    }
 
     var uy=window.Program.sonHaftaUyarisi(R,bugun); if(uy&&V.data.f.length) ana.appendChild(E('p','bilgi uyari son-hafta',uy));
     var cipler=E('div','cipler'); cipler.setAttribute('role','group'); cipler.setAttribute('aria-label','Dönem'); ana.appendChild(cipler);
@@ -235,7 +274,7 @@ window.Hazirlik=(function(){
       if(h) BOLUM.forEach(function(b){ if(h.say[b[0]]) sy.push({hazirla:'hazırlanacak',yerinde:'yerinde bakılacak',yaklasan:'yaklaşan',bilgi:'bilgisi eksik'}[b[0]]+': '+h.say[b[0]]); });
       var alt=[x.d&&onek==='kacan'?gunYazi(x.d):'',x.hedef&&!x.d?'Hedef tarih '+H.vTr(x.hedef):'',h?(sy.join(' · ')||'Kayıtlara göre eksik görünmüyor'):'Hazırlık listesi çıkarılamadı'];
       alt.filter(Boolean).forEach(function(y){ ad.appendChild(E('small',null,y)); });
-      s.appendChild(ad); s.appendChild(E('span','rozet'+(rz[1]?' '+rz[1]:''),rz[0])); d.appendChild(s);
+      s.appendChild(ad); s.appendChild(E('span','rozet'+(rz[1]?' '+rz[1]:''),rz[0])); var ev=evrakVar(h); if(ev.length) s.appendChild(E('span','rozet e-eksik haz-evrak','Evrak: '+ev.length+' eksik')); d.appendChild(s);
       var ic=E('div','haz-ic'); d.appendChild(ic); var cizildi=false;
       function ciz(){
         if(cizildi) return; cizildi=true;
@@ -245,7 +284,7 @@ window.Hazirlik=(function(){
         BOLUM.forEach(function(b){
           var L=h.maddeler.filter(function(k){ return k.b===b[0]; }); if(!L.length) return;
           ic.appendChild(E('h4',null,b[1])); var ul=E('ul');
-          L.forEach(function(k){ var li=E('li',null,k.m); if(k.ek.length){ var a=E('ul'); k.ek.forEach(function(y){ a.appendChild(E('li',null,y)); }); li.appendChild(a); } ul.appendChild(li); });
+          L.forEach(function(k){ var li=E('li',null,k.m); if(k.k){ var gl=gitLink(k,h,x); if(gl){ li.appendChild(document.createTextNode(' ')); li.appendChild(gl); } } if(k.ek.length){ var a=E('ul'); k.ek.forEach(function(y){ a.appendChild(E('li',null,y)); }); li.appendChild(a); } ul.appendChild(li); });
           ic.appendChild(ul);
         });
         if(!h.maddeler.length) ic.appendChild(E('p',null,'Kayıtlara göre eksik görünmüyor. Bu, yerinde kontrol gerekmediği anlamına gelmez.'));
@@ -254,6 +293,13 @@ window.Hazirlik=(function(){
           var a1=E('a',null,'Şube panosu ›'); a1.href=UI.panoAdres(h.link.fid,h.link.sube); is_.appendChild(a1);
           var a2=E('a',null,'Ziyaret formu ›'); a2.href='#ziyaret/'+encodeURIComponent(h.link.fid)+'/'+encodeURIComponent(h.link.sube); is_.appendChild(a2);
           ic.appendChild(is_);
+          var rq=istekler(x,h);
+          if(rq.length){
+            var yb=E('div','bilgi haz-toplu'); yb.appendChild(E('p','not','Bu yerin eksik yıllık planları ('+rq.map(function(q){ return window.Yillik.TUR[q.tur].ad.toLowerCase()+' '+q.yil; }).join(', ')+') bu cihazda hazırlanıp indirilir.'));
+            fmSec(yb); var bt1=E('button','dugme ana','Bu yerin eksik planlarını hazırla'); bt1.type='button'; var du1=E('p','durum'); du1.setAttribute('role','status');
+            bt1.addEventListener('click',function(){ topluYap(rq,bt1,du1,'Hazırlık '+x.ad+' '+(x.d||bugun)); });
+            yb.appendChild(bt1); yb.appendChild(du1); ic.appendChild(yb);
+          }
         }
       }
       d.open=!!SEC.acik[anahtar]; if(d.open) ciz();
@@ -286,6 +332,27 @@ window.Hazirlik=(function(){
       var say=E('p','not'); say.setAttribute('role','status'); say.textContent=gelecek.length+' ziyaret'+(kacan.length?' · '+kacan.length+' planlanan ziyaretin kaydı yok':'')+(yapilan.length?' · '+yapilan.length+' tanesinin kaydı var':''); yer.appendChild(say);
 
       var hazirlanacak=gelecek.concat(kacan), O=ozet(hazirlanacak,al);
+      (function evrakKutu(){
+        var yerlerE=[], gor={}, toplam=0, reqs=[];
+        hazirlanacak.forEach(function(x){ if(!x.sicil||gor[x.sicil]) return; gor[x.sicil]=1; var h=al(x), ev=evrakVar(h); if(!ev.length) return; toplam+=ev.length; yerlerE.push({x:x,h:h,ev:ev}); istekler(x,h).forEach(function(q){ reqs.push(q); }); });
+        if(!yerlerE.length) return;
+        var kt=E('div','bilgi uyari haz-evrak-kutu'); kt.setAttribute('role','status');
+        kt.appendChild(E('p',null,'Ziyaretten önce hazırlanacak evrak var: '+yerlerE.length+' yerde '+toplam+' evrak eksik veya süresi geçmiş.'));
+        kt.appendChild(E('p','not','Bu uyarı, evrak Teksen’e yüklenip Teksen verisi yeniden alınana kadar durur; evrağı bu cihazda hazırlamak uyarıyı kaldırmaz.'));
+        var dd=E('details','haz-evrak-liste'); dd.appendChild(E('summary',null,'Hangi yerde hangi evrak ('+yerlerE.length+' yer)'));
+        yerlerE.forEach(function(y){
+          dd.appendChild(E('h4',null,y.x.ad+(y.x.d?' · '+H.vTr(y.x.d):'')));
+          var ul=E('ul'); y.ev.forEach(function(k){ var li=E('li',null,k.m+' '); var g=gitLink(k,y.h,y.x); if(g) li.appendChild(g); ul.appendChild(li); }); dd.appendChild(ul);
+        });
+        kt.appendChild(dd);
+        if(reqs.length){
+          var hb=E('div','haz-toplu'); hb.appendChild(E('p','not','Otomatik hazırlanabilenler: yıllık eğitim planı, yıllık çalışma planı ve yıllık değerlendirme raporu ('+reqs.length+' dosya türü, '+reqs.map(function(q){ return q.ad; }).filter(function(v,i,a){ return a.indexOf(v)===i; }).length+' yer). Diğer evraklar için yukarıdaki bağlantılar ilgili sayfayı açar.'));
+          fmSec(hb); var tb=E('button','dugme ana','Yıllık planları toplu hazırla (ZIP)'); tb.type='button'; var td=E('p','durum'); td.setAttribute('role','status');
+          tb.addEventListener('click',function(){ topluYap(reqs,tb,td,'Ziyaret öncesi hazırlık '+a[0]+(a[1]!==a[0]?' '+a[1]:'')); });
+          hb.appendChild(tb); hb.appendChild(td); kt.appendChild(hb);
+        }
+        yer.appendChild(kt);
+      })();
       if(hazirlanacak.length||gecikmis.length){
         var ck=E('div','bilgi cikti');
         var gl=E('label','secim kutucuk'), gc=E('input'); gc.type='checkbox'; gc.checked=!!SEC.gecikmisEkle; gl.appendChild(gc); gl.appendChild(document.createTextNode(' Gecikmiş veya zamanı gelmiş diğer yerleri de ekle ('+gecikmis.length+')'));

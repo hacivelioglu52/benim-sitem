@@ -112,10 +112,41 @@ window.Yillik=(function(){
     ciz();
   }
 
+
+  /* Dışarıdan kullanım (Ziyaret takvimi): hiçbir kayıt yazmaz. İstek: {fid,sube,tur,yil,ad}.
+     Dosyalar ZIP içinde firma/şube klasörlerine konur; bir istek hata verirse diğerleri sürer. */
+  async function tekDosya(UI,tur,fid,sube,fm,yil){
+    if(tur==='deg'){
+      var y=window.Degerlendirme.yerler(UI).filter(function(q){ return q.F.id===fid&&q.sube===sube; })[0];
+      if(!y) throw new Error('Rapor yeri bulunamadı.');
+      return window.Degerlendirme.dosya(UI,y,String(yil),fm);
+    }
+    window.Plan.sessiz=true; window.Plan.sayfa(UI);
+    if(typeof window.__planDosya!=='function') throw new Error('Plan hazırlanamadı: kayıtlı firma bulunamadı.');
+    return window.__planDosya(UI.firma(fid),tur,sube,fm,String(yil));
+  }
+  function degHazirMi(UI,fid,sube,yil){
+    var y=window.Degerlendirme.yerler(UI).filter(function(q){ return q.F.id===fid&&q.sube===sube; })[0];
+    return !!(y&&window.Degerlendirme.hazirMi(y,String(yil)));
+  }
+  async function topluZip(UI,istekler,fmler,durum){
+    var z=new JSZip(), say={}, n=0, hata=[], top=istekler.length*fmler.length;
+    for(var i=0;i<istekler.length;i++){ var q=istekler[i];
+      for(var j=0;j<fmler.length;j++){
+        if(durum) durum('Hazırlanıyor '+(++n)+' / '+top+': '+q.ad+' · '+TUR[q.tur].ad);
+        try{ var r=await tekDosya(UI,q.tur,q.fid,q.sube,fmler[j],q.yil); var yol=guv(q.ad)+'/'+r.name; z.file(ad2k(yol,say),r.blob); }
+        catch(e){ hata.push(q.ad+' · '+TUR[q.tur].ad+' ('+fmler[j]+'): '+(e&&e.message||e)); }
+      }
+    }
+    var ok=top-hata.length; if(!ok) return {blob:null,n:0,hata:hata};
+    return {blob:await z.generateAsync({type:'blob',mimeType:'application/zip'}),n:ok,hata:hata};
+  }
+  function ad2k(ad,say){ if(!say[ad]){ say[ad]=1; return ad; } say[ad]++; return ad.replace(/(\.\w+)$/,' ('+say[ad]+')$1'); }
+
   function sayfa(UI,tur,fid,sb){
     if(!tur||!TUR[tur]) return ana(UI);
     if(!fid) return firmalar(UI,tur);
     return firma(UI,tur,fid,sb);
   }
-  return {sayfa:sayfa,TUR:TUR};
+  return {sayfa:sayfa,TUR:TUR,tek:tekDosya,toplu:topluZip,degHazirMi:degHazirMi,guv:guv};
 })();

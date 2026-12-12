@@ -1383,6 +1383,13 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - Yazı boyutu küçültülmeden yönetmelik sütunu genişletildi, sayfa kırma eşiği gevşetildi; örnek çalışma planı 3 yerine 2 sayfa.
 - Kullanıcı için "Kerem İGU kontrol şeması" (Docs) hazırlandı; kullanıcı kontrol ettikçe sonuç bildirecek. Koton: kullanıcı hatırlatana kadar hatırlatma yapılmayacak.
 
+## v164 — Ziyaret öncesi evrak hazırlığı (Takvim)
+- hazirlik.js: hazırlık maddelerine belge anahtarı (`k`) eklendi. Takvimde dönem başında "Ziyaretten önce hazırlanacak evrak var" uyarı kutusu, yer kartında "Evrak: N eksik" rozeti, her maddede ilgili sayfaya "Hazırla ›" bağlantısı (Akis.hedef).
+- Toplu: dönem için "Yıllık planları toplu hazırla (ZIP)", yer bazında "Bu yerin eksik planlarını hazırla". Yalnız yıllık eğitim, çalışma, değerlendirme otomatik; Koton mağazası değerlendirmesi hariç. Yıl = ziyaret yılı. Firma/şube klasörlü ZIP; biri hata verirse diğerleri sürer.
+- yillik.js: dışa açık `tek`, `toplu`, `degHazirMi`, `guv`.
+- Uyarı, belge Teksen'e yüklenip veri yeniden alınana kadar durur. Hiçbir "hazırlandı" kaydı tutulmaz (iki cihaz ve yedek yükü yok).
+- Kullanıcı: Koton için hatırlatma yapma, kendisi hatırlatana kadar.
+
 BEKLEYENLER (v161 sonrası, yeni sohbet için)
 Kullanıcı telefonda deneyip bildirecek:
 1. Yıllık planlar (`#yillik`): üç alan, ZIP ve şube şube indirme, PDF görünümü; değerlendirme raporunda "hazırlanmamış şube boş taslak" davranışı.
