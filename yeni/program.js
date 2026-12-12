@@ -210,5 +210,5 @@ window.Program=(function(){
     if(mod==='plan'){ liste.hidden=true; sayac.hidden=true; cizPlan(); } else { planYer.hidden=true; cizListe(); }
   }
 
-  return {sayfa:sayfa,hesapla:hesapla,sonHaftaUyarisi:sonHaftaUyarisi};
+  return {sayfa:sayfa,hesapla:hesapla,sonHaftaUyarisi:sonHaftaUyarisi,disari:function(V){ var D=disarida(V); return function(r){ return D.kayit(r); }; }};
 })();

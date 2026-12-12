@@ -91,5 +91,5 @@ window.Hesap=(function(){
       L.forEach(function(k){ var asil=k; for(var i=0;i<L.length;i++){ var m=L[i]; if(m===k) break; if(kok[m]===m&&(k===m||k.indexOf(m+' ')===0)){ asil=m; break; } } kok[k]=asil; });
       return function(ad){ var k=grupAnahtar(ad); return kok[k]||k; }; }
     function yerAd(r){ var s=yerSube(r); return (r.ad||'(adsız)')+(s?' · '+s:''); }
-    return {grupHarita:grupHarita,grupAnahtar:grupAnahtar,yerSube:yerSube,yerAd:yerAd,ozet:ozet,today:today,trd:trd,vTr:vTr,visitStats:visitStats,docEval:docEval,staffStats:staffStats,DTYPES:DTYPES,CORE:CORE,EGY:EGY,dayNum:dayNum};
+    return {grupHarita:grupHarita,grupAnahtar:grupAnahtar,yerSube:yerSube,yerAd:yerAd,ozet:ozet,today:today,vDate:vDate,trd:trd,vTr:vTr,visitStats:visitStats,docEval:docEval,staffStats:staffStats,DTYPES:DTYPES,CORE:CORE,EGY:EGY,dayNum:dayNum};
 })();

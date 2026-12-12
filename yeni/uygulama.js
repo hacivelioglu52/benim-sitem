@@ -426,6 +426,23 @@
     kutu(g,{sayi:rows.filter(function(m){ return m.pts>0; }).length,ad:'Öncelikli liste',alt:'en önemliden başlar',tik:function(){ ac('Öncelikli liste',rows.filter(function(m){ return m.pts>0; }).map(recSatir),'Uyarı yok.'); }});
     kategoriler().forEach(function(x){ kutu(g,{sayi:x.sayi,ad:x.ad,ton:x.sayi?'uyari':'iyi',tik:x.tik}); });
     try{ var es=window.Hazirlik&&window.Hazirlik.evrakSayim(V); if(es){ kutu(g,{sayi:es.yer,ad:'Ziyaretten önce hazırlanacak evrak',alt:es.yer?es.evrak+' evrak · bu ay ve gelecek ay · Takvim’de açılır':'bu ay ve gelecek ay için eksik yok',ton:es.yer?'uyari':'iyi',tik:function(){ window.Hazirlik.donemSec(es.donem); location.hash='#takvim'; }}); } }catch(e){}
+    /* Yıl sonu hazırlığı: Aralık'ta yeni yılın eğitim/çalışma planı, Aralık-Ocak'ta biten yılın değerlendirme raporu */
+    try{ var yy=window.Hazirlik&&window.Hazirlik.yeniYil(V,UI);
+      [['egt','Yeni yıl planları','yıllık eğitim ve çalışma planı',['egt','cal']],['deg','Yıllık değerlendirme raporları','biten yılın raporu',['deg']]].forEach(function(t){
+        var o=yy&&yy[t[0]]; if(!o||!o.ac) return;
+        var L=o.liste, adet=L.length;
+        kutu(g,{sayi:adet,ad:t[1]+' ('+o.yil+')',alt:adet?adet+' şube · '+t[2]+' eksik':'eksik yok',ton:adet?'uyari':'iyi',tik:function(){
+          var satirlar=[];
+          if(adet) satirlar.push({b:'Hepsini hazırla (ZIP, PDF)',a:'her şube için ayrı dosya; bu cihaza iner',tik:async function(){
+            var req=[]; L.forEach(function(u){ t[3].forEach(function(tur){ if(tur==='deg'||u[tur]) req.push({fid:u.fid,sube:u.sube,tur:tur,yil:String(o.yil),ad:u.ad}); }); });
+            if(t[0]==='deg'&&!confirm('Hazırlanmamış değerlendirme raporları boş taslak olarak çıkar. Devam edilsin mi?')) return;
+            try{ var r=await window.Yillik.toplu(UI,req,['pdf'],function(m){ penB.textContent=m; }); penB.textContent=t[1]+' ('+o.yil+')';
+              if(r.blob){ window.Rapor.indir(r.blob,window.Yillik.guv(t[1]+' '+o.yil)+'.zip'); alert(r.n+' dosya hazırlandı ve indirildi.'+(r.hata.length?' Hazırlanamayan: '+r.hata.length:'')); } else alert('Hazırlanamadı: '+r.hata.join(' | ')); }
+            catch(e){ alert('Hazırlanamadı: '+(e&&e.message||e)); } }});
+          L.forEach(function(u){ var eks=t[0]==='deg'?['rapor']:[u.egt?'eğitim':'',u.cal?'çalışma':''].filter(Boolean);
+            satirlar.push({b:u.ad,a:eks.join(' + ')+' eksik · açıp hazırla',href:'#yillik/'+(t[0]==='deg'?'deg':(u.egt?'egt':'cal'))+'/'+encodeURIComponent(u.fid)+'/'+encodeURIComponent(u.sube||'~')}); });
+          ac(t[1]+' ('+o.yil+')',satirlar,'Eksik yok.'); }}); });
+    }catch(e){}
     var is=window.UygKapat.sayim(V.data.u);
     if(is.elle) ana.appendChild(E('p','bilgi',is.elle+' uygunsuzluk sizin işaretinizle kapalı sayılıyor (Teksen’de açık). Eski uygulamanın sayıları bu yüzden farklı olabilir.'));
     if(is.kontrol) ana.appendChild(E('p','bilgi uyari',is.kontrol+' kapatma işareti kontrol edilmeli: kayıt Teksen’de güncellenmiş ve açık sayılıyor.'));

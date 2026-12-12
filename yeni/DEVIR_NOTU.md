@@ -11,3 +11,11 @@
 
 ## v171
 - Yıllık plan listelerinde sıra tutarlı: Firma geneli başta, şubeler sonra, "tüm şubeler birlikte" sonda.
+
+## v172
+- Uyarılar: yıl sonu hazırlığı kutuları (`Hazirlik.yeniYil(V,UI)`, kayıt yazmaz).
+  - 1-31 Aralık: "Yeni yıl planları (gelecek yıl)": şubede gelecek yıla ait (tarihi >= 1 Ocak) eğitim/çalışma planı dosyası Teksen verisinde yoksa eksik sayılır.
+  - 1 Aralık-31 Ocak: "Yıllık değerlendirme raporları (biten yıl)": tarihi >= biten yılın 1 Aralığı olan dosya yoksa eksik; Koton hariç.
+  - Kutuya basınca pencere: "Hepsini hazırla (ZIP, PDF)" + şube şube bağlantılar (#yillik/...). Akkurtlar, pasif/arşiv ve belge verisi hiç alınmamış kayıtlar dışarıda.
+  - Uyarı, Teksen'de yeni tarihli belge görünene kadar kalkmaz (işaret saklanmaz).
+- `Program.disari(V)` ve `Hesap.vDate` dışa açıldı.

@@ -178,6 +178,31 @@ window.Hazirlik=(function(){
     sonuc.donem=sonuc.ay.yer?'ay':'gelecekay';
     return sonuc;
   }
+  /* Yıl sonu hazırlığı (kayıt yazmaz): 1-31 Aralık: gelecek yılın eğitim ve çalışma planı; 1 Aralık-31 Ocak: biten yılın değerlendirme raporu.
+     Uyarı, Teksen verisinde yeni belge görünene kadar durur. Akkurtlar, pasif/arşiv ve Koton (değerlendirme) dışarıda. */
+  function yeniYil(V,UI){
+    var bugun=H.today(), ay=+bugun.slice(5,7), y=+bugun.slice(0,4);
+    var s={egt:{ac:ay===12,yil:y+1,liste:[]},deg:{ac:ay===12||ay===1,yil:ay===12?y:y-1,liste:[]}};
+    if(!V||!V.data||!V.data.f||(!s.egt.ac&&!s.deg.ac)) return s;
+    var dis=window.Program.disari(V), dm={}, bos={}, birim={};
+    V.data.d.forEach(function(x){ dm[x.sicil]=x.docs||null; });
+    function yilVar(files,min){ return (files||[]).some(function(f){ var d=H.vDate(f&&f.tarih); return d&&d>=min; }); }
+    function koton(sicil){ try{ return !!(window.Koton&&window.Koton.magazalar(V).some(function(m){ return m.sicil===sicil; })); }catch(e){ return false; } }
+    V.data.f.forEach(function(r){
+      var l=V.lk.byRec[r.sicil]; if(!l||!UI.firma(l.fid)||dis(r)) return;
+      var d=dm[r.sicil]; if(!d||!Object.keys(d).length) return; /* belge verisi hiç alınmamış kayıt */
+      var k=l.fid+'|'+l.sube, u=birim[k]||(birim[k]={fid:l.fid,sube:l.sube,ad:r.ad,egt:false,cal:false,deg:false,var:{egt:false,cal:false,deg:false}});
+      if(s.egt.ac){ var m=s.egt.yil+'-01-01';
+        if(yilVar(d.egitim_plani_dosya,m)) u.var.egt=true; if(yilVar(d.calisma_plani_dosya,m)) u.var.cal=true; }
+      if(s.deg.ac&&!koton(r.sicil)){ if(yilVar(d.degerlendirme_plani_dosya,s.deg.yil+'-12-01')) u.var.deg=true; u.degUygun=true; }
+      u.egtUygun=true;
+    });
+    Object.keys(birim).forEach(function(k){ var u=birim[k];
+      if(s.egt.ac&&u.egtUygun){ u.egt=!u.var.egt; u.cal=!u.var.cal; if(u.egt||u.cal) s.egt.liste.push(u); }
+      if(s.deg.ac&&u.degUygun&&!u.var.deg) s.deg.liste.push(u); });
+    ['egt','deg'].forEach(function(t){ s[t].liste.sort(function(a,b){ return String(a.ad).localeCompare(String(b.ad),'tr'); }); });
+    return s;
+  }
   function donemSec(d){ SEC.donem=d; SEC.gun=''; }
 
   function durumYazi(V){
@@ -445,5 +470,5 @@ window.Hazirlik=(function(){
     ciz();
   }
 
-  return {sayfa:sayfa,evrakSayim:evrakSayim,donemSec:donemSec,cikti:cikti,durumYazi:durumYazi,aralik:aralik,liste:liste,hazirlik:hazirlik,hazirVeri:hazirVeri};
+  return {sayfa:sayfa,yeniYil:yeniYil,evrakSayim:evrakSayim,donemSec:donemSec,cikti:cikti,durumYazi:durumYazi,aralik:aralik,liste:liste,hazirlik:hazirlik,hazirVeri:hazirVeri};
 })();
