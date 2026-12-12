@@ -5,3 +5,6 @@
 
 ## v169
 - Bugün sayfası: tarih kutusu tam genişlik, büyük (`.bg-tarih`). Pano, depo, personel, risk sayfaları telefonda incelendi; değişiklik gerekmedi.
+
+## v170
+- Tüm sayfalar telefon boyutunda gözden geçirildi (51 ekran). Düzeltilen: Eğitim içerikleri "Kime verilecek" seçicisi tam genişlik (`label.form-alan`). Diğer sayfalarda değişiklik gerekmedi.
