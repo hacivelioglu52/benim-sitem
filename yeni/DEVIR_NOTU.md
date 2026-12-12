@@ -8,3 +8,6 @@
 
 ## v170
 - Tüm sayfalar telefon boyutunda gözden geçirildi (51 ekran). Düzeltilen: Eğitim içerikleri "Kime verilecek" seçicisi tam genişlik (`label.form-alan`). Diğer sayfalarda değişiklik gerekmedi.
+
+## v171
+- Yıllık plan listelerinde sıra tutarlı: Firma geneli başta, şubeler sonra, "tüm şubeler birlikte" sonda.

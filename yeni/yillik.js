@@ -47,6 +47,7 @@ window.Yillik=(function(){
     } else {
       UI.birimler(F).forEach(function(u){ satirlar.push({ad:u.sube||'Firma geneli',sube:u.sube}); });
     }
+    satirlar.sort(function(x,y){ var r=function(s){ return s.sube==='*'?2:(s.sube?1:0); }; return r(x)-r(y); }); /* Firma geneli hep başta, 'tüm şubeler' sonda (kararlı sıra) */
     if(TEK) satirlar=satirlar.filter(function(s){ return s.sube===sbAd; });
     if(!satirlar.length){ a.appendChild(E('p','bilgi','Bu firmada hazırlanabilecek yer yok.')); return; }
     var durum=E('p','durum'); durum.setAttribute('role','status');
