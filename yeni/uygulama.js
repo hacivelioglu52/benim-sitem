@@ -422,6 +422,7 @@
     var g=izgara(), rows=sirali();
     kutu(g,{sayi:rows.filter(function(m){ return m.pts>0; }).length,ad:'Öncelikli liste',alt:'en önemliden başlar',tik:function(){ ac('Öncelikli liste',rows.filter(function(m){ return m.pts>0; }).map(recSatir),'Uyarı yok.'); }});
     kategoriler().forEach(function(x){ kutu(g,{sayi:x.sayi,ad:x.ad,alt:'firma/şube',ton:x.sayi?'uyari':'iyi',tik:x.tik}); });
+    try{ var es=window.Hazirlik&&window.Hazirlik.evrakSayim(V); if(es){ kutu(g,{sayi:es.yer,ad:'Ziyaretten önce hazırlanacak evrak',alt:es.yer?es.evrak+' evrak · bu ay ve gelecek ay · Takvim’de açılır':'bu ay ve gelecek ay için eksik yok',ton:es.yer?'uyari':'iyi',tik:function(){ window.Hazirlik.donemSec(es.donem); location.hash='#takvim'; }}); } }catch(e){}
     var is=window.UygKapat.sayim(V.data.u);
     if(is.elle) ana.appendChild(E('p','bilgi',is.elle+' uygunsuzluk sizin işaretinizle kapalı sayılıyor (Teksen’de açık). Eski uygulamanın sayıları bu yüzden farklı olabilir.'));
     if(is.kontrol) ana.appendChild(E('p','bilgi uyari',is.kontrol+' kapatma işareti kontrol edilmeli: kayıt Teksen’de güncellenmiş ve açık sayılıyor.'));

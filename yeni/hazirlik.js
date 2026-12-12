@@ -160,6 +160,26 @@ window.Hazirlik=(function(){
     return sira.map(function(t){ return m[t]; }).sort(function(a,c){ return (b[a.b]-b[c.b])||(c.yerler.length-a.yerler.length)||a.tur.localeCompare(c.tur,'tr'); });
   }
 
+  /* Bu ay ve gelecek ay ziyaretlerinde eksik veya süresi geçmiş evrak (Uyarılar sayfası için). Kayıt yazmaz. */
+  function evrakSayim(V){
+    var sonuc={ay:{yer:0,evrak:0},gelecekay:{yer:0,evrak:0},yer:0,evrak:0,donem:'ay'};
+    if(!V.data.f.length) return sonuc;
+    var bugun=H.today(), R=window.Program.hesapla(V,bugun), ortak=hazirVeri(V,bugun), gor={};
+    ['ay','gelecekay'].forEach(function(d){
+      var a=aralik(d,bugun,''), L=liste(R,a[0],a[1],bugun), ge={};
+      L.gelecek.concat(L.kacan).forEach(function(x){
+        if(!x.sicil||ge[x.sicil]) return; ge[x.sicil]=1;
+        var h=hazirlik(V,x.sicil,x.d,bugun,ortak); if(!h) return;
+        var n=h.maddeler.filter(function(k){ return k.b==='hazirla'&&k.k; }).length; if(!n) return;
+        sonuc[d].yer++; sonuc[d].evrak+=n;
+        if(!gor[x.sicil]){ gor[x.sicil]=1; sonuc.yer++; sonuc.evrak+=n; }
+      });
+    });
+    sonuc.donem=sonuc.ay.yer?'ay':'gelecekay';
+    return sonuc;
+  }
+  function donemSec(d){ SEC.donem=d; SEC.gun=''; }
+
   function durumYazi(V){
     if(!V.data.f.length) return 'Teksen verisi yok';
     var bugun=H.today(), R=window.Program.hesapla(V,bugun), L=liste(R,bugun,bugun,bugun);
@@ -424,5 +444,5 @@ window.Hazirlik=(function(){
     ciz();
   }
 
-  return {sayfa:sayfa,cikti:cikti,durumYazi:durumYazi,aralik:aralik,liste:liste,hazirlik:hazirlik,hazirVeri:hazirVeri};
+  return {sayfa:sayfa,evrakSayim:evrakSayim,donemSec:donemSec,cikti:cikti,durumYazi:durumYazi,aralik:aralik,liste:liste,hazirlik:hazirlik,hazirVeri:hazirVeri};
 })();

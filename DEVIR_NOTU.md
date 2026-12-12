@@ -1390,6 +1390,10 @@ Kullanıcı atanmış İSG uzmanıdır; izinsiz ve habersiz işlem/iş yapamaz. 
 - Uyarı, belge Teksen'e yüklenip veri yeniden alınana kadar durur. Hiçbir "hazırlandı" kaydı tutulmaz (iki cihaz ve yedek yükü yok).
 - Kullanıcı: Koton için hatırlatma yapma, kendisi hatırlatana kadar.
 
+## v165 — Uyarılar'a evrak hazırlığı kutusu
+- Program > Uyarılar: "Ziyaretten önce hazırlanacak evrak" kutusu (bu ay + gelecek ay, yer ve evrak sayısı). Basınca Takvim açılır, dönem otomatik seçilir (Hazirlik.evrakSayim, donemSec).
+- Bekleyen: sayfa düzeni sadeleştirme (kullanıcı "çok karışık" dedi; öneri onay bekliyor).
+
 BEKLEYENLER (v161 sonrası, yeni sohbet için)
 Kullanıcı telefonda deneyip bildirecek:
 1. Yıllık planlar (`#yillik`): üç alan, ZIP ve şube şube indirme, PDF görünümü; değerlendirme raporunda "hazırlanmamış şube boş taslak" davranışı.
