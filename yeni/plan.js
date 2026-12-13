@@ -329,7 +329,7 @@ window.Plan=(function(){
     /* ayrıntılı plan */
     var ck=JSON.parse(JSON.stringify(P['cal-kap'])).filter(function(r){ return !/^Toz/.test(r.n); }), ek=JSON.parse(JSON.stringify(P['egt-kap']));
     var j=bul(ck,function(r){ return /^9\. Sözleşmeler/.test(r.n); }); if(j<0) j=ck.length;
-    Array.prototype.splice.apply(ck,[j,0,g("Mutfak ve gıda işine özgü kontroller")].concat(calEk(true)));
+    Array.prototype.splice.apply(ck,[j,0,g("9. Mutfak ve gıda işine özgü kontroller")].concat(calEk(true)));
     P['cal-kap-yem']=ck;
     var j2=bul(ek,function(r){ return /^İSG Kurulu üyelerine eğitim/.test(r.n); }); if(j2<0) j2=ek.length;
     Array.prototype.splice.apply(ek,[j2,0].concat(egtEk())); P['egt-kap-yem']=ek;
@@ -380,7 +380,7 @@ window.Plan=(function(){
   function effM(r){ if(r.mu) return r.m; var m=r.vz?visits():((r.mh)?(r.mh[st.hz]||r.m):r.m); if(st.type==='egt'&&!r.g&&!r.vz&&(st.vz!=='a'||+st.ps>1)&&m.length<12) m=snap(m); if(!r.g&&!r.vz) m=clipS(m); return m; }
   function xcOn(){ return st.type==='egt'&&st.xc==='1'; }
   function refView(){ var bb=st.type==='egt'?REFT.eb:REFT.cb, o=[]; bb.forEach(function(pg,pi){ pg.forEach(function(b,ix){ var nm=(b[2]||'').trim(); if(nm.length<3||/^-? ?KİŞİSEL KORUYUCU|^KONTROLLERİ$/i.test(nm)) return; if(!refEx(st.type+':'+pi+':'+ix)) return; o.push({n:nm.replace(/\s+/g,' '),s:'',y:'',d:'',m:refMonths(b,ix,pi),py:'İşyeri',pk:'Tüm çalışanlar',ph:''}); }); }); return o; }
-  function view(){ if(st.lay==='ref') return refView(); var gy='İşyeri', gk='Tüm çalışanlar', gh='Konu hakkında bilgi ve farkındalık kazandırmak'; return rowsOf().filter(function(r){ return (r.n||'').trim() && !(r.k&&st.emp!=='ge'); }).map(function(r){ var c=Object.assign({},r); c.s=tok(r.s); c.y=tok(r.y); c.d=tok(r.d); c.m=effM(r); if(r.g){ gy=r.py||'İşyeri'; gk=r.pk||'Tüm çalışanlar'; gh=r.ph||'Konu hakkında bilgi ve farkındalık kazandırmak'; c.py=c.pk=c.ph=''; } else { c.py=r.py||gy; c.pk=r.pk||gk; c.ph=r.ph||gh; } return c; }); }
+  function view(){ if(st.lay==='ref') return refView(); var gy='İşyeri', gk='Tüm çalışanlar', gh='Konu hakkında bilgi ve farkındalık kazandırmak'; return rowsOf().filter(function(r){ return (r.n||'').trim() && !(r.k&&st.emp!=='ge'); }).map(function(r){ var c=Object.assign({},r); c.s=tok(r.s); c.y=tok(r.y); c.d=tok(r.d); c.m=effM(r); if(r.g){ gy=r.py||'İşyeri'; gk=r.pk||'Tüm çalışanlar'; gh=r.ph||'Konu hakkında bilgi ve farkındalık kazandırmak'; c.py=c.pk=c.ph=''; } else { c.py=r.py||gy; c.pk=r.pk||gk; c.ph=r.ph||gh; } return c; }).map((function(){ var no=0; return function(c){ if(c.g&&/^\d+\.\s/.test(c.n||'')){ no++; c.n=c.n.replace(/^\d+\./,no+'.'); } return c; }; })()); }
   function sekY(){ var f=(fo&&fo.id&&fo.id===FM.cur)?fo:F(); return !!(f&&f.sektor==='yem'); }
   function scK(){ var b=st.scope==='kap'?'kap':((st.scope==='frm'||st.scope==='yem')?'frm':'ozet'); return sekY()?b+'-yem':b; }
   function rowsOf(){ var k=st.type+'-'+scK(); if(!st.rows[k]) st.rows[k]=JSON.parse(JSON.stringify(P[k])); return st.rows[k]; }

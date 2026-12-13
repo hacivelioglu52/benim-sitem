@@ -88,3 +88,6 @@
 
 ## v194 — Ayrıntılı plan mutfak satırları dolduruldu
 - cal-kap-yem satırlarına sorumlu/dayanak/periyot/aylar eklendi (calEk(ay)); firma formunda aylar boş kalır.
+
+## v195 — Grup numaraları görünenlere göre yeniden sıralanır (İSG Kurulu gizliyse 1. grup kaybolmaz)
+- view() sonunda "N. " ile başlayan grup başlıkları sırayla numaralanır; kap-yem mutfak grubu "9." olarak eklendi.
