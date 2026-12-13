@@ -9,7 +9,7 @@ window.Yillik=(function(){
   };
   var FMT=[['pdf','PDF'],['docx','Word'],['xlsx','Excel']];
   var enc=encodeURIComponent;
-  var SEC={yil:{},fm:{pdf:true,docx:false,xlsx:false}};
+  var SEC={yil:{},tpl:{},fm:{pdf:true,docx:false,xlsx:false}};
   function bugunYil(tur){ var d=new Date(), y=d.getFullYear(), a=d.getMonth(); if(tur==='deg') return String(a<2?y-1:y); return String(a>=10?y+1:y); }
   function guv(s){ return String(s||'').replace(/[\\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim(); }
   function planKayitli(fid,sube){ try{ var o=JSON.parse(localStorage.getItem('isg-plan-v2')||'{}')||{}; return !!o[fid+(sube?'|'+sube:'')]; }catch(e){ return false; } }
@@ -57,10 +57,12 @@ window.Yillik=(function(){
     var lY=E('label'); lY.appendChild(E('span',null,'Yıl')); var sY=document.createElement('select'); var bu=new Date().getFullYear();
     for(var y=bu+1;y>=bu-3;y--){ var o=E('option',null,String(y)); o.value=String(y); sY.appendChild(o); }
     sY.value=SEC.yil[tur]||bugunYil(tur); lY.appendChild(sY); f.appendChild(lY); sY.addEventListener('change',function(){ SEC.yil[tur]=sY.value; ciz(); });
+    var sT=null;
+    if(tur!=='deg'){ var lT=E('label'); lT.appendChild(E('span',null,'Plan şablonu (bu sayfadaki tüm çıktılar için)')); sT=document.createElement('select'); [['','Her şubenin kayıtlı şablonu'],['kisa','Kısa plan'],['ayr','Ayrıntılı plan (yönetmelik konularının tamamı)'],['ref','Resmî form planı'],['frm','Firma formu (müşteri firmaların kullandığı form)']].forEach(function(q){ var op=E('option',null,q[1]); op.value=q[0]; sT.appendChild(op); }); sT.value=SEC.tpl[tur]||''; lT.appendChild(sT); f.appendChild(lT); sT.addEventListener('change',function(){ SEC.tpl[tur]=sT.value; }); }
     var bf=E('div'); bf.appendChild(E('p','not','Dosya biçimi (birden fazla seçilebilir):'));
     FMT.forEach(function(x){ var l=E('label','secim'), c=document.createElement('input'); c.type='checkbox'; c.checked=!!SEC.fm[x[0]]; c.addEventListener('change',function(){ SEC.fm[x[0]]=c.checked; }); l.appendChild(c); l.appendChild(E('span',null,' '+x[1])); bf.appendChild(l); });
     a.appendChild(bf);
-    if(tur!=='deg') a.appendChild(E('p','not','Plan şablonu (kısa, ayrıntılı, resmî form, firma formu) her şube için ayrı saklanır; Word ve Excel her şablonda çıkar.'));
+    if(tur!=='deg') a.appendChild(E('p','not','Şablonu yukarıdan seçersiniz (seçim yalnız bu çıktılar için geçerlidir, kaydedilmez); seçmezseniz her şubenin kayıtlı şablonu kullanılır. Kayıtlı şablonu değiştirmek için “Planı düzenle”. Word ve Excel her şablonda çıkar.'));
     if(tur==='deg') a.appendChild(E('p','not','Henüz hazırlanmamış şubelerde rapor boş taslak olarak çıkar; sonuç ve yorum kendiliğinden yazılmaz.'));
 
     var liste=E('div'); a.appendChild(liste);
@@ -77,7 +79,7 @@ window.Yillik=(function(){
     async function uret(s,fm){
       if(tur==='deg') return window.Degerlendirme.dosya(UI,s.yer,yil(),fm);
       await planHazir();
-      return window.__planDosya(F,tur,s.sube,fm,yil());
+      return window.__planDosya(F,tur,s.sube,fm,yil(),sT?sT.value:'');
     }
     function ad2(ad,say){ if(!say[ad]){ say[ad]=1; return ad; } say[ad]++; return ad.replace(/(\.\w+)$/,' ('+say[ad]+')$1'); }
 

@@ -54,3 +54,7 @@
 
 ## v181 (13.12.2026)
 - Hata: şubede plan şablonu "Resmî form" saklıysa toplu ZIP "Hazırlanamadı: Cannot read properties of undefined (reading 'cb'/'eb')" veriyordu. Neden: `REFT`, `REFX_DEF`, `REFX_OPT` `sayfa()` içinde, ilk `view()` çağrısından sonra tanımlıydı (var, undefined). Üçü `sayfa()` başına taşındı. Resmî form seçiliyken yıllık eğitim ve çalışma toplu ZIP denendi, çalışıyor.
+
+## v182 (13.12.2026)
+- Yıllık eğitim/çalışma planı firma sayfasına "Plan şablonu (bu sayfadaki tüm çıktılar için)" seçici eklendi: Her şubenin kayıtlı şablonu (varsayılan) / Kısa / Ayrıntılı / Resmî form / Firma formu. Seçim kaydedilmez (`SEC.tpl`, yalnız bellekte); `__planDosya(fm,type,branch,fmt,yil,tpl)` 6. parametre ile üretimde geçici olarak uygular. 5 seçenek × 2 plan PDF olarak denendi.
+- Kullanıcı kuralı: yapılan her iş istek üzerine hazırlandığı için ayrıca sormadan `main`'e yayınlanır.

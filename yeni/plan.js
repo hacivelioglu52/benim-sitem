@@ -414,7 +414,7 @@ window.Plan=(function(){
   var PREV1=false;
   window.__planPreview=async function(fm,type,branch){ cur(); var base=JSON.parse(JSON.stringify(st)); var saveFo=fo; try{ fo=fm; ov=JSON.parse(JSON.stringify(base)); ov.type=type; ov.f.unv=fm.name; ov.f.sube=branch||''; delete ov.f.logo; ['adr','sgk','nace','isv','kt','kn'].forEach(function(k){ delete ov.f[k]; }); ov.ps='1'; if(fm.vz) ov.vz=fm.vz; applyInfo(ov,infoFor(fm,branch)); if(!ov.rows) ov.rows={}; cur(); PREV1=true; return await buildPdf(); } finally{ PREV1=false; ov=null; fo=saveFo; cur(); } };
   /* Yıllık planı tek dosya olarak üretir: biçim pdf, docx veya xlsx. Kaydı değiştirmez. Şube kaydı yoksa firma kaydından türetilir. */
-  window.__planDosya=async function(fm,type,branch,fmt,yil){
+  window.__planDosya=async function(fm,type,branch,fmt,yil,tpl){
     var sCur=FM.cur, sSB=SB, sFo=fo, sOv=ov;
     try{
       FM.cur=fm.id; SB=branch||''; fo=fm; ov=null; cur();
@@ -423,6 +423,7 @@ window.Plan=(function(){
       
       if(!ov.rows) ov.rows={};
       cur();
+      if(tpl){ ov.lay=(tpl==='ref')?'ref':'std'; if(tpl!=='ref'){ ov.scope=(tpl==='ayr')?'kap':(tpl==='frm'?'frm':'ozet'); if(tpl==='frm') ov.xc='0'; } cur(); }
       var blob=fmt==='pdf'?await buildPdf():(fmt==='docx'?await buildDocx():await buildXlsx());
       return {name:fname(fmt),blob:blob};
     } finally{ ov=sOv; fo=sFo; SB=sSB; FM.cur=sCur; ov=null; cur(); }
