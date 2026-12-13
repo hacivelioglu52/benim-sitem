@@ -73,3 +73,7 @@
 
 ## v188 (13.12.2026)
 - Yıllık eğitim/çalışma firma listesi sayfasına "Tüm firmaların planlarını bir arada çıkar (ZIP)": yıl, şablon (varsayılan Firma formu), PDF/Word/Excel; aktif tüm firmaların tüm birimleri firma klasörleriyle tek ZIP. Firma logosu yüklüyse planda çıkar; yüklü olmayanların sayısı sayfada yazar. `tekDosya` ve `topluZip` şablon (`tpl`) alır.
+
+## v189 (13.12.2026)
+- Resmî çalışma formu (PDF) son sayfasında Tatbikat satırından sonraki boş satır kaldırıldı: `plan.js` içinde REFT yüklendikten sonra bir kez çalışan yama (çizgiler kısaltılır/kaydırılır, boş bant silinir, açıklama ve imza alanı yukarı alınır). Word/Excel resmî form listeden üretildiği için boş satır zaten yoktu.
+- İmza alanı: 4'lü imza (İş Güvenliği Uzmanı, İşyeri Hekimi, İşletme Müdür Yardımcısı, İşveren Vekili/İşletme Müdürü) yalnız Resmî form PDF'inde var; Kısa, Ayrıntılı ve Firma formunda 3'lü (İSG Uzmanı, İşyeri Hekimi, İşveren veya İşveren Vekili). Firma örnekleri de 3'lü.
