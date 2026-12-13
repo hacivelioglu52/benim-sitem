@@ -33,3 +33,6 @@
 - Eğitim formunda ayarlar: "Eğitim verme şekli" (Uzaktan/Örgün; `st.frmT`) ve "platform/veren adı" (`st.frmP`, varsayılan Teksen Akademi); satır metinlerinde {vr} ve {tr} yer tutucuları (`tok`).
 - PDF/Word/Excel, toplu çıkarma ve Yıllık sayfası tüm şablonlarda çalışır (`__planBuild` tpl 'frm').
 - Düzeltilenler: Yanıgın Söndirme, tedbilerinin, Tesbiti, ramakkala, Tesis\Tesisat, KKD' lerin, Tetenos, Muayenlerinin, Dezenfektesi, KONTROLU, "lektrik", ögretmek, OLUŞTURALAN, "ve ya"; mantık: Faaliyetin genel tehlike hedefi İSG politikası metniydi, "ilkyardım" yinelenen konu → "Sertifikalı ilkyardımcı eğitimi (dış eğitim)", "Havalandırma" ölçüm/kontrol yinelenmesi, açıklama satırları (Planlanan/Tamamlanan çalışmalar) satır sayılmaz, "İSG Yıllık Çalışma Planı" ve "Çalışan temsilcisi" kurul grubundan çıkarıldı, "Mağazada" → "İşyerinde".
+
+## v176
+- Firma formunda tekrar eden maddeler birleştirildi: "Saha denetimleri ve denetim tutanakları" (genel denetim satırı kaldırıldı), "Tesis/tesisat periyodik kontrol takibi" kaldırıldı (ekipman kontrolleri grubu zaten var). Ayrıntılı eğitim planında acil durum ekibi "İlkyardım" satırı ayrıştırıldı.

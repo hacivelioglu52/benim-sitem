@@ -137,7 +137,7 @@ window.Plan=(function(){
     gx(kk(g('İSG Kurulu üyelerine eğitim (50 ve üzeri çalışanı olan işyerleri)','İGU / İYH',KR+' md.7','')),'İşyeri','İSG Kurulu asıl ve yedek üyeleri','Kurul üyelerinin görev ve yetkilerini etkin yürütmesi'),
     kk(i('Kurulun görev ve yetkileri','','','',[2])), kk(i('İSG konularında ulusal mevzuat ve standartlar','','','',[2])), kk(i('Sıkça rastlanan iş kazaları ve tehlikeli vakaların nedenleri','','','',[2])), kk(i('İş hijyeninin temel ilkeleri','','','',[2])), kk(i('İletişim teknikleri','','','',[2])), kk(i('Acil durum önlemleri','','','',[2])), kk(i('Meslek hastalıkları','','','',[2])), kk(i('İşyerlerine ait özel riskler','','','',[2])), kk(i('Risk değerlendirmesi','','','',[2])),
     gx(g('Acil durum ekipleri eğitimleri','Dış eğitim',AC+' md.15','İhtiyaca göre'),'İşyeri / dış eğitim kurumu','Acil durum ekipleri','Ekiplerin görev ve müdahale yeterliliğinin sağlanması'),
-    i('Yangınla mücadele','','','',[1,4,7,10]), i('İlkyardım','','','',[1,4,7,10]), i('Arama, kurtarma ve tahliye','','','',[1,4,7,10]), i('İlkyardımcı sertifikası yenileme (temel eğitim 16 saat; güncelleme 8 saat, geçerlilik bitiminden önceki 3 ay içinde; sertifika 3 yıl geçerli)','Yetkili eğitim kurumu','İlkyardım Yönetmeliği md.19, 20, 21, 23','3 yılda 1',[])];
+    i('Yangınla mücadele','','','',[1,4,7,10]), i('İlkyardım (acil durum ekibi)','','','',[1,4,7,10]), i('Arama, kurtarma ve tahliye','','','',[1,4,7,10]), i('İlkyardımcı sertifikası yenileme (temel eğitim 16 saat; güncelleme 8 saat, geçerlilik bitiminden önceki 3 ay içinde; sertifika 3 yıl geçerli)','Yetkili eğitim kurumu','İlkyardım Yönetmeliği md.19, 20, 21, 23','3 yılda 1',[])];
   P['cal-ozet']=[
     i('Risk değerlendirmesi kontrolü / yenilenmesi','İşveren / İSG Uzmanı / İşyeri Hekimi / Destek Elemanları / Çalışan Temsilcisi',RD+' md.12','{rr} yenileme',EV),
     i('Acil durum planı kontrolü / yenilenmesi','İşveren / İSG Uzmanı / İşyeri Hekimi / Destek Elemanları / Çalışan Temsilcisi',AC+' md.14','{ap} yenileme',EV),
@@ -200,11 +200,10 @@ window.Plan=(function(){
     i("KKD'lerin bakım ve kontrol kayıtları, talimatları"),
     i("KKD'lerin personel bazında kontrol kaydı (hijyen açısından)"),
     g("İÇ DENETİM"),
-    i("Saha denetimleri"),
+    i("Saha denetimleri ve denetim tutanakları"),
     i("Risk değerlendirmesi takibi"),
     i("İş kazası ve ramak kala olayların kontrolleri"),
     i("Düzeltici ve önleyici faaliyet takibi"),
-    i("Tesis/tesisat periyodik kontrol takibi"),
     g("EĞİTİM"),
     i("Yıllık eğitim planı"),
     i("Temel İSG eğitimleri"),
@@ -224,7 +223,6 @@ window.Plan=(function(){
     i("Tehlikelerin tespiti, analizi ve tedbirlerinin alınması"),
     i("Risk değerlendirme raporu ve faaliyet planı hazırlanması"),
     i("Özel politika gerektiren çalışan listesi ve durumları"),
-    i("Genel denetim ve saha denetim tutanakları"),
     g("İŞ EKİPMANLARININ KONTROLÜ"),
     i("Elektrik tesisatı periyodik kontrolleri"),
     i("Yangın tesisatı, hortumlar, motopompalar ve boru tesisatı periyodik kontrolleri"),
