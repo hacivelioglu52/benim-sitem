@@ -77,6 +77,7 @@ window.Kayit=(function(){
   }
   function bilgi(eski,v){ var x=Object.assign({},eski||{}); x.sgk=bosluk(v.sgk); x.adr=bosluk(v.adr); return x; }
   function firmaEkle(v){ return firmaDegistir(function(o){ var ad=buyuk(v.ad); adKontrol(o,ad); sgkBos(o,v.sgk); var f={id:kimlik('i'),name:ad,info:bilgi({},v)}; o.list.push(f); return f.id; }); }
+  function firmaSektor(id,v){ firmaDegistir(function(o){ var f=bul(o,id); if(v) f.sektor=v; else delete f.sektor; }); }
   function firmaLogo(id,data){ firmaDegistir(function(o){ var f=bul(o,id); f.logos=f.logos||{}; if(data) f.logos.firma={mode:'img',data:data}; else delete f.logos.firma; }); }
   function firmaDuzenle(id,v){ firmaDegistir(function(o){ var f=bul(o,id), ad=buyuk(v.ad); if(ad!==f.name){ adKontrol(o,ad,id); f.name=ad; } sgkBos(o,v.sgk,id,''); f.info=bilgi(f.info,v); }); }
   function subeEkle(id,v){ return firmaDegistir(function(o){
@@ -212,5 +213,5 @@ window.Kayit=(function(){
     });
     await cop('readwrite',function(s){ return s.delete(id); });
   }
-  return {firmaDurum:firmaDurum,subeDurum:subeDurum,teksenBagi:teksenBagi,yerSil:yerSil,silinenYerler:silinenYerler,yerGeriAl:yerGeriAl,topluEkle:topluEkle,egitimEkle:egitimEkle,kisiSil:kisiSil,silinenler:silinenler,geriAl:geriAl,onayli:onayli,onayla:onayla,otomatik:otomatik,firmaEkle:firmaEkle,firmaDuzenle:firmaDuzenle,firmaLogo:firmaLogo,subeEkle:subeEkle,subeDuzenle:subeDuzenle,kisiYaz:kisiYaz,akkurt:akkurt};
+  return {firmaDurum:firmaDurum,subeDurum:subeDurum,teksenBagi:teksenBagi,yerSil:yerSil,silinenYerler:silinenYerler,yerGeriAl:yerGeriAl,topluEkle:topluEkle,egitimEkle:egitimEkle,kisiSil:kisiSil,silinenler:silinenler,geriAl:geriAl,onayli:onayli,onayla:onayla,otomatik:otomatik,firmaEkle:firmaEkle,firmaDuzenle:firmaDuzenle,firmaLogo:firmaLogo,firmaSektor:firmaSektor,subeEkle:subeEkle,subeDuzenle:subeDuzenle,kisiYaz:kisiYaz,akkurt:akkurt};
 })();

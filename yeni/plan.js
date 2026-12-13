@@ -293,12 +293,18 @@ window.Plan=(function(){
     gx(i("Risk değerlendirmesi eğitimi","İş güvenliği uzmanı veya işyeri hekimi",'','120 dk · Örgün',[]),'İşyeri','İşveren/işveren vekili tarafından oluşturulan ekip (ihtiyaç oluşunca yıl içinde)',"İşyerindeki tehlikeleri henüz bir kazaya neden olmadan fark etme, analiz etme ve bu riskleri ortadan kaldıracak önlemleri belirleme bakış açısını yerleştirmek.")
   ];
 
-  /* Yemek / fast food / hazır yemek (gıda işletmesi) için firma formu: perakende formuna mutfak ve gıda işine özgü maddeler eklenir, toz ölçümü çıkarılır. */
+  /* Yemek / fast food / hazır yemek (gıda işletmesi): firma sektörü "yemek" ise firma formu ve ayrıntılı plana mutfak ve gıda maddeleri eklenir; toz ölçümü çıkarılır. Kurye yok. */
   (function(){
-    var c=JSON.parse(JSON.stringify(P['cal-frm'])), e=JSON.parse(JSON.stringify(P['egt-frm'])), a;
-    c=c.filter(function(r){ return !/^Toz ölçümleri/.test(r.n); });
-    function ekle(onceN,list){ var ix=-1; c.forEach(function(r,q){ if(ix<0&&r.n===onceN) ix=q; }); if(ix<0) ix=c.length; Array.prototype.splice.apply(c,[ix,0].concat(list)); }
-    ekle("İÇ YÖNETMELİK",[g("MUTFAK VE GIDA İŞİNE ÖZGÜ KONTROLLER"),
+    function ex(n,sorumlu,sure,kitle,hedef){ return gx(i(n,sorumlu,'',sure+' dk · {tr}',[]),'İşyeri',kitle,hedef); }
+    var K='Mutfak ve üretim çalışanları (işe başlayana en geç 3 ay içinde)', T='Tüm çalışanlar (işe başlayana en geç 3 ay içinde)';
+    function egtEk(){ return [
+      ex('Gıda hijyeni ve kişisel hijyen','{vr}',30,T,'El yıkama, kişisel hijyen, çapraz bulaşmanın önlenmesi ve hastalık durumunda bildirim kurallarını kazandırmak.'),
+      ex('Mutfakta kesici, delici aletler ve sıcak yüzeylerle güvenli çalışma','{vr}',20,K,'Kesilme, yanık ve haşlanma risklerini, güvenli bıçak ve ekipman kullanımını anlatmak.'),
+      ex('Fritöz, yağ ve LPG / doğalgaz yangın güvenliği','{vr}',20,K,'Yağ yangınına doğru müdahale, gaz kaçağında yapılacaklar ve emniyet vanası kullanımını anlatmak.'),
+      ex('Kayma, düşme ve ıslak zeminde güvenli çalışma','{vr}',15,T,'Zemin temizliği, uyarı levhaları, kaymaz ayakkabı kullanımı ve güvenli yürüme kurallarını anlatmak.'),
+      ex('Temizlik ve dezenfeksiyon kimyasallarının güvenli kullanımı','{vr}',15,K,'Etiket ve güvenlik bilgi formunu okuma, karıştırmama ve kişisel koruyucu kullanımını anlatmak.'),
+      ex('Soğuk oda ve derin dondurucu güvenliği','{vr}',10,K,'Soğuk ortam riskleri, içeriden açma ve alarm kullanımını anlatmak.')]; }
+    function calEk(){ return [
       i("Davlumbaz, yağ filtresi, egzoz ve baca temizliği ile kontrol kayıtları"),
       i("LPG / doğalgaz tesisatı, gaz kaçak dedektörü ve emniyet vanası kontrolleri"),
       i("Fritöz, ocak, fırın, ızgara ve diğer sıcak ekipmanların bakım ve güvenlik kontrolleri"),
@@ -307,22 +313,25 @@ window.Plan=(function(){
       i("Soğuk oda ve derin dondurucu kontrolleri (içeriden açma, alarm, sıcaklık)"),
       i("Zemin kayganlığı ile kaymaz paspas ve kaymaz ayakkabı kontrolleri"),
       i("Temizlik ve dezenfeksiyon kimyasallarının etiket, güvenlik bilgi formu ve saklama kontrolleri"),
-      i("Kurye / paket servis motosiklet, kask ve koruyucu ekipman kontrolleri (varsa)")]);
-    ekle("YILLIK RAPOR",[]);
-    var sg=-1; c.forEach(function(r,q){ if(sg<0&&r.g&&/SAĞLIK KONTROL/.test(r.n)) sg=q; });
-    if(sg>=0){ var son=c.length; for(var q=sg+1;q<c.length;q++){ if(c[q].g){ son=q; break; } } c.splice(son,0,i("Gıda çalışanlarının portör muayenesi ve hijyen sağlık kontrolleri"),i("Haşere mücadelesi ve su kalitesi kayıtlarının kontrolü")); }
-    P['cal-yem']=c;
-    var ix2=-1; e.forEach(function(r,q){ if(ix2<0&&r.n==='Faaliyetin genel tehlike ve riskleri') ix2=q; });
-    function ex(n,sorumlu,sure,kitle,hedef){ return gx(i(n,sorumlu,'',sure+' dk · {tr}',[]),'İşyeri',kitle,hedef); }
-    var K='Mutfak ve üretim çalışanları (işe başlayana en geç 3 ay içinde)', ek=[
-      ex('Gıda hijyeni ve kişisel hijyen','{vr}',30,'Tüm çalışanlar (işe başlayana en geç 3 ay içinde)','El yıkama, kişisel hijyen, çapraz bulaşmanın önlenmesi ve hastalık durumunda bildirim kurallarını kazandırmak.'),
-      ex('Mutfakta kesici, delici aletler ve sıcak yüzeylerle güvenli çalışma','{vr}',20,K,'Kesilme, yanık ve haşlanma risklerini, güvenli bıçak ve ekipman kullanımını anlatmak.'),
-      ex('Fritöz, yağ ve LPG / doğalgaz yangın güvenliği','{vr}',20,K,'Yağ yangınına doğru müdahale, gaz kaçağında yapılacaklar ve emniyet vanası kullanımını anlatmak.'),
-      ex('Kayma, düşme ve ıslak zeminde güvenli çalışma','{vr}',15,'Tüm çalışanlar (işe başlayana en geç 3 ay içinde)','Zemin temizliği, uyarı levhaları, kaymaz ayakkabı kullanımı ve güvenli yürüme kurallarını anlatmak.'),
-      ex('Temizlik ve dezenfeksiyon kimyasallarının güvenli kullanımı','{vr}',15,K,'Etiket ve güvenlik bilgi formunu okuma, karıştırmama ve kişisel koruyucu kullanımını anlatmak.'),
-      ex('Soğuk oda ve derin dondurucu güvenliği','{vr}',10,K,'Soğuk ortam riskleri, içeriden açma ve alarm kullanımını anlatmak.'),
-      ex('Kurye ve paket servis: trafik ve motosiklet güvenliği (varsa)','{vr}',20,'Kurye ve paket servis çalışanları (işe başlayana en geç 3 ay içinde)','Kask ve koruyucu giysi, trafik kuralları ve güvenli sürüş davranışlarını anlatmak.')];
-    if(ix2<0) ix2=e.length-4; Array.prototype.splice.apply(e,[ix2+1,0].concat(ek)); P['egt-yem']=e; })();
+      i("Gıda çalışanlarının portör muayenesi ve hijyen sağlık kontrolleri"),
+      i("Haşere mücadelesi ve su kalitesi kayıtlarının kontrolü")]; }
+    function bul(l,fn){ var x=-1; l.forEach(function(r,q){ if(x<0&&fn(r)) x=q; }); return x; }
+    /* firma formu */
+    var c=JSON.parse(JSON.stringify(P['cal-frm'])), e=JSON.parse(JSON.stringify(P['egt-frm']));
+    c=c.filter(function(r){ return !/^Toz ölçümleri/.test(r.n); });
+    var ix=bul(c,function(r){ return r.n==="İÇ YÖNETMELİK"; }); if(ix<0) ix=c.length;
+    Array.prototype.splice.apply(c,[ix,0,g("MUTFAK VE GIDA İŞİNE ÖZGÜ KONTROLLER")].concat(calEk()));
+    P['cal-frm-yem']=c;
+    var ix2=bul(e,function(r){ return r.n==='Faaliyetin genel tehlike ve riskleri'; }); if(ix2<0) ix2=e.length-5;
+    Array.prototype.splice.apply(e,[ix2+1,0].concat(egtEk())); P['egt-frm-yem']=e;
+    /* ayrıntılı plan */
+    var ck=JSON.parse(JSON.stringify(P['cal-kap'])).filter(function(r){ return !/^Toz/.test(r.n); }), ek=JSON.parse(JSON.stringify(P['egt-kap']));
+    var j=bul(ck,function(r){ return /^9\. Sözleşmeler/.test(r.n); }); if(j<0) j=ck.length;
+    Array.prototype.splice.apply(ck,[j,0,g("Mutfak ve gıda işine özgü kontroller")].concat(calEk()));
+    P['cal-kap-yem']=ck;
+    var j2=bul(ek,function(r){ return /^İSG Kurulu üyelerine eğitim/.test(r.n); }); if(j2<0) j2=ek.length;
+    Array.prototype.splice.apply(ek,[j2,0].concat(egtEk())); P['egt-kap-yem']=ek;
+  })();
   function vzr(r){ r.vz=1; return r; }
   function visits(){ var s0=+st.ps||1, step={a:1,b:2,c:3}[st.vz]||2; var o=[]; for(var q=s0;q<=12;q+=step) o.push(q); return o; }
   function clipS(m){ var s0=+st.ps||1; if(s0<=1) return m; var k=m.filter(function(x){ return x>=s0; }); if(m.length>=4) return k; return k.length?k:(m.length?[s0]:[]); }
@@ -354,7 +363,8 @@ window.Plan=(function(){
   function xcOn(){ return st.type==='egt'&&st.xc==='1'; }
   function refView(){ var bb=st.type==='egt'?REFT.eb:REFT.cb, o=[]; bb.forEach(function(pg,pi){ pg.forEach(function(b,ix){ var nm=(b[2]||'').trim(); if(nm.length<3||/^-? ?KİŞİSEL KORUYUCU|^KONTROLLERİ$/i.test(nm)) return; if(!refEx(st.type+':'+pi+':'+ix)) return; o.push({n:nm.replace(/\s+/g,' '),s:'',y:'',d:'',m:refMonths(b,ix,pi),py:'İşyeri',pk:'Tüm çalışanlar',ph:''}); }); }); return o; }
   function view(){ if(st.lay==='ref') return refView(); var gy='İşyeri', gk='Tüm çalışanlar', gh='Konu hakkında bilgi ve farkındalık kazandırmak'; return rowsOf().filter(function(r){ return (r.n||'').trim() && !(r.k&&st.emp!=='ge'); }).map(function(r){ var c=Object.assign({},r); c.s=tok(r.s); c.y=tok(r.y); c.d=tok(r.d); c.m=effM(r); if(r.g){ gy=r.py||'İşyeri'; gk=r.pk||'Tüm çalışanlar'; gh=r.ph||'Konu hakkında bilgi ve farkındalık kazandırmak'; c.py=c.pk=c.ph=''; } else { c.py=r.py||gy; c.pk=r.pk||gk; c.ph=r.ph||gh; } return c; }); }
-  function scK(){ return st.scope==='kap'?'kap':(st.scope==='frm'?'frm':(st.scope==='yem'?'yem':'ozet')); }
+  function sekY(){ var f=(fo&&fo.id&&fo.id===FM.cur)?fo:F(); return !!(f&&f.sektor==='yem'); }
+  function scK(){ var b=st.scope==='kap'?'kap':((st.scope==='frm'||st.scope==='yem')?'frm':'ozet'); return (sekY()&&(b==='kap'||b==='frm'))?b+'-yem':b; }
   function rowsOf(){ var k=st.type+'-'+scK(); if(!st.rows[k]) st.rows[k]=JSON.parse(JSON.stringify(P[k])); return st.rows[k]; }
   function resetRows(){ var k=st.type+'-'+scK(); delete st.rows[k]; st.ed=0; save(); }
   cur();
@@ -364,7 +374,7 @@ window.Plan=(function(){
   function sel(label,opts,get,set){ var l=el('label','field'); l.appendChild(el('span',null,label)); var s=document.createElement('select'); opts.forEach(function(o){ var op=document.createElement('option'); op.value=o[0]; op.textContent=o[1]; s.appendChild(op); }); l.appendChild(s); s.addEventListener('change',function(){ set(s.value); save(); refresh(); }); g1.appendChild(l); s._get=get; return s; }
   function inp(parent,label,key,type,ph){ var l=el('label','field'); l.appendChild(el('span',null,label)); var i2=document.createElement('input'); i2.type=type||'text'; if(ph) i2.placeholder=ph; i2.addEventListener('input',function(){ st.f[key]=i2.value; save(); }); l.appendChild(i2); parent.appendChild(l); i2._key=key; return i2; }
   var sLay; var sType=sel('Plan türü',[['egt','Yıllık eğitim planı'],['cal','Yıllık çalışma planı']],function(){return st.type;},function(v){ st.type=v; });
-  var sPlan=sel('Plan şablonu',[['kisa','Kısa plan'],['ayr','Ayrıntılı plan (yönetmelik konularının tamamı)'],['ref','Resmî form planı'],['frm','Firma formu (müşteri firmaların kullandığı form)'],['yem','Firma formu: yemek / fast food (gıda işletmesi)']],function(){ return st.lay==='ref'?'ref':(st.scope==='kap'?'ayr':(st.scope==='frm'?'frm':(st.scope==='yem'?'yem':'kisa'))); },function(v){ if(v==='ref'){ st.lay='ref'; } else { st.lay='std'; st.scope=(v==='ayr'?'kap':(v==='frm'?'frm':(v==='yem'?'yem':'ozet'))); if(v==='frm'||v==='yem') st.xc='0'; } });
+  var sPlan=sel('Plan şablonu',[['kisa','Kısa plan'],['ayr','Ayrıntılı plan (yönetmelik konularının tamamı)'],['ref','Resmî form planı'],['frm','Firma formu (müşteri firmaların kullandığı form)']],function(){ return st.lay==='ref'?'ref':(st.scope==='kap'?'ayr':(st.scope==='frm'?'frm':(st.scope==='yem'?'yem':'kisa'))); },function(v){ if(v==='ref'){ st.lay='ref'; } else { st.lay='std'; st.scope=(v==='ayr'?'kap':(v==='frm'?'frm':(v==='yem'?'yem':'ozet'))); if(v==='frm'||v==='yem') st.xc='0'; } });
   sLay={}; var sScope={};
   var sHz=sel('Tehlike sınıfı',[['az','Az tehlikeli'],['te','Tehlikeli'],['ct','Çok tehlikeli']],function(){return st.hz;},function(v){ st.hz=v; st.hzs=1; });
   var sEmp=sel('Çalışan sayısı (İSG Kurulu kurulması)',[['lt','50\'den az (kurul yok)'],['ge','50 ve üzeri (kurul var)']],function(){return st.emp;},function(v){ st.emp=v; st.emps=1; });
