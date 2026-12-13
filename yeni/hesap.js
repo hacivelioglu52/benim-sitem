@@ -23,6 +23,7 @@ window.Hesap=(function(){
     var TEHY={aztehlikeli:6,tehlikeli:4,coktehlikeli:2};
     function dayNum(iso){ return Math.floor(Date.UTC(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10))/864e5); }
     function docEval(key,files,tehlike,bugun){
+      if(key==='sozlesme_dosya'){ var sb=null; (files||[]).forEach(function(f){ var d=vDate(f&&f.tarih); if(d&&(!sb||d>sb)) sb=d; }); return {s:'ok',msg:'Var sayılır; atama İSG-Katip’ten takip edilir',last:sb||'',ad:''}; }
       if(!files||!files.length) return {s:'yok',msg:'Dosya yüklenmemiş',last:'',ad:''};
       var best=null; files.forEach(function(f){ var d=vDate(f&&f.tarih); if(d&&(!best||d>=best.d)) best={d:d,ad:(f&&f.ad)||''}; });
       if(!best) return {s:'bil',msg:'Dosya tarihi okunamadı',last:'',ad:''};

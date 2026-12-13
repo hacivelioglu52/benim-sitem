@@ -147,7 +147,7 @@
   }
   function belgePenceresi(tumu){
     var satirlar=BELGE.map(function(t){ var d=belgeDurum(t[0]); return {b:t[1]+' ›',a:d.eksik.length+' eksik veya yenilenecek · '+d.kontrol.length+' kontrol edilmeli',tik:function(){ belgeListesi(t[1],d,tumu); }}; });
-    satirlar.push({b:'Tüm belge uyarıları ›',a:tumu.length+' firma/şube · sözleşme dahil',tik:function(){ ac('Tüm belge uyarıları',tumu,'Bu başlıkta uyarı yok.'); geriEkle(tumu); }});
+    satirlar.push({b:'Tüm belge uyarıları ›',a:tumu.length+' firma/şube',tik:function(){ ac('Tüm belge uyarıları',tumu,'Bu başlıkta uyarı yok.'); geriEkle(tumu); }});
     ac('Belge uyarısı',satirlar);
     var n=belgeDurum(BELGE[0][0]).verisiz;
     if(n) penI.appendChild(E('p','not',n+' kaydın belge bilgisi alınmamış; bunlar dört listede sayılmadı.'));

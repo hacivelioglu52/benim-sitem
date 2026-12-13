@@ -67,3 +67,6 @@
 
 ## v186 (13.12.2026)
 - Genel kutu düzeni: `uygulama.js` içinde `#ana` için MutationObserver; yan yana en az 2 `.satir` çocuğu olan her kap `.satir-izgara` sınıfı alır (CSS: ızgara, kutu görünümü). Zaten kutu olan sayfalar (Ana, Program, Uyarılar, Evrak, Personel özet, Şube) değişmedi.
+
+## v187 (13.12.2026)
+- İSG Katip sözleşmesi her zaman "Var" sayılır (`Hesap.docEval('sozlesme_dosya')` hep `ok`; `akis.js belgeler` hep `var_`, Teksen belge bilgisi olmasa da). Atama İSG-Katip'ten kullanıcı tarafından takip edilir; Teksen'de atama alanı yok. Sözleşme eksik/eski uyarıları ve "sözleşme dahil" ibaresi kalktı.

@@ -19,8 +19,8 @@ window.Akis=(function(){
     var x=V.data.d.filter(function(d){ return d.sicil===r.sicil; })[0], dd=x&&x.docs, bos=!dd||!Object.keys(dd).length, bugun=H.today();
     return SIRA.map(function(k){
       var ad=k==='sozlesme_dosya'?'İSG Katip sözleşmesi':H.DTYPES.filter(function(t){ return t[0]===k; })[0][1];
+      if(k==='sozlesme_dosya'){ var f=(dd&&dd[k])||[], e0=H.docEval(k,f,r.tehlike,bugun); return {k:k,ad:ad,d:'var_',msg:'Var sayılır; atama İSG-Katip’ten takip edilir',last:e0.last}; }
       if(bos) return {k:k,ad:ad,d:'yok',msg:'Teksen’den belge bilgisi alınmamış',last:''};
-      if(k==='sozlesme_dosya'){ var f=dd[k]||[], e0=H.docEval(k,f,r.tehlike,bugun); return {k:k,ad:ad,d:f.length?'var_':'eksik',msg:f.length?'Dosya var':'Dosya yok',last:e0.last}; }
       var e=H.docEval(k,dd[k],r.tehlike,bugun);
       return {k:k,ad:ad,d:KOD[e.s],msg:e.msg,last:e.last};
     });
