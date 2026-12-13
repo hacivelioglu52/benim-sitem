@@ -173,6 +173,7 @@ window.Plan=(function(){
     i('Yıllık çalışma planının hazırlanması','İşveren / İSG Uzmanı / İşyeri Hekimi',HZ+' md.13','',[1]),
     i('Yıllık eğitim planının hazırlanması','İşveren / İSG Uzmanı / İşyeri Hekimi',U+' md.11','',[1]),
     i('Yıllık değerlendirme planının hazırlanması (yıl sonu)','İşveren / İSG Uzmanı / İşyeri Hekimi',HZ+' md.13','',[12]),
+    kn(i('İSG Kurulu kurulmaz: çalışan sayısı 50’den az olduğundan kurul görevleri işveren, İSG uzmanı ve işyeri hekimi tarafından yürütülür','İşveren / İSG Uzmanı / İşyeri Hekimi',K+' md.22 / '+KR,'Sürekli',A)),
     kk(i('İSG Kurulu toplantıları','İSG Kurulu',KR+' md.9','{kt}',[]),{az:[3,6,9,12],te:[2,4,6,8,10,12],ct:A})];
   P['cal-kap']=[
     kn(g('1. İSG Kurulu')),

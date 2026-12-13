@@ -94,3 +94,6 @@
 
 ## v196 — 50 altı için tek satır İSG Kurulu açıklaması
 - cal-kap başına `kn` (kn()) satırları: emp!==ge iken görünür, ge iken gizlenir; kurul satırları (kk) tersi.
+
+## v197 — Kısa planda da tek satır İSG Kurulu açıklaması (50 altı)
+- cal-ozet içine kn satırı. Firma formuna dokunulmadı.
