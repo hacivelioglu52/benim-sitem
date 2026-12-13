@@ -64,3 +64,6 @@
 
 ## v185 (13.12.2026)
 - Firmalar > şube alt sayfası kutu düzenine çevrildi: Personel bölümü (şube bilgisi, ortak bilgiler, personel) ve Evraklar bölümü `.akis-izgara` kutu ızgarası; her evrak kutusu kendi "Var / Yok notu" düğmesiyle `.akis-evrak` içinde; iç kaydırma kaldırıldı, bölümler alt alta; periyodik kontrol formları ve Şube panosu ızgara altında.
+
+## v186 (13.12.2026)
+- Genel kutu düzeni: `uygulama.js` içinde `#ana` için MutationObserver; yan yana en az 2 `.satir` çocuğu olan her kap `.satir-izgara` sınıfı alır (CSS: ızgara, kutu görünümü). Zaten kutu olan sayfalar (Ana, Program, Uyarılar, Evrak, Personel özet, Şube) değişmedi.

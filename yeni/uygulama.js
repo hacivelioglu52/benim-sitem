@@ -648,6 +648,8 @@
     var m=grup; if(!document.querySelector('[data-menu="'+m+'"]')) m='ana';
     document.querySelectorAll('[data-menu]').forEach(function(a){ if(a.getAttribute('data-menu')===m) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
     var cur=document.querySelector('#yanmenu details [aria-current]'); if(cur) cur.closest('details').open=true;
+    if(!window.__izg){ window.__izg=1; var bek=0, yap=function(){ bek=0; var A=document.getElementById('ana'); if(!A) return; A.querySelectorAll('*').forEach(function(p){ if(p.classList.contains('satir-izgara')||p.tagName==='DETAILS'&&false) return; var n=0; for(var c=p.firstElementChild;c;c=c.nextElementSibling){ if(c.classList.contains('satir')) n++; } if(n>=2) p.classList.add('satir-izgara'); }); };
+      new MutationObserver(function(){ if(!bek){ bek=1; setTimeout(yap,30); } }).observe(document.getElementById('ana'),{childList:true,subtree:true}); }
     ana.setAttribute('data-sayfa',s);
     menuUyari();
     window.scrollTo(0,0);
