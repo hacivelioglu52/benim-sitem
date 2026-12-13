@@ -47,3 +47,7 @@
 ## v179 (13.12.2026)
 - Bugün/şube panosundaki "Atama yazıları" içindeki Tatbikat planı kutusu da hazır dolu açılır (`Depo.tatbikatHazir`).
 - Program, Takvim, Uyarılar ve Bugün sayfalarındaki bağlantılar tarandı: şubeye özel hedeflerin hepsi firma+şube taşıyor (ziyaret, personel, yıllık, evrak, pano, fotoper); şube dışına atan bağlantı yok. Genel sayfa bağlantıları (#firmalar, #prog vb.) yalnız menü niteliğinde.
+
+## v180 (13.12.2026)
+- Firmalar sayfası (akis.js) yana açılan 4 sütun yerine kutu düzeni: önce firma kutuları; firmaya basınca yalnız şube kutuları; şubeye basınca Personel ve Evraklar (2 sütun). Gereksiz sütunlar gizlenir (`!important`).
+- Her firma ve şube kutusunda uyarı etiketleri (`.akis-chip`: c-kot kırmızı, c-uy sarı, c-iyi yeşil): evrak eksik/dolmuş/yaklaşıyor/kontrol, belge bilgisi alınmamış, personel yok, bilgi eksik, Teksen'de görünmüyor, pasif/arşiv, "her şey güncel". Firma kutusunda değerler gruptaki tüm birimlerin toplamıdır (`hepsi[].oz`).

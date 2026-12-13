@@ -315,6 +315,18 @@ a.akis-satir b{color:var(--ana)}
   .akis .s1 .akis-satir{flex:none}
 }
 @media screen and (min-width:1240px){ .akis{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.akis-1,.akis-2{grid-template-columns:minmax(0,1fr)!important}
+.akis-3{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.akis-1 .s2,.akis-1 .s3,.akis-1 .s4,.akis-2 .s1,.akis-2 .s3,.akis-2 .s4,.akis-3 .s1,.akis-3 .s2{display:none!important}
+.akis-1 .akis-sutun,.akis-2 .akis-sutun{max-height:none!important;overflow:visible!important}
+.akis-1 .s1 .akis-liste,.akis-2 .s2 .akis-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;overflow:visible!important}
+.akis-1 .akis-liste .akis-satir,.akis-2 .akis-liste .akis-satir{margin:0;align-items:flex-start;min-height:96px;padding:12px}
+.akis-1 .s1 .ara{max-width:420px}
+.akis-chipler{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.akis-chip{font-size:12px;line-height:1.3;padding:2px 8px;border-radius:999px;background:#eef0f4;color:#445}
+.akis-chip.c-kot{background:#fde8e8;color:#9b1c1c}
+.akis-chip.c-uy{background:#fff3d6;color:#8a5a00}
+.akis-chip.c-iyi{background:#e3f5e8;color:#1b6b34}
 #yanmenu{display:none}
 /* Bilgisayar: solda sabit menü ve geniş sayfa. Yalnız ekranda; dar ekran ve yazdırma değişmez */
 @media screen and (min-width:1000px){
@@ -396,64 +408,64 @@ label.form-alan>select{width:100%;min-height:46px;padding:10px;border:1px solid 
 <div id="bekleyen-not" role="status" hidden>Diğer cihazdan yeni not geldi, bekliyor. Almak için yazı kutusunun dışında boş bir yere dokunun.</div>
 <footer>
   Şube adı değiştirme, toplu silme ve Teksen verisi silme: <a href="../index.html">eski uygulamada</a>.<br>
-  <span id="appver">Yeni sürüm 179 · 13.12.2026</span><span id="cevrimdisi"></span><span id="esitdurum"></span>
+  <span id="appver">Yeni sürüm 180 · 13.12.2026</span><span id="cevrimdisi"></span><span id="esitdurum"></span>
 </footer>
 <dialog id="pencere" aria-labelledby="pencere-baslik">
   <div class="pencere-ust"><h2 id="pencere-baslik"></h2><button type="button" id="pencere-kapat">Kapat</button></div>
   <div id="pencere-icerik"></div>
 </dialog>
-<script src="hesap.js?v=179"></script>
-<script src="veri.js?v=179"></script>
-<script src="uygkapat.js?v=179"></script>
-<script src="kayit.js?v=179"></script>
-<script src="yedek.js?v=179"></script>
-<script src="personel.js?v=179"></script>
-<script src="teksen.js?v=179"></script>
-<script src="jszip.min.js?v=179"></script>
-<script src="rapor.js?v=179"></script>
-<script src="pdfindir.js?v=179"></script>
-<script src="evrak.js?v=179"></script>
-<script src="depo.js?v=179"></script>
-<script src="teksenpdf.js?v=179"></script>
-<script src="katilim.js?v=179"></script>
-<script src="sinav.js?v=179"></script>
-<script src="kaza.js?v=179"></script>
-<script src="risk.js?v=179"></script>
-<script src="acildurum.js?v=179"></script>
-<script src="fotoper.js?v=179"></script>
-<script src="sertifika.js?v=179"></script>
-<script src="personelevrak.js?v=179"></script>
-<script src="evraktakim.js?v=179"></script>
-<script src="hazirla.js?v=179"></script>
-<script src="plan.js?v=179"></script>
-<script src="degerlendirme.js?v=179"></script>
-<script src="yillik.js?v=179"></script>
-<script src="ortak.js?v=179"></script>
-<script src="koton.js?v=179"></script>
-<script src="eski.js?v=179"></script>
-<script src="ziyaret.js?v=179"></script>
-<script src="sihirbaz.js?v=179"></script>
-<script src="kontrol.js?v=179"></script>
-<script src="esitle.js?v=179"></script>
-<script src="teksen-esit.js?v=179"></script>
-<script src="kontrol-esit.js?v=179"></script>
-<script src="uygkapat-esit.js?v=179"></script>
-<script src="kaza-esit.js?v=179"></script>
-<script src="fark-esit.js?v=179"></script>
-<script src="karne.js?v=179"></script>
-<script src="planal.js?v=179"></script>
-<script src="program.js?v=179"></script>
-<script src="hazirlik.js?v=179"></script>
-<script src="egitimicerik.js?v=179"></script>
-<script src="evrakoku.js?v=179"></script>
-<script src="foto.js?v=179"></script>
-<script src="siklik.js?v=179"></script>
-<script src="merkez.js?v=179"></script>
-<script src="perioku.js?v=179"></script>
-<script src="periyodik.js?v=179"></script>
-<script src="belge.js?v=179"></script>
-<script src="akis.js?v=179"></script>
-<script src="uygulama.js?v=179"></script>
+<script src="hesap.js?v=180"></script>
+<script src="veri.js?v=180"></script>
+<script src="uygkapat.js?v=180"></script>
+<script src="kayit.js?v=180"></script>
+<script src="yedek.js?v=180"></script>
+<script src="personel.js?v=180"></script>
+<script src="teksen.js?v=180"></script>
+<script src="jszip.min.js?v=180"></script>
+<script src="rapor.js?v=180"></script>
+<script src="pdfindir.js?v=180"></script>
+<script src="evrak.js?v=180"></script>
+<script src="depo.js?v=180"></script>
+<script src="teksenpdf.js?v=180"></script>
+<script src="katilim.js?v=180"></script>
+<script src="sinav.js?v=180"></script>
+<script src="kaza.js?v=180"></script>
+<script src="risk.js?v=180"></script>
+<script src="acildurum.js?v=180"></script>
+<script src="fotoper.js?v=180"></script>
+<script src="sertifika.js?v=180"></script>
+<script src="personelevrak.js?v=180"></script>
+<script src="evraktakim.js?v=180"></script>
+<script src="hazirla.js?v=180"></script>
+<script src="plan.js?v=180"></script>
+<script src="degerlendirme.js?v=180"></script>
+<script src="yillik.js?v=180"></script>
+<script src="ortak.js?v=180"></script>
+<script src="koton.js?v=180"></script>
+<script src="eski.js?v=180"></script>
+<script src="ziyaret.js?v=180"></script>
+<script src="sihirbaz.js?v=180"></script>
+<script src="kontrol.js?v=180"></script>
+<script src="esitle.js?v=180"></script>
+<script src="teksen-esit.js?v=180"></script>
+<script src="kontrol-esit.js?v=180"></script>
+<script src="uygkapat-esit.js?v=180"></script>
+<script src="kaza-esit.js?v=180"></script>
+<script src="fark-esit.js?v=180"></script>
+<script src="karne.js?v=180"></script>
+<script src="planal.js?v=180"></script>
+<script src="program.js?v=180"></script>
+<script src="hazirlik.js?v=180"></script>
+<script src="egitimicerik.js?v=180"></script>
+<script src="evrakoku.js?v=180"></script>
+<script src="foto.js?v=180"></script>
+<script src="siklik.js?v=180"></script>
+<script src="merkez.js?v=180"></script>
+<script src="perioku.js?v=180"></script>
+<script src="periyodik.js?v=180"></script>
+<script src="belge.js?v=180"></script>
+<script src="akis.js?v=180"></script>
+<script src="uygulama.js?v=180"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(r){
