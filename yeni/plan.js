@@ -331,6 +331,22 @@ window.Plan=(function(){
     P['cal-kap-yem']=ck;
     var j2=bul(ek,function(r){ return /^İSG Kurulu üyelerine eğitim/.test(r.n); }); if(j2<0) j2=ek.length;
     Array.prototype.splice.apply(ek,[j2,0].concat(egtEk())); P['egt-kap-yem']=ek;
+
+    /* kısa plan */
+    var co=JSON.parse(JSON.stringify(P['cal-ozet'])), eo=JSON.parse(JSON.stringify(P['egt-ozet']));
+    var P0='İşyeri uygulaması / risk değerlendirmesi sonucu', Y='İşveren / mağaza müdürü';
+    var jc=bul(co,function(r){ return r.n==='Saha denetimi'; }); if(jc<0) jc=co.length-1;
+    Array.prototype.splice.apply(co,[jc+1,0,
+      i('Davlumbaz, yağ filtresi, egzoz ve baca temizliği ile kontrolleri',Y,P0,'3 ayda 1',[3,6,9,12]),
+      i('LPG / doğalgaz tesisatı, gaz kaçak dedektörü, fritöz, ocak ve fırın güvenlik kontrolleri; mutfak yangın söndürme sistemi, K sınıfı söndürücü ve yangın battaniyesi kontrolleri',Y,P0,'6 ayda 1',[4,10]),
+      i('Kesme / kıyma makineleri koruyucuları, soğuk oda ve derin dondurucu, kaymaz zemin ve temizlik kimyasalları kontrolleri',Y,P0,'6 ayda 1',[5,11]),
+      i('Gıda çalışanlarının portör muayenesi ve hijyen sağlık kontrolleri','İşyeri Hekimi / İşveren',P0,'İşe girişte ve periyodik',[6])]);
+    P['cal-ozet-yem']=co;
+    var je=bul(eo,function(r){ return /^Yüksekte çalışma/.test(r.n); }); if(je<0) je=eo.length-1;
+    Array.prototype.splice.apply(eo,[je+1,0,
+      ex('Gıda hijyeni ve kişisel hijyen','{vr}',30,T,'El yıkama, kişisel hijyen, çapraz bulaşmanın önlenmesi ve hastalık durumunda bildirim kurallarını kazandırmak.'),
+      ex('Mutfakta güvenli çalışma: kesici aletler, sıcak yüzeyler, fritöz/LPG yangın güvenliği, kayma-düşme','{vr}',30,K,'Kesilme, yanık, yağ yangını, gaz kaçağı ve kayma risklerine karşı güvenli davranışları anlatmak.')]);
+    P['egt-ozet-yem']=eo;
   })();
   function vzr(r){ r.vz=1; return r; }
   function visits(){ var s0=+st.ps||1, step={a:1,b:2,c:3}[st.vz]||2; var o=[]; for(var q=s0;q<=12;q+=step) o.push(q); return o; }
@@ -364,7 +380,7 @@ window.Plan=(function(){
   function refView(){ var bb=st.type==='egt'?REFT.eb:REFT.cb, o=[]; bb.forEach(function(pg,pi){ pg.forEach(function(b,ix){ var nm=(b[2]||'').trim(); if(nm.length<3||/^-? ?KİŞİSEL KORUYUCU|^KONTROLLERİ$/i.test(nm)) return; if(!refEx(st.type+':'+pi+':'+ix)) return; o.push({n:nm.replace(/\s+/g,' '),s:'',y:'',d:'',m:refMonths(b,ix,pi),py:'İşyeri',pk:'Tüm çalışanlar',ph:''}); }); }); return o; }
   function view(){ if(st.lay==='ref') return refView(); var gy='İşyeri', gk='Tüm çalışanlar', gh='Konu hakkında bilgi ve farkındalık kazandırmak'; return rowsOf().filter(function(r){ return (r.n||'').trim() && !(r.k&&st.emp!=='ge'); }).map(function(r){ var c=Object.assign({},r); c.s=tok(r.s); c.y=tok(r.y); c.d=tok(r.d); c.m=effM(r); if(r.g){ gy=r.py||'İşyeri'; gk=r.pk||'Tüm çalışanlar'; gh=r.ph||'Konu hakkında bilgi ve farkındalık kazandırmak'; c.py=c.pk=c.ph=''; } else { c.py=r.py||gy; c.pk=r.pk||gk; c.ph=r.ph||gh; } return c; }); }
   function sekY(){ var f=(fo&&fo.id&&fo.id===FM.cur)?fo:F(); return !!(f&&f.sektor==='yem'); }
-  function scK(){ var b=st.scope==='kap'?'kap':((st.scope==='frm'||st.scope==='yem')?'frm':'ozet'); return (sekY()&&(b==='kap'||b==='frm'))?b+'-yem':b; }
+  function scK(){ var b=st.scope==='kap'?'kap':((st.scope==='frm'||st.scope==='yem')?'frm':'ozet'); return sekY()?b+'-yem':b; }
   function rowsOf(){ var k=st.type+'-'+scK(); if(!st.rows[k]) st.rows[k]=JSON.parse(JSON.stringify(P[k])); return st.rows[k]; }
   function resetRows(){ var k=st.type+'-'+scK(); delete st.rows[k]; st.ed=0; save(); }
   cur();

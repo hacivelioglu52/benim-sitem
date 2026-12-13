@@ -82,3 +82,6 @@
 - Firma kaydında `sektor:'yem'` (Kayit.firmaSektor). Yıllık eğitim/çalışma firma sayfasında "Firma sektörü" seçici (yedek onayı gerekir).
 - plan.js: sektör yem ise `scK()` frm→`frm-yem`, kap→`kap-yem` listelerini seçer (P['cal|egt-frm-yem'], P['cal|egt-kap-yem']). Kurye maddeleri YOK, toz ölçümü yok. Ekranlı çalışma eğitimi kalır.
 - v191'deki ayrı 'yem' şablon seçeneği kaldırıldı (sektör ayarı yerine geçti).
+
+## v193 — Kısa plana da yemek maddeleri
+- sektor=yem ise Kısa plan: P[cal-ozet-yem] (+4 mutfak/gıda kontrolü) ve P[egt-ozet-yem] (+2 eğitim). scK artık her şablonda sektöre göre -yem listesi seçer (Resmî form hariç).
