@@ -36,3 +36,6 @@
 
 ## v176
 - Firma formunda tekrar eden maddeler birleştirildi: "Saha denetimleri ve denetim tutanakları" (genel denetim satırı kaldırıldı), "Tesis/tesisat periyodik kontrol takibi" kaldırıldı (ekipman kontrolleri grubu zaten var). Ayrıntılı eğitim planında acil durum ekibi "İlkyardım" satırı ayrıştırıldı.
+
+## v177
+- Firma formu eğitim planı: Yer/Katılımcılar/Hedef sütunları varsayılan kapalı (Ek sütunlar ayarıyla eklenir; sayfa sayısı 8 -> 3). Konu süreleri tehlike sınıfına göre ölçeklenir ({dkN} belirteci, frmDk): 8/12/16 saat, işe başlama ve diğer örgün eğitimler hariç. Ayrıntılı eğitim planında işe başlama alt maddeleri satırın hedef metnine taşındı.
