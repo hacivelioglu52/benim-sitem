@@ -11,7 +11,13 @@ window.Plan=(function(){
     function f(y){ return y<=top+1?y:(y>=bot-1?y-d:top); }
     pg.r=pg.r.filter(function(r){ var a=Math.min(r[1],r[3]), b=Math.max(r[1],r[3]); return !(a>=top+1&&b<=bot-1); }).map(function(r){ return [r[0],f(r[1]),r[2],f(r[3])].concat(r.slice(4)); });
     pg.t=pg.t.map(function(t){ return t[1]>=bot-1?[t[0],t[1]-d].concat(t.slice(2)):t; });
-    bd.splice(q,1); for(var z=q;z<bd.length;z++){ bd[z]=[bd[z][0]-d,bd[z][1]-d].concat(bd[z].slice(2)); } pg.kes=1; })();
+    bd.splice(q,1); for(var z=q;z<bd.length;z++){ bd[z]=[bd[z][0]-d,bd[z][1]-d].concat(bd[z].slice(2)); }
+    /* İmza alanı üç kutu: İş Güvenliği Uzmanı, İşyeri Hekimi, İşveren / İşveren Vekili */
+    var ys=top+0.5, yb=pg.r.reduce(function(m,r){ return Math.max(m,r[1],r[3]); },0);
+    pg.r=pg.r.filter(function(r){ return !(Math.abs(r[0]-724.2)<1&&Math.min(r[1],r[3])>=ys-2); }).map(function(r){ if((Math.abs(r[0]-493.55)<1||Math.abs(r[0]-617.4)<1)&&Math.max(r[1],r[3])>ys+10) return [r[0],r[1],r[2],ys].concat(r.slice(4)); return r; });
+    pg.r.push([519.0,ys,519.5,yb,0],[667.3,ys,667.8,yb,0]);
+    pg.t=pg.t.filter(function(t){ return !/Müdür Yardımcısı/.test(t[4]); }).map(function(t){ if(t[4]==='İş Güvenliği Uzmanı'&&t[1]>top) return [421].concat(t.slice(1,5),[468]); if(t[4]==='İşyeri Hekimi'&&t[1]>top) return [578].concat(t.slice(1,5),[609]); if(/^İşveren Vekili/.test(t[4])) return [712].concat(t.slice(1,4),['İşveren / İşveren Vekili',772]); return t; });
+    pg.kes=1; })();
     var E=UI.E, ana=SESSIZ?document.createElement('div'):document.getElementById('ana');
     var HD0=SESSIZ?null:window.Plan.hedef;
     if(!SESSIZ) UI.sayfa('Yıllık plan','Yıllık eğitim planı ve yıllık çalışma planı. '+(HD0&&HD0.geri?'Plan firma düzeyindedir; ayarlar firma başına bu cihazda saklanır.':'Firma seçin; plan ayarları firma başına bu cihazda saklanır.'),HD0&&HD0.geri?[HD0.geri]:undefined);
