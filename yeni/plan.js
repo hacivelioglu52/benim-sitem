@@ -304,30 +304,32 @@ window.Plan=(function(){
       ex('Kayma, düşme ve ıslak zeminde güvenli çalışma','{vr}',15,T,'Zemin temizliği, uyarı levhaları, kaymaz ayakkabı kullanımı ve güvenli yürüme kurallarını anlatmak.'),
       ex('Temizlik ve dezenfeksiyon kimyasallarının güvenli kullanımı','{vr}',15,K,'Etiket ve güvenlik bilgi formunu okuma, karıştırmama ve kişisel koruyucu kullanımını anlatmak.'),
       ex('Soğuk oda ve derin dondurucu güvenliği','{vr}',10,K,'Soğuk ortam riskleri, içeriden açma ve alarm kullanımını anlatmak.')]; }
-    function calEk(){ return [
-      i("Davlumbaz, yağ filtresi, egzoz ve baca temizliği ile kontrol kayıtları"),
-      i("LPG / doğalgaz tesisatı, gaz kaçak dedektörü ve emniyet vanası kontrolleri"),
-      i("Fritöz, ocak, fırın, ızgara ve diğer sıcak ekipmanların bakım ve güvenlik kontrolleri"),
-      i("Mutfak yangın söndürme sistemi, K sınıfı söndürücü ve yangın battaniyesi kontrolleri"),
-      i("Kesme, doğrama, dilimleme ve kıyma makinelerinin koruyucu ve acil durdurma kontrolleri"),
-      i("Soğuk oda ve derin dondurucu kontrolleri (içeriden açma, alarm, sıcaklık)"),
-      i("Zemin kayganlığı ile kaymaz paspas ve kaymaz ayakkabı kontrolleri"),
-      i("Temizlik ve dezenfeksiyon kimyasallarının etiket, güvenlik bilgi formu ve saklama kontrolleri"),
-      i("Gıda çalışanlarının portör muayenesi ve hijyen sağlık kontrolleri"),
-      i("Haşere mücadelesi ve su kalitesi kayıtlarının kontrolü")]; }
+    function calEk(ay){ var P0='İşyeri uygulaması / risk değerlendirmesi sonucu', Y='İşveren / mağaza müdürü';
+      function m(n,so,per,mo){ return i(n,so,P0,per,ay?mo:[]); }
+      return [
+      m("Davlumbaz, yağ filtresi, egzoz ve baca temizliği ile kontrol kayıtları",Y,'3 ayda 1',[3,6,9,12]),
+      m("LPG / doğalgaz tesisatı, gaz kaçak dedektörü ve emniyet vanası kontrolleri",Y,'6 ayda 1',[4,10]),
+      m("Fritöz, ocak, fırın, ızgara ve diğer sıcak ekipmanların bakım ve güvenlik kontrolleri",Y,'6 ayda 1',[4,10]),
+      m("Mutfak yangın söndürme sistemi, K sınıfı söndürücü ve yangın battaniyesi kontrolleri",Y,'6 ayda 1',[4,10]),
+      m("Kesme, doğrama, dilimleme ve kıyma makinelerinin koruyucu ve acil durdurma kontrolleri",Y,'6 ayda 1',[5,11]),
+      m("Soğuk oda ve derin dondurucu kontrolleri (içeriden açma, alarm, sıcaklık)",Y,'6 ayda 1',[5,11]),
+      m("Zemin kayganlığı ile kaymaz paspas ve kaymaz ayakkabı kontrolleri",Y,'Sürekli',[1,2,3,4,5,6,7,8,9,10,11,12]),
+      m("Temizlik ve dezenfeksiyon kimyasallarının etiket, güvenlik bilgi formu ve saklama kontrolleri",Y,'6 ayda 1',[5,11]),
+      m("Gıda çalışanlarının portör muayenesi ve hijyen sağlık kontrolleri",'İşyeri Hekimi / İşveren','İşe girişte ve periyodik',[6]),
+      m("Haşere mücadelesi ve su kalitesi kayıtlarının kontrolü",'İşyeri Hekimi / İşveren','6 ayda 1',[4,10])]; }
     function bul(l,fn){ var x=-1; l.forEach(function(r,q){ if(x<0&&fn(r)) x=q; }); return x; }
     /* firma formu */
     var c=JSON.parse(JSON.stringify(P['cal-frm'])), e=JSON.parse(JSON.stringify(P['egt-frm']));
     c=c.filter(function(r){ return !/^Toz ölçümleri/.test(r.n); });
     var ix=bul(c,function(r){ return r.n==="İÇ YÖNETMELİK"; }); if(ix<0) ix=c.length;
-    Array.prototype.splice.apply(c,[ix,0,g("MUTFAK VE GIDA İŞİNE ÖZGÜ KONTROLLER")].concat(calEk()));
+    Array.prototype.splice.apply(c,[ix,0,g("MUTFAK VE GIDA İŞİNE ÖZGÜ KONTROLLER")].concat(calEk(false)));
     P['cal-frm-yem']=c;
     var ix2=bul(e,function(r){ return r.n==='Faaliyetin genel tehlike ve riskleri'; }); if(ix2<0) ix2=e.length-5;
     Array.prototype.splice.apply(e,[ix2+1,0].concat(egtEk())); P['egt-frm-yem']=e;
     /* ayrıntılı plan */
     var ck=JSON.parse(JSON.stringify(P['cal-kap'])).filter(function(r){ return !/^Toz/.test(r.n); }), ek=JSON.parse(JSON.stringify(P['egt-kap']));
     var j=bul(ck,function(r){ return /^9\. Sözleşmeler/.test(r.n); }); if(j<0) j=ck.length;
-    Array.prototype.splice.apply(ck,[j,0,g("Mutfak ve gıda işine özgü kontroller")].concat(calEk()));
+    Array.prototype.splice.apply(ck,[j,0,g("Mutfak ve gıda işine özgü kontroller")].concat(calEk(true)));
     P['cal-kap-yem']=ck;
     var j2=bul(ek,function(r){ return /^İSG Kurulu üyelerine eğitim/.test(r.n); }); if(j2<0) j2=ek.length;
     Array.prototype.splice.apply(ek,[j2,0].concat(egtEk())); P['egt-kap-yem']=ek;

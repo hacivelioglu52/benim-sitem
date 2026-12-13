@@ -85,3 +85,6 @@
 
 ## v193 — Kısa plana da yemek maddeleri
 - sektor=yem ise Kısa plan: P[cal-ozet-yem] (+4 mutfak/gıda kontrolü) ve P[egt-ozet-yem] (+2 eğitim). scK artık her şablonda sektöre göre -yem listesi seçer (Resmî form hariç).
+
+## v194 — Ayrıntılı plan mutfak satırları dolduruldu
+- cal-kap-yem satırlarına sorumlu/dayanak/periyot/aylar eklendi (calEk(ay)); firma formunda aylar boş kalır.
