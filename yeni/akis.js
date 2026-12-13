@@ -37,12 +37,10 @@ window.Akis=(function(){
     if(key==='egitim_plani_dosya') return plan('egt');
     if(key==='tatbikat_plani_dosya'){
       var bg=H.today(), tr=bg.slice(8,10)+'.'+bg.slice(5,7)+'.'+bg.slice(0,4), fa=UI.firmaAd(F), mg=fa+(sube?' '+sube:'');
-      return {href:'#depo/sablon/b-tatbikat',yazi:'Tatbikat planı ve raporu',once:function(){ if(window.Depo&&window.Depo.onDoldur) window.Depo.onDoldur('b-tatbikat',{'Firma adı':fa,'Mağaza adı':mg,'Tarih':tr},(V.kisiler[F.id+'|'+(sube||'')]||[]).filter(function(k){ return k&&k.ad; }),{fid:F.id,sube:sube||'',geri:location.hash,ad:mg}); }};
+      return {href:'#depo/sablon/b-tatbikat',yazi:'Tatbikat planı ve raporu',once:function(){ if(window.Depo&&window.Depo.onDoldur) window.Depo.onDoldur('b-tatbikat',window.Depo.tatbikatHazir(fa,mg,tr,V.kisiler[F.id+'|'+(sube||'')]||[]),(V.kisiler[F.id+'|'+(sube||'')]||[]).filter(function(k){ return k&&k.ad; }),{fid:F.id,sube:sube||'',geri:location.hash,ad:mg}); }};
     }
     if(key==='sozlesme_dosya') return null;
     if(key==='degerlendirme_plani_dosya'){
-      var m=r&&window.Koton.magazalar(V).filter(function(x){ return x.sicil===r.sicil; })[0];
-      if(m) return {href:'#koton',once:function(){ window.Koton.sec(m.sicil); },yazi:'Koton son kontrol'};
       if(ak) return {href:'#degerlendirme',yazi:'Yıllık değerlendirme raporu'};
       return {href:'#yillik/deg/'+encodeURIComponent(F.id)+'/'+encodeURIComponent(sube||'~'),yazi:'Yıllık değerlendirme raporu'};
     }

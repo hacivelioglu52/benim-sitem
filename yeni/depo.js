@@ -158,6 +158,7 @@ window.Depo=(function(){
     function fmtGuncelle(){ fmtSel.textContent=''; var y=K.yer&&cur&&K.yer[cur.id]; if(!y||!y.kaynaklar||!y.kaynaklar.length){ fmtSel.hidden=true; return; } fmtSel.hidden=false; y.kaynaklar.forEach(function(k,i){ var o=document.createElement('option'); o.value=String(i); o.textContent=k.ad; fmtSel.appendChild(o); }); var o2=document.createElement('option'); o2.value='g'; o2.textContent='Genel düzen (Teksen formu değil)'; fmtSel.appendChild(o2); }
     K.fmt=function(){ try{ fmtGuncelle(); }catch(e){} };
     var _sf=showFill; showFill=function(){ _sf(); try{ K.uygula(cur,inputs); }catch(e){} try{ if(K.on&&cur&&K.on.id===cur.id){ var mp=K.on.map; cur.fields.forEach(function(f,ix){ var i=inputs[ix]; if(i&&!i.g&&!f.h&&mp[f.l]!=null) i.value=mp[f.l]; });
+        if(mp.__not){ var nt=document.createElement('p'); nt.className='hint'; nt.textContent=mp.__not; fill.insertBefore(nt,fill.firstChild); cur.fields.forEach(function(f,ix){ var i=inputs[ix]; if(!i||i.g||f.h) return; function bak(){ i.style.outline=(!i.value.trim()||i.value.indexOf('…')>=0)?'2px solid #e08a00':''; } bak(); i.addEventListener('input',bak); }); }
         var kl=K.on.kisiler||[]; if(kl.length){ var dl=document.createElement('datalist'); dl.id='kisi-liste'; kl.forEach(function(k){ var o=document.createElement('option'); o.value=k.ad; dl.appendChild(o); }); fill.appendChild(dl);
           cur.fields.forEach(function(f,ix){ var i=inputs[ix]; if(!i||i.g||f.h||!/(adı soyadı|ad soyad)/i.test(f.l)||/telefon/i.test(f.l)) return; i.setAttribute('list','kisi-liste');
             i.addEventListener('change',function(){ var p=kl.filter(function(k){ return k.ad===i.value; })[0]; if(!p||!p.gorev) return; var hd=null; for(var j=ix+1;j<cur.fields.length&&hd==null;j++){ if(inputs[j]&&!inputs[j].g&&!cur.fields[j].h&&/görev/i.test(cur.fields[j].l)) hd=j; } for(var j2=ix-1;j2>=0&&hd==null;j2--){ if(inputs[j2]&&!inputs[j2].g&&!cur.fields[j2].h&&/görev/i.test(cur.fields[j2].l)) hd=j2; } if(hd!=null&&!inputs[hd].value) inputs[hd].value=p.gorev; }); }); }
@@ -266,7 +267,23 @@ window.Depo=(function(){
   }
   K.motor=function(){ if(window.__OSGB) return Promise.resolve(); K.durum=null; K.d=document.createElement('div'); K.f=document.createElement('div'); try{ kur(); }catch(e){} return Promise.resolve(); };
   K.bagla=function(bg){ K.bg=bg||null; };
+  K.tatbikatHazir=function(fa,mg,tr,kisiler){
+    var kl=(kisiler||[]).filter(function(k){ return k&&k.ad; }), m={'Firma adı':fa,'Mağaza adı':mg,'Tarih':tr,'Tatbikat türü':'yangın ve tahliye','Tatbikat tarihi':tr,
+      'Tatbikat saati (başlama - bitiş) ve süre':'…:… - …:… (… dakika)',
+      'Tatbikatın amacı ve hedefi':'Yangın veya acil durumda çalışanların alarmı duyup ilk müdahaleyi yapmasını, güvenli çıkışlardan toplanma yerine ulaşmasını ve ekiplerin görevlerini bilmesini sınamak; tahliye süresini ölçmek; eksikleri belirleyip gidermek.',
+      'Tatbikat senaryosu':'Mağaza satış alanında yangın çıktığı varsayılır. Alarm verilir; ekipler görevine geçer, ilk müdahale yapılır, müşteri ve çalışanlar acil çıkışlardan mağaza dışındaki toplanma yerine yönlendirilir. Toplanma yerinde yoklama alınır, tahliye süresi not edilir.',
+      'Tatbikat yeri / toplanma yeri':mg+' satış alanı ve acil çıkış kapıları; toplanma yeri: …',
+      'Tatbikatı yönetecek kişi (ad soyad)':'',
+      'Katılanlar ve görevleri (ad soyad - görev)':kl.length?kl.map(function(k){ return k.ad+' - '+(k.gorev||'…'); }).join('\n'):'',
+      'Katılımcı sayısı':kl.length?String(kl.length):'',
+      'Tahliye süresi':'… dakika … saniye',
+      'Haberli mi (önceden duyuruldu / habersiz)':'Önceden duyuruldu',
+      'Kullanılan ekipman (söndürücü, alarm, megafon vb.)':'Yangın söndürücüler, alarm / anons sistemi, megafon, acil çıkış levhaları, yoklama listesi, kronometre',
+      'Tatbikat izlenim ve değerlendirmesi':'Alarm tüm çalışanlar tarafından duyuldu: Evet / Hayır\nEkipler görevine zamanında geçti: Evet / Hayır\nAcil çıkışlar açık ve engelsizdi: Evet / Hayır\nToplanma yerinde yoklama alındı: Evet / Hayır\nGörülen aksaklıklar: …',
+      'Tatbikat sonucu ve öneriler (eksikler, düzeltici faaliyet)':'Tatbikat amacına uygun tamamlandı. Eksikler: … Düzeltici faaliyet ve sorumlusu: … Termin: …',
+      '__not':'Form hazır geldi; kontrol edin. Turuncu çerçeveli alanlar sizin tamamlayacağınız yerlerdir (saat, yönetici, tahliye süresi, değerlendirme).'};
+    return m; };
   K.onDoldur=function(id,map,kisiler,bg){ K.on={id:id,map:map,kisiler:kisiler||[]}; K.bg=bg||null; };
   function ara(q){ return K.yukle().then(function(){ return (K.liste||[]).map(function(x){ return x.n; }).filter(function(n){ return n.toLocaleLowerCase('tr').indexOf(q)>=0; }); },function(){ return []; }); }
-  return {sayfa:sayfa,onDoldur:K.onDoldur,bagla:K.bagla,motor:K.motor,ara:ara};
+  return {sayfa:sayfa,onDoldur:K.onDoldur,tatbikatHazir:K.tatbikatHazir,bagla:K.bagla,motor:K.motor,ara:ara};
 })();

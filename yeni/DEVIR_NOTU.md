@@ -39,3 +39,7 @@
 
 ## v177
 - Firma formu eğitim planı: Yer/Katılımcılar/Hedef sütunları varsayılan kapalı (Ek sütunlar ayarıyla eklenir; sayfa sayısı 8 -> 3). Konu süreleri tehlike sınıfına göre ölçeklenir ({dkN} belirteci, frmDk): 8/12/16 saat, işe başlama ve diğer örgün eğitimler hariç. Ayrıntılı eğitim planında işe başlama alt maddeleri satırın hedef metnine taşındı.
+
+## v178 (13.12.2026)
+- Şube evrak sayfasında "Değerlendirme Planı" artık Koton son kontrol sayfasına gitmez; şubenin kendi "Yıllık değerlendirme raporu" sayfasına (#yillik/deg/<firma>/<şube>) gider.
+- Tatbikat planı ve raporu formu hazır dolu açılır (`Depo.tatbikatHazir`): firma, mağaza, tarih, tür, amaç, senaryo, yer, katılanlar (şube personelinden), sayı, ekipman, değerlendirme iskeleti. Boş ya da "…" içeren alanlar turuncu çerçeveli; kullanıcı tamamlar. Hem şube evrak sayfasından hem Program/Takvim'den aynı doldurma kullanılır.
