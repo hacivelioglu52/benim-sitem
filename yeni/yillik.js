@@ -60,7 +60,7 @@ window.Yillik=(function(){
     var bf=E('div'); bf.appendChild(E('p','not','Dosya biçimi (birden fazla seçilebilir):'));
     FMT.forEach(function(x){ var l=E('label','secim'), c=document.createElement('input'); c.type='checkbox'; c.checked=!!SEC.fm[x[0]]; c.addEventListener('change',function(){ SEC.fm[x[0]]=c.checked; }); l.appendChild(c); l.appendChild(E('span',null,' '+x[1])); bf.appendChild(l); });
     a.appendChild(bf);
-    if(tur!=='deg') a.appendChild(E('p','not','Resmî form planı seçilmiş bir şubede Word ve Excel, kısa plan olarak çıkar; resmî form yalnız PDF’tir.'));
+    if(tur!=='deg') a.appendChild(E('p','not','Resmî form planı seçilmiş şubede Word ve Excel, resmî formun satırlarıyla tablo olarak çıkar; birebir form çizimi yalnız PDF’tedir.'));
     if(tur==='deg') a.appendChild(E('p','not','Henüz hazırlanmamış şubelerde rapor boş taslak olarak çıkar; sonuç ve yorum kendiliğinden yazılmaz.'));
 
     var liste=E('div'); a.appendChild(liste);

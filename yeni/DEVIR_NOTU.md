@@ -23,3 +23,7 @@
 ## v173
 - Yeni yıl planı kuralı yükleme tarihine göre: tarihi >= (gelecek yıl-1) 1 Aralık olan eğitim/çalışma planı dosyası "hazır" sayılır (değerlendirme raporu kuralıyla aynı).
 - Takvim sayfasına aynı iki yıl sonu uyarı kutusu eklendi (şube listesi, "Hazırla ›" bağlantıları, biçim seçimi, toplu ZIP). Kutular yalnız Aralık / Aralık-Ocak aylarında ve eksik varsa görünür.
+
+## v174
+- Resmî form planı artık Word ve Excel olarak da çıkar (`plan.js`: `refView()`; `view()` ref düzeninde resmî şablonun seçili satırlarını ve `refMonths` ay işaretlerini verir; toplu çıkarma ve Yıllık sayfasındaki "kısa plana dönüştürme" kuralı kaldırıldı). Word/Excel'de birebir form çizimi yoktur, tablo olarak verilir; birebir çizim yalnız PDF'tedir.
+- Firma planları (9 firma, 18 xlsx: İPEKYOL, KOTON, Loccitane, NOCTURNE, POZİTERA, Save the Duck, SO CHIC, Adil Işık, Dagi) incelendi; depoya konmadı. Çalışma planı 9 firmada aynı 54 satırlık form; eğitim planı 27 konulu form. Üç şablonla birebir eşleşmiyor (dördüncü biçim).
