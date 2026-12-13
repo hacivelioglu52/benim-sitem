@@ -51,3 +51,6 @@
 ## v180 (13.12.2026)
 - Firmalar sayfası (akis.js) yana açılan 4 sütun yerine kutu düzeni: önce firma kutuları; firmaya basınca yalnız şube kutuları; şubeye basınca Personel ve Evraklar (2 sütun). Gereksiz sütunlar gizlenir (`!important`).
 - Her firma ve şube kutusunda uyarı etiketleri (`.akis-chip`: c-kot kırmızı, c-uy sarı, c-iyi yeşil): evrak eksik/dolmuş/yaklaşıyor/kontrol, belge bilgisi alınmamış, personel yok, bilgi eksik, Teksen'de görünmüyor, pasif/arşiv, "her şey güncel". Firma kutusunda değerler gruptaki tüm birimlerin toplamıdır (`hepsi[].oz`).
+
+## v181 (13.12.2026)
+- Hata: şubede plan şablonu "Resmî form" saklıysa toplu ZIP "Hazırlanamadı: Cannot read properties of undefined (reading 'cb'/'eb')" veriyordu. Neden: `REFT`, `REFX_DEF`, `REFX_OPT` `sayfa()` içinde, ilk `view()` çağrısından sonra tanımlıydı (var, undefined). Üçü `sayfa()` başına taşındı. Resmî form seçiliyken yıllık eğitim ve çalışma toplu ZIP denendi, çalışıyor.
