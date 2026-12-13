@@ -27,3 +27,9 @@
 ## v174
 - Resmî form planı artık Word ve Excel olarak da çıkar (`plan.js`: `refView()`; `view()` ref düzeninde resmî şablonun seçili satırlarını ve `refMonths` ay işaretlerini verir; toplu çıkarma ve Yıllık sayfasındaki "kısa plana dönüştürme" kuralı kaldırıldı). Word/Excel'de birebir form çizimi yoktur, tablo olarak verilir; birebir çizim yalnız PDF'tedir.
 - Firma planları (9 firma, 18 xlsx: İPEKYOL, KOTON, Loccitane, NOCTURNE, POZİTERA, Save the Duck, SO CHIC, Adil Işık, Dagi) incelendi; depoya konmadı. Çalışma planı 9 firmada aynı 54 satırlık form; eğitim planı 27 konulu form. Üç şablonla birebir eşleşmiyor (dördüncü biçim).
+
+## v175
+- Plan şablonu: dördüncü seçenek "Firma formu" (`plan.js`: `P['cal-frm']`, `P['egt-frm']`, `scK()`; `st.scope==='frm'`). Müşteri firmaların (İPEKYOL, KOTON, Loccitane, NOCTURNE, POZİTERA, Save the Duck, SO CHIC, Adil Işık, Dagi) kullandığı çalışma (12 grup, kurul satırları 50+ çalışanda) ve eğitim (27 konu) formunun içeriği, yazım/mantık hataları düzeltilmiş halde. Aylar boş gelir, ayrı ayrı işaretlenir.
+- Eğitim formunda ayarlar: "Eğitim verme şekli" (Uzaktan/Örgün; `st.frmT`) ve "platform/veren adı" (`st.frmP`, varsayılan Teksen Akademi); satır metinlerinde {vr} ve {tr} yer tutucuları (`tok`).
+- PDF/Word/Excel, toplu çıkarma ve Yıllık sayfası tüm şablonlarda çalışır (`__planBuild` tpl 'frm').
+- Düzeltilenler: Yanıgın Söndirme, tedbilerinin, Tesbiti, ramakkala, Tesis\Tesisat, KKD' lerin, Tetenos, Muayenlerinin, Dezenfektesi, KONTROLU, "lektrik", ögretmek, OLUŞTURALAN, "ve ya"; mantık: Faaliyetin genel tehlike hedefi İSG politikası metniydi, "ilkyardım" yinelenen konu → "Sertifikalı ilkyardımcı eğitimi (dış eğitim)", "Havalandırma" ölçüm/kontrol yinelenmesi, açıklama satırları (Planlanan/Tamamlanan çalışmalar) satır sayılmaz, "İSG Yıllık Çalışma Planı" ve "Çalışan temsilcisi" kurul grubundan çıkarıldı, "Mağazada" → "İşyerinde".
