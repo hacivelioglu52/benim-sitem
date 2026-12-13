@@ -118,6 +118,7 @@ window.Plan=(function(){
   function g(n,s,y,d){ return {g:1,n:n,s:s||'',y:y||'',d:d||'',m:[]}; }
   function i(n,s,y,d,m){ return {n:n,s:s||'',y:y||'',d:d||'',m:m||[]}; }
   function gx(r,y,k,h){ r.py=y; r.pk=k; r.ph=h; return r; }
+  function kn(r){ r.kn=1; return r; }
   function kk(r,mh){ r.k=1; if(mh) r.mh=mh; return r; }
   var P={};
   P['egt-ozet']=[
@@ -174,6 +175,8 @@ window.Plan=(function(){
     i('Yıllık değerlendirme planının hazırlanması (yıl sonu)','İşveren / İSG Uzmanı / İşyeri Hekimi',HZ+' md.13','',[12]),
     kk(i('İSG Kurulu toplantıları','İSG Kurulu',KR+' md.9','{kt}',[]),{az:[3,6,9,12],te:[2,4,6,8,10,12],ct:A})];
   P['cal-kap']=[
+    kn(g('1. İSG Kurulu')),
+    kn(i('İSG Kurulu kurulmaz: çalışan sayısı 50’den az olduğundan kurul kurulmaz; kurul görevleri işveren, İSG uzmanı ve işyeri hekimi tarafından yürütülür','İşveren / İSG Uzmanı / İşyeri Hekimi',K+' md.22 / '+KR,'Sürekli',A)),
     kk(g('1. İSG Kurulu (50 ve üzeri çalışanı olan, 6 aydan uzun süren işyerleri)')),
     kk(i('İSG Kurulu toplantıları','İSG Kurulu',KR+' md.9','{kt}',[]),{az:[3,6,9,12],te:[2,4,6,8,10,12],ct:A}), kk(i('İSG yıllık çalışma planı (kurul görüşü alınır)','İGU / İYH',HZ+' md.13','Yılda 1',[1])), kk(i('İSG yıllık değerlendirme raporu','İSG Kurulu',KR+' md.8(1)(g)','Yılda 1',[12])), kk(i('İSG Kurulu atamaları ve üye listesi','İşveren',KR+' md.6','Gerektiğinde',[1])),
     g('2. İşyeri bilgileri, risk değerlendirmesi, tespit ve denetimler'),
@@ -380,7 +383,7 @@ window.Plan=(function(){
   function effM(r){ if(r.mu) return r.m; var m=r.vz?visits():((r.mh)?(r.mh[st.hz]||r.m):r.m); if(st.type==='egt'&&!r.g&&!r.vz&&(st.vz!=='a'||+st.ps>1)&&m.length<12) m=snap(m); if(!r.g&&!r.vz) m=clipS(m); return m; }
   function xcOn(){ return st.type==='egt'&&st.xc==='1'; }
   function refView(){ var bb=st.type==='egt'?REFT.eb:REFT.cb, o=[]; bb.forEach(function(pg,pi){ pg.forEach(function(b,ix){ var nm=(b[2]||'').trim(); if(nm.length<3||/^-? ?KİŞİSEL KORUYUCU|^KONTROLLERİ$/i.test(nm)) return; if(!refEx(st.type+':'+pi+':'+ix)) return; o.push({n:nm.replace(/\s+/g,' '),s:'',y:'',d:'',m:refMonths(b,ix,pi),py:'İşyeri',pk:'Tüm çalışanlar',ph:''}); }); }); return o; }
-  function view(){ if(st.lay==='ref') return refView(); var gy='İşyeri', gk='Tüm çalışanlar', gh='Konu hakkında bilgi ve farkındalık kazandırmak'; return rowsOf().filter(function(r){ return (r.n||'').trim() && !(r.k&&st.emp!=='ge'); }).map(function(r){ var c=Object.assign({},r); c.s=tok(r.s); c.y=tok(r.y); c.d=tok(r.d); c.m=effM(r); if(r.g){ gy=r.py||'İşyeri'; gk=r.pk||'Tüm çalışanlar'; gh=r.ph||'Konu hakkında bilgi ve farkındalık kazandırmak'; c.py=c.pk=c.ph=''; } else { c.py=r.py||gy; c.pk=r.pk||gk; c.ph=r.ph||gh; } return c; }).map((function(){ var no=0; return function(c){ if(c.g&&/^\d+\.\s/.test(c.n||'')){ no++; c.n=c.n.replace(/^\d+\./,no+'.'); } return c; }; })()); }
+  function view(){ if(st.lay==='ref') return refView(); var gy='İşyeri', gk='Tüm çalışanlar', gh='Konu hakkında bilgi ve farkındalık kazandırmak'; return rowsOf().filter(function(r){ return (r.n||'').trim() && !(r.k&&st.emp!=='ge') && !(r.kn&&st.emp==='ge'); }).map(function(r){ var c=Object.assign({},r); c.s=tok(r.s); c.y=tok(r.y); c.d=tok(r.d); c.m=effM(r); if(r.g){ gy=r.py||'İşyeri'; gk=r.pk||'Tüm çalışanlar'; gh=r.ph||'Konu hakkında bilgi ve farkındalık kazandırmak'; c.py=c.pk=c.ph=''; } else { c.py=r.py||gy; c.pk=r.pk||gk; c.ph=r.ph||gh; } return c; }).map((function(){ var no=0; return function(c){ if(c.g&&/^\d+\.\s/.test(c.n||'')){ no++; c.n=c.n.replace(/^\d+\./,no+'.'); } return c; }; })()); }
   function sekY(){ var f=(fo&&fo.id&&fo.id===FM.cur)?fo:F(); return !!(f&&f.sektor==='yem'); }
   function scK(){ var b=st.scope==='kap'?'kap':((st.scope==='frm'||st.scope==='yem')?'frm':'ozet'); return sekY()?b+'-yem':b; }
   function rowsOf(){ var k=st.type+'-'+scK(); if(!st.rows[k]) st.rows[k]=JSON.parse(JSON.stringify(P[k])); return st.rows[k]; }

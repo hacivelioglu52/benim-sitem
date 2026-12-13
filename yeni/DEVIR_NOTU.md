@@ -91,3 +91,6 @@
 
 ## v195 — Grup numaraları görünenlere göre yeniden sıralanır (İSG Kurulu gizliyse 1. grup kaybolmaz)
 - view() sonunda "N. " ile başlayan grup başlıkları sırayla numaralanır; kap-yem mutfak grubu "9." olarak eklendi.
+
+## v196 — 50 altı için tek satır İSG Kurulu açıklaması
+- cal-kap başına `kn` (kn()) satırları: emp!==ge iken görünür, ge iken gizlenir; kurul satırları (kk) tersi.
