@@ -269,7 +269,7 @@ window.Depo=(function(){
   K.bagla=function(bg){ K.bg=bg||null; };
   K.tatbikatHazir=function(fa,mg,tr,kisiler){
     var kl=(kisiler||[]).filter(function(k){ return k&&k.ad; }), m={'Firma adı':fa,'Mağaza adı':mg,'Tarih':tr,'Tatbikat türü':'yangın ve tahliye','Tatbikat tarihi':tr,
-      'Tatbikat saati (başlama - bitiş) ve süre':'…:… - …:… (… dakika)',
+      'Tatbikat saati (başlama - bitiş) ve süre':'11:00 - 12:00 (60 dakika)',
       'Tatbikatın amacı ve hedefi':'Yangın veya acil durumda çalışanların alarmı duyup ilk müdahaleyi yapmasını, güvenli çıkışlardan toplanma yerine ulaşmasını ve ekiplerin görevlerini bilmesini sınamak; tahliye süresini ölçmek; eksikleri belirleyip gidermek.',
       'Tatbikat senaryosu':'Mağaza satış alanında yangın çıktığı varsayılır. Alarm verilir; ekipler görevine geçer, ilk müdahale yapılır, müşteri ve çalışanlar acil çıkışlardan mağaza dışındaki toplanma yerine yönlendirilir. Toplanma yerinde yoklama alınır, tahliye süresi not edilir.',
       'Tatbikat yeri / toplanma yeri':mg+' satış alanı ve acil çıkış kapıları; toplanma yeri: …',
@@ -281,7 +281,7 @@ window.Depo=(function(){
       'Kullanılan ekipman (söndürücü, alarm, megafon vb.)':'Yangın söndürücüler, alarm / anons sistemi, megafon, acil çıkış levhaları, yoklama listesi, kronometre',
       'Tatbikat izlenim ve değerlendirmesi':'Alarm tüm çalışanlar tarafından duyuldu: Evet / Hayır\nEkipler görevine zamanında geçti: Evet / Hayır\nAcil çıkışlar açık ve engelsizdi: Evet / Hayır\nToplanma yerinde yoklama alındı: Evet / Hayır\nGörülen aksaklıklar: …',
       'Tatbikat sonucu ve öneriler (eksikler, düzeltici faaliyet)':'Tatbikat amacına uygun tamamlandı. Eksikler: … Düzeltici faaliyet ve sorumlusu: … Termin: …',
-      '__not':'Form hazır geldi; kontrol edin. Turuncu çerçeveli alanlar sizin tamamlayacağınız yerlerdir (saat, yönetici, tahliye süresi, değerlendirme).'};
+      '__not':'Form hazır geldi; kontrol edin. Turuncu çerçeveli alanlar sizin tamamlayacağınız yerlerdir (yönetici, tahliye süresi, değerlendirme).'};
     return m; };
   K.onDoldur=function(id,map,kisiler,bg){ K.on={id:id,map:map,kisiler:kisiler||[]}; K.bg=bg||null; };
   function ara(q){ return K.yukle().then(function(){ return (K.liste||[]).map(function(x){ return x.n; }).filter(function(n){ return n.toLocaleLowerCase('tr').indexOf(q)>=0; }); },function(){ return []; }); }
