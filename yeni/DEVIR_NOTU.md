@@ -58,3 +58,6 @@
 ## v182 (13.12.2026)
 - Yıllık eğitim/çalışma planı firma sayfasına "Plan şablonu (bu sayfadaki tüm çıktılar için)" seçici eklendi: Her şubenin kayıtlı şablonu (varsayılan) / Kısa / Ayrıntılı / Resmî form / Firma formu. Seçim kaydedilmez (`SEC.tpl`, yalnız bellekte); `__planDosya(fm,type,branch,fmt,yil,tpl)` 6. parametre ile üretimde geçici olarak uygular. 5 seçenek × 2 plan PDF olarak denendi.
 - Kullanıcı kuralı: yapılan her iş istek üzerine hazırlandığı için ayrıca sormadan `main`'e yayınlanır.
+
+## v184 (13.12.2026)
+- `logo.js`: Firmalar sayfasında "Firma logolarını yükle". Birden fazla logo dosyası seçilir; dosya adı firma adıyla eşleştirilir (`skor`), kullanıcı listeden düzeltir, "Seçilenleri kaydet" `Kayit.firmaLogo` ile yalnız bu cihaza yazar. Akkurtlar kaydı korumalı olduğu için listede yoktur. Logolar depoya konmadı (müşteri listesi herkese açık olmasın).

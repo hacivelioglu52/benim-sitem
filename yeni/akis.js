@@ -104,6 +104,8 @@ window.Akis=(function(){
     var q=E('input','ara'); q.type='search'; q.placeholder='Firma veya şube ara'; q.setAttribute('aria-label','Firma veya şube ara'); q.value=ARA; s1.appendChild(q);
     var gl=E('label','secim'), gc=document.createElement('input'); gc.type='checkbox'; gc.checked=grupAcik(); gl.appendChild(gc); gl.appendChild(document.createTextNode(' Aynı firmayı tek satırda göster'));
     gc.addEventListener('change',function(){ try{ localStorage.setItem('kigu-grup',gc.checked?'1':'0'); }catch(e){} window.dispatchEvent(new HashChangeEvent('hashchange')); }); s1.appendChild(gl);
+    var lgB=E('button','dugme','Firma logolarını yükle'); lgB.type='button'; lgB.style.margin='8px 0'; var lgH=E('div'); lgH.hidden=true; lgH.style.margin='4px 0 12px';
+    lgB.addEventListener('click',function(){ lgH.hidden=!lgH.hidden; if(!lgH.hidden) window.Logo.panel(UI,V,lgH); }); s1.appendChild(lgB); s1.appendChild(lgH);
     var fl=E('div','akis-liste'); s1.appendChild(fl);
     fl.addEventListener('scroll',function(){ KAY=fl.scrollTop; });
     var hepsi=V.firmalar.filter(function(f){ return secenek.pasif||!f.pasif||(F&&f.id===F.id); }).map(function(f){
