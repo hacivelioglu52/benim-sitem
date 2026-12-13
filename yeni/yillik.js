@@ -32,6 +32,16 @@ window.Yillik=(function(){
       on.slice(0,sinir).forEach(function(x){ UI.kutu(g,{ad:x.ad,alt:x.n>1?x.n+' şube':'tek yer',href:'#yillik/'+tur+'/'+enc(x.f.id)}); });
       if(!on.length) g.appendChild(E('p','bilgi','Uyan firma yok.')); daha.hidden=on.length<=sinir; }
     q.addEventListener('input',function(){ sinir=40; ciz(); }); daha.addEventListener('click',function(){ sinir+=40; ciz(); }); ciz();
+    if(tur!=='deg'){ var det=E('details'); det.style.cssText='margin:14px 0'; det.appendChild(E('summary',null,'Tüm firmaların planlarını bir arada çıkar (ZIP)')); a.appendChild(det); var kt=E('div','form'); det.appendChild(kt);
+      var bu=new Date().getFullYear(), lY=E('label'); lY.appendChild(E('span',null,'Yıl')); var sY=document.createElement('select'); for(var yy=bu+1;yy>=bu-3;yy--){ var oo=E('option',null,String(yy)); oo.value=String(yy); sY.appendChild(oo); } sY.value=bugunYil(tur); lY.appendChild(sY); kt.appendChild(lY);
+      var lT=E('label'); lT.appendChild(E('span',null,'Plan şablonu')); var sT=document.createElement('select'); [['frm','Firma formu'],['kisa','Kısa plan'],['ayr','Ayrıntılı plan'],['ref','Resmî form planı'],['','Her şubenin kayıtlı şablonu']].forEach(function(q2){ var op=E('option',null,q2[1]); op.value=q2[0]; sT.appendChild(op); }); lT.appendChild(sT); kt.appendChild(lT);
+      var fb={pdf:true,docx:false,xlsx:false}; [['pdf','PDF'],['docx','Word'],['xlsx','Excel']].forEach(function(x){ var l=E('label','secim'), c=document.createElement('input'); c.type='checkbox'; c.checked=fb[x[0]]; c.addEventListener('change',function(){ fb[x[0]]=c.checked; }); l.appendChild(c); l.appendChild(document.createTextNode(' '+x[1])); kt.appendChild(l); });
+      var lg=L.filter(function(x){ return !(x.f.logos&&x.f.logos.firma&&x.f.logos.firma.mode==='img'&&x.f.logos.firma.data); }).length;
+      kt.appendChild(E('p','not',L.length+' firma, '+UI.veri().firmalar.length+' kayıt içinden aktif olanlar; her firma kendi klasöründe. '+(lg?lg+' firmanın logosu yüklenmemiş, onların planı logosuz çıkar (Firmalar sayfasından logo yükleyin).':'Hepsinin logosu yüklü.')));
+      var dr=E('p','durum'); dr.setAttribute('role','status'); var bt=E('button','dugme ana','Tüm firmaların planlarını ZIP olarak indir'); bt.type='button'; kt.appendChild(bt); kt.appendChild(dr);
+      bt.addEventListener('click',async function(){ var fm=['pdf','docx','xlsx'].filter(function(k){ return fb[k]; }); if(!fm.length){ dr.textContent='En az bir dosya biçimi seçin.'; dr.className='durum hata'; return; }
+        var ist=[]; L.forEach(function(x){ UI.birimler(x.f).forEach(function(u){ ist.push({ad:x.ad,tur:tur,fid:x.f.id,sube:u.sube,yil:sY.value,tpl:sT.value}); }); });
+        bt.disabled=true; dr.className='durum'; try{ var r=await topluZip(UI,ist,fm,function(m){ dr.textContent=m; }); if(!r.blob){ dr.textContent='Hazırlanamadı: '+(r.hata[0]||''); dr.className='durum hata'; } else { var ad=t.ad+' '+sY.value+' - tüm firmalar.zip', u=URL.createObjectURL(r.blob), aa=document.createElement('a'); aa.href=u; aa.download=ad; document.body.appendChild(aa); aa.click(); aa.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },4000); dr.textContent=r.n+' dosya hazırlandı.'+(r.hata.length?' Hazırlanamayan '+r.hata.length+': '+r.hata.slice(0,3).join('; '):''); if(r.hata.length) dr.className='durum hata'; } }catch(e){ dr.textContent='Hazırlanamadı: '+(e&&e.message||e); dr.className='durum hata'; } bt.disabled=false; }); }
   }
 
   /* 3. Firma sayfası: şubeler, biçim, toplu ve tek çıktı */
@@ -136,7 +146,7 @@ window.Yillik=(function(){
 
   /* Dışarıdan kullanım (Ziyaret takvimi): hiçbir kayıt yazmaz. İstek: {fid,sube,tur,yil,ad}.
      Dosyalar ZIP içinde firma/şube klasörlerine konur; bir istek hata verirse diğerleri sürer. */
-  async function tekDosya(UI,tur,fid,sube,fm,yil){
+  async function tekDosya(UI,tur,fid,sube,fm,yil,tpl){
     if(tur==='deg'){
       var y=window.Degerlendirme.yerler(UI).filter(function(q){ return q.F.id===fid&&q.sube===sube; })[0];
       if(!y) throw new Error('Rapor yeri bulunamadı.');
@@ -144,7 +154,7 @@ window.Yillik=(function(){
     }
     window.Plan.sessiz=true; window.Plan.sayfa(UI);
     if(typeof window.__planDosya!=='function') throw new Error('Plan hazırlanamadı: kayıtlı firma bulunamadı.');
-    return window.__planDosya(UI.firma(fid),tur,sube,fm,String(yil));
+    return window.__planDosya(UI.firma(fid),tur,sube,fm,String(yil),tpl||'');
   }
   function degHazirMi(UI,fid,sube,yil){
     var y=window.Degerlendirme.yerler(UI).filter(function(q){ return q.F.id===fid&&q.sube===sube; })[0];
@@ -155,7 +165,7 @@ window.Yillik=(function(){
     for(var i=0;i<istekler.length;i++){ var q=istekler[i];
       for(var j=0;j<fmler.length;j++){
         if(durum) durum('Hazırlanıyor '+(++n)+' / '+top+': '+q.ad+' · '+TUR[q.tur].ad);
-        try{ var r=await tekDosya(UI,q.tur,q.fid,q.sube,fmler[j],q.yil); var yol=guv(q.ad)+'/'+r.name; z.file(ad2k(yol,say),r.blob); }
+        try{ var r=await tekDosya(UI,q.tur,q.fid,q.sube,fmler[j],q.yil,q.tpl); var yol=guv(q.ad)+'/'+r.name; z.file(ad2k(yol,say),r.blob); }
         catch(e){ hata.push(q.ad+' · '+TUR[q.tur].ad+' ('+fmler[j]+'): '+(e&&e.message||e)); }
       }
     }

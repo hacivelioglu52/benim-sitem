@@ -70,3 +70,6 @@
 
 ## v187 (13.12.2026)
 - İSG Katip sözleşmesi her zaman "Var" sayılır (`Hesap.docEval('sozlesme_dosya')` hep `ok`; `akis.js belgeler` hep `var_`, Teksen belge bilgisi olmasa da). Atama İSG-Katip'ten kullanıcı tarafından takip edilir; Teksen'de atama alanı yok. Sözleşme eksik/eski uyarıları ve "sözleşme dahil" ibaresi kalktı.
+
+## v188 (13.12.2026)
+- Yıllık eğitim/çalışma firma listesi sayfasına "Tüm firmaların planlarını bir arada çıkar (ZIP)": yıl, şablon (varsayılan Firma formu), PDF/Word/Excel; aktif tüm firmaların tüm birimleri firma klasörleriyle tek ZIP. Firma logosu yüklüyse planda çıkar; yüklü olmayanların sayısı sayfada yazar. `tekDosya` ve `topluZip` şablon (`tpl`) alır.
