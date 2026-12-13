@@ -61,3 +61,6 @@
 
 ## v184 (13.12.2026)
 - `logo.js`: Firmalar sayfasında "Firma logolarını yükle". Birden fazla logo dosyası seçilir; dosya adı firma adıyla eşleştirilir (`skor`), kullanıcı listeden düzeltir, "Seçilenleri kaydet" `Kayit.firmaLogo` ile yalnız bu cihaza yazar. Akkurtlar kaydı korumalı olduğu için listede yoktur. Logolar depoya konmadı (müşteri listesi herkese açık olmasın).
+
+## v185 (13.12.2026)
+- Firmalar > şube alt sayfası kutu düzenine çevrildi: Personel bölümü (şube bilgisi, ortak bilgiler, personel) ve Evraklar bölümü `.akis-izgara` kutu ızgarası; her evrak kutusu kendi "Var / Yok notu" düğmesiyle `.akis-evrak` içinde; iç kaydırma kaldırıldı, bölümler alt alta; periyodik kontrol formları ve Şube panosu ızgara altında.
