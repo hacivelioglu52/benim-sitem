@@ -77,3 +77,8 @@
 ## v189 (13.12.2026)
 - Resmî çalışma formu (PDF) son sayfasında Tatbikat satırından sonraki boş satır kaldırıldı: `plan.js` içinde REFT yüklendikten sonra bir kez çalışan yama (çizgiler kısaltılır/kaydırılır, boş bant silinir, açıklama ve imza alanı yukarı alınır). Word/Excel resmî form listeden üretildiği için boş satır zaten yoktu.
 - İmza alanı: 4'lü imza (İş Güvenliği Uzmanı, İşyeri Hekimi, İşletme Müdür Yardımcısı, İşveren Vekili/İşletme Müdürü) yalnız Resmî form PDF'inde var; Kısa, Ayrıntılı ve Firma formunda 3'lü (İSG Uzmanı, İşyeri Hekimi, İşveren veya İşveren Vekili). Firma örnekleri de 3'lü.
+
+## v191 — Yemek / fast food (gıda işletmesi) plan şablonu
+- plan.js: `P['cal-yem']` (Firma formu + mutfak/gıda kontrolleri, toz ölçümü yok) ve `P['egt-yem']` (+7 gıda/mutfak eğitimi). scope 'yem'.
+- Seçim: Planı düzenle şablon listesi, yıllık sayfa şablon seçici, toplu ZIP şablonu.
+- Firma bazında kalıcı sektör ayarı YOK (sorulacak).
