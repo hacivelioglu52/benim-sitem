@@ -150,3 +150,6 @@
 
 ## v214 — Teksen formu çalışma planında boş Sorumlu/Yönetmelik/Periyot sütunları kaldırıldı
 - plan.js tfcOn(): scope frm|yem ve type cal iken sütunlar No, İşin konusu, 12 ay (PDF/Excel/Word). Firma örneğindeki haftalık (4x12) ızgara yapılmadı; istenirse ayrı iş.
+
+## v215
+- Teksen formu çalışma planı: örnekteki gibi haftalık şablon (12 ay × 4 hafta = 48 sütun), PDF/Excel/Word. Ziyaret aylarında yalnız 1. hafta işaretli; ayda 2 ziyaret (Manolya, İskan, Wind) 1.+3. hafta; Akkurtlar 4 hafta. `FirmaLogo.hafta()`, plan.js `zHf()`/`tfcRows()`.
