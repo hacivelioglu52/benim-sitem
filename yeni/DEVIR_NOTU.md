@@ -121,3 +121,5 @@
 
 ## v205 — Yayın/hazırlanma tarihi varsayılanı
 - __planDosya/__planBuild: firmada Yayın tarihi boşsa plan yılından bir önceki yılın 28 Aralığı (2027 planı = 28.12.2026) yazılır. Elle girilen tarih kazanır. Değerlendirme raporunda böyle bir alan yok, dokunulmadı.
+
+## v206 — ZIP panelinde logosu olmayan firmaların adları listelenir (hazır logolar sayılır)
