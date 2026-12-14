@@ -162,3 +162,6 @@
 
 ## v218
 - Teksen formu çalışma planı: sağlık/hekim işleri boş (SAĞLIK KONTROL grubu, Sağlık ve hijyen eğitimleri, Özel politika gerektiren çalışan listesi); YILLIK RAPOR tüm firmalarda Aralık (1. hafta).
+
+## v219
+- Çalışma planı (Teksen formu): Periyodik muayene yılda 1 (Temmuz, 1. hafta); İlkyardım malzeme kontrolü ve Özel politika gerektiren çalışan listesi ziyaretlerde işaretli (uzman işi); diğer sağlık/hekim satırları (işe giriş/dönüş muayenesi, tetanos, sebil, Sağlık ve hijyen eğitimleri) boş.
