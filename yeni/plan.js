@@ -392,8 +392,10 @@ window.Plan=(function(){
   function save(){ var all=load(); all[fid()]=st; lsSet(KEY,all); YIL0=''; TUR0=''; }
   var FRMD=[15,10,10,10,25,20,15,15,15,15,10,10,10,10,10,10,10,10,15,10,15,90];
   function frmDk(i){ var tot={az:480,te:720,ct:960}[st.hz]||480, base=360, u=tot/5, raw=FRMD.map(function(x){ return x*u/base; }), fl=raw.map(Math.floor), left=u-fl.reduce(function(a,b){return a+b;},0), ord=raw.map(function(x,k){ return [x-Math.floor(x),k]; }).sort(function(a,b){ return b[0]-a[0]; }); for(var q=0;q<left;q++) fl[ord[q][1]]++; return fl[i]*5; }
-  function fT(){ return st.frmT||((st.scope==='frm'||st.scope==='yem')?'u':'o'); }
-  function tok(s){ return String(s==null?'':s).replace(/\{(\w+)\}/g,function(x,k){ if(/^dk\d+$/.test(k)) return String(frmDk(+k.slice(2))); if(k==='vr') return st.frmT==='o'?'İş güvenliği uzmanı ve işyeri hekimi':(st.frmP||'Teksen Akademi'); if(k==='tr') return st.frmT==='o'?'Örgün':'Uzaktan'; return TK[k]?TK[k][st.hz]:x; }); }
+  function fD(){ try{ var ff=FF(); return (ff&&window.FirmaLogo&&window.FirmaLogo.egt&&window.FirmaLogo.egt((window.UI&&UI.firmaAd)?UI.firmaAd(ff):ff.name))||null; }catch(e){ return null; } }
+  function fT(){ var d=fD(); return st.frmT||(d&&d.t)||((st.scope==='frm'||st.scope==='yem')?'u':'o'); }
+  function fP(){ var d=fD(); return st.frmP||(d&&d.p)||'Teksen Akademi'; }
+  function tok(s){ return String(s==null?'':s).replace(/\{(\w+)\}/g,function(x,k){ if(/^dk\d+$/.test(k)) return String(frmDk(+k.slice(2))); if(k==='vr') return fT()==='o'?'İş güvenliği uzmanı ve işyeri hekimi':fP(); if(k==='tr') return fT()==='o'?'Örgün':'Uzaktan'; return TK[k]?TK[k][st.hz]:x; }); }
   function effM(r){ if(r.mu) return r.m; var m=r.vz?visits():((r.mh)?(r.mh[st.hz]||r.m):r.m); if(st.type==='egt'&&!r.g&&!r.vz&&(st.vz!=='a'||+st.ps>1)&&m.length<12) m=snap(m); if(!r.g&&!r.vz) m=clipS(m); return m; }
   function xcOn(){ return st.type==='egt'&&st.xc==='1'; }
   function refView(){ var bb=st.type==='egt'?REFT.eb:REFT.cb, o=[]; bb.forEach(function(pg,pi){ pg.forEach(function(b,ix){ var nm=(b[2]||'').trim(); if(nm.length<3||/^-? ?KİŞİSEL KORUYUCU|^KONTROLLERİ$/i.test(nm)) return; if(!refEx(st.type+':'+pi+':'+ix)) return; o.push({n:nm.replace(/\s+/g,' '),s:'',y:'',d:'',m:refMonths(b,ix,pi),py:'İşyeri',pk:'Tüm çalışanlar',ph:''}); }); }); return o; }

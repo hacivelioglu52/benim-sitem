@@ -107,3 +107,6 @@
 
 ## v200 — Eğitim verme şekli / platform (KotonEdge vb.) tüm eğitim şablonlarında
 - plan.js: "Eğitim verme şekli" ve "Eğitim platformu" alanları Kısa/Ayrıntılı için de görünür (fT()). Firma formunda varsayılan uzaktan, diğerlerinde örgün (değişmez). Uzaktan seçilince Ayrıntılı 1-3. grup ve Kısa Temel İSG Eğitimi satırında sorumlu = platform, süre sonuna " · Uzaktan".
+
+## v201 — Eğitim şekli/platform firma bazında otomatik
+- logolar.js: FirmaLogo.egt(firmaAdi): Nocturne/İpekyol/Poz Tera=Teksen Akademi uzaktan; Koton=KotonEdge uzaktan; L Occitane/Adil Işık/Save the Duck/Dagi/So Chic=örgün (firma örneklerine göre). plan.js fD()/fT()/fP(); elle seçim önceliklidir. Tüm şablonlarda geçerli.
