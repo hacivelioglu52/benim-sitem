@@ -159,3 +159,6 @@
 
 ## v217
 - Teksen formu çalışma planı: "SAĞLIK KONTROL VE FAALİYETLERİ" satırları artık her ziyarette işaretli; "YILLIK RAPOR" yılın son ziyaret ayında (aylık firmada Aralık; 2 ayda 1'de Kasım; 3 ayda 1'de Ekim), 1. hafta.
+
+## v218
+- Teksen formu çalışma planı: sağlık/hekim işleri boş (SAĞLIK KONTROL grubu, Sağlık ve hijyen eğitimleri, Özel politika gerektiren çalışan listesi); YILLIK RAPOR tüm firmalarda Aralık (1. hafta).
