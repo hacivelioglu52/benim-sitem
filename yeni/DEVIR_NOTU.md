@@ -97,3 +97,7 @@
 
 ## v197 — Kısa planda da tek satır İSG Kurulu açıklaması (50 altı)
 - cal-ozet içine kn satırı. Firma formuna dokunulmadı.
+
+## v198 — Hazır firma logoları (depoda)
+- yeni/logolar/*.png (20 logo) + logolar.js (FirmaLogo.bul(firmaAdi)). Firmada yüklü logo yoksa firma adına göre buradan gelir (plan.js logoF, yillik.js logo bölümü). Kullanıcı logoların kişisel veri olmadığını söyledi; her cihazda görünür.
+- Yeni firma logosu için: PNG ekle + logolar.js listesine [ad, yol] ekle.
