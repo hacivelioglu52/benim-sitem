@@ -104,3 +104,6 @@
 
 ## v199 — Eğitim bilgileri (yer/katılımcı/amaç) Kısa ve Ayrıntılı planlara da kopyalanır
 - plan.js: egt-frm satırlarından adı eşleşen egt-kap/egt-ozet satırlarına py/pk/ph kopyalanır (yem listelerinden önce). Ek sütunlar (xc) açıkken görünür.
+
+## v200 — Eğitim verme şekli / platform (KotonEdge vb.) tüm eğitim şablonlarında
+- plan.js: "Eğitim verme şekli" ve "Eğitim platformu" alanları Kısa/Ayrıntılı için de görünür (fT()). Firma formunda varsayılan uzaktan, diğerlerinde örgün (değişmez). Uzaktan seçilince Ayrıntılı 1-3. grup ve Kısa Temel İSG Eğitimi satırında sorumlu = platform, süre sonuna " · Uzaktan".
