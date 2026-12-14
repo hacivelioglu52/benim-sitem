@@ -130,3 +130,9 @@
 ## v208 — MOS Mutfak varsayılan sektör yemek (ziyaret edilmiyor, pasif olabilir)
 
 ## v209 — Koton yıllık değerlendirme listesinde yok (ayrı hazırlandı); yıllık çalışma ve eğitim planlarında var
+
+## v210 — Ziyaret takvimine göre ay işaretleri + hazırlanma listesi
+- logolar.js ZV listesi (kullanıcının ziyaret_takvimi.docx): FirmaLogo.ziyaret(ad) -> ziyaret ayları (ayda 1/2/4 = 12 ay; 2 ayda 1 = 1,3,5,7,9,11; 3 ayda 1 = 1,4,7,10). Dürümle listede yok, ayda 1 varsayıldı.
+- plan.js view(): Firma formu/yemek çalışma planında aylar boş olan satırlar ziyaret aylarıyla işaretlenir (Sağlık ve Yıllık rapor grupları hariç).
+- yillik.js: listede olmayan firmalar yıllık plan listelerine ve ZIP e girmez (sistemde durur).
+- Koton yıllık değerlendirme listesinde yeniden var (ZIP dahil); yeni Koton değerlendirme kaydı varsayılan biçimi "Gerçekleştirildi/Gerçekleştirilemedi" (kontrol).
