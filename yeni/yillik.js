@@ -27,7 +27,7 @@ window.Yillik=(function(){
     UI.sayfa(t.ad,'Firmayı seçin.',[['Yıllık planlar ve rapor','#yillik']]);
     var q=E('input','ara'); q.type='search'; q.placeholder='Firma ara'; q.setAttribute('aria-label','Firma ara'); a.appendChild(q);
     var g=UI.izgara(), daha=E('button','dugme','Daha fazla göster'); daha.type='button'; a.appendChild(daha); var sinir=40;
-    var L=V.firmalar.filter(function(f){ return !f.pasif&&!f.arsiv&&!(tur==='deg'&&/AKKURT/i.test(f.name||'')); }).map(function(f){ return {f:f,ad:UI.firmaAd(f),n:UI.birimler(f).length}; }).sort(function(x,y){ return x.ad.localeCompare(y.ad,'tr'); });
+    var L=V.firmalar.filter(function(f){ return !f.pasif&&!f.arsiv&&!(tur==='deg'&&/AKKURT|KOTON/i.test(f.name||'')); }).map(function(f){ return {f:f,ad:UI.firmaAd(f),n:UI.birimler(f).length}; }).sort(function(x,y){ return x.ad.localeCompare(y.ad,'tr'); });
     function ciz(){ g.textContent=''; var ara=window.Hesap.trd(q.value.trim()); var on=L.filter(function(x){ return !ara||window.Hesap.trd(x.ad).indexOf(ara)>=0; });
       on.slice(0,sinir).forEach(function(x){ UI.kutu(g,{ad:x.ad,alt:x.n>1?x.n+' şube':'tek yer',href:'#yillik/'+tur+'/'+enc(x.f.id)}); });
       if(!on.length) g.appendChild(E('p','bilgi','Uyan firma yok.')); daha.hidden=on.length<=sinir; }

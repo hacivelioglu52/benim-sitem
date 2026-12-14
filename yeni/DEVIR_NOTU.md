@@ -128,3 +128,5 @@
 - logolar.js: FirmaLogo.sektor(); plan.js sekY(): f.sektor yem/g elle seçilmediyse ada göre; yillik.js sektör seçicide Genel değeri "g".
 
 ## v208 — MOS Mutfak varsayılan sektör yemek (ziyaret edilmiyor, pasif olabilir)
+
+## v209 — Koton yıllık değerlendirme listesinde yok (ayrı hazırlandı); yıllık çalışma ve eğitim planlarında var
