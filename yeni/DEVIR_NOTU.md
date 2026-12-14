@@ -139,3 +139,7 @@
 
 ## v211 — Firma formu eğitim planında boş alanlar dolduruldu
 - Yönetmelik/Kanun sütunu: temel eğitimler U, söndürme AC, ilkyardımcı İlkyardım Yönetmeliği, çalışan temsilcisi K md.20, risk eğitimi RD Yönetmeliği. Aylar ziyaret takvimine göre (dış eğitim/ihtiyaç satırları hariç). Ek sütunlar (hedef/katılımcı) hâlâ ayrı seçenek.
+
+## v212 — Teksen formu: eğitim planı firmanın 7 sütunlu düzeninde (PDF/Excel/Word)
+- Plan şablonu adı "Firma formu" yerine "Teksen formu" (plan.js seçici, yillik.js seçiciler).
+- plan.js tfOn()/tfRows()/TFH: scope frm|yem ve type egt iken sütunlar Konu, Hedef, Veren, Katılacak bölüm, Süre (dk), Tarih, Tür; ay/dayanak sütunu yok; başlıkta temel amaç satırları. Çalışma planı (cal) aynen eski düzende (aylar ziyaret takvimine göre).
