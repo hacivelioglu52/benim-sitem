@@ -143,3 +143,7 @@
 ## v212 — Teksen formu: eğitim planı firmanın 7 sütunlu düzeninde (PDF/Excel/Word)
 - Plan şablonu adı "Firma formu" yerine "Teksen formu" (plan.js seçici, yillik.js seçiciler).
 - plan.js tfOn()/tfRows()/TFH: scope frm|yem ve type egt iken sütunlar Konu, Hedef, Veren, Katılacak bölüm, Süre (dk), Tarih, Tür; ay/dayanak sütunu yok; başlıkta temel amaç satırları. Çalışma planı (cal) aynen eski düzende (aylar ziyaret takvimine göre).
+
+## v213 — Teksen formu süreleri örneğe eşit (az tehlikeli: 120 + 360 dk), imza etiketi "İş Güvenliği Uzmanı"
+- frmDk toplamı az 360 / tehlikeli 600 / çok tehlikeli 840 (+120 dk işe başlama = 480/720/960). Tehlikeli ve çok tehlikeli için örnek yok, orantılı ölçeklenir.
+- Tüm plan şablonlarında imza kutusu "İş Güvenliği Uzmanı".
