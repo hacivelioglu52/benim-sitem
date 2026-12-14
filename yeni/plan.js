@@ -504,7 +504,7 @@ window.Plan=(function(){
   function fname(ext){ var f=(meta().firm||'FİRMA').replace(/[\\\/:*?"<>|_]/g,' ').replace(/\s+/g,' ').trim(); return f+' '+(st.type==='egt'?'YILLIK EĞİTİM PLANI':'YILLIK ÇALIŞMA PLANI')+' '+(st.year||'')+'.'+ext; }
   /* ---- PDF ---- */
   var PREV1=false;
-  window.__planPreview=async function(fm,type,branch){ cur(); var base=JSON.parse(JSON.stringify(st)); var saveFo=fo; try{ fo=fm; ov=JSON.parse(JSON.stringify(base)); ov.type=type; ov.f.unv=fm.name; ov.f.sube=branch||''; delete ov.f.logo; ['adr','sgk','nace','isv','kt','kn'].forEach(function(k){ delete ov.f[k]; }); ov.ps='1'; if(fm.vz) ov.vz=fm.vz; applyInfo(ov,infoFor(fm,branch)); if(!ov.rows) ov.rows={}; cur(); PREV1=true; return await buildPdf(); } finally{ PREV1=false; ov=null; fo=saveFo; cur(); } };
+  window.__planPreview=async function(fm,type,branch){ cur(); var base=JSON.parse(JSON.stringify(st)); var saveFo=fo; try{ fo=fm; ov=JSON.parse(JSON.stringify(base)); ov.type=type; ov.f.unv=fm.name; ov.f.sube=branch||''; delete ov.f.logo; ['adr','sgk','nace','isv','kt','kn'].forEach(function(k){ delete ov.f[k]; }); ov.ps='1'; if(fm.vz) ov.vz=fm.vz; applyInfo(ov,infoFor(fm,branch)); if(!ov.rows) ov.rows={}; if(!ov.f.yay&&parseInt(ov.year)) ov.f.yay=(parseInt(ov.year)-1)+'-12-28'; cur(); PREV1=true; return await buildPdf(); } finally{ PREV1=false; ov=null; fo=saveFo; cur(); } };
   /* Yıllık planı tek dosya olarak üretir: biçim pdf, docx veya xlsx. Kaydı değiştirmez. Şube kaydı yoksa firma kaydından türetilir. */
   window.__planDosya=async function(fm,type,branch,fmt,yil,tpl){
     var sCur=FM.cur, sSB=SB, sFo=fo, sOv=ov;
@@ -513,14 +513,14 @@ window.Plan=(function(){
       var b=JSON.parse(JSON.stringify(st)); ov=b; ov.type=type; ov.f=ov.f||{}; ov.f.unv=fm.name; ov.f.sube=branch||''; delete ov.f.logo; if(yil) ov.year=String(yil);
       if(!SB){ ov.ps=ov.ps||'1'; var v0=sikVz(fm,''); if(v0) ov.vz=v0; }
       
-      if(!ov.rows) ov.rows={};
+      if(!ov.rows) ov.rows={}; if(!ov.f.yay&&parseInt(ov.year)) ov.f.yay=(parseInt(ov.year)-1)+'-12-28';
       cur();
       if(tpl){ ov.lay=(tpl==='ref')?'ref':'std'; if(tpl!=='ref'){ ov.scope=(tpl==='ayr')?'kap':(tpl==='frm'?'frm':(tpl==='yem'?'yem':'ozet')); if(tpl==='frm'||tpl==='yem') ov.xc='0'; } cur(); }
       var blob=fmt==='pdf'?await buildPdf():(fmt==='docx'?await buildDocx():await buildXlsx());
       return {name:fname(fmt),blob:blob};
     } finally{ ov=sOv; fo=sFo; SB=sSB; FM.cur=sCur; ov=null; cur(); }
   };
-  window.__planBuild=async function(fm,type,branch,tpl){ cur(); var base=JSON.parse(JSON.stringify(st)); var saveFo=fo; try{ fo=fm; ov=JSON.parse(JSON.stringify(base)); ov.type=type; ov.f.unv=fm.name; ov.f.sube=branch||''; delete ov.f.logo; ['adr','sgk','nace','isv','kt','kn'].forEach(function(k){ delete ov.f[k]; }); ov.ps='1'; if(fm.vz) ov.vz=fm.vz; applyInfo(ov,infoFor(fm,branch)); if(!ov.rows) ov.rows={}; cur(); ov.lay=(tpl==='ref')?'ref':'std'; ov.scope=(tpl==='ayr')?'kap':(tpl==='frm'?'frm':(tpl==='yem'?'yem':'ozet'));  cur(); return await buildPdf(); } finally{ ov=null; fo=saveFo; cur(); } };
+  window.__planBuild=async function(fm,type,branch,tpl){ cur(); var base=JSON.parse(JSON.stringify(st)); var saveFo=fo; try{ fo=fm; ov=JSON.parse(JSON.stringify(base)); ov.type=type; ov.f.unv=fm.name; ov.f.sube=branch||''; delete ov.f.logo; ['adr','sgk','nace','isv','kt','kn'].forEach(function(k){ delete ov.f[k]; }); ov.ps='1'; if(fm.vz) ov.vz=fm.vz; applyInfo(ov,infoFor(fm,branch)); if(!ov.rows) ov.rows={}; if(!ov.f.yay&&parseInt(ov.year)) ov.f.yay=(parseInt(ov.year)-1)+'-12-28'; cur(); ov.lay=(tpl==='ref')?'ref':'std'; ov.scope=(tpl==='ayr')?'kap':(tpl==='frm'?'frm':(tpl==='yem'?'yem':'ozet'));  cur(); return await buildPdf(); } finally{ ov=null; fo=saveFo; cur(); } };
 
   /* ---- Resmî form planı (Kartal örneği): sabit şablon, başlık/kurum bilgileri firmadan gelir ---- */
 
@@ -734,7 +734,7 @@ window.Plan=(function(){
         var cf=F()||{}; fo=mt||{name:it.name,id:'toplu',logos:{kurum:(cf.logos&&cf.logos.kurum)||{mode:'tpl'},firma:{mode:'none'}}};
         var dir=it.name.replace(/[\\\/:*?"<>|_]/g,' ').replace(/\s+/g,' ').trim().toLocaleUpperCase('tr');
         for(var b=0;b<it.br.length;b++) for(var t=0;t<types.length;t++){
-          ov=JSON.parse(JSON.stringify(base)); ov.type=types[t]; ov.f.unv=it.name; ov.f.sube=it.br[b]; delete ov.f.logo; ['adr','sgk','nace','isv','kt','kn'].forEach(function(k){ delete ov.f[k]; }); ov.ps='1'; if(mt&&mt.vz) ov.vz=mt.vz; applyInfo(ov,infoFor(mt,it.br[b])); if(it.hz) ov.hz=it.hz; if(it.emp) ov.emp=it.emp; if(!ov.rows) ov.rows={}; cur();
+          ov=JSON.parse(JSON.stringify(base)); ov.type=types[t]; ov.f.unv=it.name; ov.f.sube=it.br[b]; delete ov.f.logo; ['adr','sgk','nace','isv','kt','kn'].forEach(function(k){ delete ov.f[k]; }); ov.ps='1'; if(mt&&mt.vz) ov.vz=mt.vz; applyInfo(ov,infoFor(mt,it.br[b])); if(it.hz) ov.hz=it.hz; if(it.emp) ov.emp=it.emp; if(!ov.rows) ov.rows={}; if(!ov.f.yay&&parseInt(ov.year)) ov.f.yay=(parseInt(ov.year)-1)+'-12-28'; cur();
           for(var q=0;q<fm.length;q++){ var fn=fname(fm[q]); if(names[dir+'/'+fn]) fn=fn.replace(/\.(\w+)$/,' ('+(names[dir+'/'+fn]+1)+').$1'); names[dir+'/'+fname(fm[q])]=(names[dir+'/'+fname(fm[q])]||0)+1;
             setStatus('Hazırlanıyor '+(done+1)+' / '+total+': '+fn); var blob=fm[q]==='pdf'?await buildPdf():(fm[q]==='docx'?await buildDocx():await buildXlsx()); z.folder(dir).file(fn,blob); done++; } }
       }

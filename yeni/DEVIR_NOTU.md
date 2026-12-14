@@ -115,3 +115,9 @@
 
 ## v203 — Ayrıntılı eğitim planına 2 satır (Söndürme-kurtarma-koruma; Sertifikalı ilkyardımcı dış eğitim)
 - egt-kap; yer/katılımcı/hedef firma örneğinden kopyalanır. Kısa planda ilkyardımcı zaten vardı. Ek sütunlar açıkken Kısa/Ayrıntılı Excel doğrulandı.
+
+## v204 — Değerlendirme planı toplu ZIP (Koton hariç, Akkurt hariç)
+- yillik.js: #yillik/deg firma listesinde "Tüm firmaların değerlendirme planlarını bir arada çıkar (ZIP, Koton hariç)". Hazırlanmamış şubeler için onay sorar (boş taslak).
+
+## v205 — Yayın/hazırlanma tarihi varsayılanı
+- __planDosya/__planBuild: firmada Yayın tarihi boşsa plan yılından bir önceki yılın 28 Aralığı (2027 planı = 28.12.2026) yazılır. Elle girilen tarih kazanır. Değerlendirme raporunda böyle bir alan yok, dokunulmadı.
