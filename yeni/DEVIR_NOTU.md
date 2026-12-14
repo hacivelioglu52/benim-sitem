@@ -156,3 +156,6 @@
 
 ## v216
 - Ziyaret düzeltmesi: ayda 2 ziyaret yalnız Manolya (1.+3. hafta); İskan ayda 1; Wind 2 ayda 1 (Ocak,Mart,…). Akkurtlar 4 hafta. Koton değerlendirme: kendi formatı = 'kontrol' (onaylandı). Poz Tera listeye alınmayacak.
+
+## v217
+- Teksen formu çalışma planı: "SAĞLIK KONTROL VE FAALİYETLERİ" satırları artık her ziyarette işaretli; "YILLIK RAPOR" yılın son ziyaret ayında (aylık firmada Aralık; 2 ayda 1'de Kasım; 3 ayda 1'de Ekim), 1. hafta.
