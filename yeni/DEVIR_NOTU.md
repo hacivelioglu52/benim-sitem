@@ -147,3 +147,6 @@
 ## v213 — Teksen formu süreleri örneğe eşit (az tehlikeli: 120 + 360 dk), imza etiketi "İş Güvenliği Uzmanı"
 - frmDk toplamı az 360 / tehlikeli 600 / çok tehlikeli 840 (+120 dk işe başlama = 480/720/960). Tehlikeli ve çok tehlikeli için örnek yok, orantılı ölçeklenir.
 - Tüm plan şablonlarında imza kutusu "İş Güvenliği Uzmanı".
+
+## v214 — Teksen formu çalışma planında boş Sorumlu/Yönetmelik/Periyot sütunları kaldırıldı
+- plan.js tfcOn(): scope frm|yem ve type cal iken sütunlar No, İşin konusu, 12 ay (PDF/Excel/Word). Firma örneğindeki haftalık (4x12) ızgara yapılmadı; istenirse ayrı iş.
