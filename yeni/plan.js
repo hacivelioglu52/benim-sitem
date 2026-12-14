@@ -374,7 +374,8 @@ window.Plan=(function(){
   function snap(m){ var V=visits(); var o=[]; m.forEach(function(x){ var v=V.filter(function(y){ return y>=x; })[0]||V[V.length-1]; if(o.indexOf(v)<0) o.push(v); }); return o.sort(function(a,b){ return a-b; }); }
   /* Şubenin Teksen kaydından ve ziyaret sıklığı ayarından gelen bilgiler (yalnız okunur) */
   function birimKayit(fm,sube){ try{ var u=UI0.birimler(fm).filter(function(x){ return x.sube===(sube||''); })[0]; return (u&&u.recs[0])||null; }catch(e){ return null; } }
-  function sikVz(fm,sube){ var r=birimKayit(fm,sube); if(!r) return null; var g=(window.Siklik&&window.Siklik.gun(r.sicil))||+r.periyotGun||0; if(!g) return null; return g<=45?'a':(g<=75?'b':'c'); }
+  function takvimVz(fm){ try{ var z=fm&&window.FirmaLogo&&window.FirmaLogo.ziyaret((window.UI&&UI.firmaAd)?UI.firmaAd(fm):fm.name); if(!z) return null; return z.length>=12?'a':(z.length>=6?'b':(z.length>=4?'c':null)); }catch(e){ return null; } }
+  function sikVz(fm,sube){ var tv=takvimVz(fm); if(tv) return tv; var r=birimKayit(fm,sube); if(!r) return null; var g=(window.Siklik&&window.Siklik.gun(r.sicil))||+r.periyotGun||0; if(!g) return null; return g<=45?'a':(g<=75?'b':'c'); }
   function birimUygula(t,fm,sube){
     if(!fm||t.sb0===sube&&t.sbv===1) { var v0=sikVz(fm,sube); if(v0) t.vz=v0; return; }
     var r=birimKayit(fm,sube), inf=infoFor(fm,sube); t.f=t.f||{}; t.f.sube=sube; t.sb0=sube;

@@ -171,3 +171,6 @@
 
 ## v221
 - Ortam ölçümleri Temmuz'a en yakın ziyaret ayı. Çalışan sayısı (50 altı/üstü → İSG Kurulu) artık her açılışta ve toplu ZIP'te her firma/şube için Teksen birim kaydındaki `calisan` değerinden alınır (`empOto()`); elle seçilmişse (`emps`) veya firma bilgisinde `emp` varsa ona dokunulmaz. Toplu ZIP'te önceki sayfanın seçimi artık taşınmaz.
+
+## v222
+- Ziyaret sıklığı (vz) artık Teksen kaydından değil, kullanıcının ziyaret takviminden (`FirmaLogo.ziyaret`, logolar.js ZV) alınır (`takvimVz()` → `sikVz()`); takvimde olmayan firmada Teksen periyodu yedek. Teksen verisinden yalnız çalışan sayısı (emp) ve tehlike sınıfı alınır.
