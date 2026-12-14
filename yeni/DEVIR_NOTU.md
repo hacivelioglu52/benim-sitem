@@ -110,3 +110,5 @@
 
 ## v201 — Eğitim şekli/platform firma bazında otomatik
 - logolar.js: FirmaLogo.egt(firmaAdi): Nocturne/İpekyol/Poz Tera=Teksen Akademi uzaktan; Koton=KotonEdge uzaktan; L Occitane/Adil Işık/Save the Duck/Dagi/So Chic=örgün (firma örneklerine göre). plan.js fD()/fT()/fP(); elle seçim önceliklidir. Tüm şablonlarda geçerli.
+
+## v202 — Dürümle eğitim şekli örgün (logolar.js egt listesi)
