@@ -123,3 +123,6 @@
 - __planDosya/__planBuild: firmada Yayın tarihi boşsa plan yılından bir önceki yılın 28 Aralığı (2027 planı = 28.12.2026) yazılır. Elle girilen tarih kazanır. Değerlendirme raporunda böyle bir alan yok, dokunulmadı.
 
 ## v206 — ZIP panelinde logosu olmayan firmaların adları listelenir (hazır logolar sayılır)
+
+## v207 — İskan=Manolya logosu, RS CTA=Nocturne (logo + uzaktan Teksen Akademi), Tavuk Dünyası logosu; Dürümle/Tavuk Dünyası varsayılan sektör yemek
+- logolar.js: FirmaLogo.sektor(); plan.js sekY(): f.sektor yem/g elle seçilmediyse ada göre; yillik.js sektör seçicide Genel değeri "g".
