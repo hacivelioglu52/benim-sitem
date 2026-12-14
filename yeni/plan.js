@@ -138,6 +138,8 @@ window.Plan=(function(){
     vzr(i('Temel İSG eğitiminin tekrarı (süresi gelen çalışanlar)','İSG Uzmanı / İşyeri Hekimi',U+' md.14','{tk}, en az 8 saat',[])),
     gx(i('İşe başlama eğitimi (çalışan fiilen çalışmaya başlamadan önce)','Mağaza müdürü / amir',U+' md.7','En az 2 saat',A),'İşyeri','Yeni işe başlayan çalışanlar','İşe ve işyerine uyumun, temel risklerin bilinmesinin sağlanması. Kapsam: çalışma mevzuatı, yasal hak ve sorumluluklar, işyeri temizliği ve düzeni, iş kazası ve meslek hastalığından doğan hukuki sonuçlar, işyeri genel İSG kuralları, yapılan işe özgü genel bilgi ve kurallar, kullanılacak ekipman tanıtımı ve güvenlik tedbirleri'),
     i('Çalışan temsilcisi eğitimi','İGU / İYH',K+' md.20','Seçim sonrası',[2]),
+    i('Söndürme, kurtarma ve koruma','İGU / dış eğitim kuruluşu',AC+' / '+YG,'240 dk · Örgün',[1,4,7,10]),
+    i('Sertifikalı ilkyardımcı eğitimi (dış eğitim)','Yetkili kurum / dış eğitim kuruluşu','İlkyardım Yönetmeliği md.19, 20, 21, 23','960 dk · Örgün',[]),
     i('Bilgi yenileme eğitimi (6 aydan fazla işten uzak kalan çalışana, işe başlatılmadan önce)','İGU / İYH',U+' md.18','İşe dönüşte',[]),
     i('İş kazası geçiren / meslek hastalığına yakalanan çalışana ilave eğitim (işe dönüşte, çalışmaya başlamadan önce)','İGU / İYH',U+' md.19','Olay sonrası',[]),
     i('İş / çalışma yeri / iş ekipmanı değişikliği veya yeni teknoloji eğitimi (periyot beklenmeden)','İGU / İYH',U+' md.14/3','Değişiklik olunca',[]),
