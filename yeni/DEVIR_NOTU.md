@@ -136,3 +136,6 @@
 - plan.js view(): Firma formu/yemek çalışma planında aylar boş olan satırlar ziyaret aylarıyla işaretlenir (Sağlık ve Yıllık rapor grupları hariç).
 - yillik.js: listede olmayan firmalar yıllık plan listelerine ve ZIP e girmez (sistemde durur).
 - Koton yıllık değerlendirme listesinde yeniden var (ZIP dahil); yeni Koton değerlendirme kaydı varsayılan biçimi "Gerçekleştirildi/Gerçekleştirilemedi" (kontrol).
+
+## v211 — Firma formu eğitim planında boş alanlar dolduruldu
+- Yönetmelik/Kanun sütunu: temel eğitimler U, söndürme AC, ilkyardımcı İlkyardım Yönetmeliği, çalışan temsilcisi K md.20, risk eğitimi RD Yönetmeliği. Aylar ziyaret takvimine göre (dış eğitim/ihtiyaç satırları hariç). Ek sütunlar (hedef/katılımcı) hâlâ ayrı seçenek.
