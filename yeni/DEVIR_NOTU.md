@@ -165,3 +165,6 @@
 
 ## v219
 - Çalışma planı (Teksen formu): Periyodik muayene yılda 1 (Temmuz, 1. hafta); İlkyardım malzeme kontrolü ve Özel politika gerektiren çalışan listesi ziyaretlerde işaretli (uzman işi); diğer sağlık/hekim satırları (işe giriş/dönüş muayenesi, tetanos, sebil, Sağlık ve hijyen eğitimleri) boş.
+
+## v220
+- Teksen formu çalışma planı işaret mantığı (`zCal()` plan.js): tek seferlik işler (organizasyon, çalışma planı, atamalar, KKD ihtiyaç, yıllık eğitim planı, acil durum planı/ekip/tahliye/şema, risk ekip-tespit-rapor, iç yönetmelik) = ilk ziyaret ayı; periyodik kontroller (elektrik, yangın tesisatı, havalandırma, söndürme cihazları; yılda 1, Yangın Söndürme cihazı genel kontrol yılda 1) = 3'e en yakın ziyaret ayı; ortam ölçümleri (mevzuat sabit periyot vermez, risk değerlendirmesine göre) yılda 1 = 5'e en yakın ziyaret ayı; tatbikat Temmuz; periyodik muayene Temmuz; yıllık rapor Aralık; İSG Kurulu toplantısı 3 ayda bir (1,4,7,10; yalnız ≥50 işçi); sağlık/hekim satırları boş; İlkyardım malzeme kontrolü, Saha denetimi, KKD kontrolü, düzeltici faaliyet vb. her ziyarette.
