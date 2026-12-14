@@ -297,6 +297,18 @@ window.Plan=(function(){
     gx(i("Risk değerlendirmesi eğitimi","İş güvenliği uzmanı veya işyeri hekimi",'','120 dk · Örgün',[]),'İşyeri','İşveren/işveren vekili tarafından oluşturulan ekip (ihtiyaç oluşunca yıl içinde)',"İşyerindeki tehlikeleri henüz bir kazaya neden olmadan fark etme, analiz etme ve bu riskleri ortadan kaldıracak önlemleri belirleme bakış açısını yerleştirmek.")
   ];
 
+  /* Firma örneklerindeki eğitim bilgileri (yer, katılımcı, amaç) Kısa ve Ayrıntılı planlarda da aynı olsun */
+  (function(){
+    function nz(n){ return String(n||'').replace(/\([^)]*\)/g,'').replace(/[“”"']/g,'').toLocaleLowerCase('tr').replace(/\s+/g,' ').trim(); }
+    var ref=P['egt-frm'].filter(function(r){ return !r.g&&r.ph; });
+    ['egt-kap','egt-ozet'].forEach(function(k){
+      P[k].forEach(function(r){
+        if(r.g||r.ph||!r.n) return; var a=nz(r.n); if(a.length<8) return;
+        var h=null; ref.forEach(function(q){ if(h) return; var b=nz(q.n); if(b===a||(b.length>=8&&(b.indexOf(a)===0||a.indexOf(b)===0))) h=q; });
+        if(h){ r.py=h.py; r.pk=h.pk; r.ph=h.ph; }
+      });
+    });
+  })();
   /* Yemek / fast food / hazır yemek (gıda işletmesi): firma sektörü "yemek" ise firma formu ve ayrıntılı plana mutfak ve gıda maddeleri eklenir; toz ölçümü çıkarılır. Kurye yok. */
   (function(){
     function ex(n,sorumlu,sure,kitle,hedef){ return gx(i(n,sorumlu,'',sure+' dk · {tr}',[]),'İşyeri',kitle,hedef); }

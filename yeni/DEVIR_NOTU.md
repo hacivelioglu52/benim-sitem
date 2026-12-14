@@ -101,3 +101,6 @@
 ## v198 — Hazır firma logoları (depoda)
 - yeni/logolar/*.png (20 logo) + logolar.js (FirmaLogo.bul(firmaAdi)). Firmada yüklü logo yoksa firma adına göre buradan gelir (plan.js logoF, yillik.js logo bölümü). Kullanıcı logoların kişisel veri olmadığını söyledi; her cihazda görünür.
 - Yeni firma logosu için: PNG ekle + logolar.js listesine [ad, yol] ekle.
+
+## v199 — Eğitim bilgileri (yer/katılımcı/amaç) Kısa ve Ayrıntılı planlara da kopyalanır
+- plan.js: egt-frm satırlarından adı eşleşen egt-kap/egt-ozet satırlarına py/pk/ph kopyalanır (yem listelerinden önce). Ek sütunlar (xc) açıkken görünür.
