@@ -126,3 +126,5 @@
 
 ## v207 — İskan=Manolya logosu, RS CTA=Nocturne (logo + uzaktan Teksen Akademi), Tavuk Dünyası logosu; Dürümle/Tavuk Dünyası varsayılan sektör yemek
 - logolar.js: FirmaLogo.sektor(); plan.js sekY(): f.sektor yem/g elle seçilmediyse ada göre; yillik.js sektör seçicide Genel değeri "g".
+
+## v208 — MOS Mutfak varsayılan sektör yemek (ziyaret edilmiyor, pasif olabilir)
