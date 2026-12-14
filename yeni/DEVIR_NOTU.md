@@ -153,3 +153,6 @@
 
 ## v215
 - Teksen formu çalışma planı: örnekteki gibi haftalık şablon (12 ay × 4 hafta = 48 sütun), PDF/Excel/Word. Ziyaret aylarında yalnız 1. hafta işaretli; ayda 2 ziyaret (Manolya, İskan, Wind) 1.+3. hafta; Akkurtlar 4 hafta. `FirmaLogo.hafta()`, plan.js `zHf()`/`tfcRows()`.
+
+## v216
+- Ziyaret düzeltmesi: ayda 2 ziyaret yalnız Manolya (1.+3. hafta); İskan ayda 1; Wind 2 ayda 1 (Ocak,Mart,…). Akkurtlar 4 hafta. Koton değerlendirme: kendi formatı = 'kontrol' (onaylandı). Poz Tera listeye alınmayacak.

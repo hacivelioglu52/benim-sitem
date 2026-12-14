@@ -14,9 +14,9 @@ window.FirmaLogo=(function(){
   function sektor(firma){ var f=bel(firma).filter(function(t){ return !DUR[t]; }); if(!f.length) return ''; return YEM.some(function(a){ var d=bel(a); return d.length&&d.every(function(t){ return f.some(function(q){ return q===t||q.indexOf(t)===0; }); }); })?'yem':''; }
   /* Ziyaret takvimi (kullanıcının listesi): ziyaret ayları. Listede olmayan firma "hazırlanma listelerine" girmez. */
   var AYL=[1,2,3,4,5,6,7,8,9,10,11,12];
-  var ZV=[['Adil Işık',[1,3,5,7,9,11]],['Akkurtlar',AYL],['BTRY',[1,4,7,10]],['Burhan Vurgun',[1,4,7,10]],['Dagi',AYL],['Deniz İşhanı',AYL],['Deniz SD',AYL],['Intra',AYL],['İpekyol',[1,4,7,10]],['Twist',[1,4,7,10]],['Machka',[1,4,7,10]],['ITA',[1,3,5,7,9,11]],['Kartal Referans',AYL],['Konsan',AYL],['Koton',AYL],["L'Occitane",AYL],['Manolya',AYL],['İskan',AYL],['RS CTA',AYL],['Nocturne',AYL],['Tavuk Dünyası',AYL],['Wind',AYL],['Dürümle',AYL]];
+  var ZV=[['Adil Işık',[1,3,5,7,9,11]],['Akkurtlar',AYL],['BTRY',[1,4,7,10]],['Burhan Vurgun',[1,4,7,10]],['Dagi',AYL],['Deniz İşhanı',AYL],['Deniz SD',AYL],['Intra',AYL],['İpekyol',[1,4,7,10]],['Twist',[1,4,7,10]],['Machka',[1,4,7,10]],['ITA',[1,3,5,7,9,11]],['Kartal Referans',AYL],['Konsan',AYL],['Koton',AYL],["L'Occitane",AYL],['Manolya',AYL],['İskan',AYL],['RS CTA',AYL],['Nocturne',AYL],['Tavuk Dünyası',AYL],['Wind',[1,3,5,7,9,11]],['Dürümle',AYL]];
   function ziyaret(firma){ var f=bel(firma).filter(function(t){ return !DUR[t]; }); if(!f.length) return null; var en=0,r=null; ZV.forEach(function(x){ var d=bel(x[0]); if(!d.length) return; var n=0; d.forEach(function(t){ if(f.some(function(q){ return q===t||q.indexOf(t)===0; })) n++; }); if(n===d.length&&d.length>en){ en=d.length; r=x[1]; } }); return r; }
-  var HF=[['Manolya',[1,3]],['İskan',[1,3]],['Wind',[1,3]],['Akkurtlar',[1,2,3,4]]];
+  var HF=[['Manolya',[1,3]],['Akkurtlar',[1,2,3,4]]];
   function hafta(firma){ var f=bel(firma).filter(function(t){ return !DUR[t]; }); var r=[1]; if(!f.length) return r; var en=0; HF.forEach(function(x){ var d=bel(x[0]); if(!d.length) return; var n=0; d.forEach(function(t){ if(f.some(function(q){ return q===t||q.indexOf(t)===0; })) n++; }); if(n===d.length&&d.length>en){ en=d.length; r=x[1]; } }); return r; }
   return {liste:L,bul:bul,egt:egt,sektor:sektor,ziyaret:ziyaret,hafta:hafta};
 })();
