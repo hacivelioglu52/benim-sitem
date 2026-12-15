@@ -1,0 +1,103 @@
+/* Tatbikat plan ve senaryo kitaplığı: tür (yangın, deprem, işe özgü, ilkyardım) x yer (AVM, cadde, bina, müstakil, genel). */
+window.Tatbikat=(function(){
+  var TUR=[['yangin','Yangın ve tahliye'],['deprem','Deprem ve tahliye'],['ozgu','İşe özgü'],['ilkyardim','İlkyardım']];
+  var YER={
+    avm:{ad:'AVM içi mağaza',
+      cikis:'mağaza giriş-çıkış kapıları, AVM ortak koridoru ve AVM acil çıkış/yangın merdivenleri',
+      topla:'AVM yönetiminin belirlediği toplanma alanı (AVM dışı, açık alan)',
+      koor:'AVM güvenlik kontrol merkezi ile koordinasyon sağlanır; AVM anonsu ve yangın algılama sistemi tatbikat için önceden haberlendirilir.',
+      dikkat:'Asansör ve yürüyen merdiven kullanılmaz; kalabalık ortak koridorda AVM güvenlik görevlilerinin yönlendirmesi esas alınır.'},
+    cadde:{ad:'cadde / sokak mağazası',
+      cikis:'mağaza ana giriş kapısı ve (varsa) arka/servis acil çıkış kapısı',
+      topla:'mağaza önündeki kaldırım/meydan dışında, trafikten uzak ve itfaiye araçlarının girişini kapatmayan toplanma noktası',
+      koor:'Yan işyerleri ve bina yönetimi tatbikattan haberdar edilir; kaldırım ve araç trafiği için gerekli önlem alınır.',
+      dikkat:'Toplanma sırasında yolun trafiğe açık kısmına çıkılmaz; kepenk/kapı tamamen açık tutulur.'},
+    bina:{ad:'iş hanı / plaza / ofis binası katı',
+      cikis:'kat çıkış kapısı, bina koridoru ve bina yangın merdiveni',
+      topla:'bina yönetiminin belirlediği bina dışı toplanma alanı',
+      koor:'Bina yönetimi ve diğer kat/ofislerle koordinasyon sağlanır; bina yangın alarmı ve anons sistemi için önceden bilgi verilir.',
+      dikkat:'Asansör kullanılmaz; yangın merdiveni kapıları kapalı tutularak duman geçişi önlenir, merdiven boşluğunda depolama yapılmaz.'},
+    mustakil:{ad:'müstakil işyeri / atölye / depo',
+      cikis:'işyeri ana kapısı ve acil çıkış kapıları',
+      topla:'işyeri dışında, bina ve depolama alanlarından güvenli uzaklıktaki açık toplanma alanı',
+      koor:'Komşu işyerleri bilgilendirilir; forklift/araç hareketi tatbikat süresince durdurulur.',
+      dikkat:'Yanıcı/parlayıcı madde depolarına yaklaşılmaz; araç yolları tahliye sırasında boş tutulur.'},
+    genel:{ad:'işyeri',
+      cikis:'işyeri acil çıkış kapıları',
+      topla:'işyeri dışında belirlenen toplanma yeri',
+      koor:'İlgili yönetici ve (varsa) bina/yer yönetimi tatbikattan önce haberdar edilir.',
+      dikkat:'Asansör kullanılmaz; acil çıkış yolları engelsiz tutulur.'}
+  };
+  function yerBul(ad){
+    var s=String(ad||'').toLocaleLowerCase('tr');
+    if(/avm|alışveriş merkezi|alisveris merkezi|outlet|\bmall\b|forum|shopping|\bcenter\b|\bcentre\b|\bpark\b|carrefoursa|çarşı avm/.test(s)) return 'avm';
+    if(/iş\s?hanı|is\s?hani|işhanı|plaza|\bhan\b|ofis|office|rezidans|residence|kule|tower|apartman|\bblok\b|iş merkezi|is merkezi/.test(s)) return 'bina';
+    if(/fabrika|atölye|atolye|depo|tesis|üretim|uretim|sanayi|\bosb\b|lojistik|mutfak|merkez mutfak/.test(s)) return 'mustakil';
+    if(/cadde|caddesi|\bcd\b|sokak|bulvar|çarşı|carsi|meydan/.test(s)) return 'cadde';
+    return 'genel';
+  }
+  function sektorBul(firma){ try{ return (window.FirmaLogo&&window.FirmaLogo.sektor&&window.FirmaLogo.sektor(firma))||''; }catch(e){ return ''; } }
+  var EKP_Y='Yangın söndürücüler, yangın dolabı/hortum, alarm ve anons sistemi, megafon, acil çıkış levhaları, yoklama listesi, kronometre';
+  var EKP_D='Megafon/anons, yoklama listesi, kronometre, el feneri, ilkyardım çantası, acil çıkış levhaları, toplanma yeri levhası';
+  var EKP_I='İlkyardım çantası, battaniye, eldiven ve maske, AED (varsa), acil çağrı telefonu (112), yoklama ve not formu, kronometre';
+  var DEG_STD='Alarm tüm çalışanlar tarafından duyuldu: Evet / Hayır\nEkipler görevine zamanında geçti: Evet / Hayır\nAcil çıkışlar açık ve engelsizdi: Evet / Hayır\nToplanma yerinde yoklama alındı: Evet / Hayır\nGörülen aksaklıklar: …';
+  var DEG_ILK='112 zamanında ve doğru bilgiyle arandı: Evet / Hayır\nİlkyardımcı olay yerine … dakikada ulaştı\nYaralı doğru pozisyona alındı, hayati bulgular kontrol edildi: Evet / Hayır\nİlkyardım malzemeleri eksiksiz ve kullanıma hazırdı: Evet / Hayır\nGörülen aksaklıklar: …';
+  var SON='Tatbikat amacına uygun tamamlandı. Eksikler: … Düzeltici faaliyet ve sorumlusu: … Termin: …';
+
+  function yangin(Y,sek){
+    var mg=sek==='yem'?'mutfak ve servis alanı':'satış alanı';
+    return {tur:'yangın ve tahliye',sure:'11:00 - 11:30 (30 dakika)',
+      amac:'Yangın çıktığında çalışanların alarmı duyup ilk müdahaleyi yapmasını, müşteri ve çalışanların güvenli çıkışlardan toplanma yerine ulaşmasını ve acil durum ekiplerinin görevlerini bilmesini sınamak; tahliye süresini ölçmek; eksikleri belirleyip gidermek.',
+      senaryo:'İşyerinin '+mg+'nda yangın çıktığı varsayılır (elektrik panosu/priz kaynaklı alev ve duman). Yangını ilk gören çalışan alarmı verir ve acil durum sorumlusunu bilgilendirir. Söndürme ekibi uygun söndürücüyle ilk müdahaleyi dener; müdahale sonuçsuz kalırsa 110 aranır. Koruma ekibi elektriği keser, kapı ve pencereleri kapatır. Kurtarma/tahliye ekibi müşteri ve çalışanları '+Y.cikis+' üzerinden dışarı yönlendirir; engelli, yaşlı ve gebe kişilere refakat edilir. '+Y.dikkat+' Toplanma yerinde yoklama alınır, eksik kişi varsa ekip sorumlusuna bildirilir; tahliye süresi not edilir.',
+      yer:Y.cikis+'; toplanma yeri: '+Y.topla,ekip:EKP_Y,deg:DEG_STD,not:Y.koor};
+  }
+  function deprem(Y){
+    return {tur:'deprem ve tahliye',sure:'11:00 - 11:30 (30 dakika)',
+      amac:'Deprem anında çalışanların "çök-kapan-tutun" hareketini doğru uygulamasını, sarsıntı sonrası güvenli şekilde tahliye edip toplanma yerine ulaşmasını ve ekiplerin sarsıntı sonrası görevlerini (doğalgaz/elektrik kesme, yaralı kontrolü) bilmesini sınamak.',
+      senaryo:'Büyük bir deprem olduğu varsayılır. Sarsıntı başladığında çalışanlar ve müşteriler raf, vitrin, cam ve asılı ürünlerden uzaklaşır, sağlam bir masa/tezgâh yanında çök-kapan-tutun yapar; kimse sarsıntı sırasında dışarı koşmaz. Sarsıntı durunca acil durum sorumlusu anons/megafonla tahliye komutunu verir. Koruma ekibi elektrik ve doğalgazı keser. Kurtarma/tahliye ekibi '+Y.cikis+' üzerinden herkesi, düşen ürün ve cam parçalarına dikkat ederek tahliye eder. '+Y.dikkat+' Toplanma yerinde yoklama alınır, yaralı veya eksik kişi için ilkyardım ve arama bildirimi yapılır; artçı sarsıntı uyarısı verilir ve binaya izin çıkana kadar girilmez.',
+      yer:Y.cikis+'; toplanma yeri: '+Y.topla+' (bina, direk, cam ve elektrik hatlarından uzak açık alan)',ekip:EKP_D,deg:DEG_STD+'\nÇök-kapan-tutun doğru uygulandı: Evet / Hayır\nElektrik ve doğalgaz kesildi: Evet / Hayır',not:Y.koor};
+  }
+  function ilkyardim(Y){
+    return {tur:'ilkyardım',sure:'11:00 - 11:30 (30 dakika)',
+      amac:'Bir çalışan veya müşterinin ani rahatsızlandığı ya da yaralandığı durumda ilkyardım ekibinin doğru ve hızlı müdahalesini, 112\'nin doğru bilgiyle aranmasını ve ilkyardım malzemelerinin hazır olup olmadığını sınamak.',
+      senaryo:'Bir çalışanın/müşterinin bilincini kaybederek yere yığıldığı (bayılma / kalp krizi şüphesi) ve düşme sırasında başını çarpıp küçük bir kesik oluştuğu varsayılır. Olayı gören kişi ilkyardımcıya haber verir. İlkyardımcı güvenliği sağlar, bilinç ve solunumu kontrol eder, kanamayı bastırarak durdurur, gerekirse temel yaşam desteği ve (varsa) AED uygular. Bir çalışan 112\'yi arar; adres, olayın türü ve yaralı sayısını söyler. Diğer ekip üyeleri kalabalığı uzaklaştırır, ambulansı '+(Y===YER.avm?'AVM güvenliği ile birlikte AVM giriş kapısında':(Y===YER.bina?'bina girişinde':'kapıda'))+' karşılar. '+Y.koor,
+      yer:'Olay yeri: işyeri içinde ilkyardımın verileceği alan; ilkyardım çantası konumu: …; ambulans karşılama noktası: …',ekip:EKP_I,deg:DEG_ILK,not:'İlkyardım sertifikalı çalışanların güncel olduğu ve ilkyardım çantasının eksiksiz olduğu kontrol edilir.'};
+  }
+  function ozgu(Y,sek,yerKey){
+    if(sek==='yem') return {tur:'işe özgü (mutfak yağ yangını ve LPG/doğalgaz kaçağı)',sure:'11:00 - 11:30 (30 dakika)',
+      amac:'Mutfakta yağ yangını ve gaz kaçağı durumunda doğru müdahale (yangın battaniyesi/uygun söndürücü, gaz ve elektriği kesme) ile tahliyenin sınanması; yağ yangınına suyla müdahale edilmemesi gerektiğinin pekiştirilmesi.',
+      senaryo:'Fritöz/ocak başında yağ tutuşarak yangın çıktığı ve aynı anda gaz kokusu geldiği varsayılır. Yangını gören mutfak personeli alarmı verir, suyla müdahale ETMEZ; gaz ve elektriği ana vanadan/şalterden keser, havalandırmayı durdurur. Söndürme ekibi yangın battaniyesi veya K sınıfı/ABC söndürücü ile müdahale eder. Müdahale sonuçsuz kalırsa 110 aranır. Servis personeli müşterileri '+Y.cikis+' üzerinden dışarı yönlendirir. '+Y.dikkat+' Toplanma yerinde yoklama alınır; yanık yaralanması olan kişiye ilkyardım uygulanır (yanık bölgesi soğuk akan suyla soğutulur, kabarcıklar patlatılmaz).',
+      yer:'Mutfak, servis alanı ve '+Y.cikis+'; toplanma yeri: '+Y.topla,ekip:'Yangın battaniyesi, K sınıfı/ABC söndürücü, gaz ve elektrik ana kesme noktaları, alarm, megafon, ilkyardım çantası (yanık malzemesi), yoklama listesi, kronometre',deg:DEG_STD+'\nGaz ve elektrik kesildi: Evet / Hayır\nYağ yangınına suyla müdahale edilmedi: Evet / Hayır',not:Y.koor};
+    if(yerKey==='mustakil') return {tur:'işe özgü (depo/atölye: kimyasal dökülme ve raf devrilmesi)',sure:'11:00 - 11:30 (30 dakika)',
+      amac:'Depo/atölyede kimyasal dökülmesi veya raf devrilmesi sonucu oluşan yaralanma ve tehlikeli durumda ekiplerin doğru davranmasını, alanın güvenceye alınmasını ve tahliyeyi sınamak.',
+      senaryo:'Depoda forklift çarpması sonucu bir raf devrildiği, bir kimyasal ambalajın delinerek zemine döküldüğü ve bir çalışanın ayağının sıkıştığı varsayılır. Olayı gören alarmı verir, forklift ve makineler durdurulur. Kimyasal alanı işaretlenir, güvenlik bilgi formuna göre (KKD ile) emici malzemeyle kontrol altına alınır, ortam havalandırılır. Yaralıya ilkyardım uygulanır, 112 aranır. Diğer çalışanlar '+Y.cikis+' üzerinden toplanma yerine tahliye edilir. '+Y.dikkat+' Yoklama alınır.',
+      yer:'Depo/atölye ve '+Y.cikis+'; toplanma yeri: '+Y.topla,ekip:'Emici malzeme (kimyasal dökülme seti), KKD (eldiven, gözlük, maske), uyarı bandı, ilkyardım çantası, megafon, yoklama listesi, kronometre',deg:DEG_STD+'\nKimyasal alan güvenceye alındı: Evet / Hayır\nMalzeme güvenlik bilgi formu (MSDS) erişilebilirdi: Evet / Hayır',not:Y.koor};
+    if(yerKey==='bina') return {tur:'işe özgü (asansörde mahsur kalma ve duman)',sure:'11:00 - 11:30 (30 dakika)',
+      amac:'Bina katında duman algılandığında asansör kullanılmaması, asansörde mahsur kalan kişiyle iletişim ve engelli/hareket kısıtlı çalışanın tahliyesini sınamak.',
+      senaryo:'Bina katında duman algılandığı ve bir ziyaretçinin asansörde mahsur kaldığı varsayılır. Alarm verilir, asansör kullanılmaz. Bina yönetimi/asansör firması aranır, mahsur kalan kişiyle interkom veya telefonla iletişim kurularak sakin kalması sağlanır. Kurtarma/tahliye ekibi hareket kısıtlı bir çalışana refakat ederek '+Y.cikis+' üzerinden tahliyeyi yapar. '+Y.dikkat+' Toplanma yerinde yoklama alınır; 110/112 gerekirse aranır.',
+      yer:'Kat, asansör önü ve '+Y.cikis+'; toplanma yeri: '+Y.topla,ekip:'Telefon (bina yönetimi ve asansör firması numaraları), megafon, el feneri, yoklama listesi, kronometre',deg:DEG_STD+'\nAsansör kullanılmadı: Evet / Hayır\nMahsur kalan kişiyle iletişim kuruldu: Evet / Hayır\nHareket kısıtlı kişiye refakat edildi: Evet / Hayır',not:Y.koor};
+    return {tur:'işe özgü (yoğun müşteri ve engelli/yaşlı/gebe müşteri tahliyesi)',sure:'11:00 - 11:30 (30 dakika)',
+      amac:'Mağaza yoğun müşteri varken acil durum yaşandığında panik oluşmadan tahliye yapılmasını, engelli, yaşlı, gebe müşteri ve çocukların refakatle çıkarılmasını ve kasa/değerli eşya güvenliğinin atlanmamasını sınamak.',
+      senaryo:'Mağaza yoğunken alarm verildiği ve mağazada tekerlekli sandalyedeki bir müşteri, hamile bir müşteri ve çocuklu bir aile bulunduğu varsayılır. Satış personeli panik yaratmadan müşterileri anons ve sözlü yönlendirmeyle '+Y.cikis+' kapılarına yönlendirir; refakatçi atanan çalışan engelli ve gebe müşteriye eşlik eder. Soyunma kabinleri kontrol edilir, kasa kapatılır (para ve değerli eşya almak için zaman kaybedilmez). '+Y.dikkat+' Toplanma yerinde müşteri ve personel sayımı yapılır; kayıp çocuk/kişi bildirimi güvenliğe iletilir.',
+      yer:'Satış alanı, kabinler, kasa ve '+Y.cikis+'; toplanma yeri: '+Y.topla,ekip:'Megafon/anons, el feneri, yoklama listesi, kronometre, acil çıkış levhaları, tekerlekli sandalye (varsa)',deg:DEG_STD+'\nSoyunma kabinleri kontrol edildi: Evet / Hayır\nEngelli/gebe müşteriye refakat edildi: Evet / Hayır\nKasa/değerli eşya için tahliye geciktirilmedi: Evet / Hayır',not:Y.koor};
+  }
+  function senaryo(tur,mg,firma){
+    var yk=yerBul(mg), Y=YER[yk], sek=sektorBul(firma||mg);
+    var s=tur==='deprem'?deprem(Y):(tur==='ozgu'?ozgu(Y,sek,yk):(tur==='ilkyardim'?ilkyardim(Y):yangin(Y,sek)));
+    s.yerKey=yk; s.yerAd=Y.ad; return s;
+  }
+  /* Depo formunun alan adlarıyla dolu harita döndürür */
+  function hazir(fa,mg,tr,kisiler,tur){
+    var s=senaryo(tur||'yangin',mg,fa), kl=(kisiler||[]).filter(function(k){ return k&&k.ad; });
+    return {'Firma adı':fa,'Mağaza adı':mg,'Tarih':tr,'Tatbikat türü':s.tur,'Tatbikat tarihi':tr,
+      'Tatbikat saati (başlama - bitiş) ve süre':s.sure,'Tatbikatın amacı ve hedefi':s.amac,'Tatbikat senaryosu':s.senaryo,
+      'Tatbikat yeri / toplanma yeri':s.yer,'Tatbikatı yönetecek kişi (ad soyad)':'',
+      'Katılanlar ve görevleri (ad soyad - görev)':kl.length?kl.map(function(k){ return k.ad+' - '+(k.gorev||'…'); }).join('\n'):'',
+      'Katılımcı sayısı':kl.length?String(kl.length):'','Tahliye süresi':'… dakika … saniye',
+      'Haberli mi (önceden duyuruldu / habersiz)':'Önceden duyuruldu',
+      'Kullanılan ekipman (söndürücü, alarm, megafon vb.)':s.ekip,'Tatbikat izlenim ve değerlendirmesi':s.deg,
+      'Tatbikat sonucu ve öneriler (eksikler, düzeltici faaliyet)':SON,
+      '__not':'Form '+s.yerAd+' ('+s.tur+') senaryosuyla hazır geldi; yer türü şube adından anlaşıldı, uymuyorsa metni değiştirin. '+s.not+' Turuncu çerçeveli alanlar sizin tamamlayacağınız yerlerdir (yönetici, tahliye süresi, değerlendirme).'};
+  }
+  return {TUR:TUR,YER:YER,yerBul:yerBul,senaryo:senaryo,hazir:hazir};
+})();
