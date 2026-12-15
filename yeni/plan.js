@@ -499,10 +499,10 @@ window.Plan=(function(){
   }
   /* ---- ortak veri ---- */
   function tfOn(){ return st.type==='egt'&&(st.scope==='frm'||st.scope==='yem')&&st.lay!=='ref'; }
-  function zNear(zay,t){ return [zay.slice().sort(function(a,b){ return Math.abs(a-t)-Math.abs(b-t)||a-b; })[0]]; }
+  function zNear(zay,t){ return [zay.slice().sort(function(a,b){ return Math.abs(a-t)-Math.abs(b-t)||b-a; })[0]]; }
   function zCal(n,gnm,zay){
     if(/^YILLIK RAPOR/.test(gnm)) return [12];
-    if(/^SAĞLIK KONTROL/.test(gnm)) return /^Periyodik muayene/.test(n)?[7]:(/^İlkyardım malzemelerinin kontrol/.test(n)?zay.slice():[]);
+    if(/^SAĞLIK KONTROL/.test(gnm)) return /^Periyodik muayene/.test(n)?zNear(zay,6):(/^İlkyardım malzemelerinin kontrol/.test(n)?zay.slice():[]);
     if(/^Sağlık ve hijyen eğitimleri/.test(n)) return [];
     if(/^İSG Kurulu toplantısı/.test(n)) return [1,4,7,10];
     if(/^Yangın, tahliye ve ilkyardım tatbikatları/.test(n)) return [7];

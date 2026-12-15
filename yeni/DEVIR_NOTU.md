@@ -174,3 +174,6 @@
 
 ## v222
 - Ziyaret sıklığı (vz) artık Teksen kaydından değil, kullanıcının ziyaret takviminden (`FirmaLogo.ziyaret`, logolar.js ZV) alınır (`takvimVz()` → `sikVz()`); takvimde olmayan firmada Teksen periyodu yedek. Teksen verisinden yalnız çalışan sayısı (emp) ve tehlike sınıfı alınır.
+
+## v223
+- Teksen formu periyodik muayene: Haziran'a en yakın ziyaret ayı (eşitlikte sonraki ay); aylık firmada Haziran, 3 ayda 1'de Temmuz, 2 ayda 1'de Temmuz. Kısa/Ayrıntılı planlarda zaten Haziran.
