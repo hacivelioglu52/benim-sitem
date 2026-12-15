@@ -48,7 +48,7 @@
     if((!yol||!yol.length)&&location.hash&&!/^#(ana)?(\/|$)/.test(location.hash)) yol=[['Ana sayfa','#ana']];
     if(yol&&yol.length){ var n=E('nav','yol'); var gb=E('button','dugme geri','‹ Geri'); gb.type='button'; gb.setAttribute('aria-label','Önceki sayfaya dön');
       gb.addEventListener('click',function(){ var h0=location.hash; history.back(); setTimeout(function(){ if(location.hash===h0) location.hash=yol[0][1]; },350); }); n.appendChild(gb);
-      yol.forEach(function(y){ var a=E('a',null,'↑ '+y[0]); a.href=y[1]; a.title='Üst sayfa'; n.appendChild(a); }); ana.appendChild(n); }
+      yol.slice(0,1).forEach(function(y){ var a=E('a',null,'↑ '+y[0]); a.href=y[1]; a.title='Üst sayfa'; n.appendChild(a); }); ana.appendChild(n); }
     ana.appendChild(E('h1',null,baslik)); ana.appendChild(E('p','aciklama',aciklama));
     V.hata.forEach(function(h){ ana.appendChild(E('p','bilgi uyari',h)); });
     if(!K.onayli()&&/^#?(ana|firmalar|firma|pano|personel)?(\/|$)/.test(location.hash)) onayKutusu();
@@ -61,6 +61,7 @@
     var s=E('div','islemler serit-islem'); s.appendChild(y); s.appendChild(b); d.appendChild(s);
     ana.appendChild(d);
   }
+  function islem2(ad,fn){ var s=ana.querySelector('.islemler:not(.serit-islem)'); if(!s){ islem('',function(){}); s=ana.querySelector('.islemler:not(.serit-islem)'); s.textContent=''; } var d=s.parentNode.querySelector('details.islem-diger'); if(!d){ d=E('details','islem-diger'); d.appendChild(E('summary',null,'Diğer işlemler')); d.appendChild(E('div','islemler')); s.parentNode.insertBefore(d,s.nextSibling); } var b=E('button','dugme',ad); b.type='button'; b.addEventListener('click',fn); d.lastChild.appendChild(b); }
   function islem(ad,fn){ var b=E('button','dugme ana',ad); b.type='button'; b.addEventListener('click',fn); var s=ana.querySelector('.islemler:not(.serit-islem)'); if(!s){ s=E('div','islemler'); ana.insertBefore(s,ana.querySelector('.aciklama').nextSibling); } s.appendChild(b); }
   /* alanlar: [{k,ad,deger,tur,kilit,not}] ; kaydet(değerler) hata fırlatırsa pencerede gösterilir */
   function form(baslik,alanlar,kaydet){
@@ -478,13 +479,13 @@
     if(pasifN){ var l=E('label','secim'), cb=E('input'); cb.type='checkbox'; cb.checked=PASIF; cb.addEventListener('change',function(){ PASIF=cb.checked; yonlendir(); }); l.appendChild(cb); l.appendChild(document.createTextNode(' Pasif / arşiv olanları da göster ('+pasifN+')')); ana.appendChild(l); }
     islem('Ziyaret sıklıkları',function(){ location.hash='#siklik'; });
     if(K.onayli()) islem('+ Firma ekle',function(){ form('Firma ekle',[{k:'ad',ad:'Firma adı'}].concat(bilgiAlan()),function(v){ return '#firma/'+encodeURIComponent(K.firmaEkle(v)); }); });
-    if(K.onayli()) islem('Silinenler',silinenYerlerPenceresi);
+    if(K.onayli()) islem2('Silinenler',silinenYerlerPenceresi);
     if(GM.firmalar.length||GM.subeler.length){
       var gy=E('p','not',"Teksen'de görünmeyen "+GM.firmalar.length+' firma ve '+GM.subeler.length+' şube var (listede yazar). Silinmez; arşive alınınca listeden kalkar, istediğiniz zaman geri açılır.'); ana.appendChild(gy);
-      if(K.onayli()) islem("Teksen'de görünmeyenleri arşive al",function(){
+      if(K.onayli()) islem2("Teksen'de görünmeyenleri arşive al",function(){
         if(!confirm(GM.firmalar.length+' firma arşive, '+GM.subeler.length+' şube pasife alınsın mı? Kayıtlar silinmez, geri açılabilir.')) return;
         uygula(function(){ GM.firmalar.forEach(function(F){ K.firmaDurum(F.id,'arsiv'); }); GM.subeler.forEach(function(x){ K.subeDurum(x.F.id,x.sube,true); }); }); });
-      if(K.onayli()) islem("Teksen'de görünmeyenleri sil",function(){
+      if(K.onayli()) islem2("Teksen'de görünmeyenleri sil",function(){
         var kisi=0; GM.firmalar.forEach(function(F){ Object.keys(V.kisiler).forEach(function(k){ if(k.indexOf(F.id+'|')===0) kisi+=(V.kisiler[k]||[]).length; }); }); GM.subeler.forEach(function(x){ kisi+=(V.kisiler[x.F.id+'|'+x.sube]||[]).length; });
         if(!confirm(GM.firmalar.length+' firma ve '+GM.subeler.length+' şube SİLİNSİN mi?'+(kisi?'\nDİKKAT: Bunlarda '+kisi+' kişi kayıtlı; silinen kayıt geri alınana kadar görünmez.':'')+'\nÖnce yedek aldığınızdan emin olun. 30 gün içinde “Silinenler” bölümünden geri alınabilir.')) return;
         var iş=[]; GM.firmalar.forEach(function(F){ iş.push(function(){ return K.yerSil(F.id,null); }); }); GM.subeler.forEach(function(x){ iş.push(function(){ return K.yerSil(x.F.id,x.sube); }); });

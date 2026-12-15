@@ -90,10 +90,10 @@ window.Yillik=(function(){
     var sT=null;
     if(tur!=='deg'){ var lS=E('label'); lS.appendChild(E('span',null,'Firma sektörü (plana özgü maddeleri belirler)')); var sS=document.createElement('select'); [['g','Genel (mağaza, ofis vb.)'],['yem','Yemek / fast food / hazır yemek (gıda işletmesi)']].forEach(function(q){ var op=E('option',null,q[1]); op.value=q[0]; sS.appendChild(op); }); sS.value=F.sektor||(window.FirmaLogo&&window.FirmaLogo.sektor(UI.firmaAd(F)))||'g'; lS.appendChild(sS); f.appendChild(lS); sS.addEventListener('change',function(){ try{ window.Kayit.firmaSektor(fid,sS.value); F.sektor=sS.value||undefined; }catch(e){ st(e.message,true); } }); f.appendChild(E('p','not','Yemek seçilirse Teksen formu ve Ayrıntılı planda mutfak/gıda kontrolleri ile gıda eğitimleri yer alır, toz ölçümü çıkar. Bu firmanın tüm şubeleri için geçerlidir.')); }
     if(tur!=='deg'){ var lT=E('label'); lT.appendChild(E('span',null,'Plan şablonu (bu sayfadaki tüm çıktılar için)')); sT=document.createElement('select'); [['','Her şubenin kayıtlı şablonu'],['kisa','Kısa plan'],['ayr','Ayrıntılı plan (yönetmelik konularının tamamı)'],['ref','Resmî form planı'],['frm','Teksen formu (müşteri firmaların kullandığı form)']].forEach(function(q){ var op=E('option',null,q[1]); op.value=q[0]; sT.appendChild(op); }); sT.value=SEC.tpl[tur]===undefined?'frm':SEC.tpl[tur]; lT.appendChild(sT); f.appendChild(lT); sT.addEventListener('change',function(){ SEC.tpl[tur]=sT.value; }); }
-    var bf=E('div'); bf.appendChild(E('p','not','Dosya biçimi (birden fazla seçilebilir):'));
+    var bf=E('div','haz-fm'); bf.appendChild(E('span','not','Dosya biçimi:'));
     FMT.forEach(function(x){ var l=E('label','secim'), c=document.createElement('input'); c.type='checkbox'; c.checked=!!SEC.fm[x[0]]; c.addEventListener('change',function(){ SEC.fm[x[0]]=c.checked; }); l.appendChild(c); l.appendChild(E('span',null,' '+x[1])); bf.appendChild(l); });
     a.appendChild(bf);
-    if(tur!=='deg') a.appendChild(E('p','not','Şablonu yukarıdan seçersiniz (seçim yalnız bu çıktılar için geçerlidir, kaydedilmez); seçmezseniz her şubenin kayıtlı şablonu kullanılır. Kayıtlı şablonu değiştirmek için “Planı düzenle”. Word ve Excel her şablonda çıkar.'));
+    if(tur!=='deg') a.appendChild(E('p','not','Şablon seçimi yalnız bu çıktılar içindir, kaydedilmez; boş bırakırsanız şubenin kayıtlı şablonu kullanılır.'));
     if(tur==='deg') a.appendChild(E('p','not','Henüz hazırlanmamış şubelerde rapor boş taslak olarak çıkar; sonuç ve yorum kendiliğinden yazılmaz.'));
 
     var liste=E('div'); a.appendChild(liste);
@@ -132,8 +132,8 @@ window.Yillik=(function(){
       satirlar.forEach(function(s){
         var d=E('div','yl-satir'), l=E('label','yl-ad'), c=document.createElement('input'); c.type='checkbox'; c.checked=!!sec[s.sube]; c.addEventListener('change',function(){ sec[s.sube]=c.checked; });
         if(!TEK) l.appendChild(c); l.appendChild(E('span',null,(TEK?'':' ')+s.ad)); d.appendChild(l);
-        var dr=tur==='deg'?(window.Degerlendirme.hazirMi(s.yer,yil())?'Rapor hazırlandı ✓':'Henüz hazırlanmadı'):(planKayitli(fid,s.sube)?'Bu şubeye özel plan kaydı var':'Firma ayarından türetilir; şube bilgileri şubeden gelir');
-        d.appendChild(E('p','not',dr));
+        var dr=tur==='deg'?(window.Degerlendirme.hazirMi(s.yer,yil())?'Rapor hazırlandı ✓':'Henüz hazırlanmadı'):(planKayitli(fid,s.sube)?'Bu şubeye özel plan kaydı var':'');
+        if(dr) d.appendChild(E('p','not',dr));
         var ib=E('div','yl-dugmeler'); d.appendChild(ib);
         FMT.forEach(function(x){ var b=E('button','dugme',x[1]); b.type='button'; b.addEventListener('click',async function(){ b.disabled=true; st('Hazırlanıyor: '+s.ad+' ('+x[1]+')'); try{ var r=await uret(s,x[0]); window.Rapor.indir(r.blob,r.name); st('İndirildi: '+r.name); }catch(e){ st('Hazırlanamadı: '+(e&&e.message||e),true); } b.disabled=false; }); ib.appendChild(b); });
         var du=E('button','dugme',t.duz); du.type='button'; du.addEventListener('click',function(){

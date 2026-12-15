@@ -247,11 +247,10 @@ window.Hazirlik=(function(){
   function sayfa(UI){
     var E=UI.E, V=UI.veri(), ana=document.getElementById('ana'), bugun=H.today();
     UI.sayfa('Ziyaret takvimi','Gideceğiniz yerler ve her biri için hazırlık listesi. Bu sayfa kayıt değiştirmez.',[['Program','#prog']]);
+    var R=window.Program.hesapla(V,bugun), ortak=hazirVeri(V,bugun), bellek={}, R0pt=R.planT;
     var son=V.data.meta.filter(function(m){ return m.k==='son'; })[0], t=son&&son.t?new Date(son.t):null;
     ana.appendChild(E('p','bilgi'+(son&&son.R&&son.R.kismi?' uyari':''),!V.data.f.length?'Bu tarayıcıda kayıtlı Teksen verisi yok.':
-      (t&&!isNaN(t)?'Teksen verisi en son '+t.toLocaleString('tr-TR')+' tarihinde alındı. Eksikler bu veriye göredir.':'Teksen verisinin alınma tarihi bilinmiyor.')+(son&&son.R&&son.R.kismi?' Kısmi alma — '+son.R.kismi+'. Diğer bilgiler daha eski olabilir.':'')));
-    var R=window.Program.hesapla(V,bugun), ortak=hazirVeri(V,bugun), bellek={};
-    if(R.planT) ana.appendChild(E('p','not','Teksen aylık planı son güncelleme: '+new Date(R.planT).toLocaleString('tr-TR')+'.'));
+      (t&&!isNaN(t)?'Teksen verisi en son '+t.toLocaleString('tr-TR')+' tarihinde alındı; eksikler bu veriye göredir.':'Teksen verisinin alınma tarihi bilinmiyor.')+(R0pt?' Aylık plan: '+new Date(R0pt).toLocaleString('tr-TR')+'.':'')+(son&&son.R&&son.R.kismi?' Kısmi alma — '+son.R.kismi+'. Diğer bilgiler daha eski olabilir.':'')));
     if(!ortak.k) ana.appendChild(E('p','bilgi uyari','Kontrol takvimi kayıtları okunamadı; kontrol ve ölçüm tarihleri listede yok.'));
     if(!ortak.z) ana.appendChild(E('p','bilgi uyari','Ziyaret formu kayıtları okunamadı; önceki formdan kalan işler listede yok.'));
     function al(x){ var k=x.sicil+'|'+x.d; if(!(k in bellek)) bellek[k]=x.sicil?hazirlik(V,x.sicil,x.d,bugun,ortak):null; return bellek[k]; }
@@ -272,7 +271,7 @@ window.Hazirlik=(function(){
       var a=E('a','haz-git',t.yazi+' ›'); a.href=t.href; if(t.once) a.addEventListener('click',function(){ try{ t.once(); }catch(e){} }); return a;
     }
     function fmSec(yer){
-      var d=E('div','haz-fm'); d.appendChild(E('span','not','Biçim: '));
+      var d=E('div','haz-fm'); 
       FMT.forEach(function(x){ var l=E('label','secim'), c=document.createElement('input'); c.type='checkbox'; c.checked=!!SEC.fm[x[0]]; c.addEventListener('change',function(){ SEC.fm[x[0]]=c.checked; }); l.appendChild(c); l.appendChild(E('span',null,' '+x[1]+' ')); d.appendChild(l); });
       yer.appendChild(d);
     }
@@ -384,14 +383,14 @@ window.Hazirlik=(function(){
           var o=Y[t[0]]; if(!o.ac||!o.liste.length) return;
           var kt=E('div','bilgi uyari haz-evrak-kutu'); kt.setAttribute('role','status');
           kt.appendChild(E('p',null,t[1]+': '+o.liste.length+' şubede '+t[2]+' eksik.'));
-          kt.appendChild(E('p','not','Teksen verisinde yeni tarihli belge görününce uyarı kalkar; belgeyi bu cihazda hazırlamak uyarıyı kaldırmaz.'));
+          kt.title='Teksen verisinde yeni tarihli belge görününce uyarı kalkar; belgeyi bu cihazda hazırlamak uyarıyı kaldırmaz.';
           var dd=E('details','haz-evrak-liste'); dd.appendChild(E('summary',null,'Hangi şubeler ('+o.liste.length+')'));
           var ul=E('ul'), reqs=[];
           o.liste.forEach(function(u){
             var eks=[]; t[3].forEach(function(tur){ if(tur==='deg'||u[tur]){ reqs.push({fid:u.fid,sube:u.sube,tur:tur,yil:String(o.yil),ad:u.ad}); eks.push(tur==='egt'?'eğitim':(tur==='cal'?'çalışma':'rapor')); } });
             var li=E('li',null,u.ad+' · '+eks.join(' + ')+' '); var g=E('a','haz-git','Hazırla ›'); g.href='#yillik/'+(t[0]==='deg'?'deg':(u.egt?'egt':'cal'))+'/'+encodeURIComponent(u.fid)+'/'+encodeURIComponent(u.sube||'~'); li.appendChild(g); ul.appendChild(li); });
           dd.appendChild(ul); kt.appendChild(dd);
-          var hb=E('div','haz-toplu'); fmSec(hb); var tb=E('button','dugme ana','Hepsini toplu hazırla (ZIP)'); tb.type='button'; var td=E('p','durum'); td.setAttribute('role','status');
+          var hb=E('div','haz-toplu'); fmSec(hb); var tb=E('button','dugme ana','Toplu hazırla (ZIP)'); tb.type='button'; var td=E('p','durum'); td.setAttribute('role','status');
           tb.addEventListener('click',function(){ topluYap(reqs,tb,td,t[1]); });
           hb.appendChild(tb); hb.appendChild(td); kt.appendChild(hb); yer.appendChild(kt);
         });
@@ -402,7 +401,7 @@ window.Hazirlik=(function(){
         if(!yerlerE.length) return;
         var kt=E('div','bilgi uyari haz-evrak-kutu'); kt.setAttribute('role','status');
         kt.appendChild(E('p',null,'Ziyaretten önce hazırlanacak evrak var: '+yerlerE.length+' yerde '+toplam+' evrak eksik veya süresi geçmiş.'));
-        kt.appendChild(E('p','not','Bu uyarı, evrak Teksen’e yüklenip Teksen verisi yeniden alınana kadar durur; evrağı bu cihazda hazırlamak uyarıyı kaldırmaz.'));
+        kt.title='Bu uyarı, evrak Teksen’e yüklenip Teksen verisi yeniden alınana kadar durur; evrağı bu cihazda hazırlamak uyarıyı kaldırmaz.';
         var dd=E('details','haz-evrak-liste'); dd.appendChild(E('summary',null,'Hangi yerde hangi evrak ('+yerlerE.length+' yer)'));
         yerlerE.forEach(function(y){
           dd.appendChild(E('h4',null,y.x.ad+(y.x.d?' · '+H.vTr(y.x.d):'')));
