@@ -155,6 +155,47 @@ window.Kontrol=(function(){
     var ust=E('div','islemler'); ana.appendChild(ust);
     var formYeri=E('div'); ana.appendChild(formYeri);
     ust.appendChild(dugme('+ Kontrol veya ölçüm ekle',function(){ form(null); },'dugme ana'));
+    if(YER){
+      var SET_M=[['elektrik'],['topraklama'],['yangin_tesisat'],['sondurucu'],['havalandirma'],['aydinlatma'],['termal']];
+      var SET_Y=[['elektrik'],['topraklama'],['yangin_tesisat'],['sondurucu'],['havalandirma'],['aydinlatma'],['termal'],['diger_kontrol','Doğalgaz / LPG tesisatı'],['diger_kontrol','Davlumbaz ve yağ filtresi bakımı']];
+      var yemMi=false; try{ yemMi=window.FirmaLogo&&window.FirmaLogo.sektor(UI.firmaAd(YF))==='yem'; }catch(e){}
+      ust.appendChild(dugme('Standart seti ekle',function(){
+        try{
+          var mevcut=oku().list.filter(function(k){ return !k.silindi&&k.fid===YER.fid&&(k.sube||'')===YER.sube; }), n=0, set=yemMi?SET_Y:SET_M;
+          set.forEach(function(x){ var var_=mevcut.some(function(k){ return k.tur===x[0]&&(k.ad||'')===(x[1]||''); }); if(var_) return; ekle(V,{fid:YER.fid,sube:YER.sube,tur:x[0],ad:x[1]||'',son:'',ay:'',sonraki:'',not:''},bugun); n++; });
+          if(!n){ alert('Standart set zaten ekli.'); return; }
+          UI.ciz();
+        }catch(e){ alert(e.message||String(e)); }
+      }));
+      ust.appendChild(dugme('Toplu tarih gir',function(){ topluForm(); }));
+    }
+    function topluForm(){
+      formYeri.textContent='';
+      var L=oku().list.filter(function(k){ return !k.silindi&&k.fid===YER.fid&&(k.sube||'')===YER.sube; });
+      var P=E('div','panel'); formYeri.appendChild(P); P.appendChild(E('h3',null,'Toplu tarih girişi'));
+      if(!L.length){ P.appendChild(E('p','not','Bu yerde kayıt yok. Önce “Standart seti ekle” veya “+ Kontrol veya ölçüm ekle” kullanın.')); var kp=dugme('Kapat',function(){ formYeri.textContent=''; }); P.appendChild(kp); return; }
+      P.appendChild(E('p','not','Her satıra son kontrol tarihini ve süreyi (ay) yazın; boş bıraktığınız satır değişmez. Sonraki tarih son kontrol + süreden hesaplanır.'));
+      var S=[];
+      L.forEach(function(k){
+        var r=E('div','toplu-satir'); r.appendChild(E('strong',null,ad(k)));
+        var iS=document.createElement('input'); iS.type='date'; iS.max=bugun; iS.value=k.son||''; iS.setAttribute('aria-label',ad(k)+' son kontrol tarihi');
+        var iA=document.createElement('input'); iA.type='number'; iA.min=1; iA.max=240; iA.inputMode='numeric'; iA.placeholder='süre (ay)'; iA.value=k.ay===''||k.ay==null?'':k.ay; iA.setAttribute('aria-label',ad(k)+' süre ay');
+        r.appendChild(iS); r.appendChild(iA); P.appendChild(r); S.push([k,iS,iA]);
+      });
+      var hata=E('p','bilgi uyari'); hata.hidden=true; P.appendChild(hata);
+      var d=E('div','islemler'); P.appendChild(d);
+      d.appendChild(dugme('Kaydet',function(){
+        try{
+          var n=0;
+          S.forEach(function(x){ var k=x[0], s1=x[1].value, a1=x[2].value; if(s1===(k.son||'')&&String(a1)===String(k.ay===''||k.ay==null?'':k.ay)) return;
+            denetle({fid:k.fid,sube:k.sube,tur:k.tur,ad:k.ad,son:s1,ay:a1,sonraki:'',not:k.not||''},bugun,true); });
+          S.forEach(function(x){ var k=x[0], s1=x[1].value, a1=x[2].value; if(s1===(k.son||'')&&String(a1)===String(k.ay===''||k.ay==null?'':k.ay)) return;
+            guncelle(k.id,function(y){ y.son=s1; y.ay=a1===''?'':+a1; if(s1!==(k.son||'')||a1!=='') y.sonraki=''; }); n++; });
+          UI.ciz();
+        }catch(e){ hata.textContent=e.message||String(e); hata.hidden=false; }
+      },'dugme ana'));
+      d.appendChild(dugme('Vazgeç',function(){ formYeri.textContent=''; }));
+    }
 
     function form(kayit){
       formYeri.textContent='';
@@ -184,6 +225,7 @@ window.Kontrol=(function(){
       var iSon=alan('Son kontrol tarihi',giris('date',kayit&&kayit.son,'k-son')); iSon.max=bugun;
       var iAy=alan('Süre (ay)',giris('number',kayit&&kayit.ay,'k-ay'),'Örnek: 12. Bilmiyorsanız boş bırakın.'); iAy.min=1; iAy.max=240; iAy.inputMode='numeric';
       var iSonraki=alan('Raporda yazan sonraki tarih (isteğe bağlı)',giris('date',kayit&&kayit.sonraki,'k-sonraki'),'Yazarsanız süre yerine bu tarih geçerli olur.');
+      if(kayit){ var bd=E('button','dugme','Bugün yapıldı'); bd.type='button'; bd.title='Son kontrol tarihine bugünü yazar; kaydetmek için Kaydet’e basın.'; bd.addEventListener('click',function(){ iSon.value=bugun; if(iAy.value||(iSonraki.value&&iSonraki.value<=bugun)) iSonraki.value=''; }); iSon.parentNode.insertBefore(bd,iSon.nextSibling); }
       var iNot=E('textarea'); iNot.rows=2; iNot.id='k-not'; iNot.value=(kayit&&kayit.not)||''; alan('Not (isteğe bağlı)',iNot,'Kişi adı veya sağlık bilgisi yazmayın.');
       var onizle=E('p','not'); onizle.id='k-onizle'; onizle.setAttribute('role','status'); f.appendChild(onizle);
       function hesapla(){ var v=vade({son:iSon.value,ay:+iAy.value,sonraki:iSonraki.value}); onizle.textContent=v.d?durumMetni(durum({son:iSon.value,ay:+iAy.value,sonraki:iSonraki.value},bugun)):'Bu bilgilerle sonraki tarih hesaplanamıyor.'; }

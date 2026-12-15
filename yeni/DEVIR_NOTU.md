@@ -193,3 +193,6 @@
 
 ## v228
 - Program sayfasından genel "Kontrol ve ölçüm" ve "İş kazası" kutuları kaldırıldı (kullanıcı kararı: yalnız şubelerde). Rotalar `#kontrol`, `#kaza` duruyor; ziyaret hazırlık listesi kontrol tarihlerini şubeye göre göstermeye devam eder.
+
+## v229
+- Kontrol ve ölçüm (şube içi, `#kontrol/fid/sube`): "Standart seti ekle" (mağaza: elektrik, topraklama, yangın tesisatı, söndürme cihazları, havalandırma, aydınlatma, termal; yemek firmaları + doğalgaz/LPG tesisatı ve davlumbaz-yağ filtresi bakımı; tarihler boş, var olan tür tekrar eklenmez), "Toplu tarih gir" (her satıra son kontrol + süre; sonraki tarih hesaplanır), düzenleme formunda "Bugün yapıldı" (tarihi yazar, Kaydet'e basılana kadar kaydetmez).
