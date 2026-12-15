@@ -187,3 +187,6 @@
 
 ## v226
 - Sayfa sadeleştirme: Ziyaret takvimi (Teksen veri tarihi + aylık plan tek satır; yıl sonu kutusunda tekrar eden açıklamalar başlık ipucuna alındı, biçim onay kutuları yan yana, "Toplu hazırla (ZIP)"); üst gezinti "Geri + en yakın üst sayfa" (çift/üçlü üst bağlantı kalktı); Yıllık plan sayfası biçim kutuları yan yana, her şube altındaki tekrar eden "Firma ayarından türetilir" metni kalktı, uzun şablon açıklaması kısaldı; Firmalar sayfasında Silinenler / arşive al / sil düğmeleri "Diğer işlemler" altına alındı; Evrak deposu açıklaması kısaldı. Tarama: 28 rota × (390px, 1280px) taşma/JS hatası yok.
+
+## v227
+- Kontrol ve ölçüm ile İş kazası artık firma/şube içinde de var: şube sayfasında iki kutu (durum özetiyle), rota `#kontrol/fid/sube`, `#kaza/fid/sube` (liste o yere süzülü, yeni kayıtta firma/şube hazır ve kilitli, üst bağlantı "Şube sayfası"). Program sayfasındaki kutular "tüm firmalar" genel özeti olarak etiketlendi. `Kontrol.durumYazi(V,fid,sube)`, `Kaza.durumYazi(fid,sube)`, `Kontrol.sayfa(UI,fid,sube)`, `Kaza.sayfa(UI,fid,sube)`.

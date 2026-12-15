@@ -32,8 +32,8 @@ window.Merkez=(function(){
     UI.kutu(g,{ad:'Bugün',alt:window.Hazirlik.durumYazi(V),href:'#bugun'});
     UI.kutu(g,{ad:'Yeni ziyaret',alt:'yeni firma veya şube için yapılacaklar',href:'#yeni'});
     UI.kutu(g,{ad:'Takvim',alt:'hafta ve ay görünümü',href:'#takvim'});
-    UI.kutu(g,{ad:'Kontrol ve ölçüm',alt:window.Kontrol.durumYazi(V),href:'#kontrol'});
-    UI.kutu(g,{ad:'İş kazası',alt:window.Kaza.durumYazi(),href:'#kaza'});
+    UI.kutu(g,{ad:'Kontrol ve ölçüm',alt:'tüm firmalar · '+window.Kontrol.durumYazi(V),href:'#kontrol'});
+    UI.kutu(g,{ad:'İş kazası',alt:'tüm firmalar · '+window.Kaza.durumYazi(),href:'#kaza'});
     UI.kutu(g,{ad:'Uyarılar',alt:'hangi firmada ne bekliyor',href:'#uyarilar'});
   }
 

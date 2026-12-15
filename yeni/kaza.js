@@ -8,7 +8,7 @@ window.Kaza=(function(){
   function tr(v){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||''); return m?m[3]+'.'+m[2]+'.'+m[1]:(v||''); }
   function acik(k){ return !k.silindi&&k.durum!=='kapali'; }
   function gecmis(k){ return acik(k)&&k.termin&&k.termin<bugun(); }
-  function durumYazi(){ var L=oku().list.filter(function(k){ return !k.silindi; }), a=L.filter(acik).length, g=L.filter(gecmis).length; if(!L.length) return 'kayıt yok'; return a+' açık'+(g?' · '+g+' süresi geçmiş':'')+' · toplam '+L.length; }
+  function durumYazi(fid,sube){ var L=oku().list.filter(function(k){ return !k.silindi&&(!fid||(k.fid===fid&&(k.sube||'')===(sube||''))); }), a=L.filter(acik).length, g=L.filter(gecmis).length; if(!L.length) return 'kayıt yok'; return a+' açık'+(g?' · '+g+' süresi geçmiş':'')+' · toplam '+L.length; }
   function haritalar(k,fa,sube){
     var firma=fa+(sube?' - '+sube:''), t=tr(k.tarih), zt=(t+' '+(k.saat||'')).trim(), nd=k.nedenler||[], ad=k.ad||'', gun=parseInt(k.gun,10)||0;
     return {
@@ -18,16 +18,17 @@ window.Kaza=(function(){
       'b-donus':{'Mağaza / firma adı':firma,'Adı Soyadı':ad,'Görevi / Unvanı':k.gorev,'Kaza Yeri / Bölümü':k.bolum,'Kaza Tarihi':t,'Kaza Saati':k.saat,'İş Göremezlik Durumu (Var / Yok)':gun>0?'Var':'Yok','Kazanın Oluş Şekli':k.olay,'Eğitimi Veren/Verenler (İş Güvenliği Uzmanı / İş Yeri Hekimi / İşveren Vekili)':'İş Güvenliği Uzmanı'}
     };
   }
-  function sayfa(UI){
+  function sayfa(UI,fid0,sube0){
     var E=UI.E, ana=document.getElementById('ana'), V=UI.veri();
-    UI.sayfa('İş kazası takibi','Kazayı bir kez girin; tutanak, araştırma raporu, kök neden ve işe dönüş formları bu kayıttan dolar. Düzeltici faaliyetin (DÖF) durumu burada izlenir. Kayıtlar yalnız bu cihazda durur.',[['Program','#prog']]);
+    var YER=fid0?{fid:fid0,sube:(sube0==='~'?'':sube0)||''}:null, YF=YER?UI.firma(YER.fid):null; if(!YF) YER=null;
+    UI.sayfa(YER?'İş kazası: '+UI.firmaAd(YF)+(YER.sube?' · '+YER.sube:''):'İş kazası takibi','Kazayı bir kez girin; tutanak, araştırma raporu, kök neden ve işe dönüş formları bu kayıttan dolar. Düzeltici faaliyetin (DÖF) durumu burada izlenir. Kayıtlar yalnız bu cihazda durur.',YER?[['Şube sayfası',UI.panoAdres(YER.fid,YER.sube)]]:[['Program','#prog']]);
     var kap=E('div'); kap.id='kaza'; ana.appendChild(kap);
     var durum=E('p','not'); durum.setAttribute('role','status'); function st(m,k){ durum.textContent=m||''; durum.className='not'+(k==='bad'?' hata':''); }
     var birimler=[]; V.firmalar.filter(function(f){ return !f.pasif&&!f.arsiv; }).forEach(function(F){ UI.birimler(F).forEach(function(u){ birimler.push({F:F,u:u,ad:UI.firmaAd(F)+(u.sube?' · '+u.sube:'')}); }); }); birimler.sort(function(a,b){ return a.ad.localeCompare(b.ad,'tr'); });
     var bar=E('div','islemler'), bYeni=E('button','dugme ana','Yeni kaza kaydı'); bYeni.type='button'; bar.appendChild(bYeni); kap.appendChild(bar); kap.appendChild(durum);
     var form=E('div'); form.hidden=true; kap.appendChild(form); var liste=E('div'); kap.appendChild(liste);
     function firmaBilgi(k){ var F=V.firmalar.filter(function(f){ return f.id===k.fid; })[0]; return {fa:F?UI.firmaAd(F):(k.firmaAd||'Firma'),sube:k.sube||''}; }
-    function ciz(){ liste.textContent=''; var O=oku(), L=O.list.filter(function(k){ return !k.silindi; }).sort(function(a,b){ return (acik(b)-acik(a))||String(b.tarih).localeCompare(String(a.tarih)); });
+    function ciz(){ liste.textContent=''; var O=oku(), L=O.list.filter(function(k){ return !k.silindi&&(!YER||(k.fid===YER.fid&&(k.sube||'')===YER.sube)); }).sort(function(a,b){ return (acik(b)-acik(a))||String(b.tarih).localeCompare(String(a.tarih)); });
       if(!L.length){ liste.appendChild(E('p','not','Henüz kaza kaydı yok.')); return; }
       L.forEach(function(k){ var b=firmaBilgi(k), kart=E('div','panel'); kart.style.margin='8px 0';
         var bas=E('h3',null,tr(k.tarih)+' · '+(k.ad||'Kazazede')+' · '+b.fa+(b.sube?' · '+b.sube:'')); kart.appendChild(bas);
@@ -41,7 +42,7 @@ window.Kaza=(function(){
         kart.appendChild(is); liste.appendChild(kart); }); }
     function ac(k){ k=k||{}; form.textContent=''; form.hidden=false; var P=E('div','panel'); form.appendChild(P); P.appendChild(E('h3',null,k.id?'Kaza kaydını düzenle':'Yeni kaza kaydı'));
       var A={}; function alan(ad,anahtar,tip,deger,uzun){ var l=E('label'); l.appendChild(E('span',null,ad)); var i=document.createElement(tip==='area'?'textarea':'input'); if(tip==='area') i.rows=uzun||3; else i.type=tip||'text'; i.value=deger==null?'':deger; i.style.width='100%'; l.appendChild(i); P.appendChild(l); A[anahtar]=i; return i; }
-      var lB=E('label'); lB.appendChild(E('span',null,'Firma / şube')); var sB=document.createElement('select'); birimler.forEach(function(b,i){ var op=E('option',null,b.ad); op.value=String(i); sB.appendChild(op); if(k.fid===b.F.id&&(k.sube||'')===(b.u.sube||'')) sB.value=String(i); }); lB.appendChild(sB); P.appendChild(lB);
+      var lB=E('label'); lB.appendChild(E('span',null,'Firma / şube')); var sB=document.createElement('select'); birimler.forEach(function(b,i){ var op=E('option',null,b.ad); op.value=String(i); sB.appendChild(op); if(k.fid===b.F.id&&(k.sube||'')===(b.u.sube||'')) sB.value=String(i); if(!k.id&&YER&&YER.fid===b.F.id&&YER.sube===(b.u.sube||'')) sB.value=String(i); }); lB.appendChild(sB); P.appendChild(lB);
       var lK=E('label'); lK.appendChild(E('span',null,'Kayıtlı personelden seç (isteğe bağlı)')); var sK=document.createElement('select'); lK.appendChild(sK); P.appendChild(lK);
       function kisiDoldur(){ sK.textContent=''; var o0=E('option',null,'Elle yazacağım'); o0.value=''; sK.appendChild(o0); var b=birimler[+sB.value]; var L=b?(V.kisiler[b.u.fid+'|'+b.u.sube]||[]).filter(function(x){ return x.ad; }).sort(function(x,y){ return String(x.ad).localeCompare(String(y.ad),'tr'); }):[]; L.forEach(function(x,i){ var op=E('option',null,x.ad+(x.gorev?' — '+x.gorev:'')); op.value=String(i); sK.appendChild(op); }); sK._L=L; }
       kisiDoldur(); sB.addEventListener('change',kisiDoldur);

@@ -131,9 +131,10 @@ window.Kontrol=(function(){
     });
     return out;
   }
-  function durumYazi(V){
+  function durumYazi(V,fid,sube){
     try{
       var bugun=H.today(), n={kon:0,gec:0,yak:0}, A=ayir(V,oku().list);
+      if(fid){ A.yerli=A.yerli.filter(function(k){ return k.fid===fid&&(k.sube||'')===(sube||''); }); A.yersiz=[]; }
       A.yerli.forEach(function(k){ var s=durum(k,bugun).k; if(n[s]!==undefined) n[s]++; });
       if(!A.yerli.length&&!A.yersiz.length) return 'henüz kayıt yok';
       return n.kon||n.gec||n.yak?[n.kon?n.kon+' kayıtta tarihleri kontrol edin':'',n.gec?n.gec+' gecikmiş':'',n.yak?n.yak+' yaklaşan':''].filter(Boolean).join(' · '):'geciken veya yaklaşan yok';
@@ -142,9 +143,10 @@ window.Kontrol=(function(){
 
   /* ---- Ekran ---- */
   var SEC={ara:'',durum:''};
-  function sayfa(UI){
+  function sayfa(UI,fid0,sube0){
     var E=UI.E, V=UI.veri(), ana=document.getElementById('ana'), bugun=H.today();
-    UI.sayfa('Kontrol ve ölçüm takvimi','Periyodik kontrol ve ortam ölçümü tarihlerini siz yazın; gecikenler ve yaklaşanlar burada görünür.',[['Program','#prog']]);
+    var YER=fid0?{fid:fid0,sube:(sube0==='~'?'':sube0)||''}:null, YF=YER?UI.firma(YER.fid):null; if(!YF) YER=null;
+    UI.sayfa(YER?'Kontrol ve ölçüm: '+UI.firmaAd(YF)+(YER.sube?' · '+YER.sube:''):'Kontrol ve ölçüm takvimi',YER?'Bu yerin periyodik kontrol ve ölçüm tarihleri; gecikenler ve yaklaşanlar burada görünür.':'Periyodik kontrol ve ortam ölçümü tarihlerini siz yazın; gecikenler ve yaklaşanlar burada görünür.',YER?[['Şube sayfası',UI.panoAdres(YER.fid,YER.sube)]]:[['Program','#prog']]);
     var o; try{ o=oku(); }catch(e){ ana.appendChild(E('p','bilgi uyari',e.message)); return; }
     ana.appendChild(E('p','not','Uygulamada hazır yasal süre yoktur. Süreyi veya sonraki tarihi raporunuza ve güncel mevzuata göre siz yazın. Akkurtlar ve sağlık muayeneleri bu takvimde yoktur.'));
     ana.appendChild(E('p','not',window.KontrolEsit.not_()+' Yeni uygulamadan alınan yedeğe girer; eski uygulamanın yedeğine girmez.'));
@@ -173,6 +175,7 @@ window.Kontrol=(function(){
         var subeDoldur=function(){ sS.textContent=''; var F=UI.firma(sF.value); if(!F){ secenek(sS,'','Önce firma seçin'); return; }
           UI.birimler(F).filter(function(u){ return !window.Kayit.akkurt(u.sube||'')&&!(u.sube&&F.sbp&&F.sbp[u.sube]); }).forEach(function(u){ secenek(sS,u.sube,u.ad); }); };
         sF.addEventListener('change',subeDoldur); subeDoldur();
+        if(YER){ sF.value=YER.fid; subeDoldur(); sS.value=YER.sube; if(sF.value===YER.fid){ sF.disabled=true; sS.disabled=true; } }
       } else { var F0=UI.firma(kayit.fid); f.appendChild(E('p',null,F0?UI.firmaAd(F0)+(kayit.sube?' · '+kayit.sube:''):'Firması bu cihazda bulunamadı')); }
       secenek(sT,'','Tür seçin');
       TURLER.forEach(function(g){ var og=E('optgroup'); og.label=g[0]; sT.appendChild(og); g[1].forEach(function(t){ secenek(og,t[0],t[1]); }); });
@@ -210,7 +213,7 @@ window.Kontrol=(function(){
     var ara=E('input','ara'); ara.type='search'; ara.placeholder='Firma, şube veya kontrol ara'; ara.setAttribute('aria-label','Ara'); ara.value=SEC.ara; ana.appendChild(ara);
     var cipler=E('div','cipler'); cipler.setAttribute('role','group'); cipler.setAttribute('aria-label','Duruma göre süz'); ana.appendChild(cipler);
     var yer=E('div'); ana.appendChild(yer);
-    var satirlar=A.yerli.map(function(k){
+    var satirlar=A.yerli.filter(function(k){ return !YER||(k.fid===YER.fid&&(k.sube||'')===YER.sube); }).map(function(k){
       var F=UI.firma(k.fid), yerAd=UI.firmaAd(F)+(k.sube?' · '+k.sube:'');
       return {k:k,s:durum(k,bugun),yer:yerAd};
     }).sort(function(a,b){ return (a.s.d||'9999')<(b.s.d||'9999')?-1:(a.s.d||'9999')>(b.s.d||'9999')?1:a.yer.localeCompare(b.yer,'tr'); });
@@ -240,9 +243,9 @@ window.Kontrol=(function(){
     }
     ara.addEventListener('input',function(){ SEC.ara=ara.value; ciz(); });
     ciz();
-    if(A.pasif) ana.appendChild(E('p','not','Pasif veya arşivdeki yerlere ait '+A.pasif+' kayıt listelenmiyor; silinmedi.'));
+    if(!YER&&A.pasif) ana.appendChild(E('p','not','Pasif veya arşivdeki yerlere ait '+A.pasif+' kayıt listelenmiyor; silinmedi.'));
 
-    if(A.yersiz.length){
+    if(!YER&&A.yersiz.length){
       ana.appendChild(E('h2',null,'Firması bu cihazda bulunamayanlar ('+A.yersiz.length+')'));
       ana.appendChild(E('p','not','Elle eklenen firmalar diğer cihaza geçmez. Doğru yeri biliyorsanız seçip bağlayın.'));
       A.yersiz.forEach(function(k){
