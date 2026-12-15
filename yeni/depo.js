@@ -267,8 +267,8 @@ window.Depo=(function(){
   }
   K.motor=function(){ if(window.__OSGB) return Promise.resolve(); K.durum=null; K.d=document.createElement('div'); K.f=document.createElement('div'); try{ kur(); }catch(e){} return Promise.resolve(); };
   K.bagla=function(bg){ K.bg=bg||null; };
-  K.tatbikatHazir=function(fa,mg,tr,kisiler,tur){
-    if(window.Tatbikat) return window.Tatbikat.hazir(fa,mg,tr,kisiler,tur);
+  K.tatbikatHazir=function(fa,mg,tr,kisiler,tur,yer){
+    if(window.Tatbikat) return window.Tatbikat.hazir(fa,mg,tr,kisiler,tur,yer);
     var kl=(kisiler||[]).filter(function(k){ return k&&k.ad; }), m={'Firma adı':fa,'Mağaza adı':mg,'Tarih':tr,'Tatbikat türü':'yangın ve tahliye','Tatbikat tarihi':tr,
       'Tatbikat saati (başlama - bitiş) ve süre':'11:00 - 12:00 (60 dakika)',
       'Tatbikatın amacı ve hedefi':'Yangın veya acil durumda çalışanların alarmı duyup ilk müdahaleyi yapmasını, güvenli çıkışlardan toplanma yerine ulaşmasını ve ekiplerin görevlerini bilmesini sınamak; tahliye süresini ölçmek; eksikleri belirleyip gidermek.',

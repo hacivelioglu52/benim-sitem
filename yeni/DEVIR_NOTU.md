@@ -181,3 +181,6 @@
 ## v224
 - Tatbikat senaryo kitaplığı `tatbikat.js` (`window.Tatbikat`): 4 tür (yangın, deprem, işe özgü, ilkyardım) × yer (AVM, cadde, bina/iş hanı, müstakil, genel). Yer türü şube/mağaza adından anlaşılır (`yerBul`: AVM/outlet/forum…, işhanı/plaza/ofis…, depo/atölye/mutfak…, cadde/sokak…; yoksa genel). İşe özgü: yemek firmalarında mutfak yağ yangını + LPG, mağazada yoğun müşteri/engelli-gebe tahliyesi, bina katında asansör+duman, müstakilde kimyasal dökülme/raf devrilmesi.
 - `Depo.tatbikatHazir(fa,mg,tr,kisiler,tur)` artık `Tatbikat.hazir`e yönlenir. Şube panosu "Atama yazıları"ında 4 ayrı kutu: Tatbikat: yangın / deprem / işe özgü / ilkyardım. Hazırlık listesindeki tatbikat bağlantısı varsayılan yangın.
+
+## v225
+- Şube panosunda "Tatbikat yer türü" seçimi (otomatik / AVM / cadde / bina / müstakil / genel); `Tatbikat.yerGet/yerSet`, localStorage `isg-tatbikat-yer-v1` (anahtar `fid|sube`). Seçim varsa senaryo ona göre, yoksa şube adından.

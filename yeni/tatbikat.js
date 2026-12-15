@@ -81,14 +81,14 @@ window.Tatbikat=(function(){
       senaryo:'Mağaza yoğunken alarm verildiği ve mağazada tekerlekli sandalyedeki bir müşteri, hamile bir müşteri ve çocuklu bir aile bulunduğu varsayılır. Satış personeli panik yaratmadan müşterileri anons ve sözlü yönlendirmeyle '+Y.cikis+' kapılarına yönlendirir; refakatçi atanan çalışan engelli ve gebe müşteriye eşlik eder. Soyunma kabinleri kontrol edilir, kasa kapatılır (para ve değerli eşya almak için zaman kaybedilmez). '+Y.dikkat+' Toplanma yerinde müşteri ve personel sayımı yapılır; kayıp çocuk/kişi bildirimi güvenliğe iletilir.',
       yer:'Satış alanı, kabinler, kasa ve '+Y.cikis+'; toplanma yeri: '+Y.topla,ekip:'Megafon/anons, el feneri, yoklama listesi, kronometre, acil çıkış levhaları, tekerlekli sandalye (varsa)',deg:DEG_STD+'\nSoyunma kabinleri kontrol edildi: Evet / Hayır\nEngelli/gebe müşteriye refakat edildi: Evet / Hayır\nKasa/değerli eşya için tahliye geciktirilmedi: Evet / Hayır',not:Y.koor};
   }
-  function senaryo(tur,mg,firma){
-    var yk=yerBul(mg), Y=YER[yk], sek=sektorBul(firma||mg);
+  function senaryo(tur,mg,firma,yerOv){
+    var yk=(yerOv&&YER[yerOv])?yerOv:yerBul(mg), Y=YER[yk], sek=sektorBul(firma||mg);
     var s=tur==='deprem'?deprem(Y):(tur==='ozgu'?ozgu(Y,sek,yk):(tur==='ilkyardim'?ilkyardim(Y):yangin(Y,sek)));
     s.yerKey=yk; s.yerAd=Y.ad; return s;
   }
   /* Depo formunun alan adlarıyla dolu harita döndürür */
-  function hazir(fa,mg,tr,kisiler,tur){
-    var s=senaryo(tur||'yangin',mg,fa), kl=(kisiler||[]).filter(function(k){ return k&&k.ad; });
+  function hazir(fa,mg,tr,kisiler,tur,yerOv){
+    var s=senaryo(tur||'yangin',mg,fa,yerOv), kl=(kisiler||[]).filter(function(k){ return k&&k.ad; });
     return {'Firma adı':fa,'Mağaza adı':mg,'Tarih':tr,'Tatbikat türü':s.tur,'Tatbikat tarihi':tr,
       'Tatbikat saati (başlama - bitiş) ve süre':s.sure,'Tatbikatın amacı ve hedefi':s.amac,'Tatbikat senaryosu':s.senaryo,
       'Tatbikat yeri / toplanma yeri':s.yer,'Tatbikatı yönetecek kişi (ad soyad)':'',
@@ -97,7 +97,10 @@ window.Tatbikat=(function(){
       'Haberli mi (önceden duyuruldu / habersiz)':'Önceden duyuruldu',
       'Kullanılan ekipman (söndürücü, alarm, megafon vb.)':s.ekip,'Tatbikat izlenim ve değerlendirmesi':s.deg,
       'Tatbikat sonucu ve öneriler (eksikler, düzeltici faaliyet)':SON,
-      '__not':'Form '+s.yerAd+' ('+s.tur+') senaryosuyla hazır geldi; yer türü şube adından anlaşıldı, uymuyorsa metni değiştirin. '+s.not+' Turuncu çerçeveli alanlar sizin tamamlayacağınız yerlerdir (yönetici, tahliye süresi, değerlendirme).'};
+      '__not':'Form '+s.yerAd+' ('+s.tur+') senaryosuyla hazır geldi; yer türü '+(yerOv?'sizin seçiminizden':'şube adından')+' alındı, uymuyorsa şube panosundan yer türünü değiştirin veya metni düzeltin. '+s.not+' Turuncu çerçeveli alanlar sizin tamamlayacağınız yerlerdir (yönetici, tahliye süresi, değerlendirme).'};
   }
-  return {TUR:TUR,YER:YER,yerBul:yerBul,senaryo:senaryo,hazir:hazir};
+  var AK='isg-tatbikat-yer-v1';
+  function yerGet(k){ try{ var d=JSON.parse(localStorage.getItem(AK)||'{}'); return d[k]||''; }catch(e){ return ''; } }
+  function yerSet(k,v){ try{ var d=JSON.parse(localStorage.getItem(AK)||'{}'); if(v) d[k]=v; else delete d[k]; localStorage.setItem(AK,JSON.stringify(d)); }catch(e){} }
+  return {yerGet:yerGet,yerSet:yerSet,TUR:TUR,YER:YER,yerBul:yerBul,senaryo:senaryo,hazir:hazir};
 })();
