@@ -196,3 +196,9 @@
 
 ## v229
 - Kontrol ve ölçüm (şube içi, `#kontrol/fid/sube`): "Standart seti ekle" (mağaza: elektrik, topraklama, yangın tesisatı, söndürme cihazları, havalandırma, aydınlatma, termal; yemek firmaları + doğalgaz/LPG tesisatı ve davlumbaz-yağ filtresi bakımı; tarihler boş, var olan tür tekrar eklenmez), "Toplu tarih gir" (her satıra son kontrol + süre; sonraki tarih hesaplanır), düzenleme formunda "Bugün yapıldı" (tarihi yazar, Kaydet'e basılana kadar kaydetmez).
+
+## v230
+- Ana sayfa: "Genel durum" paneli (`genelDurum()` uygulama.js): geciken/yaklaşan kontrol, açık kaza/DÖF, geciken kurul; dikkat isteyen şubeler satır olarak (`Kontrol.say`, `Kaza.say`, `Kurul.say`).
+- İş kazası listesinde yıllık "kaza istatistiği" kartı (`Kaza.istatistikKarti`): toplam, ramak kala, yaralanmalı, kayıp iş günü, 12 aylık çubuk.
+- Yeni `kurul.js`: İSG Kurulu toplantı kaydı, yalnız Teksen çalışan sayısı ≥50 olan şubelerde; rota `#kurul/fid/sube`; sonraki toplantı = son + 3 ay. Anahtar `kigu-kurul-v1` (yalnız cihazda, yedeğe dahil, eşitlenmez).
+- Atlananlar (kullanıcı kararı): tespit ve öneri defteri, KKD teslim.

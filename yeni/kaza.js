@@ -9,6 +9,22 @@ window.Kaza=(function(){
   function acik(k){ return !k.silindi&&k.durum!=='kapali'; }
   function gecmis(k){ return acik(k)&&k.termin&&k.termin<bugun(); }
   function durumYazi(fid,sube){ var L=oku().list.filter(function(k){ return !k.silindi&&(!fid||(k.fid===fid&&(k.sube||'')===(sube||''))); }), a=L.filter(acik).length, g=L.filter(gecmis).length; if(!L.length) return 'kayıt yok'; return a+' açık'+(g?' · '+g+' süresi geçmiş':'')+' · toplam '+L.length; }
+  function say(){ var r={acik:0,gec:0,yerler:{}}; try{ oku().list.forEach(function(k){ if(!acik(k)) return; r.acik++; var g=gecmis(k); if(g) r.gec++; var a=k.fid+'|'+(k.sube||''); var y=r.yerler[a]||(r.yerler[a]={fid:k.fid,sube:k.sube||'',acik:0,gec:0}); y.acik++; if(g) y.gec++; }); }catch(e){} return r; }
+  var AYAD=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+  /* Seçili yıl için aylık sayı ve özet (kayıtlar: silinmemiş) */
+  function istatistik(L,yil){
+    var ay=[0,0,0,0,0,0,0,0,0,0,0,0], ram=0, yar=0, gun=0, top=0;
+    L.forEach(function(k){ var m=/^(\d{4})-(\d\d)/.exec(k.tarih||''); if(!m||+m[1]!==yil) return; top++; ay[+m[2]-1]++; if(k.sonuc==='Ramak kala') ram++; else if(k.sonuc&&k.sonuc!=='Maddi hasar') yar++; gun+=parseInt(k.gun,10)||0; });
+    return {ay:ay,top:top,ram:ram,yar:yar,gun:gun};
+  }
+  function istatistikKarti(E,L,yil){
+    var s=istatistik(L,yil), kart=E('div','panel'); kart.style.margin='8px 0';
+    kart.appendChild(E('h3',null,yil+' kaza istatistiği'));
+    kart.appendChild(E('p',null,'Toplam kayıt: '+s.top+' · Ramak kala: '+s.ram+' · Yaralanmalı/hastalık: '+s.yar+' · Kayıp iş günü: '+s.gun));
+    var mx=Math.max.apply(null,s.ay.concat([1])), cubuk=E('div'); cubuk.style.cssText='display:flex;align-items:flex-end;gap:4px;height:70px;margin-top:6px';
+    s.ay.forEach(function(n,i){ var c=E('div'); c.style.cssText='flex:1;text-align:center;font-size:11px;color:var(--soluk,#666)'; var b=E('div'); b.style.cssText='background:'+(n?'#1d4ed8':'#e5e7eb')+';height:'+(n?Math.max(6,Math.round(n/mx*48)):3)+'px;border-radius:3px;margin-bottom:2px'; b.title=AYAD[i]+': '+n; c.appendChild(E('div',null,n?String(n):'')); c.appendChild(b); c.appendChild(E('div',null,AYAD[i])); cubuk.appendChild(c); });
+    kart.appendChild(cubuk); return kart;
+  }
   function haritalar(k,fa,sube){
     var firma=fa+(sube?' - '+sube:''), t=tr(k.tarih), zt=(t+' '+(k.saat||'')).trim(), nd=k.nedenler||[], ad=k.ad||'', gun=parseInt(k.gun,10)||0;
     return {
@@ -30,6 +46,7 @@ window.Kaza=(function(){
     function firmaBilgi(k){ var F=V.firmalar.filter(function(f){ return f.id===k.fid; })[0]; return {fa:F?UI.firmaAd(F):(k.firmaAd||'Firma'),sube:k.sube||''}; }
     function ciz(){ liste.textContent=''; var O=oku(), L=O.list.filter(function(k){ return !k.silindi&&(!YER||(k.fid===YER.fid&&(k.sube||'')===YER.sube)); }).sort(function(a,b){ return (acik(b)-acik(a))||String(b.tarih).localeCompare(String(a.tarih)); });
       if(!L.length){ liste.appendChild(E('p','not','Henüz kaza kaydı yok.')); return; }
+      liste.appendChild(istatistikKarti(E,L,new Date().getFullYear()));
       L.forEach(function(k){ var b=firmaBilgi(k), kart=E('div','panel'); kart.style.margin='8px 0';
         var bas=E('h3',null,tr(k.tarih)+' · '+(k.ad||'Kazazede')+' · '+b.fa+(b.sube?' · '+b.sube:'')); kart.appendChild(bas);
         kart.appendChild(E('p','not',(acik(k)?(gecmis(k)?'AÇIK, süresi geçmiş':'AÇIK'):'KAPANDI'+(k.kapanis?' ('+tr(k.kapanis)+')':''))+(k.sonuc?' · '+k.sonuc:'')+(k.termin&&acik(k)?' · DÖF termini '+tr(k.termin):'')+(k.sorumlu?' · Sorumlu: '+k.sorumlu:'')));
@@ -74,5 +91,5 @@ window.Kaza=(function(){
     bYeni.addEventListener('click',function(){ ac(null); }); ciz();
     if(window.KazaOn){ var on=window.KazaOn; window.KazaOn=null; ac({fid:on.fid,sube:on.sube||'',tarih:on.tarih||'',olay:on.not||''}); }
   }
-  return {sayfa:sayfa,ANAHTAR:ANAHTAR,coz:coz,oku:oku,durumYazi:durumYazi};
+  return {sayfa:sayfa,ANAHTAR:ANAHTAR,coz:coz,oku:oku,durumYazi:durumYazi,say:say};
 })();

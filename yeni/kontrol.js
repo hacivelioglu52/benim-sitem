@@ -141,6 +141,12 @@ window.Kontrol=(function(){
     }catch(e){ return 'kayıtlar okunamadı'; }
   }
 
+  /* Genel durum: yer bazında geciken/yaklaşan sayısı */
+  function say(V){
+    var r={gec:0,yak:0,yerler:{}};
+    try{ var bugun=H.today(); ayir(V,oku().list).yerli.forEach(function(k){ var s=durum(k,bugun).k; if(s!=='gec'&&s!=='yak') return; r[s]++; var a=k.fid+'|'+(k.sube||''); var y=r.yerler[a]||(r.yerler[a]={fid:k.fid,sube:k.sube||'',gec:0,yak:0}); y[s]++; }); }catch(e){}
+    return r;
+  }
   /* ---- Ekran ---- */
   var SEC={ara:'',durum:''};
   function sayfa(UI,fid0,sube0){
@@ -315,5 +321,5 @@ window.Kontrol=(function(){
     }
   }
 
-  return {ANAHTAR:ANAHTAR,TURLER:TURLER,coz:coz,oku:oku,birlestir:birlestir,vade:vade,durum:durum,ayEkle:ayEkle,ad:ad,ekle:ekle,degistir:degistir,guncelle:guncelle,ayir:ayir,maddeler:maddeler,durumYazi:durumYazi,sayfa:sayfa};
+  return {ANAHTAR:ANAHTAR,TURLER:TURLER,coz:coz,oku:oku,birlestir:birlestir,vade:vade,durum:durum,ayEkle:ayEkle,ad:ad,ekle:ekle,degistir:degistir,guncelle:guncelle,ayir:ayir,maddeler:maddeler,durumYazi:durumYazi,say:say,sayfa:sayfa};
 })();
