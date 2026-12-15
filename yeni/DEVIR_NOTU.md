@@ -190,3 +190,6 @@
 
 ## v227
 - Kontrol ve ölçüm ile İş kazası artık firma/şube içinde de var: şube sayfasında iki kutu (durum özetiyle), rota `#kontrol/fid/sube`, `#kaza/fid/sube` (liste o yere süzülü, yeni kayıtta firma/şube hazır ve kilitli, üst bağlantı "Şube sayfası"). Program sayfasındaki kutular "tüm firmalar" genel özeti olarak etiketlendi. `Kontrol.durumYazi(V,fid,sube)`, `Kaza.durumYazi(fid,sube)`, `Kontrol.sayfa(UI,fid,sube)`, `Kaza.sayfa(UI,fid,sube)`.
+
+## v228
+- Program sayfasından genel "Kontrol ve ölçüm" ve "İş kazası" kutuları kaldırıldı (kullanıcı kararı: yalnız şubelerde). Rotalar `#kontrol`, `#kaza` duruyor; ziyaret hazırlık listesi kontrol tarihlerini şubeye göre göstermeye devam eder.
