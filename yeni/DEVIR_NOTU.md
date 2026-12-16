@@ -208,3 +208,11 @@
 - 10 soru: 5 temel İSG + 5 sektöre özel (Mağaza/giyim, Yemek/mutfak, Ofis/genel). Kişi başına bir A4 sayfa, isteğe bağlı cevap anahtarı sayfası; yazdırma penceresi (PDF kaydedilir). Hiçbir şey kaydedilmez.
 - Sonraki iş (kullanıcı isteği): toolbox örnekleri paylaşılacak; kısa, resimli/görselli anlatım ve resimli/görselli soru çalışmaları hazırlanacak.
 - Atlananlar: aylık zorunlu hizmet süresi (Teksen'e göre çalışılıyor).
+
+## v232
+- Yeni `toolbox.js` + `toolboxveri.js` (`window.Toolbox`, `window.ToolboxVeri`), rota `#toolbox` ve `#toolbox/<id>`, Eğitim sayfasında "Toolbox (iş başı konuşması)" kutusu.
+- 19 konu (kullanıcının gönderdiği toolbox metinlerinden kendi kısa anlatımımızla): her konuda 5 kısa madde, doğru/yanlış kartları, 3 resimli soru. Sektör süzgeci: mağaza / yemek / sanayi.
+- Telefon: kaydırmalı slayt (dokun/kaydır), soruya basınca doğru-yanlış renklenir. Yazdırma: A4 (1. sayfa konu, 2. sayfa resimli sorular, isteğe bağlı cevaplar).
+- Resimler `toolbox.js` içindeki kendi çizdiğimiz SVG simgelerdir (31 simge); hazır/telifli görsel yok.
+- İşaret renkleri Türk yönetmeliğine göre yazıldı (kırmızı yasak, sarı uyarı, mavi zorunluluk, yeşil çıkış); kaynak metindeki ANSI renk anlamı kullanılmadı.
+- Kullanıcının Excel dosyası (300 konu başlığı + katılım şablonu) depoya KONULMADI (içinde kişi adı/TC var). Sıradaki konular için başlık listesi: TLBX-001..300.

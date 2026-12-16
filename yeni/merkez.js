@@ -183,6 +183,7 @@ window.Merkez=(function(){
       {ad:'Personel ve eğitim durumu',alt:window.Personel.say(UI)+' kişi · kimin eğitimi eksik',href:'#personel'},
       {ad:'Eğitim katılım formu',alt:'PDF; şube personelinden isim alınabilir',href:'#katilim'},
       {ad:'Sınav hazırla',alt:'kişi başına bir sayfa',href:'#sinav'},
+      {ad:'Toolbox (iş başı konuşması)',alt:'resimli kısa konular, telefonda ve A4 · '+window.ToolboxVeri.konular.length+' konu',href:'#toolbox'},
       {ad:'Ön test / Son test',alt:'10 soru: temel İSG + sektöre özel, cevap anahtarlı',href:'#ontest'},
       {ad:'Sertifika (İSG)',alt:'temel İSG eğitim belgesi',href:'#sertifika'},
       {ad:'Yıllık eğitim planı',alt:'firma toplu ya da şube şube',href:'#yillik/egt'},
