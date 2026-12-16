@@ -202,3 +202,9 @@
 - İş kazası listesinde yıllık "kaza istatistiği" kartı (`Kaza.istatistikKarti`): toplam, ramak kala, yaralanmalı, kayıp iş günü, 12 aylık çubuk.
 - Yeni `kurul.js`: İSG Kurulu toplantı kaydı, yalnız Teksen çalışan sayısı ≥50 olan şubelerde; rota `#kurul/fid/sube`; sonraki toplantı = son + 3 ay. Anahtar `kigu-kurul-v1` (yalnız cihazda, yedeğe dahil, eşitlenmez).
 - Atlananlar (kullanıcı kararı): tespit ve öneri defteri, KKD teslim.
+
+## v231
+- Yeni `ontest.js` (`window.OnTest`), rota `#ontest`, Eğitim sayfasında "Ön test / Son test" kutusu.
+- 10 soru: 5 temel İSG + 5 sektöre özel (Mağaza/giyim, Yemek/mutfak, Ofis/genel). Kişi başına bir A4 sayfa, isteğe bağlı cevap anahtarı sayfası; yazdırma penceresi (PDF kaydedilir). Hiçbir şey kaydedilmez.
+- Sonraki iş (kullanıcı isteği): toolbox örnekleri paylaşılacak; kısa, resimli/görselli anlatım ve resimli/görselli soru çalışmaları hazırlanacak.
+- Atlananlar: aylık zorunlu hizmet süresi (Teksen'e göre çalışılıyor).
