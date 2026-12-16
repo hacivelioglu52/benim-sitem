@@ -1,0 +1,323 @@
+@sulfurik|Sülfürik asit|sanayi|asindirici
+Sülfürik asit deriyi, giysiyi, metali ve betonu yer. Temas etmeyin; ederse hemen bol suyla yıkayın.
+- asindirici|Temas dokuyu hızla yakar; seyreltik hali bile cildi tahriş eder. Buharını uzun solumak solunum hastalığı yapar.
+- siper|Güvenlik gözlüğü tek başına yetmez: kimyasal gözlüğü (dolaylı havalandırmalı) ve yüz siperi takın.
+- eldiven|En az aside dayanıklı uzun önlük ve eldiven; büyük miktarda asit yağmurluğu, uzun çizme ve paçası çizme üstünde pantolon.
+- gozyikama|Kazazedeyi hemen acil duşa veya hortuma götürün, yıkarken asitli giysiyi çıkarın, su sürekli aksın; yanığa merhem, yağ sürmeyin.
+- ilkyardim|Yutulursa kusturmayın; bilinci yoksa hiçbir şey vermeyin, açıksa su (tercihen yumurta akıyla süt) içirin. Şoka karşı sırtüstü yatırıp sıcak tutun, 112’yi arayın.
+x goz|Asitle yalnız numaralı gözlükle çalışmak
++ siper|Kimyasal gözlüğü ve yüz siperi takmak
+x ilac|Yanığa merhem sürmek
++ gozyikama|Hemen bol suyla yıkamak
+?Cilde asit sıçrarsa ilk iş?
+*Bol sürekli suyla yıkamak|gozyikama;Merhem sürmek|ilac;Bezle ovmak|eldiven
+?Asit yutulmuşsa ne yapılmaz?
+*Kusturmak;112’yi aramak;Sağlık kuruluşuna götürmek
+?Asitle çalışırken göz ve yüz için ne gerekir?
+*Kimyasal gözlüğü ve yüz siperi|siper;Güneş gözlüğü|yasak;Hiçbiri|soru
+
+@basyaralanma|Düşme sonrası baş yaralanmaları|hepsi|kask
+Kırık kemik iyileşir; beyin hasarı ömür boyu sürebilir. Düşmeyi önleyin.
+- uyari|Kişilik değişimi, kaygı, depresyon ve öfke artışı görülebilir.
+- soru|Hafıza kaybı, görme–algı bozukluğu, el–göz koordinasyonu güçlüğü, sağ–sol karışıklığı olabilir.
+- merdiven|Zararı düşme yüksekliği, çarpma açısı, çarpılan engeller ve inilen yüzey belirler.
+- kisi|Arkadaşını uyar, güvensiz durumu amirine bildir; süre ve üretim baskısında da güvenli çalış.
+- kask|Düşme önleyici donanımı kullanmayı öğren; “bir dakikalığına çıkacağım” deme. Evde de dikkat et: düşmeler iş dışında daha sıktır.
+x saniye|“Bir dakikalık iş” deyip emniyetsiz çıkmak
++ kask|Baret ve düşme koruması kullanmak
++ rapor|Korkuluksuz yeri bildirmek
+x merdiven|Sandalyenin üstüne çıkmak
+?Düşmenin ölümden sonra en ağır sonuçlarından biri?
+*Baş yaralanması;Kirlenme;Yorgunluk
+?Düşmeler en sık nerede olur?
+*İş dışında daha sıktır;Yalnız fabrikada;Hiç olmaz
+?Yüksekte kısa bir iş için?
+*Yine düşme koruması kullanılır|kask;Gerek yoktur|saniye;Koli üstüne çıkılır|kutu
+
+@guvensizhareket|Güvensiz hareketler|hepsi|uyari
+Kazaların 10’da 9’u, doğrusunu bildiğimiz halde yaptığımız güvensiz hareketlerden olur.
+- kisi|Kazanın iki sebebi vardır: güvensiz hareket ve güvensiz koşul.
+- soru|“Hep böyle yaptım, bir şey olmadı” düşüncesi yanıltır.
+- saniye|“Bir dakikalık iş” diye gözlüksüz çalışmak veya kilitlemeden ayar yapmak en sık tuzaktır.
+- uyari|“Bana olmaz” demeyin; sizi başkalarından farklı kılan bir şey yok.
+- zorunlu|İşi ilk seferde güvenli ve doğru yapmaya zaman ayırın.
+x soru|“Bana olmaz” demek
+x saniye|Kısa iş diye kilitlemeyi atlamak
++ zorunlu|Kısa işte de KKD takmak
++ rapor|Güvensiz durumu bildirmek
+?10 kazanın kaçı güvensiz hareketlerden kaynaklanır?
+*9;1;3
+?“Sadece bir dakika sürecek” işte ne yapılır?
+*Kurala yine uyulur|zorunlu;Kural atlanır|yasak;Gözü kapalı hızlı yapılır|saniye
+?Kazaların iki ana sebebi?
+*Güvensiz hareket ve güvensiz koşul;Şans ve kader;Hava ve saat
+
+@kapalialan|Kapalı alanlarda tehlikeli atmosfer|sanayi|zehir
+Kapalı alana ölçüm ve eğitim olmadan girilmez: zehirli gaz veya oksijensizlik fark ettirmeden öldürür.
+- rapor|Giriş çıkışı dar, sürekli çalışmaya göre yapılmamış her alanı girmeden önce test edin.
+- zehir|Karbon monoksit renksiz, kokusuzdur; yakıtlı araç ve cihazı kapalı alandan uzak tutun.
+- uyari|Hidrojen sülfür çürük yumurta kokar ama birkaç nefeste koku duyusunu köreltir. Ağırdır; kaçarken dik durun. Kararmış pirinç ve bakır belirti olabilir.
+- toplanma|Freon ve CO₂ ağırdır, tabanda birikip oksijeni kovar. Güçlü amonyak kokusu sızıntı demektir.
+- kaynak|Asetilen, argon, helyum, oksijen hortumunu vanası kapalı olsa da içeride bırakmayın.
+x soru|Koklayarak gaz kontrolü yapmak
++ rapor|Girmeden önce ölçüm yapmak
+x kaynak|Kaynak hortumunu içeride bırakmak
++ cikis|Alarmda hemen dışarı çıkmak
+?H₂S’i kokusundan takip etmek güvenli mi?
+*Hayır, koku duyusu körelir;Evet;Yalnız gece
+?Kapalı alana girmeden önce ilk iş?
+*Atmosferi ölçmek;Işığı kapatmak;Tek başına dalmak
+?Kaynak hortumu iş bitince?
+*Alandan çıkarılır|cikis;İçeride bırakılır|yasak;Düğüm atılır|kutu
+
+@lazer|Lazer güvenliği|sanayi|lazer
+Lazer hassas bir alettir ama göze ve deriye zarar verebilir. Önce sınıfını öğrenin.
+- goz|Sınıf 1 normal kullanımda tehlikesizdir. Sınıf 2 görünür ışındır; kısa bakışta göz kırpma korur.
+- uyari|Sınıf 3a yalnız anlık bakışta korumasızken zararsız sayılır; 3b doğrudan bakışta tehlikelidir.
+- lazer|Sınıf 4 her koşulda tehlikelidir; deriyi yakar, yangın çıkarabilir.
+- zorunlu|Operatör eğitimli ve belgeli olmalı; alana lazer uyarı levhası konur; ışın kimseye tutulmaz.
+- kutu|Başıboş bırakılacaksa kapatın veya kepengini örtün. Yağmur, kar, sis ve yoğun tozda kullanmayın.
+x lazer|Lazeri arkadaşına tutmak
++ uyari|Çalışma alanına uyarı levhası koymak
+x kutu|Açık lazeri bırakıp yemeğe gitmek
++ goz|Kullanmadan önce sınıfını öğrenmek
+?En tehlikeli lazer sınıfı hangisidir?
+*Sınıf 4;Sınıf 1;Sınıf 2
+?Sisli havada lazer için doğrusu?
+*Kullanılmaz;Güç artırılır;Fark etmez
+?Lazer alanını hangi levha anlatır?
+*Lazer uyarısı|lazer;Acil çıkış|cikis;Toplanma alanı|toplanma
+
+@cozucu|Çözücülerin tehlikeleri|hepsi|kimyasal
+Boya, tiner, yapıştırıcı ve temizleyicideki çözücüler deri, soluma ve yutma yoluyla vücuda girer.
+- eldiven|Korumasız deri çözücüyü emer; yağını eritip kızarıklık ve döküntü yapar.
+- maske|Buharı solununca hızla akciğerden kana geçer.
+- uyari|Ellerinizi yıkamadan yemek yemek veya sigara içmek yutmaya yol açar; bulaşık bir cismin batması da doğrudan giriştir.
+- ilac|Aşırı ve uzun maruziyet organ hasarı ve hassasiyet yapar; hassaslaşan kişi çok az miktara bile tepki verir.
+- rapor|Güvenlik bilgi formunu okuyun; emin değilseniz sorun.
+x eldiven|Tinerle el yıkamak
++ maske|Havalandırma ve uygun maske kullanmak
+x sigara|Çözücülü elle sigara içmek
++ rapor|Güvenlik bilgi formunu okumak
+?Çözücü vücuda hangi yollardan girer?
+*Deri, soluma, yutma;Yalnız kulaktan;Giremez
+?Elde boya varken ne yapılır?
+*Uygun temizleyiciyle yıkanır;Tinerle ovulur;Öyle yemek yenir
+?Çözücü hakkında bilgi nerededir?
+*Güvenlik bilgi formunda|rapor;Levhanın arkasında|cikis;Bidonun renginde|soru
+
+@gunesgozlugu|Güneş gözlüğü koruyucu gözlük değildir|hepsi|goz
+Güneş gözlüğü parlamayı keser ama darbe, toz ve kaynak ışığından korumaz; kırılıp göze dolabilir.
+- yasak|Darbede camı parçalanıp göze girebilir; koruyucu gözlük kırılsa da içeri dağılmaz.
+- goz|Koruyucu gözlükte yan, üst, alt siper vardır; güneş gözlüğünde yoktur. Yanları kapalı deri kenarlı moda gözlükler görüşü daraltır.
+- kaynak|Koyu cam kaynak ışınından korumaz: göz bebeği büyür, daha çok zararlı ışın girer.
+- rapor|Üzerinde standart işareti arayın (kaynakta ANSI Z87.1; Türkiye’de CE ve TS EN 166 / EN ISO 16321).
+- zorunlu|Tam otursun ve rahat olsun; işe başlamadan deneyip ayarlayın. Mor ve kızılötesi korumalıyı tercih edin.
+x goz|Kaynağa güneş gözlüğüyle bakmak
++ goz|CE işaretli koruyucu gözlük takmak
+x saniye|Bir anlık iş için moda gözlüğü yeterli görmek
++ zorunlu|Gözlüğü yüze göre ayarlamak
+?Koyu güneş gözlüğü kaynakta korur mu?
+*Hayır, daha da tehlikelidir;Evet;Yalnız öğlen
+?Koruyucu gözlükte ne aranır?
+*Standart / CE işareti|rapor;Marka modası|soru;Koyu renk|goz
+?Güneş gözlüğünde ne eksiktir?
+*Yan, üst ve alt koruma;Cam;Sap
+
+@galvaniz|Galvanizli metalde kaynak|sanayi|kaynak
+Galvaniz ısınınca çinko dumanı çıkar ve “metal dumanı ateşi” yapar. Dumanı kaynağında çekin.
+- uyari|Bir–birkaç saat sonra susuzluk, titreme, öksürük, bacak ağrısı; ağır halde yüksek ateş, bulantı, halüsinasyon. 24 saat sürebilir.
+- soru|Alışınca geçmiş gibi olur, tatil dönüşü geri gelir: “Pazartesi sabahı hastalığı”.
+- maske|Lokal emiş en iyisidir; olmuyorsa başlık altına onaylı solunum maskesi. Kâğıt toz maskesi yetmez; maskenin altında beyaz toz varsa korunmuyorsunuz.
+- eldiven|İş sonrası el ve yüzü yıkayın; dumanlı alanda yemeyin, içmeyin, sigara içmeyin. Tozu eve taşımayın.
+- rapor|Şüphede amirinize söyleyin; dinlenme ve bol su önerilir, belirti ağırsa hekime gidin.
+x maske|Kâğıt maskeyle galvaniz kaynağı
++ cikis|Lokal havalandırma kullanmak
+x kutu|Kaynak alanında yemek yemek
++ rapor|Ateş ve titremeyi bildirmek
+?Galvanizdeki hangi metal dumanı hasta eder?
+*Çinko;Altın;Alüminyum folyo
+?Kâğıt toz maskesi yeterli mi?
+*Hayır;Evet;İki tane takılırsa evet
+?En iyi korunma hangisi?
+*Dumanı kaynağında çekmek;Dumanı odaya dağıtmak;Nefes tutmak
+
+@pismanlik|Sonradan pişmanlıklar|hepsi|soru
+“Keşke” demeden önce düşünün: başkasının hatasından ders almak bedavadır.
+- kask|“Küçük cıvata bu kadar kanatır mı” demeyin: baret takın. Paslı çiviye dikkat edin, tetanos aşınızı bilin.
+- goz|“Küçük bir parça” için de gözlük takın; taşlama mesnedi ile taş arası 1/8 inçten (yaklaşık 3 mm) fazla olmasın.
+- merdiven|“Bir günlük iskele” için de eteklik tahtası takın; düşen çekiç can alabilir.
+- yangin|Yangın hızla büyür: söndürmeye kalkmadan önce itfaiyeye haber verin (112).
+- ilkyardim|İlk yardım öğrenin, yükü bacakla kaldırın, koruyucu ayakkabı giyin.
+x soru|“Hep böyle yapıyorduk” demek
++ kask|Baret ve koruyucu ayakkabı kullanmak
+x yangin|Haber vermeden tek başına yangınla uğraşmak
++ ilkyardim|İlk yardım eğitimi almak
+?Taşlamada mesnet–taş aralığı en çok ne kadar olmalı?
+*Yaklaşık 3 mm;3 cm;30 cm
+?Yangın görünce önce?
+*Haber vermek|rapor;Eşya toplamak|kutu;Fotoğraf çekmek|soru
+?İskeleden alet düşmesini ne önler?
+*Eteklik tahtası|bariyer;Hızlı çalışmak|saniye;Sarı yelek|kisi
+
+@riskalma|Neden risk alıyorsun?|hepsi|goz
+Gözünüzü kaybetmeyi göze alır mısınız? Gözlük takmamak tam da budur.
+- goz|Göz yaralanması geçiren her 5 işçiden 3’ü gözlük takmıyordu.
+- makine|Yaralanmaların yaklaşık %70’i uçan veya düşen nesnelerden; çoğu elle atılandan çok daha hızlıdır.
+- zorunlu|%90’ının uygun gözlükle önlenebileceği tahmin ediliyor.
+- siper|Tehlikeye uygun ürünü seçin; taşlama, talaş, aşındırıcı kimyasalda gözlük ve/veya siper gerekir.
+- kisi|Şirketin %100 göz koruma kuralı olsa da takmak sizin sorumluluğunuzdur. Moda gözlük koruyucu değildir.
+x goz|Konfor bahanesiyle gözlüğü çıkarmak
++ goz|Her zaman uygun gözlük takmak
++ siper|Taşlamada siper kullanmak
+x yasak|Güneş gözlüğünü iş gözlüğü saymak
+?Uygun gözlükle yaralanmaların ne kadarı önlenebilir?
+*%90;%9;%19
+?Yaralanmaların yaklaşık %70’i neden olur?
+*Uçan veya düşen nesne;Uykusuzluk;Soğuk
+?Gözlüğü takmak kimin sorumluluğudur?
+*Kendimin;Yalnız amirin;Kimsenin
+
+@yaziliprogram|Neden yazılı güvenlik programı?|hepsi|rapor
+Yazılı program herkesin ne yapacağını bilmesini sağlar; ama ancak uygulanırsa işe yarar.
+- rapor|Güvenliğin en yüksek öncelik olduğunu söyleyen yönetim politikası.
+- kisi|Yönetim, denetçi ve çalışan sorumlulukları yazılı ve duyurulmuş olmalı.
+- zorunlu|Güvenlik kuralları ve adil, tutarlı disiplin düzeni (kaynakta örnek: “üç hata”).
+- kapali|Tehlikeli işler için özel prosedür ve eğitim: kapalı alan, kilitle–etiketle, yüksekte çalışma, iskele, kimyasal.
+- soru|Düzenli güvenlik toplantısı (tehlikeli işlerde haftalık); tehlikeyi düzeltmek için toplantıyı beklemeyin.
+x soru|“Yazılı plan var, yeter” demek
++ rapor|Sorumluluğunu okuyup bilmek
+x saniye|Tehlikeyi haftalık toplantıya saklamak
++ kisi|Toplantıya katılıp görüş söylemek
+?Yazılı planın olması ne demektir?
+*Uyulması ayrıca sağlanmalı;Kazalar biter;Eğitime gerek kalmaz
+?Tehlike görünce?
+*Hemen bildirip düzeltiriz;Toplantıyı bekleriz;Yıl sonuna bırakırız
+?Hangisi özel prosedür ister?
+*Kapalı alanda çalışma|zehir;Çay molası|saniye;Dosyalama|rapor
+
+@enjeksiyon|Yüksek basınçlı enjeksiyon araçları|sanayi|basinc
+Gres tabancası, boya ve yıkama makinesi deriyi delip vücuda sıvı enjekte edebilir. Küçük görünse de acildir.
+- basinc|Sistem basıncı 2500 psi’ye (yaklaşık 170 bar), meme ucunda 12.000 psi’ye (yaklaşık 830 bar) çıkar.
+- uyari|1/16 inçlik (yaklaşık 1,6 mm) jet saniyede 500 fit (152,4 m) hıza ulaşır; koruyucu giysi çoğu zaman durduramaz.
+- ilkyardim|En sık el yaralanır. Kan zehirlenmesi, doku hasarı ve organ kaybı olabilir: hemen sağlık kuruluşuna gidin.
+- makine|Boru ve hortum kaçaklarını düzenli kontrol edin; bırakırken kapatıp basıncı boşaltın.
+- yasak|Memeyi kendinize veya başkasına tutmayın; tıkalı ucu parmakla açmayın; eğitimsiz kullanmayın.
+x yasak|Tıkalı memeyi parmakla açmak
++ makine|Basıncı boşaltıp bırakmak
+x basinc|Kaçağı elle yoklamak
++ ilkyardim|Küçük delikte bile hekime gitmek
+?Deriye sıvı enjekte olursa?
+*Hemen tıbbi yardım alınır|ilkyardim;Yara bandı yapıştırılır|kutu;Mesai sonu beklenir|saniye
+?Tıkalı meme nasıl açılmaz?
+*Parmakla;Basınç boşaltılıp uygun aletle;Üreticinin talimatıyla
+?Cihazı bırakırken ne yapılır?
+*Kapatıp basınç boşaltılır;Açık bırakılır;Kurulu halde asılır
+
+@herkessorumlu|İş güvenliğinden herkes sorumlu|hepsi|kisi
+Çalışan kurala uyar ve bildirir; işveren güvenli ortam, donanım ve eğitim sağlar.
+- kisi|Çalışan: güvenli çalışmayı öğrenir, aleti kontrol eder, KKD kullanır, her kazayı ve rahatsızlığı bildirir.
+- zorunlu|İşveren: güvenli ve sağlıklı ortam, KKD ve eğitim sağlar.
+- kayma|Düzensizlik düşürür, elektrik çarpar, yanlış kaldırma beli incitir, sökülen koruyucu yaralar.
+- makine|Makine koruyucusu, yalıtım, kilitle–etiketle ve KKD’yi devre dışı bırakmayın.
+- cikis|Alarmı, tahliye yolunu, ekibe nasıl haber verileceğini ve dökülmeyi temizlemeyi bilin.
+x makine|Koruyucuyu söküp çalışmak
++ rapor|Kazayı derhal bildirmek
+x soru|“Güvenlik uzmanın işi” demek
++ cikis|Tahliye yolunu bilmek
+?İş güvenliğinden kim sorumludur?
+*Herkes;Yalnız uzman;Yalnız bekçi
+?KKD’yi kim temin eder?
+*İşveren;Çalışan kendi parasıyla;Müşteri
+?Kazayı ne zaman bildirirsiniz?
+*Derhal|rapor;Hafta sonunda|saniye;Sorulursa|soru
+
+@asirisicak|Aşırı sıcaklar|hepsi|sicak
+Sıcakta su ve tuz kaybı bitkinliğe, sıcak çarpmasına ve ölüme götürebilir. Belirtide durun ve serinleyin.
+- sicak|Isı krampı: ağrılı kas kasılması; su içip tuzu yerine koymayınca olur.
+- uyari|Isı bitkinliği: soluk nemli cilt, aşırı terleme, güçsüzlük, baş dönmesi, bulantı, hızlı nabız.
+- ilkyardim|Sıcak çarpması: 104 °F (40 °C) ve üstü ateş, terleyememe, bilinç bulanıklığı, kuru kızarık cilt. Hemen 112’yi arayın, soğutun.
+- saniye|Alışma 5–7 gün sürebilir: önce kısa, sonra artan sürelerle çalışın.
+- soru|Bol sıvı için; uzun terlemede elektrolit (sodyum, potasyum, kalsiyum) alın. 105 °F (40,5 °C) ve nemde özellikle dikkat.
+x sicak|Baş dönerken iskelede kalmak
++ saniye|Gölgede ara vermek
+x soru|Susayınca bile öğlene kadar beklemek
++ kisi|Arkadaşında belirti görünce yardım çağırmak
+?Sıcak çarpmasında ne yapılır?
+*112 aranır, kişi soğutulur|ilkyardim;Battaniyeye sarılır|soguk;Çalışmaya devam edilir|makine
+?Sıcağa alışma ne kadar sürebilir?
+*5–7 gün;5 dakika;1 yıl
+?Hangisi sıcak çarpması belirtisidir?
+*Kuru sıcak cilt ve bilinç bulanıklığı;Üşüme ve açlık;Hapşırma
+
+@tatil|Tatil stresi ve tatil kazaları|hepsi|soru
+Tatil ve yılbaşı döneminde akıl başka yerde olur; kaza riski işte, evde ve yolda artar.
+- soru|Alışveriş, harcama, trafik ve misafir telaşı dikkati dağıtır; sevinçli olaylar da stres yapar.
+- uyari|Kişisel ve mali kaygıya dalıp güvenli çalışmayı atlamayın.
+- kisi|Gerginlik ve huysuzluk kazaya yatkınlık getirir.
+- merdiven|Çatıya ışık asmak, ağaç taşımak, kar küremek ek fiziksel risktir.
+- arac|Yollar kalabalıktır: koruyucu (savunmacı) sürüş yapın.
+x soru|İş başında tatil planına dalmak
++ saniye|Başlamadan dikkati işe toplamak
+x merdiven|Sandalyeden çatıya ışık asmak
++ arac|Yola erken çıkıp sakin sürmek
+?Bu dönemde kaza nerede artabilir?
+*İşte, evde ve yolda;Yalnız denizde;Hiçbir yerde
+?Kafanız çok doluysa?
+*Durup işe odaklanırım;Daha hızlı çalışırım;Kuralı atlarım
+?Kalabalık trafikte doğrusu?
+*Savunmacı sürüş|arac;Sıkıştırarak geçmek|yasak;Telefona bakmak|soru
+
+@ucnokta|Üç nokta kuralı|hepsi|arac
+Araca binip inerken her an iki el–bir ayak veya iki ayak–bir el temas halinde olsun; atlamayın.
+- arac|Kaynaktaki sigorta araştırmasına göre araçtan düşme yaralanmaları diğerlerinden yaklaşık %25 daha ağırdır.
+- kisi|Yüzünüz kabine dönük binin ve inin; tutamağı sıkı tutun.
+- goz|İnmeden önce zemini kontrol edin; kötü havada yavaşlayın.
+- ayakkabi|Ayağı saran ayakkabı giyin; terlik ve yüksek topuk olmaz.
+- yasak|Elde yükle inmeyin; lastik, jant, kapıyı basamak veya tutamak yapmayın.
+x yasak|Kabinden atlamak
++ arac|Yüzü kabine dönük inmek
+x kutu|Elde koli ile basamaktan inmek
++ goz|İnmeden zemine bakmak
+?Üç nokta kuralı nedir?
+*Üç uzuv araca temas eder;Üç kişi birlikte iner;Üç kez korna
+?Uzun yoldan sonra inerken?
+*Yavaş inilir;Atlanır;Koşulur
+?Elinizdeki eşyayla?
+*Önce araca bırakır, inince alırım;Elimde atlarım;Ağzımda tutarım
+
+@ofisyaralanma|Ofis yaralanmalarından kaçının|hepsi|kutu
+Ofis de riskli olabilir: kaldırma, ekran başı, kayma–takılma ve el kesikleri.
+- kutu|Yük görüşü kapatmasın, vücuda yakın tutun; ağırsa yardım veya el arabası; yüksek rafa merdivenle uzanın.
+- soru|Koltuk, ekran ve klavyeyi rahat duruşa göre ayarlayın, ara verin, yalnız fareye yüklenmeyin.
+- kayma|Koşmayın, döküleni silin, kırık sandalye ayağını değiştirin, kabloyu geçişe sermeyin.
+- elaleti|Zarf ve koli için açacak, zımba için sökücü kullanın; çekmeceyi tutamağından kapatın.
+- ilkyardim|İlk yardım çantasının yerini, ilk yardımcıyı ve yangın, deprem, elektrik kesintisi prosedürünü bilin.
+x merdiven|Döner sandalyeye çıkmak
++ merdiven|Uygun basamak kullanmak
+x kayma|Kabloyu koridora sermek
++ elaleti|Zımbayı sökücüyle çıkarmak
+?Yüksek rafa nasıl uzanılır?
+*Uygun merdivenle|merdiven;Tekerlekli sandalyeyle|yasak;Koliye basarak|kutu
+?Yük taşırken?
+*Görüş açık, yük vücuda yakın;Yük başın üstünde;Gözler kapalı
+?Ofis ekipmanı arızalanırsa?
+*Bakım personeline bırakılır;Kurcalanır;Yumruklanır
+
+@gurultuseviye|Ne kadar gürültülü?|sanayi|kulak
+İşitme kaybı yavaş ve ağrısız gelir; fark ettiğinizde geç olabilir.
+- kulak|Kaynakta 8 saatlik 85 dB koruyucu gerektirir. Türkiye’de 80 dB(A)’da hazır bulundurulur, 85’te kullanılır, 87 aşılamaz.
+- soru|Fısıltı 20 dB, kuş sesi 30–40, ofis 40–50, konuşma 50–60 dB.
+- uyari|Ağır makine ve trafik 70–90, testere, çekiç, motosiklet 100–120, jet ve silah 140+ dB (ağrı verir).
+- zorunlu|Tek kullanımlık koruyucular 20–30 dB azaltır; uzmanlara göre gerçek azaltma paket değerinden 7 dB kadar düşük olabilir.
+- kisi|İşveren kaynağı kapatır, çalışanları dönüşümlü çalıştırır; siz de süre kısa olsa da koruyucu takın. İş dışı gürültüye de dikkat.
+x kulak|“Kısa sürecek” deyip koruyucusuz testere kullanmak
++ kulak|Gürültülü yerde koruyucu takmak
++ soru|Paketteki azaltma değerine bakmak
+x uyari|Yüksek sesli müzikle kulaklığı kapatmak
+?Normal konuşma yaklaşık kaç dB’dir?
+*50–60;0;140
+?Türkiye’de aşılamayacak sınır değer?
+*87 dB(A);120 dB(A);40 dB(A)
+?Hangisi 100–120 dB arasındadır?
+*Elektrikli testere|makine;Fısıltı|soru;Kuş sesi|kisi

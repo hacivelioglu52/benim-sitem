@@ -1,0 +1,323 @@
+@yeniisci|Yeni işçiler|hepsi|kisi
+Yeni işçi tehlikeleri henüz bilmez ve sizi örnek alır. Doğru yolu siz gösterin.
+- uyari|Yeni işçi iş sahasındaki çoğu tehlikenin, hatta genel tehlikelerin farkında olmayabilir.
+- soru|Nasıl yapılacağını bilmediği işi kendi başına halletmeye çalışabilir.
+- kisi|Tecrübeli işçiyi örnek alır; fırsat verilirse hemen kapar.
+- goz|Yanlış çalışanı görürseniz doğrusunu gösterin: insan ilk öğrendiği gibi devam eder.
+- zorunlu|Sizin kadar güvenli çalıştığından emin olun; bu sizi de korur.
++ kisi|İşi önce doğru şekilde gösterip örnek olmak
+x saniye|Yeni işçiye kestirme yol öğretmek
+x uyari|“Zamanla öğrenir” deyip yanlışa göz yummak
++ soru|Yeni işçiyi soru sormaya teşvik etmek
+?Yeni işçi kimi örnek alır?
+*Tecrübeli işçileri|kisi;Levhaları|uyari;Hiç kimseyi|yasak
+?Yeni işçinin yanlış yaptığını görürseniz?
+*Doğrusunu gösteririm;Görmezden gelirim;Dalga geçerim
+?Uzun süreli kötü alışkanlık için hangisi doğrudur?
+*Değiştirmek çok zordur;Kolayca kendiliğinden geçer;Zararsızdır
+
+@ucoge|İş güvenliğinin 3 temel öğesi|hepsi|zorunlu
+Tavır, davranış ve kontrol: üçü birlikte hem güvenliği hem verimi artırır.
+- kisi|Tavır: işe zihnen nasıl yaklaştığınız. Dikkatli ve odaklı olun, tecrübeye güvenip kural atlamayın.
+- zorunlu|Davranış: kuralı uygulamak, acele etmemek, KKD kullanmak, soru sormak.
+- goz|Kontrol: tehlikeli koşulu fark edip yok etmek veya azaltmak.
+- rapor|Arızalı ekipman veya sizin gideremeyeceğiniz tehlikeyi amirinize bildirin.
+- kutu|İşi planlayın, iş yerini temiz ve düzenli tutun, arkadaşlarınızı haberdar edin.
+x kisi|“Yılların ustasıyım” deyip kuralı atlamak
++ soru|Bilmediği işi sormak
++ rapor|Arızalı ekipmanı bildirmek
+x saniye|Aceleyle çalışmak
+?Üç temel öğe hangisidir?
+*Tavır, davranış, kontrol;Hız, güç, şans;Ceza, ödül, izin
+?Tehlikeli bir koşul görünce “kontrol” ne demektir?
+*Gidermek, azaltmak veya bildirmek;Beklemek;Üstünden geçmek
+?Hangisi güvenli davranıştır?
+*KKD takmak|kask;Koruyucuyu sökmek|makine;Acele etmek|saniye
+
+@kaynak|Kaynak ve kesme işleri|sanayi|kaynak
+Kaynakta göz, akciğer ve deri birlikte tehlikededir: doğru filtre, havalandırma ve koruyucu giysi şart.
+- goz|Morötesi ve kızılötesi ışına karşı kaynakçı ve yardımcısı 2–14 numara filtre takar (kaynak türüne göre). Düz plastik cam koruyucu değildir.
+- bariyer|Perdesiz gaz veya düşük ark kaynağında diğerleri 30 ayak (9,14 m) çaplı alandan uzak durur; ağır kaynakta 100 ayak (30,48 m) yarıçap gerekir. İnert gaz kaynağı 5–30 kat fazla morötesi ışın verir.
+- maske|Gaz ve duman çıkar (CO, CO₂, ozon, azot gazları; kadmiyum, kurşun vb.). 1.1.1-trikloroetan ısınınca fosgen oluşur. Malzeme güvenlik bilgi formuna bakıp uygun maske seçin.
+- uyari|Kaynakçı başına alan 10.000 ft³ (283 m³) altındaysa, tavan 16 ft (4,87 m) altındaysa veya yer kapalıysa kaynakçı başına 2.000 ft³/dk (56,6 m³/dk) mekanik havalandırma gerekir. Oksijenle havalandırma yapılmaz.
+- eldiven|Yün veya deri, koyu renk giysi; dikey ve baş üstü işte deri önlük, kolluk, tozluk. Ekipmanı her gün kullanmadan önce kontrol edin.
+x goz|Filtresiz plastik gözlükle kaynağa bakmak
++ maske|Duman için uygun maske ve havalandırma kullanmak
+x yangin|Ortamı oksijen vererek havalandırmak
++ rapor|Arızalı regülatör veya torcu yetkiliye bildirmek
+?Ağır kaynakta korunması gereken alanın yarıçapı kaçtır?
+*30,48 m (100 ayak);1 m;3 m
+?Kapalı alanda havalandırma için hangisi kullanılmaz?
+*Saf oksijen;Lokal emiş;Temiz hava maskesi
+?Kaynakta gözü ne korur?
+*Uygun numaralı filtreli maske|goz;Güneş gözlüğü|yasak;Çıplak gözle kısa bakmak|saniye
+
+@gorus|Görüşünüzü koruyun|hepsi|goz
+Bir akşam gözünüzün değerini düşünün: ailenizi, yolu, gökyüzünü onunla görüyorsunuz.
+- goz|Kaynağa göre ABD’de her gün yaklaşık 1.000 göz yaralanması olur.
+- zorunlu|OSHA tahminine göre yaralanmaların %90’ı doğru gözlükle önlenebilir.
+- makine|Taşlama, çekiçleme, keski, ahşap işleri: uçan parça tehlikesi.
+- maske|Boya, püskürtme, zımpara, nokta kaynağı: toz, duman, zerre tehlikesi.
+- asindirici|Asit, kostik, erimiş metal, fırın ve kaynak işleri: sıçrama ve ışın tehlikesi.
+x makine|“Küçük bir iş” deyip gözlüksüz taşlamak
++ goz|Göz tehlikesi olan işte gözlük takmak
+x asindirici|Asit aktarırken gözlüksüz durmak
++ rapor|Kırık gözlüğü değiştirmek
+?Göz yaralanmalarının ne kadarı doğru gözlükle önlenebilir (OSHA)?
+*%90;%10;%40
+?Hangisinde uçan parça tehlikesi vardır?
+*Taşlama|makine;Telefonla konuşma|kisi;Form doldurma|rapor
+?Göz koruyucu ne zaman takılır?
+*Göz tehlikesi olan her işte;Yalnız denetimde;Yaralandıktan sonra
+
+@karbonmonoksit|Karbon monoksit|hepsi|zehir
+CO renksiz ve kokusuzdur; fark etmeden bayıltır ve öldürür.
+- yangin|Verimsiz yanmadan oluşur: forklift, kompresör, basınçlı yıkama makinesi, yakıtlı her motor.
+- zehir|Kandaki hemoglobine oksijenden yüzlerce kat daha kolay bağlanır; dokular oksijensiz kalır.
+- uyari|Belirtiler: baş ağrısı, baş dönmesi, bulantı, uyku hali, bilinç kaybı, ölüm.
+- rapor|Sınır: kaynakta OSHA 8 saat için 50 ppm (%0,005). Türkiye’de 8 saat 20 ppm, 15 dakika 100 ppm.
+- cikis|Kaynağı uzaklaştırın, egzozu dışarı verin, bol havalandırın, sık ölçüm yapın, çalışanı eğitin.
+x yangin|Kapalı yerde benzinli jeneratör çalıştırmak
++ cikis|Baş dönmesinde temiz havaya çıkmak
++ rapor|Ortamda CO ölçümü yapmak
+x soru|“Koku yok, demek ki gaz yok” demek
+?CO nasıl fark edilir?
+*Ölçüm cihazıyla;Kokusundan;Renginden
+?Türkiye’de 8 saatlik CO sınır değeri kaçtır?
+*20 ppm;200 ppm;1000 ppm
+?CO belirtisi görülürse ilk iş?
+*Temiz havaya çıkmak|cikis;Çalışmaya devam|makine;Kapıyı kapatmak|yasak
+
+@aseton|Aseton kullanımı|sanayi|kimyasal
+Aseton az zehirlidir ama çok kolay tutuşur. Ateşten uzak tutun, havalandırın, cildi koruyun.
+- kimyasal|Yağ, gres, boya, yapıştırıcı ve elektronik temizliğinde kullanılan güçlü bir çözücüdür; kendi hacminin 22 katı asetilen emer.
+- yangin|Havada %2,6 buhar tutuşmaya yeter; %10’luk sulu çözeltisinin parlama noktası yaklaşık 27 °C. Kıvılcımı uzaklaştırın. Söndürme: köpük, CO₂, kuru kimyevi; su yalnız sis halinde.
+- maske|Sınır: kaynakta 8 saat 750 ppm, 15 dakika 1000 ppm. Türkiye’de 8 saat 500 ppm (1210 mg/m³). Uzun ve yoğun soluma baş ağrısı, unutkanlık, bayılma yapar.
+- eldiven|Bütil lastik eldiven ve önlük; gerekirse gözlük, sıçrama varsa yüz siperi.
+- gozyikama|Göze kaçarsa en az 15 dakika akan suyla yıkayın; cildi sabunlayın, bulaşan giysiyi çıkarın, soluyanı temiz havaya alın.
+x yangin|Aseton yanında taşlama yapmak
++ cikis|Çalışırken ortamı havalandırmak
++ eldiven|Uygun eldiven kullanmak
+x sigara|Aseton yanında sigara içmek
+?Göze aseton kaçarsa en az kaç dakika yıkanır?
+*15 dakika;1 dakika;30 saniye
+?Asetonun en büyük tehlikesi nedir?
+*Kolay tutuşması|yangin;Kayganlığı|kayma;Ağırlığı|kutu
+?Türkiye’de 8 saatlik aseton sınırı?
+*500 ppm;5000 ppm;5 ppm
+
+@tertip|Tertip ve düzen|hepsi|kutu
+Dağınık işyeri yaralanma, yangın, zaman kaybı ve moral bozukluğu demektir.
+- kayma|Takılma, düşme, çarpma ve sıkışma yaralanmaları artar.
+- elaleti|Doğru alet bulunamayınca yanlış alet kullanılır.
+- yangin|Yanıcı atık ve düzensiz istif yangın çıkarır.
+- kutu|Gün boyunca temizleyin, çöpü uzaklaştırın, malzemeyi devrilmeyecek şekilde istifleyin.
+- uyari|Çıkık çivi ve keskin uçları sökün ya da çekiçle yatırın.
+x kayma|Geçiş yolunda koli bırakmak
++ kutu|İş bitince yeri toplamak
+x yangin|Yağlı bezleri açıkta biriktirmek
++ elaleti|Aleti yerine koymak
+?Ne zaman temizlik yapılır?
+*Gün boyunca;Yılda bir;Denetimden önce
+?Tahtadan çıkan çivi görürseniz?
+*Söker ya da yatırırım;Üstünden geçerim;Bırakırım
+?Kötü düzenin sonucu hangisidir?
+*Takılıp düşme|kayma;Daha hızlı iş|saniye;Daha az kaza|sifir
+
+@atolye|Atölye güvenlik kontrol listesi|sanayi|elaleti
+Atölyede kural basit: yetkisiz kimse girmez, makine başıboş kalmaz, ekipman düzenli kontrol edilir.
+- yasak|Yetkisiz kişi ekipman kullanamaz; atölye boşken kilitlenir, çalışan makine bırakılmaz.
+- ilkyardim|İlk yardım çantası, acil aydınlatma, söndürücü ve göz duşu ayda bir kontrol edilir.
+- elaleti|Aletleri, kabloları, koruyucuları periyodik kontrol edin; arızalıya kırmızı etiket takın.
+- yangin|Yağlı bezler kapaklı metal kapta durur, her akşam boşaltılır; döküntü ve talaş temizlenir.
+- makine|Dönen makinede bol giysi, takı, açık uzun saç olmaz. Kilitle–etiketle adımlarını atlamayın; emin değilseniz sorun.
+x makine|Çalışan makineyi bırakıp molaya çıkmak
++ uyari|Arızalı alete kırmızı etiket takmak
+x kisi|Yüzük ve bol kolla torna kullanmak
++ soru|Bilmediği makineyi ustaya sormak
+?Acil durum ekipmanı ne sıklıkla kontrol edilir?
+*Ayda bir;Yılda bir;Bozulunca
+?Yağlı bezler nereye konur?
+*Kapaklı metal kaba|kutu;Makinenin üstüne|makine;Yere|kayma
+?Dönen makinede hangisi yasaktır?
+*Takı ve bol giysi;Gözlük;İş ayakkabısı
+
+@metalsivi|Metal işleme sıvıları|sanayi|kimyasal
+Kesme, delme ve taşlama sıvıları cilt ve akciğer hastalığı yapabilir. Temas ve sisten korunun.
+- eldiven|Uzun ve sık cilt teması hasar verir; bazı maddeler deriden kana geçer.
+- uyari|Yağ aknesi (tıkanan gözenekler) ve alerjik deri iltihabı görülebilir.
+- maske|Sis göz, burun ve boğazı tahriş eder; küçük damlacıklar akciğere iner. Yıllarca soluma akciğer kanserine, mineral yağla tekrarlı temas cilt kanserine yol açabilir.
+- zorunlu|Kimyasala dayanıklı eldiven, gözlük, önlük, sıçrama siperi ve bariyer krem kullanın.
+- rapor|Güvenlik bilgi formu her an ulaşılır olmalı. “Suda çözünür” olması zararsız demek değildir.
+x eldiven|Yağlı elle yemek yemek
++ eldiven|Kimyasala dayanıklı eldiven takmak
+x soru|“Su bazlı, bir şey olmaz” demek
++ rapor|Güvenlik bilgi formunu okumak
+?Metal işleme sıvısı en çok nereyi etkiler?
+*Cilt|eldiven;Kulak|kulak;Ayak|ayakkabi
+?Su bazlı kesme sıvısı için doğrusu?
+*Yine zararlı olabilir;Kesin zararsızdır;İçilebilir
+?Kimyasalın tehlikesini nereden öğrenirsiniz?
+*Güvenlik bilgi formundan|rapor;Renginden|goz;Kokusundan|soru
+
+@gazlar|Tünelde gazların etkileri ve sınırları|sanayi|zehir
+Tünelde oksijen azalır, zehirli ve patlayıcı gaz birikebilir. Girmeden ve çalışırken ölçüm yapın.
+- uyari|Oksijen (normalde %20,93; alt sınır %19): %18–12 nefes ve nabız hızlanır, %14–9 bulantı ve halsizlik, %10–6 bayılma ve koma, %5–0 yaşanamaz.
+- zehir|CO: kana oksijenden 250–300 kat kolay bağlanır. Kaynak sınırı 50 ppm (Türkiye: 8 saat 20 ppm). 500–1000 ppm uyuklama, 1000–2000 ppm titreme, 2000–3000 ppm ölüm olabilir.
+- toplanma|CO₂ havadan ağırdır, tabanda birikir. Sınır %0,5. %1–3 nefes sıklaşır, %3–5 iki kat, %5–6 üç kat olur; %10’dan sonra kısa sürede ölüm.
+- patlayici|Metan havadan hafiftir, tavanda birikir. %4,5–14,5 arasında patlar (en şiddetli %9,5); daha yüksekte oksijeni azaltıp boğar.
+- zehir|Hidrojen sülfür: çürük yumurta kokar, ağırdır. Kaynak sınırı 20 ppm (Türkiye: 8 saat 5 ppm, 15 dakika 10 ppm). 100 ppm göz ve akciğer, 300 ppm’de 1 saatte ağır zehirlenme, 1000 ppm bilinç kaybı ve ölüm.
+x soru|Kokuya güvenip ölçüm yapmadan girmek
++ rapor|Girmeden önce gaz ölçümü yapmak
+x patlayici|Gaz kaçağında ateş yakmak
++ cikis|Alarm çalınca tüneli hemen terk etmek
+?Metan tünelde nerede birikir?
+*Tavanda;Tabanda;Yalnız girişte
+?Metanın patlama aralığı hangisidir?
+*%4,5–14,5;%40–60;%80–100
+?Oksijen %10–6’ya düşerse ne olur?
+*Bayılma ve koma;Hiçbir şey;Daha iyi çalışılır
+
+@aracbakimi|Araç bakımı|hepsi|arac
+Aracı korumanın en kolay ve ucuz yolu önleyici bakımdır; her kullanımdan önce sorumluluk sürücüdedir.
+- rapor|Her aracın bakım–onarım dosyası olsun: yağlama, kontrol kayıtları ve bakım takvimi. Kiralık araçta firma yazılsın.
+- arac|Araç içi düzenli olsun: tabanda alet, bez, kirli giysi kalmasın; koltuk ve emniyet kemeri sağlam olsun.
+- makine|Motoru çalıştırıp göstergelere bakın; ısıtıcı, havalandırma ve silecekleri deneyin.
+- sondurucu|Yangın söndürücü dolu, reflektörler yeterli olsun.
+- goz|Farları, lambaları, yansıtıcıları, lastik ve jantları kontrol edin.
+x arac|Ayak altında pet şişe varken sürmek
++ goz|Yola çıkmadan lastik ve far kontrolü
+x uyari|Uyarı ışığı yanarken yola devam etmek
++ rapor|Arızayı kayda geçirip bildirmek
+?Her kullanımdan önce aracın iyi durumda olduğunu kim sağlar?
+*Sürücü|kisi;Yoldan geçen|soru;Kimse|yasak
+?Araçta hangisi bulunmalı?
+*Dolu söndürücü|sondurucu;Boş bidon|kutu;Açık alet yığını|elaleti
+?Bakımın en ekonomik yolu?
+*Önleyici bakım;Bozulunca tamir;Hiç bakmamak
+
+@yuksekvoltaj|Elektrik: yüksek voltaj yanıkları|sanayi|elektrik
+Elektrik yanığı dışarıdan göründüğünden çok daha ağırdır ve kalbi durdurabilir.
+- rapor|Kaynağa göre ABD’de yılda 1000’den fazla çalışan ölür, 30.000’den fazlası yaralanır.
+- elektrik|Akım girdiği, geçtiği ve çıktığı yeri yakar; kalp ritmi bozulur, kas ve böbrek hasarı olur. Derin yaralar 12–18 ay büyüyebilir.
+- uyari|Ölümlerin %90’dan fazlası enerjili tel veya gövdeye iyi topraklanmış kişinin teması ile olur.
+- zorunlu|Kaçak akım rölesi 6 mA farkta açar (Türkiye’de can koruma için 30 mA kullanılır). 100 mA 2 saniyede öldürebilir; matkap bunun 30 katını çeker. Yaklaşık 20 mA’de el bırakamaz hale gelir.
+- eldiven|600 V üstü iş için en az 2 yıl eğitim ve yeterlilik gerekir (Türkiye’de 1000 V üstü yüksek gerilimdir). 300 V üstünde yalıtkan eldiven, göz koruması, kilitle–etiketle; açık iletken yanında metal şerit metre kullanılmaz.
+x elektrik|Yetkisiz olarak panoya müdahale etmek
++ zorunlu|Kaçak akım rölesi olduğunu kontrol etmek
++ rapor|Enerjiyi kesip kilitlemek ve etiketlemek
+x uyari|Açık iletken yanında çelik metre açmak
+?İnsanı 2 saniyede öldürebilecek akım hangisidir?
+*100 mA;Akım öldürmez;0,001 mA
+?Elektrik çarpan kişi iyi görünüyorsa?
+*Yine de sağlık kuruluşuna gider|ilkyardim;İşe devam eder|makine;Evde dinlenir|soru
+?Yüksek gerilim işini kim yapar?
+*Eğitimli ve yetkili kişi|kisi;Boşta olan herkes|soru;Yeni başlayan|uyari
+
+@uzatmakablosu|Uzatma kablosu güvenliği|hepsi|elektrik
+Yanlış kullanılan uzatma kablosu yangın ve elektrik çarpması yapar. Şansa bırakmayın.
+- elektrik|İki telli kablo yalnız küçük ev aleti içindir. Güç aletinde (çift yalıtımlı değilse) topraklı üç telli kablo kullanın; topraksız prize takmayın.
+- goz|Dış sahada dış ortama uygun (onaylı, “outdoor / W” işaretli) kablo seçin; hasarı düzenli kontrol edin.
+- uyari|Kablodan değil fişten çekin. Halı ve eşya altından, kapı, pencere, duvar ve tavandan geçirmeyin.
+- yasak|Kalıcı tesisat yerine kullanmayın, binaya çivilemeyin, uç uca eklemeyin: uzun kablo gerilimi düşürür, motoru bozar.
+- kayma|Takılma yaratmayacak şekilde serin; hasarlı kabloyu hemen atın veya değiştirin.
+x elektrik|Ezilmiş kabloyu bantlayıp kullanmak
++ zorunlu|Fişten tutarak çekmek
+x yasak|İki uzatmayı uç uca eklemek
++ kayma|Geçiş yoluna kablo bırakmamak
+?Hasarlı kablo için doğrusu?
+*Kullanmayıp değiştirmek;Bantlayıp kullanmak;Halı altına saklamak
+?Uzatma kablosu kalıcı tesisat yerine kullanılır mı?
+*Hayır;Evet, çivilenerek;Evet, tavandan
+?Fiş prizden nasıl çıkarılır?
+*Fişten tutarak|zorunlu;Kablodan çekerek|yasak;Ayakla|kayma
+
+@kanyolu|Kan yoluyla bulaşan hastalıklar|hepsi|biyo
+Belirti göstermeyen kişi de hasta olabilir: her kanı ve vücut sıvısını bulaşıcı kabul edin.
+- biyo|Göz, burun, ağız, bozulmuş deri veya kesici–delici yaralanma ile bulaşır.
+- uyari|Hepatit B kurumuş kanda 1 haftaya kadar yaşar; HIV havada dakikalar, çoğu kez saniyeler içinde ölür. Bir çay kaşığı kanda 1 milyardan fazla HBV, yaklaşık 15 HIV parçacığı olabilir.
+- ilac|Hepatit B aşı ile önlenir; HIV aşısı yoktur. İkisinin de kökten tedavisi yoktur, ilaçla kontrol edilir.
+- eldiven|İlk yardımda geçirimsiz eldiven, gözlük, yüz siperi ve suni solunum maskesi kullanın.
+- rapor|Temas olursa el ve bölgeyi sabunlu ılık suyla, göz ve burnu bol suyla yıkayın, hemen bildirin. Bulaşan yeri 10’a 1 su–temizleyici (çamaşır suyu) karışımıyla silin.
+x eldiven|Kanayan yaraya çıplak elle dokunmak
++ eldiven|İlk yardımda eldiven takmak
++ rapor|Temas şüphesini hemen bildirmek
+x soru|“Sağlıklı görünüyor” deyip önlem almamak
+?Hangisi aşıyla önlenebilir?
+*Hepatit B;HIV;İkisi de önlenemez
+?Kanla temasta ilk iş?
+*Sabunlu suyla yıkayıp bildirmek|gozyikama;Peçeteyle silip geçmek|yasak;Mesai sonunu beklemek|saniye
+?Hepatit B kurumuş kanda ne kadar yaşayabilir?
+*1 haftaya kadar;1 saniye;Hiç yaşamaz
+
+@ramakneyapmali|Ramak kala olunca ne yapmalı?|hepsi|rapor
+Yaralanmasız olay, yüksek ateş gibi bir alarmdır: araştırılır ve sebep giderilir.
+- uyari|Bizi şans kurtarmış olabilir; şansa güvenmek kaza önleme değildir.
+- kayma|Örnekler: eksik makine koruyucusu veya korkuluk, topraklama eksiği, kötü istif, yığına takılıp düşer gibi olmak.
+- rapor|Kaynaktaki çalışmaya göre 1 ağır yaralanmaya karşılık 10 hafif yaralanma, 30 mal hasarı ve 600 hasarsız olay vardır.
+- soru|Kök neden bulunup düzeltici önlem alınır.
+- kisi|Amir her şeyi göremez: hemen bildirin. İkinci kez bu kadar şanslı olmayabilirsiniz.
+x saniye|“Ucuz atlattık” deyip devam etmek
++ rapor|Olayı hemen bildirmek
++ soru|Asıl sebebi araştırmak
+x uyari|Takıldığı malzemeyi yerinde bırakmak
+?1 ağır yaralanmaya karşılık kaç hasarsız olay sayılır?
+*600;1;3
+?Ramak kalada en doğrusu?
+*Bildirmek ve sebebi gidermek;Unutmak;Suçlu aramak
+?Hangisi ramak kaladır?
+*Takılıp düşer gibi olmak|kayma;Planlı mola|saniye;Eğitim almak|rapor
+
+@carpilma|Elektrik çarpmasından kaçınma|hepsi|elektrik
+Elektrik uyarmadan çarpar. Yalıtın, topraklayın, kuru kalın, enerjiyi kesin.
+- elektrik|Vücut iyi iletkendir; akım elden ayağa geçerken kalp ve akciğere zarar verir.
+- zorunlu|Aletler topraklı veya çift yalıtımlı olmalı; topraklamadan şüphe varsa test ettirin.
+- goz|Ağır hizmet tipi topraklı uzatma kablosu kullanın (üzerinde S, SJ, SJO gibi işaret).
+- uyari|Kablo, alet, zemin, el ve ayak kuru olsun. Islak derinin direnci en az 100 kat düşüktür. Su yanında kaçak akım rölesi şart.
+- yasak|Enerjili devrede çalışmayın; şalteri kilitleyin, yalnız siz açabilin. Kuru ahşap, kauçuk, porselen yalıtkandır.
+x elektrik|Islak elle fişe dokunmak
++ zorunlu|Alette topraklamayı kontrol etmek
+x yasak|Enerji kesmeden devreye dokunmak
++ rapor|Şalteri kilitleyip etiketlemek
+?Islak deri elektriğe karşı nasıldır?
+*Direnci çok düşer, tehlike artar;Daha iyi korur;Fark etmez
+?Hangisi yalıtkandır?
+*Kuru kauçuk|eldiven;Metal|elaleti;Su|kayma
+?Su yanında elektrikle çalışırken ne gerekir?
+*Kaçak akım rölesi;Daha uzun kablo;Topraksız priz
+
+@gozyaralanma|Göz yaralanmalarını önleme|hepsi|siper
+Göz yaralanmalarının büyük kısmı korumasız çalışmaktan olur: en iyisini seç, tam otursun, temiz tut, kullan.
+- rapor|Kaynağa göre ABD’de günde yaklaşık 1000 göz yaralanması olur; yıllık maliyet 3 milyon doların üstündedir.
+- goz|Her 5 yaralanmanın 3’ünde gözlük yoktu; yaralananların %40’ı yanlış tip kullanıyordu. Yaralanmaların %94’ü korumasız dolaşmaktan.
+- makine|%70’i uçan, düşen cisim ve kıvılcım; cisimlerin %60’a yakını toplu iğne başından küçük. %20’ye yakını kimyasal.
+- kisi|%40’ı bakım, marangoz, tesisat gibi ustalarda, %30’u montaj ve taşlama işçilerinde; %50’si imalatta, %20’si inşaatta.
+- siper|Siper veya kaynak başlığı altında da gözlük takın (yaralanmaların %20’ye yakını böyle işlerde). Yan korumalı gözlük kullananların yalnız %6’sı yaralandı. Kirli camı temizleyin.
+x goz|Cam buğulu diye gözlüğü çıkarmak
++ siper|Taşlamada gözlük ve siperi birlikte takmak
++ goz|Gözlüğü temiz ve tam oturur tutmak
+x soru|“Bir dakikalık iş” deyip korumasız çalışmak
+?Göz yaralanmalarının yüzde kaçı korumasız dolaşmaktan olur?
+*%94;%4;%24
+?Kimyasal sıçramasında hangisi gerekir?
+*Kapalı gözlük ve yüz siperi|siper;Güneş gözlüğü|yasak;Yalnız baret|kask
+?Gözlük kirlenirse?
+*Temizlerim|goz;Çıkarıp bırakırım|yasak;Aynen devam ederim|soru
+
+@isitme|İşitme koruması|sanayi|kulak
+İşitme yavaş yavaş ve geri dönüşsüz kaybolur. Gürültü kaynağında azaltılamıyorsa koruyucu takın.
+- uyari|Gürültü rahatsızlık, dikkat bozukluğu, ağrı, bulantı ve işitme kaybı yapar.
+- kulak|Tıkaç veya kulaklık sızdırmaz oturmalı; küçük kaçak bile korumayı çok azaltır. Günde birkaç kez kontrol edin; konuşma ve sakız tıkacı gevşetir.
+- kisi|Size uyan modeli seçin; rahatsızsa amirinizden başkasını isteyin. Koparmayın, kulaklığı aralamayın.
+- soru|İşaretler: duyurmak için bağırmak, gün sonunda çınlama, sabah sesleri akşama göre daha net duymak.
+- zorunlu|Türkiye’de 80 dB(A)’da koruyucu hazır bulundurulur, 85 dB(A)’da kullanılır, kulakta 87 dB(A) aşılamaz.
+x kulak|Kulaklığı yarım takmak
++ kulak|Tıkacı kulağa tam yerleştirmek
++ rapor|Çınlamayı bildirmek
+x kulak|Tıkacı kesip küçültmek
+?Birine duyurmak için bağırmak gerekiyorsa?
+*Koruyucu takılmalıdır|kulak;Sorun yoktur|soru;Daha çok bağırılır|uyari
+?İşitme kaybı nasıl oluşur?
+*Yavaşça ve geri dönüşsüz;Bir günde geçer;Ağrıyla uyarır
+?En iyi koruyucu hangisidir?
+*Size uyan ve doğru takılan;En pahalısı;Cepte duran

@@ -1,0 +1,305 @@
+@merdiven|Merdiven güvenliği|hepsi|merdiven
+Merdiveni kontrol et, düz zemine kur, yüzün dönük ve elin boş çık.
+- goz|Kullanmadan önce basamak, korkuluk, makara, halat ve ayaklığı kontrol edin; kusurlu merdiveni etiketleyip kullanımdan çıkarın.
+- merdiven|Düz, sağlam zemine kurun; tuğla vb. ile yükseltmeyin. Dayama noktasının en az 3 fit (yaklaşık 0,9 m) üstüne uzansın ve sabitlensin.
+- rapor|1:4 kuralı: her 4 birim yükseklikte ayak 1 birim açıkta. Katlanır merdivenin kilitleri kapalı olsun.
+- kisi|Yüzünüz dönük, üç nokta temasla çıkın; alet belde veya iple; gövde iki kenar arasında.
+- yasak|Düz ve uzayan merdivende üstten 3. basamaktan, katlanırda üstten 2. basamaktan yukarı çıkmayın.
+x kutu|Merdiveni tuğlayla yükseltmek
++ merdiven|1:4 kuralına göre kurmak
+x elaleti|Elde aletle tırmanmak
++ goz|Önce hasar kontrolü yapmak
+?4 m yükseklikte merdivenin ayağı duvardan ne kadar açıkta olur?
+*1 m;4 m;0 m
+?Katlanır merdivende en fazla nereye çıkılır?
+*Üstten 2. basamağa kadar, daha yukarı çıkılmaz;En tepeye;Tepeye oturulur
+?Aletler nasıl çıkarılır?
+*Alet kemeri veya iple|elaleti;Elde|yasak;Ağızda|uyari
+
+@kazaraporlama|Kaza raporlama ve araştırma|hepsi|rapor
+Araştırmanın amacı suçlu bulmak değil, tekrarını önlemektir.
+- ilkyardim|Önce yaralıya müdahale edilir.
+- soru|Ne oldu, ne zaman, nerede, kim vardı, neden oldu, nasıl önlenir?
+- kisi|Olayı görenler not alsın, araştırmacıdan önce birbiriyle konuşup gerçeği karıştırmasın, doğru cevap versin.
+- rapor|Kaza da ramak kala da bildirilir; kayıtlar eğilimi gösterir. Fotoğraf, numune, ölçüm gerekebilir.
+- uyari|Yatışlı veya ölümlü kaza derhal araştırılır. Türkiye’de iş kazası 3 iş günü içinde SGK’ya bildirilir.
+x soru|Suçlu aramaya başlamak
++ ilkyardim|Önce yaralıyla ilgilenmek
++ rapor|Gördüğünü doğru yazmak
+x yasak|Küçük kazayı saklamak
+?Araştırmanın amacı?
+*Tekrarını önlemek;Ceza vermek;Dosya doldurmak
+?Kaza olunca ilk iş?
+*Yaralıya müdahale|ilkyardim;Fotoğraf çekmek|goz;Alanı temizleyip işe dönmek|makine
+?SGK’ya bildirim süresi?
+*3 iş günü;3 ay;1 yıl
+
+@benzen|Benzen|sanayi|zehir
+Benzen yanıcı, zehirli ve kanserojendir; deriden emilir, buharı havadan ağırdır.
+- kimyasal|Stiren, plastik, boya, ilaç üretiminde hammaddedir; benzin ve yakıtlarda %0,5–5 bulunur. Çözücü olarak kullanılmamalıdır.
+- zehir|Yüksek buharda coşku, baş dönmesi, nefes darlığı; uzun–yüksek maruziyet ölüm, düşük ama sık maruziyet kan hastalığı yapar.
+- maske|OSHA sınırı 1 ppm. Buharı solumayın; uygun solunum cihazı, kimyasal eldiveni, gözlük kullanın; güvenlik bilgi formunu okuyun.
+- yangin|Buhar alçakta birikip ateşe ulaşır. Kuru kimyevi, köpük veya CO₂ ile söndürülür.
+- gozyikama|Cilde değerse sabunlu suyla yıkayın, giysiyi çıkarın; solunum durursa suni solunum ve oksijen; derhal tıbbi yardım.
+x kimyasal|Benzenle el veya parça yıkamak
++ maske|Uygun solunum koruyucu takmak
+x sigara|Benzen yanında sigara içmek
++ rapor|Güvenlik bilgi formunu istemek
+?OSHA’nın benzen sınırı?
+*1 ppm;100 ppm;1000 ppm
+?Benzen buharı nerede birikir?
+*Alçak yerlerde;Tavanda;Hiç birikmez
+?Benzenin uzun vadeli tehlikesi?
+*Kan hastalığı ve kanser;Saç uzaması;Uyku açılması
+
+@platform|Yüksekte çalışma platformları|sanayi|platform
+Manlift ve makaslı platformu yalnız eğitimli, yetkili kişi kullanır; sağlam ve düz zeminde yükseltilir.
+- rapor|Üreticinin güvenlik ve kullanma kılavuzunu okuyun; makinede bulunmalı.
+- goz|Her vardiya öncesi gözle ve işlevsel kontrol; arızalıysa servise ayrılır. Sürmeden ve kaldırmadan önce baş üstü engellerine bakın.
+- platform|Yalnız düz, sert zeminde kaldırın: tasarım sınırı 5° eğimdir (yaklaşık 10 fitte 10 inç); eğim alarmı olmalı.
+- yangin|Yakıtı motor kapalıyken doldurun; aküyü havalandırılan, alevsiz yerde şarj edin.
+- kisi|Ayaklar platform tabanında; korkuluğa tırmanmayın, gerekli düşme koruyucusunu bağlayın, kapasiteyi aşmayın.
+x platform|Korkuluğa basıp uzanmak
++ goz|Vardiya başında kontrol
+x kayma|Yumuşak, eğimli zeminde yükseltmek
++ uyari|Baş üstü hatlarına bakmak
+?Platformu kimler kullanır?
+*Eğitimli ve yetkili kişi;Herkes;Ziyaretçi
+?Tasarımdaki izin verilen eğim?
+*5°;45°;90°
+?Kontrol ne zaman yapılır?
+*Her vardiya öncesi;Yılda bir;Arızada
+
+@lpg|LPG’nin güvenli kullanımı|hepsi|yangin
+LPG havadan ağırdır, tabana yayılır; yangın, patlama, CO zehirlenmesi, boğulma ve soğuk yanığı yapar.
+- basinc|1 galon sıvı propan yaklaşık 245–275 galon gaz olur. Isınan tüpte basınç hızla yükselir.
+- goz|Ezik, paslı tüpü kullanmayın; güneşte ve ısı yanında bırakmayın. Dolum yapılmış olması güvenli demek değildir.
+- cikis|Bodrumda, kapalı yerde saklamayın; iyi havalanan ve ateşten uzak yerde dik tutun.
+- uyari|Kokuda alev ve sigarayı söndürün, şalter ve telefon kullanmayın, boşaltın, güvenli uzaklıktan 112’yi arayın (doğal gaz için 187).
+- eldiven|Tüp değiştirirken eldiven takın (donma). Yakıtlı araç ve cihazı havalandırmasız yerde çalıştırmayın.
+x elektrik|Gaz kokusunda ışığı açmak
++ cikis|Alanı boşaltıp uzaktan aramak
+x sicak|Tüpü güneşte bekletmek
++ eldiven|Tüp değişiminde eldiven takmak
+?LPG sızınca nereye yayılır?
+*Tabana;Tavana;Yukarı uçup kaybolur
+?Koku alınca telefon nereden kullanılır?
+*Tehlike alanı dışından;Sızıntının yanından;Bodrumdan
+?Hasarlı tüp?
+*Kullanılmaz|yasak;Boyanıp kullanılır|elaleti;Güneşe konur|sicak
+
+@metilenklorur|Metilen klorür|sanayi|kimyasal
+Tatlı kokulu, renksiz bir çözücüdür; buharı solunur ve deriden emilir.
+- kimyasal|Yağ alma, boya sökme, metal temizleme ve reçine işlerinde kullanılır.
+- rapor|OSHA 8 saatlik sınırı 500 ppm’den 25 ppm’e düşürmüştür.
+- uyari|Uyuşukluk, baş dönmesi, baş ağrısı, ağız–boğaz yanması, deri iltihabı; uzun aşırı maruziyette sinir ve solunum hasarı, ölüm.
+- maske|Organik buhar kartuşlu maske (yarım veya tam yüz), eldiven, yan siperli gözlük, koruyucu giysi.
+- gozyikama|Göz yıkama istasyonu hazır olsun; maruziyet ölçümü, sağlık gözetimi ve eğitim yapılır.
+x kimyasal|Kapalı yerde maskesiz boya sökmek
++ maske|Kartuşlu maske takmak
++ rapor|Ölçüm sonuçlarını bilmek
+x eldiven|Çıplak elle parça yıkamak
+?OSHA’nın 8 saatlik sınırı?
+*25 ppm;500 ppm;5000 ppm
+?Hangisi belirtidir?
+*Baş dönmesi ve uyuşukluk;Daha iyi görme;Saç çıkması
+?Yakında ne bulunmalı?
+*Göz yıkama istasyonu|gozyikama;Açık alev|yangin;Yiyecek dolabı|kutu
+
+@tehlikebilinci|Tehlike bilinci|hepsi|uyari
+Kaza için önce bir potansiyel gerekir; şansa güvenmek önleme yöntemi değildir.
+- uyari|Tehlike, yaralanma, hastalık veya mal zararı doğurma potansiyeli olan durumdur.
+- merdiven|7,6 m’den (25 fit) düşen kırıkla kurtulmuş, merdivende birkaç fit yükseklikten düşen hayatını kaybetmiştir.
+- elaleti|Sorun: doğru alete sahip miyim, kontrol ettim mi, iş güvenli planlandı mı?
+- kask|Malzeme güvenli mi, hangi KKD gerekli, daha güvenli yol var mı?
+- makine|Koruyucular yerinde mi, kilitle–etiketle gibi yazılı prosedür uygulanıyor mu?
+x soru|“Alçak, bir şey olmaz” demek
++ elaleti|Başlamadan aleti kontrol etmek
+x saniye|İdare eden aletle devam etmek
++ soru|“Daha güvenli yolu var mı” diye sormak
+?Alçaktan düşmek öldürebilir mi?
+*Evet;Hayır;Yalnız 20 m üstü
+?İşe başlamadan önce?
+*Tehlikeleri düşünürüm;Hemen girişirim;Şansıma bakarım
+?Tehlikeyi fark etmek kimin işi?
+*Herkesin;Yalnız uzmanın;Yalnız patronun
+
+@izosiyanat|İzosiyanatlar|sanayi|zehir
+Poliüretan boya, astar ve yalıtımdaki izosiyanatlar hoş kokar ama astım ve ağır alerji yapar.
+- kimyasal|En yaygınları TDI ve MDI’dır.
+- rapor|Sınır çok düşüktür: kaynakta 8 saat için 0,02 ppm. Ölçüm cihazıyla takip edilebilir.
+- uyari|Göz ve boğaz tahrişi, nefes darlığı, göğüs sıkışması, baş dönmesi, bulantı; bir kez duyarlılaşınca çok az miktar bile kriz yapar.
+- maske|Püskürtmede yakındaki herkes maruz kalır. Organik kartuşlu maske yeterli koruma sağlamaz; sınır aşılıyorsa bu iş için onaylı solunum cihazı gerekir.
+- soru|Başlamadan güvenlik bilgi formunu okuyun; anlamadığınızı açıklatın.
+x maske|Poliüretan püskürtürken toz maskesi takmak
++ maske|Onaylı solunum cihazı kullanmak
+x kisi|Püskürtme yanında korumasız durmak
++ rapor|Nefes darlığını bildirmek
+?İzosiyanatın hoş kokusu ne demek?
+*Yine tehlikelidir;Güvenlidir;Yenilebilir
+?8 saatlik sınır (kaynak)?
+*0,02 ppm;200 ppm;2000 ppm
+?Kimler maruz kalır?
+*Yakında çalışan herkes;Yalnız boyacı;Hiç kimse
+
+@benzin|Yanıcı sıvılar: benzin|hepsi|yangin
+Sıvı değil buharı yanar; buhar ağırdır, uzaktaki kıvılcıma kadar akar.
+- soguk|Benzin −45 °F’ta (yaklaşık −43 °C) bile tutuşacak buhar verir.
+- yangin|Havada hacimce %1,4 buhar patlayıcı karışıma yeter; 1 galon (3,8 L) benzin çok sayıda dinamite eşdeğer sayılır.
+- uyari|Buhar kanal, bodrum ve çukurlarda birikir; sigara, alev, sıcak yüzey, statik kıvılcım tutuşturur.
+- eldiven|Temas eden yeri yıkayın; buharında kanserojen benzen vardır. Temizleyici veya leke çıkarıcı olarak kullanmayın.
+- kutu|Onaylı emniyet bidonunda saklayın; doldurmadan önce motoru kapatıp soğutun, hortum ve pompada sızıntı arayın.
+x elaleti|Benzinle parça veya el temizlemek
++ kutu|Onaylı bidonda saklamak
+x sigara|Dolum sırasında sigara içmek
++ saniye|Motorun soğumasını beklemek
+?Benzinde yanan nedir?
+*Buharı;Sıvının dibi;Bidon
+?Patlayıcı karışım için alt oran?
+*%1,4;%40;%90
+?Benzin buharı nereye gider?
+*Aşağıya, çukurlara;Tavana;Kaybolur
+
+@tutum|Güvenli tutum ve davranışlar|hepsi|kisi
+Eğitim ve donanım tek başına yetmez; güvenli tutum olmadan güvenlik olmaz.
+- kisi|Güvenlik işin engeli değil parçasıdır.
+- uyari|Olumsuz tutum olumsuz sonuca, yani kazaya götürür.
+- zorunlu|Kuralı uygulatmak amirin görevidir; ihlale göz yummak yeni ihlal doğurur.
+- soru|Kurala kendiliğinizden uyun: uyarı ve disiplinle uğraşmazsınız.
+- sifir|Kurallardan asıl yararlanan sizsiniz: yaralanmadan eve gidersiniz.
+x soru|“İş mi yapacağız, güvenlik mi” demek
++ zorunlu|Uyarıyı kabul edip düzeltmek
+x kisi|Arkadaşının ihlaline gülüp geçmek
++ sifir|Güvenliği işin parçası saymak
+?Güvenlik nedir?
+*İşin parçası;İşe engel;Yalnız kâğıt
+?Güvenlik kurallarından en çok kim yararlanır?
+*Kendim;Yalnız şirket;Kimse
+?Amir sizi uyardığında?
+*Davranışımı düzeltirim;Tartışırım;Gizlice devam ederim
+
+@benzinbidonu|Güvenli benzin bidonu|hepsi|kutu
+Onaylı emniyet bidonu buharı tutar, basıncı boşaltır ve alevin içeri girmesini önler.
+- kutu|Onaylı bidonlar 5 galona (yaklaşık 19 L) kadar benzin taşır, dağıtır, saklar.
+- uyari|Yaylı kapak bırakılınca kendiliğinden kapanır; iç basınç 5 psi’yi (yaklaşık 0,34 bar) aşınca hafif aralanıp basıncı salar.
+- yangin|Ağızdaki alev tutucu süzgeç alevi dışarıda tutar; sökmeyin, delmeyin, bidona yağ doldurmayın.
+- goz|Kapak, yay ve süzgeci düzenli kontrol edin. Kaynakta birçok işyerinde metal bidon istendiği belirtilir.
+- arac|Onaylı bidonla bile otomobil bagajında benzin taşımayın: ısınan bagajda buhar birikir, patlar.
+x kutu|Pet şişede benzin saklamak
++ yangin|Alev tutucuyu yerinde bırakmak
+x arac|Bagajda bidonla dolaşmak
++ goz|Yaylı kapağı kontrol etmek
+?Alev tutucu süzgeç?
+*Yerinden sökülmez;Sökülüp atılır;Delinir
+?Bidon basıncı aşınca ne olur?
+*Kapak aralanıp boşaltır;Bidon büyür;Hiçbir şey
+?Benzin bagajda taşınır mı?
+*Hayır;Evet, bidonla;Evet, yazın
+
+@cirpinmak|Kazaları önlemek için bu çaba neden?|hepsi|sifir
+Yaralanmadan çalışmak geliriniz, aileniz ve hayalleriniz içindir.
+- kisi|Size güvenen insanlar var; sağlığınız onların da geleceği.
+- rapor|Kazasız çalışmak düzenli maaş, yani hedeflerinize giden yoldur: okul, ev, tatil, emeklilik.
+- uyari|Bugün yaptıklarınızı bir el, bacak veya göz eksikken yapmayı düşünün.
+- zorunlu|Kurallar özgürlüğü kısmak için değil, onu korumak içindir.
+- sifir|Riskli alışkanlık ve tehlikeli koşul geleceğinize tehdittir; giderin.
+x soru|“Kurallar beni kısıtlıyor” demek
++ kisi|Ailemi düşünerek çalışmak
+x saniye|Alışkanlık diye risk almak
++ rapor|Tehlikeli koşulu bildirmek
+?Güvenlik kuralları ne içindir?
+*Sağlık ve özgürlüğümü korumak;Beni yavaşlatmak;Gösteriş
+?Kazadan yalnız ben mi etkilenirim?
+*Hayır, ailem de;Evet;Kimse etkilenmez
+?Riskli bir alışkanlık görünce?
+*Değiştiririm|zorunlu;Sürdürürüm|saniye;Gizlerim|soru
+
+@stres|Stres kontrolü|hepsi|soru
+Stres dikkati dağıtır ve kazaya yol açar; önce nedenini tanıyın.
+- soru|İyi olaylar da (evlilik, ikramiye) kötü olaylar da stres yapar; zaman darlığı, ani değişiklik, aile ve para sorunu yaygındır.
+- uyari|Belirtiler: mide ağrısı, yorgunluk, boyun kasılması, sinirlilik, baş ağrısı; aşırı yeme, içme, sigara, uykusuzluk.
+- kisi|Kontrol edemediğinizi kabullenin.
+- sifir|Olumlu tarafa bakın: ne öğrenebilirim, bir daha nasıl daha iyi yaparım?
+- rapor|Sorun: bu ne kadar önemli, bir şey yapabilir miyim, 5 yıl sonra hatırlar mıyım?
+x sigara|Stresi sigara ve içkiyle bastırmak
++ kisi|Güvendiğin biriyle konuşmak
++ saniye|Kısa ara verip toparlanmak
+x soru|Dalgınken tehlikeli işe devam etmek
+?Stres yalnız kötü olaydan mı olur?
+*Hayır, iyi olaylardan da;Evet;Stres olmaz
+?İlk adım nedir?
+*Stresin kaynağını tanımak;Yok saymak;Bağırmak
+?Stres işte neye yol açabilir?
+*Dikkat dağınıklığı ve kaza;Daha keskin görme;Daha az yorgunluk
+
+@forkliftolum|Ölümlü forklift kazaları|sanayi|forklift
+En çok ölüm devrilmede olur: atlamayın, içeride kalın, kemeri takın.
+- forklift|OSHA tahmini: yılda yaklaşık 85 ölümlü, 34.900 ciddi, 61.800 ciddi olmayan kaza. ABD’de 855.900 forklift var: her yıl %11’den fazlası.
+- uyari|Ölümler: devrilen araç altında ezilme %42, yüzeyle araç arasında %25, iki araç arasında %11, çarpma–ezme %10, düşen cisim %8, çataldaki platformdan düşme %4.
+- rapor|Yer: imalat %42,5, inşaat %23,8, toptan %12,5, taşımacılık %11, perakende %9, maden %1,2.
+- kutu|Yükü olabildiğince alçakta taşıyın; yük havadayken yol almayın.
+- zorunlu|Yalnız eğitimli sürücü kullanır; emniyet kemeri takılır, devrilirken atlanmaz.
+x forklift|Devrilen araçtan atlamak
++ zorunlu|Emniyet kemeri takmak
+x kutu|Yük yukarıdayken sürmek
++ kisi|Yayaya korna ve göz teması
+?Forklift devrilirse?
+*İçeride kalınır, kemer takılıdır;Atlanır;Ayağa kalkılır
+?Ölümlerin %42’si neden?
+*Devrilen araç altında kalma;Elektrik;Yangın
+?Yük nasıl taşınır?
+*Alçakta;En yüksekte;Sallayarak
+
+@arkadasgozet|Çalışma arkadaşlarınızı gözetin|hepsi|kisi
+“Geldiğin gibi gitmeni istiyorum”: arkadaşını uyar, o da seni uyarsın.
+- kisi|Ağır yükü birlikte kaldırın; güvensiz koşulu düzeltin veya amire bildirin.
+- goz|Kaldırmadan önce sapanı, merdiveni (4:1 açı), iskele korkuluk ve eteklik tahtalarını kontrol edin.
+- kayma|Yolları temiz tutun; her kabı etiketleyin.
+- uyari|Geri manevra alarmını kontrol edin; kaynakta perde kurun; arızalı aleti etiketleyip bildirin.
+- cikis|Tahliye prosedürünü bilin, tatbikata katılın.
+x soru|“Beni ilgilendirmez” demek
++ kisi|Yanlış yapanı nazikçe uyarmak
++ rapor|Arızalı aleti etiketlemek
+x kimyasal|Kabı etiketsiz bırakmak
+?Arkadaşının yanlış çalıştığını görürsen?
+*Doğrusunu gösterirsin;Susarsın;Video çekersin
+?Merdiven hangi oranla kurulur?
+*4:1;1:1;1:4 dik yerine yatay
+?Kaynak yaparken başkalarını ne korur?
+*Kaynak perdesi|bariyer;Yüksek ses|kulak;Açık kapı|cikis
+
+@vincbom|Vinç kolu (bom) hataları|sanayi|vinc
+İki ana neden aşırı ve yanlış yüklemedir; önlem kazadan önce alınır.
+- vinc|Kol boyu ve açısına göre kapasiteyi aşmayın; sapan ve donanım ağırlığını da hesaplayın.
+- uyari|Kol çok dik olmasın; yükü aniden bırakmayın, yana çekmeyin, çift bloklamaya (kanca üst makaraya) izin vermeyin.
+- platform|Şase terazide, payandalar açık ve sağlam zeminde, karşı ağırlık yeterli olsun.
+- kisi|Yükü kontrol halatıyla yönlendirin; hızlı dönmeyin, yük kola çarpmasın, stop mekanizması bulunsun.
+- goz|Fren, kavrama ve kol elemanlarını kontrol edin; eğri parça, derme çatma onarım ve tecrübesiz kullanım olmaz.
+x vinc|Yükü yana çekerek sürüklemek
++ rapor|Kaldırma planı yapmak
+x saniye|Acele dönüşle yükü sallamak
++ goz|Payandaları kontrol etmek
+?Bom hasarının iki ana nedeni?
+*Aşırı ve yanlış yükleme;Renk ve ses;Yağmur ve güneş
+?Yük ağırlığına ne eklenir?
+*Kaldırma donanımının ağırlığı;Operatörün yaşı;Hiçbir şey
+?Payandalar?
+*Açık ve sağlam zeminde olmalı;Kapalı kalabilir;Çamura konur
+
+@ikikere|Yükü iki kere kaldır|hepsi|kutu
+İlk kaldırma kafada, ikincisi elde: önce plan, sonra yükü vücuda yakın kaldır.
+- soru|Tek başıma mı, yardımla mı? Ne kadar ağır, mekanik araç gerekir mi?
+- goz|Nereye götüreceğim, yolda hangi engel var? Önce engeli kaldırın.
+- kutu|Sağlam tutun, yükü yaklaştırın, dizleri kırıp bacakla kaldırın.
+- kisi|Beli doğal duruşunda tutun.
+- zorunlu|En önemlisi: yükü olabildiğince gövdeye yakın taşıyın.
+x saniye|Düşünmeden yüke yapışmak
++ soru|Önce yolu ve ağırlığı kontrol etmek
+x kutu|Yükü kol boyu uzakta taşımak
++ kisi|Ağır yükte yardım istemek
+?İlk “kaldırma” hangisidir?
+*Zihinde planlamak;Yarıya kadar kaldırmak;Yükü itmek
+?Yük nerede tutulur?
+*Vücuda yakın;Uzakta;Başın arkasında
+?Neyle kaldırılır?
+*Bacaklarla;Yalnız belle;Tek parmakla

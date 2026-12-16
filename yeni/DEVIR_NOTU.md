@@ -225,3 +225,23 @@
 
 ## v235
 - Evrak listesi: MYK, araç-sürücü ve yüksekte çalışma (katılım+sertifika) maddeleri varsayılan KAPALI (mağaza, genel müdürlük, ulaşım şubelerinde yok); sayfa altındaki işaretle şube bazında açılır (`a` alanı). Kapalıyken sayıma, listeye, yazdırmaya ve kişi bazlı bölüme girmez; verisi varsa görünür kalır.
+
+## Devir (16.12.2026) — Toolbox konuları YARIM
+**Uygulama değişmedi** (son sürüm hâlâ v235). Yalnız taslak ve bu not eklendi.
+
+### Taslaklar (`yeni/taslak/`) — 53 konu yazıldı, uygulamaya henüz eklenmedi
+- `toolbox-24-42.txt` (18 konu; 35 hariç), `toolbox-43-59.txt` (17), `toolbox-62-80.txt` (18; 64 hariç).
+- Biçim: `@id|ad|sektor(hepsi/magaza/yemek/sanayi)|ikon`, sonra özet satırı; `- ikon|madde` (5); `+ ikon|doğru` / `x ikon|yanlış` (4); `?soru` + alt satır `*doğru|ikon;yanlış|ikon;yanlış|ikon` (3, ikon isteğe bağlı, yoksa sorudan/konudan seçilecek).
+- Yapılacak: küçük bir çeviriciyle `toolboxveri.js` biçimine dök; doğru şıkkın yerini karıştır (taslakta hep ilk sırada); id çakışması ve ikon adlarını denetle.
+
+### Kalan işler (kullanıcı onayladı)
+1. Yazılacak: 60 (İşitmenin korunması; 42'den ayrı) ve 82–97 (16 konu). Kaynaklar okundu ama taslak yazılmadı → Word dosyaları yeniden yüklenecek. 81 numara hiç gelmedi; 61 istenen listede yok.
+2. Birleştirme (ikinci konu açma): 35 → mevcut `alkol` (18 saat; 4857 md.84 yerine 6331 md.28 yaz); 64 → mevcut `isaret` (100'den fazla işaret). Bu iki dosya da yeniden yüklensin.
+3. Eski 19 konuya sayılar: göz %94 (kaynak 41), alkol 18 saat (35). Kazı 0,5/1,5/1,25 m, bariyer bandı 1–1,2 m, soğuk 36 °C / −30 °C, merdiven +1 m ve 4 basamak korkuluk, iskele yük sınırı için eski kaynak Word'ler istenecek (tahminle yazılmayacak).
+4. Levhalar: kullanıcı "çizimler gerçek/yönetmelik levhalarıyla aynı değil" dedi. `toolbox.js` `IK` içindekiler Güvenlik ve Sağlık İşaretleri Yönetmeliği / ISO 7010'a göre yeniden çizilecek. Bilinen hata: yasak çizgisi ters yönde (sol üstten sağ alta olmalı). Zorunlu: mavi daire içinde piktogram; yangın ekipmanı: kırmızı kare; acil/ilkyardım: yeşil kare.
+5. Taslakların istediği yeni ikonlar: kaynak, maske, zehir, kimyasal, asindirici, siper, kulak, ayakkabi, patlayici, lazer, sicak, basinc, biyo, sigara, sondurucu, arac, platform, vinc, kapali, kisi/soru/uyari (olanları denetle).
+6. Şube sayfası düzeni (kullanıcı ekran görüntüsü gönderdi: "sayfa karışık, düzenler misin"). Öneri: "Yapılması gerekenler" en üste; atama yazıları ve tatbikat formları ayrı, derli toplu bir bölüme; "Tatbikat yer türü" seçimi tatbikat formlarının yanına.
+7. Bitince: sürüm numarası + `sw.js`, ekran görüntüsüyle kontrol, commit + push.
+
+### Yabancı kaynak değerleri (taslaklarda kaynak sayı korundu, yanına TR değeri yazıldı)
+Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 ppm ikincil kaynaktan. H2S 5/10 ppm, yüksek gerilim 1000 V üstü, kaçak akım 30 mA, iş kazası SGK bildirimi 3 iş günü, göz koruyucu TS EN 166 bilgiden yazıldı → eklemeden önce doğrulanmalı.
