@@ -111,6 +111,7 @@ window.Evrak=(function(){
       B.satir.slice().sort(function(a,b){ return sira[a.d]-sira[b.d]; }).forEach(function(s){ var r=el('tr',null,tb); el('td',s.ad,r); el('td',durumAdi(s.d),r); el('td',s.last?H.vTr(s.last):'-',r); el('td',s.msg||'',r); });
       el('p','Bu özet uygulamadaki kayıtlara göre hazırlanmıştır; sorumluluk İSG uzmanındadır, işyerindeki fiili durum yerinde kontrol edilmelidir.');
       window.print(); }});
+    UI.kutu(g1,{ad:'Evrak listesi',alt:(window.EvrakListesi?window.EvrakListesi.ozetYazi(fid,sube):'')+' · ziyarette işaretle',href:'#evrakliste/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')});
     UI.kutu(g2,{ad:'Personel evrakları',alt:'işbaşı eğitimi ve talimat, kişi başına PDF',href:'#personelevrak/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')});
     UI.kutu(g3,{ad:'Firma evrak takımı',alt:'atama yazıları, ekipler, tutanaklar',href:'#evraktakim/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')});
     [['acilrehber','Acil durum rehberi','ne yapılır, nasıl yapılır'],['afis','Görsel afiş','personel bilgilendirme afişi']].forEach(function(x){ UI.kutu(g3,{ad:x[1],alt:x[2],href:'#eskievrak/'+x[0]+'/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')}); });

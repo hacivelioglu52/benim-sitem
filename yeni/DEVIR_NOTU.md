@@ -216,3 +216,6 @@
 - Resimler `toolbox.js` içindeki kendi çizdiğimiz SVG simgelerdir (31 simge); hazır/telifli görsel yok.
 - İşaret renkleri Türk yönetmeliğine göre yazıldı (kırmızı yasak, sarı uyarı, mavi zorunluluk, yeşil çıkış); kaynak metindeki ANSI renk anlamı kullanılmadı.
 - Kullanıcının Excel dosyası (300 konu başlığı + katılım şablonu) depoya KONULMADI (içinde kişi adı/TC var). Sıradaki konular için başlık listesi: TLBX-001..300.
+
+## v233
+- `evrakliste.js` (`window.EvrakListesi`, route `#evrakliste/fid/sube`, key `kigu-evrakliste-v1`, yedekte): her şube için 23 maddelik personel evrak takip listesi (Kartal Referans ziyaret listesinden): durum (Belirsiz/Hazırlanacak/Gözden geçirilecek/Var·kontrol et/Tamam/Gerekmiyor) + tarih + not, "yalnız bitmeyenler" süzgeci, bitmeyenleri yazdır. Şube evrakları sayfasında "Evrak listesi" kutusu. Liste tüm firmalarda aynı; veri cihazda, kendiliğinden gönderilmez.
