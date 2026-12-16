@@ -222,3 +222,6 @@
 
 ## v234
 - Evrak listesine "Kişi bazlı evraklar": ilkyardım, MYK/diploma, araç-sürücü, yüksekte çalışma (katılım, sertifika), KKD teslim için şube personelinden kişi başına var işareti + tarih. Aynı anahtar `kigu-evrakliste-v1`, `p` alanı (eski kayıtlarla uyumlu).
+
+## v235
+- Evrak listesi: MYK, araç-sürücü ve yüksekte çalışma (katılım+sertifika) maddeleri varsayılan KAPALI (mağaza, genel müdürlük, ulaşım şubelerinde yok); sayfa altındaki işaretle şube bazında açılır (`a` alanı). Kapalıyken sayıma, listeye, yazdırmaya ve kişi bazlı bölüme girmez; verisi varsa görünür kalır.
