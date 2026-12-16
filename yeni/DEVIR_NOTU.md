@@ -219,3 +219,6 @@
 
 ## v233
 - `evrakliste.js` (`window.EvrakListesi`, route `#evrakliste/fid/sube`, key `kigu-evrakliste-v1`, yedekte): her şube için 23 maddelik personel evrak takip listesi (Kartal Referans ziyaret listesinden): durum (Belirsiz/Hazırlanacak/Gözden geçirilecek/Var·kontrol et/Tamam/Gerekmiyor) + tarih + not, "yalnız bitmeyenler" süzgeci, bitmeyenleri yazdır. Şube evrakları sayfasında "Evrak listesi" kutusu. Liste tüm firmalarda aynı; veri cihazda, kendiliğinden gönderilmez.
+
+## v234
+- Evrak listesine "Kişi bazlı evraklar": ilkyardım, MYK/diploma, araç-sürücü, yüksekte çalışma (katılım, sertifika), KKD teslim için şube personelinden kişi başına var işareti + tarih. Aynı anahtar `kigu-evrakliste-v1`, `p` alanı (eski kayıtlarla uyumlu).

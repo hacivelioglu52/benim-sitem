@@ -10,13 +10,14 @@ window.EvrakListesi=(function(){
     ['KKD ve yetki belgeleri',[['kkdteb','KKD tebliği'],['kkdteslim','KKD teslim tutanağı'],['myk','MYK, mesleki eğitim, diploma, sertifika'],['arac','Araç ve sürücü belgeleri']]],
     ['Yüksekte çalışma',[['yukkat','Yüksekte çalışma eğitimi katılım formu'],['yuksert','Yüksekte çalışma eğitimi sertifikası']]]
   ];
-  function coz(ham){ var o=null; try{ o=ham?JSON.parse(ham):null; }catch(e){} if(!o||typeof o.d!=='object'||!o.d) o={v:1,d:{}}; return o; }
+  function coz(ham){ var o=null; try{ o=ham?JSON.parse(ham):null; }catch(e){} if(!o||typeof o.d!=='object'||!o.d) o={v:1,d:{}}; if(!o.p||typeof o.p!=='object') o.p={}; return o; }
   function oku(){ return coz(localStorage.getItem(ANAHTAR)); }
   function yaz(o){ try{ localStorage.setItem(ANAHTAR,JSON.stringify(o)); }catch(e){ throw new Error('Kaydedilemedi: tarayıcının veri alanı dolu olabilir.'); } if(window.Esitle&&window.Esitle.degisti) window.Esitle.degisti(); }
   function anah(fid,sube){ return fid+'|'+(sube||''); }
   function yer(o,fid,sube){ return o.d[anah(fid,sube)]||{}; }
   function say(fid,sube){ var y=yer(oku(),fid,sube), top=0, bit=0, bek=0; GRUP.forEach(function(g){ g[1].forEach(function(x){ var d=(y[x[0]]||{}).d||''; if(d==='yok') return; top++; if(d==='tamam') bit++; else if(d==='hazirlanacak'||d==='gozden'||d==='var'||d==='') bek++; }); }); return {top:top,bit:bit,bek:bek}; }
   function ozetYazi(fid,sube){ var s=say(fid,sube); return s.bit+' / '+s.top+' tamam'; }
+  var KISI=[['ilkyardim','İlkyardımcı sertifikası'],['myk','MYK / mesleki eğitim / diploma / sertifika'],['arac','Araç ve sürücü belgeleri'],['yukkat','Yüksekte çalışma eğitimi katılım formu'],['yuksert','Yüksekte çalışma eğitimi sertifikası'],['kkdteslim','KKD teslim tutanağı']];
   function tr(v){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||''); return m?m[3]+'.'+m[2]+'.'+m[1]:(v||''); }
   function sayfa(UI,fid,sube0){
     var E=UI.E, ana=document.getElementById('ana'), YF=UI.firma(fid), sube=(sube0==='~'?'':sube0)||'';
@@ -48,6 +49,23 @@ window.EvrakListesi=(function(){
       if(!yer0.firstChild) yer0.appendChild(E('p','bilgi','Bitmeyen evrak yok.'));
     }
     ciz();
+    /* Kişi bazlı evraklar: şubenin personel listesinden, kişi başına var/yok ve tarih */
+    var PL=((UI.veri().kisiler||{})[fid+'|'+sube]||[]).filter(function(k){ return k&&k.ad; }).map(function(k){ return String(k.ad); }).sort(function(a,b){ return a.localeCompare(b,'tr'); });
+    ana.appendChild(E('h2',null,'Kişi bazlı evraklar'));
+    if(!PL.length) ana.appendChild(E('p','not','Bu şubede kayıtlı personel yok; kişi bazlı işaretleme için önce personel listesini güncelleyin.'));
+    else {
+      ana.appendChild(E('p','not','Evrakı seçin; kimde var ise işaretleyin. Bu işaretler yukarıdaki genel durumu değiştirmez.'));
+      var ks=document.createElement('select'); KISI.forEach(function(x){ var o=document.createElement('option'); o.value=x[0]; o.textContent=x[1]; ks.appendChild(o); }); ana.appendChild(ks);
+      var kyer=E('div'), ksay=E('p','bilgi',''); ana.appendChild(ksay); ana.appendChild(kyer);
+      function kciz(){ kyer.textContent=''; var o=oku(), M=((o.p[anah(fid,sube)]||{})[ks.value])||{}, n=0; PL.forEach(function(ad){ if((M[ad]||{}).v) n++; });
+        ksay.textContent=n+' / '+PL.length+' kişide var.';
+        PL.forEach(function(ad){ var m=M[ad]||{}, sat=E('div','panel'); sat.style.cssText='margin-bottom:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap';
+          var l=E('label'); l.style.flex='1 1 140px'; var c=document.createElement('input'); c.type='checkbox'; c.checked=!!m.v; l.appendChild(c); l.appendChild(E('span',null,' '+ad)); sat.appendChild(l);
+          var t=document.createElement('input'); t.type='date'; t.value=m.t||''; t.setAttribute('aria-label',ad+' tarihi'); sat.appendChild(t);
+          function kk(){ var o2=oku(), k=anah(fid,sube); o2.p[k]=o2.p[k]||{}; var E2=o2.p[k][ks.value]=o2.p[k][ks.value]||{}; if(c.checked||t.value) E2[ad]={v:c.checked,t:t.value}; else delete E2[ad]; try{ yaz(o2); }catch(e){ alert(e.message); } var nn=0; PL.forEach(function(a){ if((E2[a]||{}).v) nn++; }); ksay.textContent=nn+' / '+PL.length+' kişide var.'; }
+          c.addEventListener('change',kk); t.addEventListener('change',kk); kyer.appendChild(sat); }); }
+      ks.addEventListener('change',kciz); kciz();
+    }
     var pb=E('button','dugme','Bitmeyenleri yazdır / PDF'); pb.type='button'; pb.addEventListener('click',function(){
       var y=yer(oku(),fid,sube), w=window.open('','_blank'); if(!w){ alert('Açılır pencere engellendi.'); return; }
       function h(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
