@@ -264,7 +264,7 @@ x kimyasal|Kabı etiketsiz bırakmak
 ?Arkadaşının yanlış çalıştığını görürsen?
 *Doğrusunu gösterirsin;Susarsın;Video çekersin
 ?Merdiven hangi oranla kurulur?
-*4:1;1:1;1:4 dik yerine yatay
+*4:1;1:1;2:1
 ?Kaynak yaparken başkalarını ne korur?
 *Kaynak perdesi|bariyer;Yüksek ses|kulak;Açık kapı|cikis
 

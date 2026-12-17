@@ -50,12 +50,12 @@ window.ToolboxVeri={konular:[
     {s:'Elektrikli aleti nasıl çıkarırsınız?',o:[['Kabloyu çekerek'],['Fişten tutarak'],['Fark etmez']],d:1},
     {s:'Hangi resim el aletini gösterir?',o:[['Alet','elaleti'],['Kask','kask'],['Yangın','yangin']],d:0}]},
 
-{id:'goz',ad:'Göz koruması',s:['hepsi'],i:'goz',oz:'Gözü kaybetmek bir anda olur. İşe uygun, yüze tam oturan gözlük takın; güneş gözlüğü koruma yerine geçmez.',
- md:[['goz','Yaralanmaların nedeni çoğunlukla gözlük takmamak veya yanlış gözlük kullanmaktır.'],['goz','Yan ve alttan gelen parçalar için yüze tam oturan gözlük seçin.'],['uyari','Çizik, eskimiş gözlük görüşü bozar; değiştirin.'],['yasak','Güneş gözlüğü iş gözlüğü yerine kullanılmaz.'],['gozyikama','Göze kimyasal kaçarsa hemen bol su ile yıkayın.']],
- dy:[[false,'goz','Güneş gözlüğüyle işe devam etmek'],[true,'zorunlu','İşe uygun koruyucu gözlük takmak'],[false,'goz','Çizilmiş gözlükle çalışmak'],[true,'gozyikama','Kimyasal kaçarsa hemen yıkamak']],
+{id:'gozluk',ad:'Göz koruması',s:['hepsi'],i:'gozluk',oz:'Gözü kaybetmek bir anda olur. İşe uygun, yüze tam oturan gözlük takın; güneş gözlüğü koruma yerine geçmez.',
+ md:[['gozluk','Yaralanmaların nedeni çoğunlukla gözlük takmamak veya yanlış gözlük kullanmaktır.'],['gozluk','Yan ve alttan gelen parçalar için yüze tam oturan gözlük seçin.'],['uyari','Çizik, eskimiş gözlük görüşü bozar; değiştirin.'],['yasak','Güneş gözlüğü iş gözlüğü yerine kullanılmaz.'],['gozyikama','Göze kimyasal kaçarsa hemen bol su ile yıkayın.']],
+ dy:[[false,'gozluk','Güneş gözlüğüyle işe devam etmek'],[true,'zorunlu','İşe uygun koruyucu gözlük takmak'],[false,'gozluk','Çizilmiş gözlükle çalışmak'],[true,'gozyikama','Kimyasal kaçarsa hemen yıkamak']],
  q:[{s:'İş gözlüğü yerine hangisi kullanılamaz?',o:[['Güneş gözlüğü'],['Koruyucu gözlük'],['Yüz siperi']],d:0},
     {s:'Göze kimyasal sıçrarsa?',i:'gozyikama',o:[['Gözü ovarım'],['Bol suyla yıkarım'],['Beklerim']],d:1},
-    {s:'Hangi resim göz koruması gerektiğini anlatır?',o:[['Gözlük','goz'],['Eldiven','eldiven'],['Merdiven','merdiven']],d:0}]},
+    {s:'Hangi resim göz koruması gerektiğini anlatır?',o:[['Gözlük','gozluk'],['Eldiven','eldiven'],['Merdiven','merdiven']],d:0}]},
 
 {id:'ramak',ad:'Kazaya ramak kalma',s:['hepsi'],i:'rapor',oz:'Yaralanma olmasa da “ramak kala” bir uyarıdır. Bildirilmezse bir sonraki sefer kaza olabilir.',
  md:[['uyari','Yaralanma ya da hasar olmayan ama olabilecek olaya ramak kala denir.'],['kayma','Kayıp düşmeden toparlanmak, takılıp sendelemek buna örnektir.'],['rapor','Gördüğünüz her ramak kalayı amirinize bildirin.'],['goz','Bildirilmeyen olay araştırılmaz, sebep ortadan kalkmaz.'],['zorunlu','Bir dahaki sefere şansınız olmayabilir.']],

@@ -245,3 +245,11 @@
 
 ### Yabancı kaynak değerleri (taslaklarda kaynak sayı korundu, yanına TR değeri yazıldı)
 Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 ppm ikincil kaynaktan. H2S 5/10 ppm, yüksek gerilim 1000 V üstü, kaçak akım 30 mA, iş kazası SGK bildirimi 3 iş günü, göz koruyucu TS EN 166 bilgiden yazıldı → eklemeden önce doğrulanmalı.
+
+## v236 — Toolbox 72 konu, levhalar yeniden çizildi (17.12.2026)
+- 53 taslak konu uygulamada: `yeni/toolboxveri2.js` (toolboxveri.js'den sonra yüklenir). `yeni/taslak/` artık yalnız kaynak; yeniden eklenmeyecek.
+- Toolbox listesine "Konu ara" kutusu ve konu sayısı.
+- `toolbox.js` `IK`: uyarı/yasak/zorunluluk/yangın/acil levhaları yönetmelik (ISO 7010) biçimine göre kendi çizimimiz; yasak çizgisi düzeltildi. KKD konularında mavi "gozluk"; "goz" bakmak/kontrol anlamında kaldı.
+- Doğrulandı: H2S 5/10 ppm, yüksek gerilim 1000 V üstü, 30 mA, SGK 3 iş günü. EN 166 yerine EN ISO 16321 geldi (metinde ikisi de yazılı).
+- Kalan: konu 60 ve 82–97 (Word'ler yeniden yüklenecek), 35→alkol ve 64→işaret birleştirmesi, eski 19 konuya sayılar, şube sayfası düzeni (yukarıdaki "Devir" maddeleri 1–3 ve 6). 300 başlıklık Excel sonra gelecek.
+- Telefonda ve gerçek yazdırmada denenmedi.
