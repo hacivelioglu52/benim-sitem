@@ -1,0 +1,233 @@
+@asindirici|Aşındırıcı (korozif) maddeler|sanayi|asindirici
+Asit ve baz cildi, gözü ve solunumu yakar; etiketi ve güvenlik bilgi formunu okuyun.
+- rapor|Kullanmadan önce etikete ve güvenlik bilgi formuna (GBF) bakın.
+- eldiven|Kimyasala dayanıklı eldiven, siper ya da gözlük ve önlük kullanın; bez eldiven kullanmayın.
+- kimyasal|Seyreltirken asidi suya ekleyin; asidin üstüne su dökmeyin.
+- kutu|Asit ve bazı ayrı, etiketli, serin ve havalandırılan yerde, göz seviyesinin altında saklayın.
+- gozyikama|Göz ya da cilde sıçrarsa en az 15 dakika bol suyla yıkayın ve sağlık yardımı alın.
+x eldiven|Bez eldivenle asit taşımak
++ gozyikama|Göz duşunun önünü açık tutmak
+x kimyasal|Asit ve bazı yan yana depolamak
++ rapor|Dökülmeyi hemen haber vermek
+?Seyreltme nasıl yapılır?
+*Asit suya eklenir;Su aside dökülür;Sıra önemli değildir
+?Göze asit sıçrarsa?
+*Hemen bol suyla yıkarım|gozyikama;Gözümü ovalarım|el;Mesai sonunu beklerim|saniye
+?Yutulursa hangisi yapılmaz?
+*Kusturmak;112 ya da 114 aramak;Ağzı suyla çalkalamak
+
+@geriyuru|Geri geri yürürken dikkat|hepsi|kayma
+Yük taşırken geri gitmeyin; gideceğiniz yeri görün.
+- goz|Yükü önünüzde, görüşünüzü kapatmayacak şekilde taşıyın.
+- kayma|Mümkünse geri geri değil, ileri doğru yürüyün.
+- soru|Geri gitmek zorundaysanız yolu önce kontrol edin, giderken de sık sık bakın.
+- kisi|Kör noktada bir arkadaşınızdan yönlendirme isteyin.
+- kutu|Geçide taşan malzemeyi kaldırın; lift ve rampa kenarının yerinde olduğunu görmeden adım atmayın.
+x kayma|Varili geri geri çekmek
++ goz|Yola bakarak ilerlemek
+x kutu|Koridorda malzeme taşırmak
++ kisi|Yönlendirici istemek
+?Yük taşırken en güvenli yön?
+*İleri doğru;Geri geri;Yan yan koşarak
+?Lifte adım atmadan önce?
+*Yerinde olduğunu gözle görürüm;Orada olduğunu varsayarım;Hızlı geçerim
+?Koridora taşan malzeme?
+*Kaldırılır ya da bildirilir|rapor;Üstünden atlanır|kayma;Olduğu gibi bırakılır|yasak
+
+@kablotamiri|Elektrik kablosunun tamiri|hepsi|elektrik
+Hasarlı kabloyu kullanmayın; tamiri yetkili elektrikçi yapsın.
+- goz|Kullanmadan önce kabloda kesik, ezik, soyulma ve kırık fiş arayın.
+- yasak|Hasarlı kabloyu fişten çekip etiketleyin; bantla sarıp kullanmaya devam etmeyin.
+- kisi|Tamiri yalnız yetkili elektrikçi yapsın; emin değilseniz kablo değiştirilsin.
+- elektrik|Tamirde renkler doğru bağlanır, topraklama ucu sökülmez, fiş kelepçesi kabloyu tutar.
+- onay|Tamir edilen kablo test edilmeden kullanıma verilmez.
+x yasak|Ek yerini bantlayıp kullanmak
++ rapor|Hasarlı kabloyu etiketlemek
+x elektrik|Topraklama ucunu kırmak
++ onay|Tamirden sonra test etmek
+?Kesik kablo görünce?
+*Fişten çeker, ayırır ve bildiririm;Bantlar kullanırım;Dikkatli kullanırım
+?Tamiri kim yapar?
+*Yetkili elektrikçi|kisi;İlk gören|soru;En yeni çalışan|uyari
+?Tamirden sonra?
+*Test edilir|onay;Hemen ıslak alanda denenir|kayma;Kontrol gerekmez|yasak
+
+@trafikyonlendirme|Trafiği yönlendirme (bayrakçı)|sanayi|bariyer
+Görünür olun, aynı işaretleri kullanın, araçlara arkanızı dönmeyin.
+- kisi|Trafiği yalnız görevlendirilen ve işaretleri bilen kişi yönlendirsin.
+- goz|Reflektörlü yelek, baret ve sağlam ayakkabı giyin; sürücünün sizi gördüğünden emin olun.
+- bariyer|Çalışma alanından önce uyarı levhaları ve bariyerleri yerleştirin.
+- el|Herkesin bildiği standart el ve bayrak işaretlerini kullanın; sakin ve net olun.
+- uyari|Araçlara arkanızı dönmeyin; yanınızda kalabalık toplanmasın, kaçış yeriniz olsun.
+x kisi|Bayrakçının yanında toplanmak
++ goz|Reflektörlü yelek giymek
+x uyari|Trafiğe arkasını dönmek
++ bariyer|Uyarı levhasını önceden koymak
+?Trafiği kim yönlendirir?
+*Görevlendirilen kişi;Yoldan geçen herkes;Aynı anda iki üç kişi
+?Bayrakçı nasıl durur?
+*Yüzü trafiğe dönük;Sırtı trafiğe dönük;Araçların arasında oturarak
+?En gerekli donanım?
+*Reflektörlü yelek|onay;Koyu renk mont|uyari;Kulaklıkla müzik|yasak
+
+@kulaksecimi|Kulak koruyucu seçimi|sanayi|kulak
+Her koruyucu her gürültüye uymaz; önce gürültüyü azaltın, sonra doğrusunu seçin.
+- soru|Önce gürültüyü kaynağında azaltmaya çalışın; kulak koruyucu son önlemdir.
+- rapor|Seçim, gürültü ölçümüne ve sesin frekansına göre yapılsın.
+- kulak|Kulağınıza uyan, rahat ve temiz tıkaç ya da manşon kullanın; temiz elle takın.
+- saniye|Gürültülü alanda süre boyunca takılı kalsın; kısa süre çıkarmak korumayı çok düşürür.
+- uyari|Alarm ve araç sesinin duyulabildiğinden ya da ışıklı uyarı olduğundan emin olun.
+x kulak|Kirli elle tıkaç takmak
++ rapor|Ölçüme göre koruyucu seçmek
+x saniye|Arada bir çıkarıp takmamak
++ soru|Rahatsız eden koruyucuyu bildirmek
+?Gürültüde ilk önlem?
+*Kaynağında azaltmak;Hemen tıkaç dağıtmak;Sesi açıp alışmak
+?Koruyucu neye göre seçilir?
+*Gürültü ölçümüne;Rengine;En ucuz olana
+?Ne zaman takılı olmalı?
+*Gürültüde kaldığım sürece|onay;Yalnız denetimde|uyari;Günde beş dakika|saniye
+
+@dosemebosluk|Döşeme boşluğu kapakları|sanayi|uyari
+Boşluk sağlam, sabit ve yazılı bir kapakla kapatılmalı.
+- onay|Kapak boşluktan yeterince büyük ve üstünden geçilecek yükü taşıyacak sağlamlıkta olsun.
+- zorunlu|Kapağı kaymayacak ve kendiliğinden yerinden çıkmayacak şekilde sabitleyin.
+- rapor|Üstüne “Boşluk var, kaldırmayın” yazın.
+- soru|Yerdeki plakayı kaldırmadan önce altında boşluk olup olmadığına bakın.
+- kisi|Herkesi uyarın; açık ya da gevşek kapağı hemen bildirin.
+x uyari|Yazısız plakayla boşluk kapatmak
++ zorunlu|Kapağı sabitlemek
+x el|Plakayı bakmadan kaldırmak
++ rapor|Gevşek kapağı bildirmek
+?Boşluk kapağında ne olmalı?
+*Uyarı yazısı|rapor;Hiçbir işaret|yasak;Üstünde malzeme yığını|kutu
+?Yerdeki kontrplağı almadan önce?
+*Altını kontrol ederim;Hemen kaldırırım;Üstüne basıp denerim
+?Gevşek kapak görürsem?
+*Alanı korur ve bildiririm;Üstünden atlarım;Bir sonraki güne bırakırım
+
+@asetilen|Asetilen tüpleri|sanayi|patlayici
+Asetilen çok kolay tutuşur; tüpü dik, sabit, havalandırılan yerde tutun.
+- basinc|Tüpü dik kullanın ve devrilmeyecek şekilde bağlayın; yatmış tüpü hemen kullanmayın, dik bekletin.
+- kimyasal|Kapalı, havasız dolapta ya da odada tutmayın.
+- yangin|Alevden, kıvılcımdan ve elektrikli ekipmandan uzak tutun.
+- bariyer|Depoda oksijen tüplerinden uzakta ya da yangına dayanıklı duvarla ayrı saklayın.
+- onay|İş bitince tüp vanasını kapatıp hattı boşaltın; boş tüpün vanası da kapalı kalsın.
+x yasak|Tüpü yatık kullanmak
++ basinc|Tüpü bağlayarak sabitlemek
+x yangin|Oksijenle yan yana depolamak
++ onay|İş sonunda vanayı kapatmak
+?Asetilen tüpü nasıl durur?
+*Dik ve sabit;Yatay;Ters çevrilmiş
+?Boş tüpün vanası?
+*Kapalı olur;Açık bırakılır;Sökülür
+?Nerede kullanılır?
+*İyi havalandırılan yerde|onay;Kapalı dolapta|kapali;Açık alev yanında depoda|yangin
+
+@oneri|Güvenlik için çözüm önerin|hepsi|soru
+İşi yapan çözümü de bilir; sorunu yazın, seçenekleri düşünün, önerin.
+- goz|Sorunu açık yazın: nerede, ne zaman, kime zarar verebilir?
+- kisi|Arkadaşlarınızla birkaç çözüm seçeneği çıkarın.
+- soru|Her seçeneğin yararını, sakıncasını, süresini ve maliyetini düşünün.
+- rapor|Önerinizi amirinize ya da öneri kanalına kısa ve net iletin; gerekirse çizim ekleyin.
+- onay|Sonucunu takip edin; acil tehlikeyi öneri beklemeden hemen bildirin.
+x soru|“Nasıl olsa dinlenmez” demek
++ rapor|Öneriyi yazılı iletmek
+x saniye|Acil tehlikeyi toplantıya saklamak
++ kisi|Birlikte çözüm aramak
+?İyi bir öneri nereden başlar?
+*Sorunu net anlatmaktan;Suçlu aramaktan;Şikâyeti ertelemekten
+?Öneriye ne eklemek yararlıdır?
+*Yararı ve maliyeti;Kimin hatalı olduğu;Hiçbir ayrıntı
+?Acil tehlike görürsem?
+*Hemen bildiririm|uyari;Öneri formunu beklerim|saniye;Kendiliğinden geçer derim|yasak
+
+@sagduyu|Sağduyu ve kaza önleme|hepsi|soru
+Başkasının kazasından ders alın; acele etmeyin, aklınız işte olsun.
+- goz|Çevredeki değişikliklere bakın: döküntü, açıklık, alçak boru, yeni ekip.
+- saniye|Acele etmeyin; güvenli yapmak için gereken zamanı ayırın.
+- yasak|Şansınızı denemeyin, gösteriş ve şaka yapmayın.
+- soru|Aklınız başka yerdeyse ya da öfkeliyseniz durun, toparlanın.
+- kisi|Olmuş olayları konuşun; arkadaşınızı da uyarın.
+x saniye|Aceleyle güvenliği atlamak
++ goz|Başlamadan çevreye bakmak
+x soru|Dalgın halde makine kullanmak
++ kisi|Ramak kalayı paylaşmak
+?Kazaların çoğunda ne vardır?
+*Güvensiz davranış;Kader;Yalnız kötü hava
+?Öfkeliyken işe başlamadan?
+*Sakinleşirim;Daha hızlı çalışırım;Önlemleri atlarım
+?Deneyim nasıl kazanılmalı?
+*Başkalarının olaylarından ders alarak|onay;Yaralanarak|uyari;Denemeden tahminle|soru
+
+@kumlama|Kumlama işi|sanayi|maske
+Kumlama toz, gürültü ve sıçrayan parça demektir; silis kumu kullanmayın.
+- yasak|Aşındırıcı olarak silis içeren kum kullanmayın.
+- soru|Eski boyada kurşun gibi zehirli madde olabilir; emin değilseniz başlamadan sorun.
+- maske|Kumlamacı temiz havadan beslenen kumlama başlığı kullansın; toz maskesi yetmez.
+- kulak|Kulak koruyucu, deri eldiven, önlük ve sağlam ayakkabı kullanın.
+- kisi|Alanı ayırın, bir gözcü kumlamacıyı ve hava beslemesini izlesin.
+x maske|Kumlamada bez maske takmak
++ yasak|Silis kumu kullanmamak
+x kisi|Korumasız kişiyi alana almak
++ kulak|Yakındakilere de kulak koruyucu vermek
+?Hangi aşındırıcı kullanılmaz?
+*Silis kumu;Onaylı metal grit;Onaylı cüruf grit
+?Kumlamacının solunum koruması?
+*Temiz hava beslemeli başlık|maske;Bez maske|yasak;Hiçbiri|uyari
+?Hava girişi nereden olmalı?
+*Temiz hava bölgesinden;Tozlu alanın içinden;Egzozun yanından
+
+@kkdson|KKD tek çözüm mü?|hepsi|kask
+Önce tehlikeyi yok edin ya da azaltın; koruyucu donanım son önlemdir.
+- yasak|Mümkünse tehlikeyi kaynağında yok edin ya da daha az tehlikeli yöntemi seçin.
+- bariyer|Olmuyorsa tehlikeyle çalışan arasına engel, kapak, havalandırma koyun.
+- kask|Kalan risk için tehlikeye uygun koruyucu donanım kullanın.
+- kisi|Donanım seçiminde kullananın görüşü alınsın; rahat ve ölçüsüne uygun olsun.
+- rapor|Uymayan, hasarlı ya da yeni risk yaratan donanımı bildirin.
+x kask|Koruyucu verip önlemi bitmiş saymak
++ bariyer|Makineye koruyucu kapak koymak
+x yasak|Hasarlı donanımı kullanmak
++ rapor|Uymayan donanımı bildirmek
+?İlk düşünülecek önlem?
+*Tehlikeyi yok etmek;Eldiven dağıtmak;Uyarı yazısı asmak
+?KKD ne zaman devreye girer?
+*Kalan risk için;Tek başına her zaman;Yalnız kazadan sonra
+?İyi bir koruyucu nasıldır?
+*Tehlikeye uygun ve rahat|onay;Herkese tek beden|uyari;Hareketi engelleyen|yasak
+
+@havalandirma|Havalandırma|sanayi|kimyasal
+Kirli havayı kaynağında emin; çalışmadan önce sistemi kontrol edin.
+- goz|İşe başlamadan emiş ve fanın çalıştığını kontrol edin.
+- basinc|Lokal emişi kirleticinin kaynağına yakın tutun; kirli hava yüzünüzden geçmesin.
+- soru|Buharın havadan ağır mı hafif mi olduğunu GBF'den öğrenin; emişi ona göre koyun.
+- yasak|Ortamı havalandırmak için asla saf oksijen kullanmayın.
+- elektrik|Yanıcı buharda patlamaya karşı korumalı (ex-proof) ve topraklı fan kullanın.
+x yasak|Oksijenle ortam havalandırmak
++ basinc|Emişi kaynağa yaklaştırmak
+x elektrik|Solvent buharında sıradan fan kullanmak
++ goz|Sistemi işten önce kontrol etmek
+?En etkili emiş nerede olur?
+*Kirleticinin kaynağında;Odanın en uzak köşesinde;Kapının dışında
+?Saf oksijenle havalandırma?
+*Asla yapılmaz|yasak;Sıcak günde yapılır|sicak;Kapalı alanda serbesttir|kapali
+?Yanıcı buhar için fan?
+*Ex-proof ve topraklı;Ev tipi vantilatör;Fark etmez
+
+@statik|Statik elektrik|sanayi|elektrik
+Küçük bir kıvılcım yanıcı buharı, gazı ya da tozu tutuşturabilir.
+- soru|Sıvı aktarma, filtreden geçirme, püskürtme ve sürtünme statik yük biriktirir.
+- elektrik|Aktarmadan önce kapları birbirine bağlayın ve topraklayın.
+- goz|Topraklama kablosu ve pensesinin sağlam, temiz metale bağlı olduğunu kontrol edin.
+- saniye|Sıvıyı yavaş aktarın, sıçratarak doldurmayın.
+- onay|Yanıcı ortamda antistatik giysi, ayakkabı ve malzeme kullanın.
+x yasak|Topraklamadan solvent aktarmak
++ elektrik|Kapları birbirine bağlamak
+x saniye|Yanıcı sıvıyı sıçratarak doldurmak
++ goz|Penseyi kontrol etmek
+?Yanıcı sıvı aktarmadan önce?
+*Bağlama ve topraklama yaparım;Hızlıca dökerim;Kapları sallarım
+?Statik kıvılcım neyi tutuşturabilir?
+*Buhar, gaz ve tozu;Yalnız kâğıdı;Hiçbir şeyi
+?Doldurma nasıl yapılır?
+*Yavaş ve sıçratmadan|onay;Yüksekten dökerek|uyari;Hortumu sallayarak|yasak

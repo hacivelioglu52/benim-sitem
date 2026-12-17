@@ -284,3 +284,8 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 ## v242 (17.12.2026)
 - Toolbox: 148 konu (taslak/toolbox-186-212.txt).
 - 187, 186 ile birleşti. Benzeri olduğu için ayrı yapılmayanlar: 194 (KKD), 195 (kaza önleme alışkanlıkları), 200 (kapalı alan), 206 (gürültü), 210 (parlayıcı sıvılar).
+
+## v243
+- Toolbox 213–232 eklendi: 13 yeni konu (toplam 161). Taslak: `taslak/toolbox-213-232.txt`.
+- Aynı konu olduğu için ayrı açılmayanlar: 219 (eller), 220 (kayma/düşme), 222 (kan yoluyla bulaşan), 224 (ramak), 225 (herkes sorumlu), 227 (tehlike bilinci), 229 (iş ayakkabısı).
+- Yanlışlıkla gönderilen risk değerlendirmesi dosyaları açılmadı, depoya konmadı.
