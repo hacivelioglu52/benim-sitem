@@ -11,7 +11,7 @@ window.Toolbox=(function(){
     ilkyardim:'<rect x="6" y="6" width="88" height="88" rx="6" fill="#00875a"/><path d="M38 18 H62 V38 H82 V62 H62 V82 H38 V62 H18 V38 H38Z" fill="#fff" />',
     yangin:'<path d="M50 6 L96 88 H4 Z" fill="#ffd100" stroke="#111" stroke-width="6" stroke-linejoin="round"/><g transform="translate(50 58) scale(0.9)"><path d="M2 -26 C8 -12 20 -8 17 8 C15 19 8 24 0 24 C-10 24 -18 17 -17 6 C-16 -3 -9 -5 -8 -14 C-4 -10 -3 -7 -2 -4 C3 -10 4 -18 2 -26Z" fill="#111" /></g><rect x="28" y="80" width="44" height="4" rx="0" fill="#111"/>',
     elektrik:'<path d="M50 6 L96 88 H4 Z" fill="#ffd100" stroke="#111" stroke-width="6" stroke-linejoin="round"/><path d="M55 28 L38 58 H49 L42 78 L50 74 L45 84 L44 68 L47 72 L54 62 H43 Z" fill="#111" /><path d="M56 30 L42 56 H54 L47 72 L53 70 L44 83 L42 68 L47 70 L50 62 H38 Z" fill="#111" />',
-    goz:'<path d="M6 50 C24 24 76 24 94 50 C76 76 24 76 6 50Z" fill="#fff" stroke="'+D+'" stroke-width="5"/><circle cx="50" cy="50" r="16" fill="'+B+'"/><circle cx="50" cy="50" r="7" fill="'+D+'"/><rect x="8" y="28" width="84" height="44" rx="20" fill="none" stroke="'+B+'" stroke-width="4" opacity=".55"/>',
+    goz:'<path d="M4 50 C14 28 36 28 46 50 C36 72 14 72 4 50Z" fill="#fff" stroke="'+D+'" stroke-width="4" stroke-linejoin="round"/><circle cx="25" cy="50" r="10" fill="'+B+'"/><circle cx="25" cy="50" r="4.5" fill="'+D+'"/><path d="M54 50 C64 28 86 28 96 50 C86 72 64 72 54 50Z" fill="#fff" stroke="'+D+'" stroke-width="4" stroke-linejoin="round"/><circle cx="75" cy="50" r="10" fill="'+B+'"/><circle cx="75" cy="50" r="4.5" fill="'+D+'"/>',
     kask:'<circle cx="50" cy="50" r="46" fill="#005da8" /><path d="M20 58 C20 34 34 24 50 24 C66 24 80 34 80 58Z" fill="#fff" /><rect x="14" y="58" width="72" height="9" rx="4" fill="#fff"/><path d="M50 24 V44" fill="none" stroke="#005da8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
     eldiven:'<circle cx="50" cy="50" r="46" fill="#005da8" /><path d="M34 80 V58 L24 44 C22 37 30 35 34 40 L40 48 V26 C40 20 48 20 48 26 V44 V21 C49 15 57 15 57 21 V44 V26 C57 20 65 20 65 26 V50 L68 44 C70 38 78 40 76 47 L68 66 V80Z" fill="#fff" />',
     merdiven:'<path d="M30 92 L40 8 M70 92 L60 8" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/><path d="M32 75 H68 M34.4 55 H65.6 M36.8 35 H63.2 M39.2 15 H60.8" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/>',
@@ -63,6 +63,21 @@ window.Toolbox=(function(){
 
   var HARF=['A','B','C','D'];
   var SK=[['Tümü',''],['Mağaza / giyim','magaza'],['Yemek / mutfak','yemek'],['Sanayi / şantiye','sanayi']];
+  /* Başlıklar: yeni konu eklenince id'si buraya yazılır; yazılmayan "Diğer" altında görünür. */
+  var KAT=[
+    ['Yangın, yanıcılar ve kaynak','kaynak lpg benzin benzinbidonu galvaniz kaynakyangini yanginonleme yanginkapisi sondurucusinif parlayicisivi boskap yangingozcusu alevgeritepme'],
+    ['Elektrik','yuksekvoltaj uzatmakablosu carpilma temelelektrik carpilmailkyardim kilitleme'],
+    ['Yüksekte çalışma, düşme ve zemin','yuzey merdiven platform basyaralanma ucnokta merdivenyol korkuluk dusencisim dusmeonleme ismakinesi'],
+    ['Kimyasal, gaz ve kapalı alan','karbonmonoksit aseton metalsivi gazlar benzen metilenklorur izosiyanat sulfurik kapalialan cozucu solunum yikamatanki yarimyuz kapaligiris'],
+    ['Makine ve el aletleri','makine elaleti atolye enjeksiyon elaleti2 dairetestere makinekoruyucu iyikoruyucu cekic basinclihava'],
+    ['Kaldırma, araç ve iş makinesi','ekipman aracbakimi forkliftolum vincbom ikikere forkliftkaldirma torba ceptelefonu'],
+    ['KKD: göz, kulak, baş','gozluk kkd gorus gozyaralanma isitme lazer gunesgozlugu gurultuseviye isitme2 eller gozemniyet kiyafet baret'],
+    ['Sağlık, ergonomi ve ofis','alkol algin sogukhava kanyolu stres asirisicak tatil bel ofis ofisuygulama ofisyaralanma vardiya'],
+    ['Acil durum ve ilk yardım','kacis gozyikama acilhazirlik deprem'],
+    ['Tertip, işaret ve şantiye','isaret barikat kazi tertip tertip2 koridor civilitahta'],
+    ['Davranış, kaza ve güvenlik kültürü','saniye ramak kazalar sifir ucuz yeniisci ucoge ramakneyapmali kazaraporlama tehlikebilinci tutum cirpinmak arkadasgozet guvensizhareket pismanlik riskalma yaziliprogram herkessorumlu tutumdavranis kararin kazaegilimi esaka kazamaliyeti']
+  ];
+  function katBul(id){ for(var i=0;i<KAT.length;i++) if((' '+KAT[i][1]+' ').indexOf(' '+id+' ')>=0) return i; return KAT.length; }
   function veri(){ return (window.ToolboxVeri&&window.ToolboxVeri.konular)||[]; }
   function bul(id){ var K=veri(); for(var i=0;i<K.length;i++) if(K[i].id===id) return K[i]; return null; }
 
@@ -72,16 +87,23 @@ window.Toolbox=(function(){
     UI.sayfa('Toolbox (iş başı konuşması)','Konuyu seç: telefonda kaydır, ya da A4 yazdır. Her konuda resim, kısa anlatım ve resimli sorular var.',[['Eğitim','#egitim']]);
     var lf=E('label','form-alan'); lf.appendChild(E('span',null,'Kime / nerede')); var sf=document.createElement('select');
     SK.forEach(function(x,i){ var o=E('option',null,x[0]); o.value=String(i); sf.appendChild(o); }); lf.appendChild(sf); ana.appendChild(lf);
-    var la=E('label','form-alan'); la.appendChild(E('span',null,'Konu ara')); var ara=document.createElement('input'); ara.type='search'; ara.placeholder='Örn. yangın, merdiven, gürültü'; la.appendChild(ara); ana.appendChild(la);
+    var la=E('label','form-alan'); la.appendChild(E('span',null,'Konu ara')); var ara=document.createElement('input'); ara.type='search'; ara.placeholder='Örn. yangın, merdiven, gürültü'; ara.style.cssText='width:100%;box-sizing:border-box;padding:12px;font-size:1em;border:1px solid #ccd;border-radius:10px'; la.appendChild(ara); ana.appendChild(la);
+    var lk=E('label','form-alan'); lk.appendChild(E('span',null,'Başlık')); var sk=document.createElement('select'); var adlar=KAT.map(function(x){ return x[0]; }).concat(['Diğer']);
+    [['Tüm başlıklar','']].concat(adlar.map(function(x,i){ return [x,String(i)]; })).forEach(function(x){ var o=E('option',null,x[0]); o.value=x[1]; sk.appendChild(o); }); lk.appendChild(sk); ana.appendChild(lk);
     var sayi=E('p','not',''); ana.appendChild(sayi);
-    var g=E('div','ana-izgara'); ana.appendChild(g);
+    var g=E('div'); ana.appendChild(g);
+    function satirKart(k){
+      var a=E('a','ana-kart'); a.href='#toolbox/'+k.id; a.style.cssText+=';display:flex;flex-direction:row;align-items:center;gap:12px;text-align:left';
+      var im=E('span'); im.innerHTML=ik(k.i,48); im.style.flex='0 0 48px'; a.appendChild(im);
+      var tx=E('span'); tx.appendChild(E('b',null,k.ad)); tx.appendChild(E('br')); tx.appendChild(E('span',null,k.md.length+' madde · '+k.q.length+' resimli soru')); a.appendChild(tx); return a; }
     function kucuk(x){ return String(x).toLocaleLowerCase('tr'); }
-    function ciz(){ g.textContent=''; var f=SK[+sf.value][1], a=kucuk(ara.value.trim()), n=0;
-      veri().filter(function(k){ return (!f||k.s.indexOf('hepsi')>=0||k.s.indexOf(f)>=0)&&(!a||kucuk(k.ad+' '+k.oz).indexOf(a)>=0); }).forEach(function(k){ n++;
-        var a=E('a','ana-kart'); a.href='#toolbox/'+k.id; a.style.cssText+=';display:flex;flex-direction:row;align-items:center;gap:12px;text-align:left';
-        var im=E('span'); im.innerHTML=ik(k.i,48); im.style.flex='0 0 48px'; a.appendChild(im);
-        var tx=E('span'); tx.appendChild(E('b',null,k.ad)); tx.appendChild(E('br')); tx.appendChild(E('span',null,k.md.length+' madde · '+k.q.length+' resimli soru')); a.appendChild(tx); g.appendChild(a); }); sayi.textContent=n?n+' konu':'Bu aramaya uyan konu yok.'; }
-    sf.addEventListener('change',ciz); ara.addEventListener('input',ciz); ciz();
+    function ciz(){ g.textContent=''; var f=SK[+sf.value][1], a=kucuk(ara.value.trim()), n=0, gr=adlar.map(function(){ return []; });
+      veri().forEach(function(k){ if(f&&k.s.indexOf('hepsi')<0&&k.s.indexOf(f)<0) return; if(a&&kucuk(k.ad+' '+k.oz).indexOf(a)<0) return; var i=katBul(k.id); if(sk.value!==''&&+sk.value!==i) return; gr[i].push(k); n++; });
+      gr.forEach(function(L,i){ if(!L.length) return; var d=document.createElement('details'); d.style.marginBottom='8px'; d.open=!!a||sk.value!=='';
+        var bas=E('summary','ana-oge',adlar[i]+' ('+L.length+')'); bas.style.cssText='cursor:pointer;font-weight:700;display:list-item'; d.appendChild(bas);
+        var iz=E('div','ana-izgara'); iz.style.marginTop='8px'; L.forEach(function(k){ iz.appendChild(satirKart(k)); }); d.appendChild(iz); g.appendChild(d); });
+      sayi.textContent=n?n+' konu'+(a||sk.value!==''?'':' · başlığa dokun, açılsın'):'Bu aramaya uyan konu yok.'; }
+    sf.addEventListener('change',ciz); sk.addEventListener('change',ciz); ara.addEventListener('input',ciz); ciz();
     ana.appendChild(E('p','not','Metinler kısa özetlerdir; firmaya özel durum için eğitimi veren uzman kontrol eder. Hiçbir şey kaydedilmez.'));
   }
 

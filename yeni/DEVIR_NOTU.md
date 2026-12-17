@@ -271,3 +271,8 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 - Toolbox: 120 konu (taslak/toolbox-137-160.txt).
 - Aynı ya da çakışan olduğu için ayrı konu yapılmayanlar: 136 (=120), 139 (düşmeler), 141 (tertip), 155 (=116), 156 (göz), "157 Kaynak Yangınları" (=123), 158 (yeni işçiler konusuna eklendi).
 - Kullanıcı: toplam 600'den fazla toolbox/talimat belgesi var; numaralar atlayabilir, bazılarında numara olmayabilir. 126 yok.
+
+## v240 (17.12.2026)
+- Toolbox listesi başlıklara ayrıldı (toolbox.js içinde KAT). Yeni konu eklenince id KAT'a yazılır, yoksa "Diğer"de görünür. "Başlık" süzgeci eklendi.
+- Göz (goz) işareti iki göz oldu (kullanıcı çerçeveli ve tek göz istemedi).
+- "Talimatlar" adlı belgeler: kullanıcı sırası gelince gönderecek; ayrı bölüm düşünülecek.
