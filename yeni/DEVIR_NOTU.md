@@ -276,3 +276,7 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 - Toolbox listesi başlıklara ayrıldı (toolbox.js içinde KAT). Yeni konu eklenince id KAT'a yazılır, yoksa "Diğer"de görünür. "Başlık" süzgeci eklendi.
 - Göz (goz) işareti iki göz oldu (kullanıcı çerçeveli ve tek göz istemedi).
 - "Talimatlar" adlı belgeler: kullanıcı sırası gelince gönderecek; ayrı bölüm düşünülecek.
+
+## v241 (17.12.2026)
+- Toolbox: 134 konu (taslak/toolbox-161-185.txt).
+- Mevcut konulara eklenenler: 163 (merdiven kusurları konusuna), 167 (bel), 183 (soğuk algınlığı ilacı), 185 (el aletleri). 164 (lazer) ve 165 (ofis) zaten vardı.

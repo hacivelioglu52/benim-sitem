@@ -66,16 +66,16 @@ window.Toolbox=(function(){
   /* Başlıklar: yeni konu eklenince id'si buraya yazılır; yazılmayan "Diğer" altında görünür. */
   var KAT=[
     ['Yangın, yanıcılar ve kaynak','kaynak lpg benzin benzinbidonu galvaniz kaynakyangini yanginonleme yanginkapisi sondurucusinif parlayicisivi boskap yangingozcusu alevgeritepme'],
-    ['Elektrik','yuksekvoltaj uzatmakablosu carpilma temelelektrik carpilmailkyardim kilitleme'],
-    ['Yüksekte çalışma, düşme ve zemin','yuzey merdiven platform basyaralanma ucnokta merdivenyol korkuluk dusencisim dusmeonleme ismakinesi'],
-    ['Kimyasal, gaz ve kapalı alan','karbonmonoksit aseton metalsivi gazlar benzen metilenklorur izosiyanat sulfurik kapalialan cozucu solunum yikamatanki yarimyuz kapaligiris'],
-    ['Makine ve el aletleri','makine elaleti atolye enjeksiyon elaleti2 dairetestere makinekoruyucu iyikoruyucu cekic basinclihava'],
-    ['Kaldırma, araç ve iş makinesi','ekipman aracbakimi forkliftolum vincbom ikikere forkliftkaldirma torba ceptelefonu'],
-    ['KKD: göz, kulak, baş','gozluk kkd gorus gozyaralanma isitme lazer gunesgozlugu gurultuseviye isitme2 eller gozemniyet kiyafet baret'],
-    ['Sağlık, ergonomi ve ofis','alkol algin sogukhava kanyolu stres asirisicak tatil bel ofis ofisuygulama ofisyaralanma vardiya'],
+    ['Elektrik','yuksekvoltaj uzatmakablosu carpilma temelelektrik carpilmailkyardim kilitleme santiyeelektrik'],
+    ['Yüksekte çalışma, düşme ve zemin','yuzey merdiven platform basyaralanma ucnokta merdivenyol korkuluk dusencisim dusmeonleme ismakinesi merdivenkontrol emniyetkemeri'],
+    ['Kimyasal, gaz ve kapalı alan','karbonmonoksit aseton metalsivi gazlar benzen metilenklorur izosiyanat sulfurik kapalialan cozucu solunum yikamatanki yarimyuz kapaligiris camelyafi kartuslumaske'],
+    ['Makine ve el aletleri','makine elaleti atolye enjeksiyon elaleti2 dairetestere makinekoruyucu iyikoruyucu cekic basinclihava makinedusun takimcantasi havalialet'],
+    ['Kaldırma, araç ve iş makinesi','ekipman aracbakimi forkliftolum vincbom ikikere forkliftkaldirma torba ceptelefonu palet'],
+    ['KKD: göz, kulak, baş','gozluk kkd gorus gozyaralanma isitme lazer gunesgozlugu gurultuseviye isitme2 eller gozemniyet kiyafet baret isayakkabisi'],
+    ['Sağlık, ergonomi ve ofis','alkol algin sogukhava kanyolu stres asirisicak tatil bel ofis ofisuygulama ofisyaralanma vardiya bilgisayar tekrarhareket'],
     ['Acil durum ve ilk yardım','kacis gozyikama acilhazirlik deprem'],
     ['Tertip, işaret ve şantiye','isaret barikat kazi tertip tertip2 koridor civilitahta'],
-    ['Davranış, kaza ve güvenlik kültürü','saniye ramak kazalar sifir ucuz yeniisci ucoge ramakneyapmali kazaraporlama tehlikebilinci tutum cirpinmak arkadasgozet guvensizhareket pismanlik riskalma yaziliprogram herkessorumlu tutumdavranis kararin kazaegilimi esaka kazamaliyeti']
+    ['Davranış, kaza ve güvenlik kültürü','saniye ramak kazalar sifir ucuz yeniisci ucoge ramakneyapmali kazaraporlama tehlikebilinci tutum cirpinmak arkadasgozet guvensizhareket pismanlik riskalma yaziliprogram herkessorumlu tutumdavranis kararin kazaegilimi esaka kazamaliyeti onaliskanlik yesilel']
   ];
   function katBul(id){ for(var i=0;i<KAT.length;i++) if((' '+KAT[i][1]+' ').indexOf(' '+id+' ')>=0) return i; return KAT.length; }
   function veri(){ return (window.ToolboxVeri&&window.ToolboxVeri.konular)||[]; }

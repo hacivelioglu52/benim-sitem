@@ -40,7 +40,7 @@ Zararsız görünen çekiç, tornavida ve pense ciddi yaralanma yapar: doğru al
 - uyari|Kırık, körelmiş, başı ezilmiş aleti kullanmayın; bakımını yaptırın.
 - el|Kesme yönü vücuttan dışarı olsun; aleti atmayın, elden verin.
 - merdiven|Merdivende aleti elde taşımayın; kemer, kova veya ip kullanın, yüksekte düşmesini önleyin.
-- gozluk|İşe uygun gözlük, eldiven, ayakkabı kullanın; sivri aleti cepte taşımayın.
+- gozluk|İşe uygun gözlük, eldiven, ayakkabı kullanın; sivri aleti cepte taşımayın. Anahtarı itmeyin, çekin; uzatmak için boru takmayın.
 x elaleti|Anahtarı çekiç gibi kullanmak
 + elaleti|İş bitince aleti yerine koymak
 x el|Bıçağı kendine doğru çekmek
@@ -238,7 +238,7 @@ Bel yalnız yanlış kaldırmadan incinmez: duruş, hareketsizlik, kilo ve stres
 - zorunlu|Yük ağırsa iki kişi taşıyın ya da araç kullanın.
 - saniye|Uzun süre aynı duruşta kalmayın; ara verip gerinin.
 - sifir|Düzenli yürüyüş, esneme ve dengeli beslenme beli korur; fazla kilo sırtı zorlar.
-- soru|Stres kasları gerer ve dikkati dağıtır.
+- soru|Stres kasları gerer ve dikkati dağıtır. Yük gövdeden uzaklaştıkça bele binen zorlanma katlanır; işe başlamadan 5 dakika ısının.
 x kutu|Belden bükülüp dönerek kaldırmak
 + kisi|Ağır yükte yardım istemek
 x saniye|Saatlerce kıpırdamadan oturmak

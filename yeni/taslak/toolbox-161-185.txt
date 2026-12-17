@@ -1,0 +1,251 @@
+@camelyafi|Cam elyafı (cam yünü)|sanayi|maske
+Cam elyafı deriyi, gözü ve solunum yolunu tahriş eder; asıl büyük tehlike kullanılan reçine ve kimyasallardadır.
+- uyari|Lifler deriye batıp kaşıntı ve tahriş yapar; keserken, zımparalarken toz çıkar.
+- kisi|Uzun kollu giysi giyin, her gün temiz giysiyle başlayın; lifleri sabun ve ılık suyla yıkayın.
+- maske|Toz oluşan işte toz maskesi, gözlük ve eldiven kullanın.
+- kimyasal|Stiren, peroksit, aseton gibi kimyasallar solunursa zararlıdır: havalandırma ve uygun solunum koruyucu gerekir.
+- yangin|Bu kimyasalların buharı oda sıcaklığında bile tutuşabilir; ateş ve kıvılcımdan uzak tutun.
+x uyari|Liflere bulaşmış giysiyle eve gitmek
++ maske|Zımparalarken maske takmak
+x sigara|Reçine yanında sigara içmek
++ gozluk|Gözlük kullanmak
+?Cildinize lif bulaşırsa?
+*Sabun ve ılık suyla yıkarım;Ovalayıp kaşırım;Tinerle silerim
+?Reçineyle çalışırken?
+*Havalandırma ve solunum koruması;Kapalı kapı;Yalnız bez maske
+?Toz yapan işte?
+*Maske ve gözlük|maske;Kısa kollu giysi|uyari;Koruyucusuz hızlı kesim|yasak
+
+@merdivenkontrol|Merdiven kusurları ve kontrol|hepsi|merdiven
+Çıkmadan önce merdivene bakın: kusurlu merdiven etiketlenir, kullanılmaz.
+- goz|Gevşek, çatlak, eksik basamak; eğilmiş kol, çürüme ve kayan ayak var mı?
+- yasak|Kusurluyu etiketleyin ve tamir edilene ya da hurdaya ayrılana kadar kullandırmayın.
+- uyari|Ahşap merdiveni boyayla kaplamayın: boya kusuru gizler.
+- merdiven|Yataya yaklaşık 75 derece açıyla, sağlam yere kurun; üstten yaklaşık 1 m taşsın ve sabitleyin.
+- elektrik|Elektrik işinde ve tellerin yakınında metal merdiven kullanmayın; merdiveni iskele kalası yapmayın.
+x yasak|Basamağı kırık merdiveni “dikkatle” kullanmak
++ goz|Çıkmadan önce kontrol etmek
+x elektrik|Pano yanında metal merdiven
++ rapor|Kusurlu merdiveni etiketlemek
+?Çatlak basamak görürseniz?
+*Etiketler, kullanmam;Bantlar kullanırım;O basamağı atlarım
+?Kurulum açısı yaklaşık?
+*75 derece;30 derece;90 derece
+?Elektrik işinde hangisi?
+*Yalıtkan merdiven|merdiven;Metal merdiven|yasak;Sandalye|uyari
+
+@onaliskanlik|10 iyi güvenlik alışkanlığı|hepsi|onay
+Alışkanlık, kimse bakmazken de sizi korur.
+- kisi|Kendi ölçünüz olsun: başkası kullanmıyor diye koruyucunuzu bırakmayın.
+- soru|Eğitimini almadığınız ekipmanı kullanmayın; “sanırım” ile başlamayın, sorun.
+- makine|Koruyucular yerinde olsun; elinizi sokmadan önce enerjiyi kesin.
+- kutu|Sınırınızı bilin, ağır yükte yardım isteyin; alanınızı düzenli tutun.
+- zorunlu|Uygun giysi ve ayakkabı giyin, ellerinizi yıkayın, arkadaşınızı da teşvik edin.
+x soru|“Galiba böyle yapılıyor” deyip başlamak
++ soru|Emin değilse sormak
+x yasak|Kötü örneğe uymak
++ kisi|Yardım istemek
+?Emin değilseniz?
+*Sorarım;Denerim;Başkasını taklit ederim
+?Herkes gözlüksüz çalışıyorsa?
+*Ben yine takarım;Ben de çıkarırım;Gözümü kısarım
+?Hangisi iyi alışkanlık?
+*Alanı düzenli tutmak|onay;Bol takıyla çalışmak|uyari;Koruyucuyu sökmek|yasak
+
+@palet|Palet güvenliği|sanayi|kutu
+Kırık palet, düşen yük demektir: kullanmadan önce bakın.
+- goz|Çatlak, kırık tahta, çıkan çivi var mı? Hasarlıyı işaretleyip ayırın.
+- kutu|Yükü ortaya ve dengeli koyun; dağınık parçaları streç ya da bantla sabitleyin.
+- uyari|Paletleri üst üste koyarken yığının eğilmediğinden emin olun.
+- forklift|Forklift, transpalet, raf ve zeminin taşıma sınırlarını bilin ve aşmayın.
+- kask|Yüksek istif taşıyan forkliftte sürücüyü koruyan üst kafes bulunmalı.
+x uyari|Kırık paleti “son bir kez” kullanmak
++ goz|Yüklemeden önce kontrol etmek
+x kutu|Yükü paletten taşırmak
++ rapor|Hasarlı paleti ayırmak
+?Hasarlı palet?
+*Ayrılır, onarılır ya da atılır;Alta konur;Ağır yükte kullanılır
+?Yük nasıl yerleşir?
+*Ortada ve dengeli;Tek tarafta;Kenardan taşarak
+?Sınır yükü aşmak?
+*Yapılmaz|yasak;Kısa mesafede olur|uyari;Hızlı gidilirse olur|arac
+
+@bilgisayar|Bilgisayar başında sağlık|hepsi|kisi
+Saatlerce aynı duruş boyun, omuz, bel ve bileği yorar: ayarlayın, ara verin, hareket edin.
+- saniye|Sık sık kısa mola verin, kalkın ve esneyin; ağrı başlamasını beklemeyin.
+- el|Bilek düz (bükülmeden), dirsek gövdeye yakın olsun.
+- goz|Ekran, başınız dik kalacak yükseklikte olsun.
+- zorunlu|Sandalye yüksekliğini kendinize göre ayarlayın; fareyi klavyenin yanında tutun.
+- rapor|Uyuşma, sızı ya da güçsüzlük sürerse bildirin ve hekime başvurun.
+x saniye|Saatlerce kalkmadan çalışmak
++ el|Bileği düz tutmak
+x el|Uzaktaki fareye uzanmak
++ saniye|Ara verip esnemek
+?Bilek nasıl durmalı?
+*Düz;Yukarı bükük;Yana kırık
+?Fare nerede olmalı?
+*Klavyenin hemen yanında;Kol boyu uzakta;Masanın arkasında
+?Ağrı sürerse?
+*Bildirir, hekime giderim|rapor;Aldırmam|yasak;Daha hızlı çalışırım|uyari
+
+@isayakkabisi|İşe uygun ayakkabı|hepsi|ayakkabi
+Ayakkabıyı tehlikeye göre seçin: ezilme, delinme, kayma, kimyasal, elektrik.
+- ayakkabi|Ağır cisim düşme ya da ezilme riskinde burun koruyuculu ayakkabı giyin.
+- uyari|Çivi ve keskin parça olan yerde delinmeye dayanıklı taban gerekir.
+- kayma|Islak ve yağlı zeminde kaymaz taban kullanın.
+- kimyasal|Aşındırıcı sıvıda sızdırmaz kimyasal çizmesi; elektrik işinde yalıtkan, metalsiz ayakkabı.
+- zorunlu|Numarası uygun, sağlam olsun; yıprananı değiştirin. İşveren verir, çalışan kullanır.
+x uyari|Sahada terlik ya da sandalet
++ ayakkabi|İşe uygun iş ayakkabısı
+x elektrik|Elektrik işinde metal burunlu eski bot
++ rapor|Yırtılan botu değiştirmek
+?Çivili alanda?
+*Delinmez taban;Yumuşak taban;Bez ayakkabı
+?Yağlı zeminde?
+*Kaymaz taban;Deri düz taban;Terlik
+?Asitli işte?
+*Kimyasala dayanıklı çizme|ayakkabi;Spor ayakkabı|uyari;Sandalet|yasak
+
+@kartuslumaske|Kartuşlu maskenin sınırları|sanayi|maske
+Kartuşlu maske hava üretmez; her ortamda ve her gazda korumaz.
+- yasak|Oksijen %19,5’in altındaysa ya da hayati tehlike varsa kartuşlu maske kullanılmaz.
+- rapor|Havadaki maddeyi ve miktarını bilin; yüksek derişimde başka koruma gerekir.
+- maske|Kartuşu tehlikeye göre ve maskenin markasına uygun seçin.
+- uyari|Koku, tat ya da tahriş hissederseniz alanı terk edip kartuşu değiştirin; kokusuz gazda bu uyarıya güvenilemez.
+- kisi|Yüze oturmalı: her girişte sızdırmazlık denemesi yapın; sakal ve uzun favori sızdırır.
+x yasak|Kartuşlu maskeyle ölçümsüz tanka girmek
++ maske|Doğru kartuşu seçmek
+x soru|Rastgele kartuş takmak
++ kisi|Sızdırmazlığı denemek
+?Oksijensiz ortamda kartuşlu maske?
+*Korumaz;Yeter;İki kartuşla yeter
+?Maskede koku alırsanız?
+*Alandan çıkar, kartuşu değiştiririm;Biraz daha çalışırım;Kayışı gevşetirim
+?Sakal?
+*Sızdırmazlığı bozar|uyari;Korumayı artırır|onay;Etkisizdir|soru
+
+@yesilel|Yeşil el, altın el|sanayi|el
+Baretteki işaret yeni çalışanı gösterir, tecrübeli gönüllü de ona sahip çıkar.
+- el|Yeşil el: “Yeniyim, yardımınıza ve sabrınıza ihtiyacım var.”
+- onay|Altın el: “Güvenli çalışırım, sorabilirsin; yanlışımı gören beni de uyarsın.”
+- kisi|Yeni çalışan tehlikeli işi tek başına yapmaz; ustasının gözetiminde çalışır.
+- saniye|Deneme süresi ve değerlendirme bitince yeşil el kaldırılır.
+- zorunlu|Altın el gönüllülükle verilir; taşıyan örnek olmayı üstlenir.
+x yasak|Yeni işçiyi tek başına yükseğe göndermek
++ kisi|Yeni gelene rehber olmak
+x soru|Yeni gelenin sorusunu küçümsemek
++ onay|Uyarıyı olumlu karşılamak
+?Yeşil el ne anlatır?
+*Yeni çalışan, destek ister;İlk yardımcı;Boya yapan
+?Altın el taşıyan ne yapar?
+*Örnek olur, uyarır ve uyarıyı kabul eder;Kuralları atlar;Yalnız kendine bakar
+?Yeni çalışan tehlikeli işi?
+*Usta gözetiminde yapar|kisi;Tek başına yapar|yasak;Gizlice dener|uyari
+
+@santiyeelektrik|Şantiyede geçici elektrik|sanayi|elektrik
+Geçici tesisat da gerçek elektriktir: topraklı kablo, kapalı pano, kaçak akım koruması.
+- elektrik|Alet ve uzatma kabloları üç damarlı, topraklı olsun; toprak ucu sökülmez.
+- uyari|Geçici lambalar korumalı olsun; kablosundan asılmaz.
+- kayma|Kabloları yürüyüş yolundan ve kapıdan uzakta, yükseltip sabitleyerek geçirin.
+- bariyer|Pano kapağı kapalı ve uyarı yazılı olsun; ek yerleri kablo kadar yalıtılsın.
+- zorunlu|Kaçak akım rölesi kullanın; arızayı yetkiliye bildirin.
+x yasak|Fişin toprak ucunu kırmak
++ elektrik|Topraklı kablo kullanmak
+x uyari|Lambayı kablosundan asmak
++ bariyer|Pano kapağını kapalı tutmak
+?Uzatma kablosu nasıl olmalı?
+*Üç damarlı, topraklı;İki damarlı, ekli;Fark etmez
+?Pano kapağı?
+*Servis dışında kapalı;Hep açık;Sökülmüş
+?Kablo yolda ise?
+*Yükseltip sabitlerim|onay;Üstünden geçerim|uyari;Halının altına sıkıştırırım|yasak
+
+@makinedusun|Makinede düşünerek çalışmak|sanayi|makine
+Makine sizin tehlikede olduğunuzu bilmez; düşünmek operatörün işidir.
+- soru|Başlamadan sorun: “Bu kayarsa, geri teperse elim nerede kalır?”
+- el|Elleri ve gövdeyi kesicinin yolundan uzak tutun; parçanın geri tepmesini hesaba katın.
+- uyari|“Hep böyle yapıyoruz” güvenli demek değildir; kestirme yol uzuv kaybettirebilir.
+- rapor|İşi nasıl yapacağınızdan emin değilseniz durup sorun.
+- kisi|Arkadaşınızın riskli yöntemini görürseniz söyleyin; amir de işin nasıl yapıldığını izlemeli.
+x yasak|Kesiciye doğru uzanarak çalışmak
++ soru|İşi önceden planlamak
+x saniye|Vakit kazanmak için kestirme yol
++ rapor|Riskli yöntemi bildirmek
+?Makine sizi korur mu?
+*Hayır, dikkat ve eğitim gerekir;Evet, kendisi durur;Yeni ise evet
+?“Hep böyle yaparız” derlerse?
+*Güvenli mi diye sorgularım;Aynen yaparım;Daha hızlı yaparım
+?Geri tepme riskinde eller?
+*Kesicinin yolundan uzakta|el;Bıçağın arkasında|uyari;Bıçağın üstünde|yasak
+
+@emniyetkemeri|Emniyet kemeri bağlı olmalı|sanayi|platform
+Sırtta duran kemer korumaz: sağlam noktaya bağlanmadan yükseğe çıkılmaz.
+- zorunlu|Önce korkuluk, kapak ve platformla düşmeyi önleyin; yetmediği yerde kemer ve yaşam hattı.
+- goz|Çıkmadan önce kemer, kanca ve halatı gözle ve elle kontrol edin.
+- uyari|Bağlanacak noktayı yukarı çıkmadan planlayın.
+- saniye|“Bir saniyelik iş” yoktur: süre değil yükseklik tehlikelidir.
+- kisi|Sağlık durumu uygun ve eğitimli kişi yüksekte çalışır; baş dönmesi, rahatsızlık gizlenmez.
+x yasak|Kancayı boşta bırakmak
++ goz|Kemeri kontrol etmek
+x saniye|Kısa iş diye bağlanmamak
++ rapor|Bağlantı noktası istemek
+?Kemer ne zaman korur?
+*Sağlam noktaya bağlıyken;Sırtta durunca;Belde sıkıyken
+?Kısa bir iş için?
+*Yine bağlanırım;Gerek yok;Tek elle tutunurum
+?Yüksekte bağlantısız arkadaş görürseniz?
+*Sakin bir sesle uyarırım|kisi;Bağırıp korkuturum|uyari;Karışmam|yasak
+
+@takimcantasi|Takım çantanızı kontrol edin|hepsi|elaleti
+Çantadaki bozuk alet ya da koruyucu, bekleyen bir kazadır.
+- uyari|Açık maket bıçağı ve keskin uçlar elinizi keser: kapatıp ayrı koyun.
+- elektrik|Kablosu yıpranmış aleti kullanmayın; yetkiliye tamir ettirin.
+- elaleti|Ucu bozulmuş, keski gibi kullanılmış aletleri ayırın.
+- kask|Çatlak baret, çizik gözlük, ezik filtre, kesik çizme değiştirilir.
+- rapor|Hasarlı aleti etiketleyip amirinize verin; çantayı temiz ve düzenli tutun.
+x uyari|Açık bıçağı çantaya atmak
++ elaleti|Aletleri düzenli koymak
+x elektrik|Bantlı kabloyla idare etmek
++ rapor|Hasarlıyı etiketlemek
+?Kablosu kopmuş matkap?
+*Kullanmam, onarıma veririm;Elle tutup takarım;Hızlıca bantlarım
+?Çizik gözlük?
+*Değiştirilir;Kullanılır;Silinince düzelir
+?Çanta ne zaman kontrol edilir?
+*İşe başlamadan|onay;Kaza olunca|uyari;Hiç|yasak
+
+@tekrarhareket|Tekrarlı ve zorlayıcı hareketler|hepsi|kisi
+Aynı hareketi gün boyu yapmak ve ters uzanmak kas, sinir ve tendonu yorar.
+- kisi|Yükün yanına yaklaşın; uzanarak ya da belden bükülerek kaldırmayın.
+- uyari|Dönmek gerekiyorsa ayaklarınızla dönün; bükülüp burulmayın.
+- saniye|Mola verin, esneyin; mümkünse işi ve istasyonu dönüşümlü yapın.
+- soru|İşe başlamadan düşünün: nasıl yapılır, hangi araç gerekir?
+- rapor|Geçmeyen ağrı, uyuşma ya da gece uyandıran sızıyı bildirin.
+x kisi|Masanın üstünden uzanıp ağır kaldırmak
++ saniye|İstasyon değiştirmek
+x yasak|Ağrıyı saklayıp devam etmek
++ rapor|Uyuşmayı bildirmek
+?Tekrarlı işte ne korur?
+*Mola ve iş dönüşümü;Daha hızlı çalışmak;Hiç kalkmamak
+?Yükü yana koyarken?
+*Ayaklarla dönerim;Belimi burarım;Fırlatırım
+?Gece uyandıran kol ağrısı?
+*Bildirir, hekime giderim|rapor;Geçer derim|uyari;Daha çok yüklenirim|yasak
+
+@havalialet|Havalı (pnömatik) el aletleri|sanayi|basinc
+Havalı aletin ek tehlikeleri var: fazla basınç, kırbaçlayan hortum, gürültü.
+- basinc|Basıncı üreticinin verdiği değere ayarlayın; fazlası aleti aşırı hızlandırıp kırabilir.
+- uyari|Hortumu ezilme ve kesilmeden koruyun; kopan hortum kırbaç gibi savrulur, havayı kesin.
+- kulak|Egzoz çok gürültülü olabilir: susturucu ya da kulak koruyucu kullanın.
+- gozluk|Çapak ve havayla savrulan parçaya karşı gözlük takın.
+- elektrik|Bu aletler elektriğe karşı yalıtımlı sayılmaz: yakındaki kabloları kontrol edin. Dönen parça yanında eldiven takılabilir.
+x basinc|Güç artsın diye basıncı yükseltmek
++ gozluk|Gözlük kullanmak
+x uyari|Ezik hortumla çalışmak
++ kulak|Kulak koruyucu takmak
+?Basınç nasıl ayarlanır?
+*Üreticinin değerine;En yükseğe;Göz kararı
+?Hortum koparsa?
+*Hava kaynağını kapatırım;Elle yakalarım;Üstüne basıp devam ederim
+?Havalı alette hangisi gerekebilir?
+*Kulak koruyucu|kulak;Açık sandalet|uyari;Bol eldiven her durumda|yasak
