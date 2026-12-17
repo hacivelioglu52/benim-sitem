@@ -260,3 +260,9 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 - Kaynaktan farklı yazılanlar: deprem (kapı eşiği yerine Çök-Kapan-Tutun, AFAD), forkliftle insan kaldırma (yalnız uygun donanım; forklift ancak istisna, önlem ve gözetimle).
 - Şube sayfası (merkez.js firma): üst kartlar, Yapılması gerekenler, Atama yazıları, Tatbikat formları; kutular iki sütun.
 - Bekleyen: levha ve şube sayfasının telefonda kontrolü; 300 başlıklık Excel (kişisel bilgi depoya girmeyecek). 81 numaralı dosya gelmedi.
+
+## v238 (17.12.2026)
+- Toolbox: 107 konu. 98, 99, 116–125, 127–134 eklendi (taslak/toolbox-98-134.txt).
+- 125 (merdiven inip çıkma) 99 ile; 127 (benzin) mevcut benzin bidonu konusuyla birleştirildi.
+- 120'deki ABD sigorta anlatımı yerine SGK'ya 3 iş günü bildirim yazıldı. 131'de sınıflar A, B, C, D, F.
+- 126 numaralı dosya gelmedi.

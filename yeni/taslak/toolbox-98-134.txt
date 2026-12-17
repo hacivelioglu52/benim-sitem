@@ -1,0 +1,323 @@
+@kazaegilimi|Sık kaza yapanlar|hepsi|kisi
+“Sakar” demek çözüm değildir; sık kazanın arkasında değiştirilebilecek nedenler vardır.
+- soru|Aynı işi yapanlardan daha sık yaralanıyorsanız kendinize nedenini sorun.
+- uyari|Takılıp düşmelerin çoğu sakarlıktan değil, dağınıklıktan kaynaklanır.
+- goz|Fiziksel sınırlar yaşla değişir; örneğin zamanla daha çok ışık gerekebilir.
+- kisi|Aile sorunu, kayıp, amir ya da vardiya değişikliği gibi stresler kaza riskini artırır.
+- rapor|Talimatı anlamadıysanız sorun; koruyucunuzu her zaman kullanın.
+x soru|“Ben sakarım, yapacak bir şey yok” demek
++ soru|Kazanın nedenini düşünmek
+x uyari|Anlamadığı talimatla işe başlamak
++ rapor|Aydınlatma yetersizse bildirmek
+?Sık kaza yaşayan biri ne yapmalı?
+*Nedenlerini bulup davranışını değiştirmeli;Kaderine razı olmalı;Kazaları gizlemeli
+?Hangisi kaza riskini artırabilir?
+*Stres;Düzenli uyku;Temiz çalışma alanı
+?Talimatı anlamadıysanız?
+*Sorarım|soru;Tahmin ederim|uyari;Başlarım|yasak
+
+@merdivenyol|Bina merdivenleri ve yaya yolları|hepsi|merdiven
+Bir el tırabzanda, göz yolda, koşmak yok: binadaki merdiven de can alabilir.
+- merdiven|Çıkarken ve inerken bir eliniz tırabzanda olsun; dört ve daha çok basamakta korkuluk bulunmalı.
+- goz|Koşmayın, basamağa bakın; loş merdiveni ve yanık olmayan lambayı bildirin.
+- kayma|Merdiven ve yolları buz, su, yağ ve döküntüden temiz tutun; ıslakta küçük adım atın.
+- kutu|Basamağa ve geçide eşya bırakmayın; kablo ve hortumu yoldan geçirmeyin, geçmek zorundaysa koruyucu kanal kullanın.
+- rapor|Gevşek tırabzan, kırık basamak ya da fark edilmeyen kot farkını hemen bildirin.
+x merdiven|Basamakları koşarak inmek
++ el|Tırabzanı tutmak
+x kutu|Basamağa koli bırakmak
++ rapor|Gevşek tırabzanı bildirmek
+?Merdivende doğru olan hangisidir?
+*Bir eli tırabzanda yürümek;İki basamak atlamak;Koşarak inmek
+?Kestirme için boruların üstünden atlanır mı?
+*Hayır, yürüyüş yolu kullanılır;Evet, acele varsa;Evet, gençse
+?Gevşek tırabzan görürseniz?
+*Bildiririm|rapor;Görmezden gelirim|yasak;Başkasını beklerim|soru
+
+@esaka|İşyerinde eşek şakası|hepsi|yasak
+İtmek, çelme takmak, eşya atmak şaka değildir: bozuk fren kadar tehlikelidir.
+- uyari|Şaka yapan, işine odaklanmış herkesi tehlikeye atar.
+- yasak|İtme, çelme, alet ya da malzeme fırlatma, kibrit ve çakmakla şaka yasaktır.
+- goz|Uzaktan atılan bir parça kalıcı göz kaybına yol açabilir.
+- basinc|Basınçlı hava asla kimseye tutulmaz: kulak zarını ve bağırsağı yırtabilir.
+- rapor|Bu davranışı gülerek desteklemeyin; durmuyorsa amirinize söyleyin. Yaralama hukuki sorumluluk doğurur.
+x basinc|Arkadaşına hava tabancası tutmak
++ kisi|Şaka yapanı uyarmak
+x elaleti|Aleti atarak vermek
++ el|Aleti elden vermek
+?Basınçlı hava ile şaka?
+*Ağır yaralanmaya yol açabilir;Zararsızdır;Yalnız serinletir
+?Şaka yapan arkadaşa ne yapılır?
+*Desteklenmez, uyarılır;Alkışlanır;Karşılık verilir
+?Aleti arkadaşınıza nasıl verirsiniz?
+*Elden|el;Fırlatarak|yasak;Yerde kaydırarak|uyari
+
+@korkuluk|Korkuluklar|sanayi|bariyer
+Sağlam korkuluk düşmeyi önler; gevşek ya da eksik korkuluk güven hissi verip aldatır.
+- goz|İşe başlarken korkulukları kontrol edin.
+- uyari|Zayıf korkuluk bazen hiç olmamasından tehlikelidir.
+- bariyer|Malzeme geçirmek için sökülen parça, iş bitince hemen sağlamca yerine takılır.
+- rapor|Çarptıysanız bakın; kırık dikme, ara eleman ya da süpürgeliği onarın veya bildirin.
+- zorunlu|Korkuluk onarırken tehlikeye açıksınız: emniyet kemerinizi sağlam noktaya bağlayın.
+x bariyer|Sökülen korkuluğu açık bırakmak
++ goz|İşe başlarken kontrol etmek
+x uyari|Kırık korkuluğa yaslanmak
++ rapor|Hasarlı korkuluğu bildirmek
+?Sökülen korkuluk ne zaman takılır?
+*İş biter bitmez;Haftaya;Takılmaz
+?Korkuluk onarırken?
+*Emniyet kemeri bağlanır;Koruma gerekmez;Kenara oturulur
+?Gevşek korkuluk neden tehlikeli?
+*Yanlış güven verir|uyari;Rengi solar|soru;Ses çıkarır|kulak
+
+@yarimyuz|Yarım yüz maskesinin bakımı|sanayi|maske
+Maske ancak temiz, sağlam ve yüze sızdırmaz oturuyorsa korur.
+- maske|Soluk almak zorlaşır ya da madde kokusu, tadı gelirse filtreyi hemen değiştirin.
+- goz|Her kullanımdan önce bantları, yüz parçasını, valfleri ve filtre yuvalarını kontrol edin.
+- gozyikama|Kullanım sonrası üretici talimatına göre yıkayın, dezenfekte edin, durulayın ve havada kurutun; ısıtıcıda kurutmayın.
+- kutu|Kapalı torba ya da kutuda, güneşten, sıcaktan ve tozdan uzakta, ezmeden saklayın.
+- zorunlu|Sızdırmazlığı deneyin: soluk verme valfini kapatıp yavaşça üfleyin, kenardan hava kaçmamalı.
+x sicak|Maskeyi kalorifer üstünde kurutmak
++ kutu|Temiz kapalı torbada saklamak
+x maske|Koku gelse de filtreyi kullanmak
++ goz|Takmadan önce kontrol etmek
+?Filtre ne zaman değişir?
+*Soluk zorlaşınca ya da koku gelince;Yılda bir, ne olursa olsun;Rengi hoşa gitmeyince
+?Sızdırmazlık denemesinde kenardan hava kaçarsa?
+*Maske ayarlanıp kontrol edilir;Sorun yoktur;Daha sert üflenir
+?Maske nerede saklanır?
+*Kapalı torbada|kutu;Tezgâhın üstünde|uyari;Güneşte|yasak
+
+@dusencisim|Düşen cisimler|sanayi|kask
+Yukarıdan düşen ya da savrulan cisme karşı: yükün altında durma, alet düşürme, koruyucunu kullan.
+- kask|Yukarıda çalışma ya da düşme ihtimali olan yerde baret zorunludur.
+- ayakkabi|Çelik burunlu ayakkabı, ezilen ayakla sağlam ayak arasındaki fark olabilir.
+- vinc|Vincin, asılı yükün ve yukarıda çalışılan yerin altında durmayın.
+- bariyer|Barikatlı alana girmeyin; korna ya da uyarı zili duyunca güvenli yerde durun.
+- elaleti|Yüksekte alet ve malzemeyi düşmeyecek şekilde koyun; yetkisizleri tehlike alanından uzaklaştırın.
+x vinc|Asılı yükün altından geçmek
++ kask|Baret takmak
+x elaleti|Aleti iskele kenarına bırakmak
++ bariyer|Barikatın dışından dolaşmak
+?Asılı yükün altından geçilir mi?
+*Hayır;Evet, hızlıca;Evet, baretliyse
+?Korna ya da uyarı zili duyunca?
+*Durup güvenli yerde beklerim;Koşup altından geçerim;Aldırmam
+?Başı hangisi korur?
+*Baret|kask;Bere|soguk;Kulaklık|kulak
+
+@kazamaliyeti|Kazanın bana ve işyerine maliyeti|hepsi|rapor
+Sigorta her şeyi ödemez: kazanın görünmeyen bedelini işyeri de çalışan da öder.
+- kisi|Acı, iş görememe ve gelir kaybını önce yaralanan ve ailesi yaşar.
+- soru|Görünmeyen maliyetler çoğu zaman tedavi gideri gibi görünenlerin birkaç katıdır.
+- saniye|Yardım edenlerin kaybettiği zaman, duran iş, fazla mesai, yeni kişi eğitimi hep maliyettir.
+- makine|Hasar gören ekipman ve malzeme de işyerinin cebinden çıkabilir.
+- rapor|İşveren iş kazasını SGK’ya 3 iş günü içinde bildirir; siz kazayı hemen amirinize haber verin.
+x soru|“Nasılsa sigorta öder” diye önemsememek
++ rapor|Kazayı hemen bildirmek
+x yasak|Küçük kazayı saklamak
++ kisi|Kazayı önlemek için uyarmak
+?Kazanın bedelini kim öder?
+*Çalışan, ailesi ve işyeri;Yalnız sigorta;Kimse
+?Görünmeyen maliyet hangisi?
+*Duran iş ve kayıp zaman;İlaç faturası;Muayene ücreti
+?Küçük bir kaza olunca?
+*Amire bildiririm|rapor;Saklarım|yasak;Unuturum|soru
+
+@koridor|Geçitleri açık tutun|sanayi|cikis
+Geçit çizgisinin içi boş kalır: yaya da forklift de engelsiz geçer.
+- uyari|Çizgiden taşacak istif yapmayın; geçide alet, koli, hurda bırakmayın.
+- goz|Bozuk zemin ve yanmayan lambayı amirinize bildirin.
+- forklift|Kesişmelerde durun, aynaya ve uyarılara bakın; vinç sirenine dikkat edin.
+- elektrik|Kablo ya da hortum geçecekse köprü veya koruyucu kanal kullanın.
+- yangin|Söndürücü, alarm düğmesi ve kaçış yolunun önü asla kapatılmaz.
+x kutu|Koliyi geçide “bir dakikalığına” koymak
++ goz|Kavşakta durup bakmak
+x yangin|Söndürücünün önüne palet koymak
++ rapor|Yanmayan lambayı bildirmek
+?Sarı çizginin dışına taşan istif?
+*Düzeltilir;Sorun değildir;Üstüne ek yapılır
+?Kavşağa gelince?
+*Yavaşlar, bakarım;Hızlanırım;Gözümü yükten ayırmam
+?Söndürücünün önü?
+*Daima açık|sondurucu;Palet konur|kutu;Araç park edilir|arac
+
+@temelelektrik|Temel elektrik bilgileri|hepsi|elektrik
+Elektrikçi değilseniz tamir etmeyin; kuru el, kuru zemin ve yetki şarttır.
+- elektrik|Tehlikeyi belirleyen, vücudun hayati bölgelerinden geçen akımdır; evdeki gerilim de öldürebilir.
+- kayma|Islak zemin, ıslak el, su ve kalorifer borusuna temas çarpılma riskini çok artırır.
+- uyari|Kıvılcım, aşırı ısınma ya da duman görürseniz güvenliyse akımı kesip bildirin.
+- yasak|Sigortayı çivi ya da telle köprülemeyin; yetkiniz yoksa panoya dokunmayın.
+- zorunlu|Nemli yerde elektrikli alet kullanmadan önce amirinizden onay alın.
+x yasak|Sigortayı telle köprülemek
++ rapor|Isınan prizi bildirmek
+x el|Islak elle fiş takmak
++ elektrik|Panoyu yetkiliye bırakmak
+?Öldürücü olabilen hangisidir?
+*Evdeki şebeke elektriği de;Yalnız yüksek gerilim;Hiçbiri
+?Sigorta sürekli atıyorsa?
+*Yetkiliye bildirilir;Kalın tel sarılır;Bantlanır
+?Elektrikli cihazdan duman çıkarsa?
+*Güvenliyse enerjiyi kesip bildiririm|rapor;Su dökerim|yasak;Kendim açıp tamir ederim|elaleti
+
+@kaynakyangini|Kaynak yangınları|sanayi|yangin
+Kıvılcım uzağa gider: kaynaktan önce yanıcıyı uzaklaştır, söndürücüyü yanında tut.
+- yangin|Kıvılcım, sıcak çapak ve alev yangın başlatır; rüzgâr kıvılcımı uzağa taşır.
+- kutu|Kâğıt, ahşap, sıvı ve diğer yanıcıları kaldırın; kalkmayanı yanmaz battaniyeyle örtün, boşluk ve menfezleri kapatın.
+- sondurucu|Söndürücü hazır olsun; gerekirse bir kişi yangın gözcüsü olarak beklesin.
+- patlayici|İçinde yanıcı sıvı ya da gaz bulunmuş tank ve varile, gaz ölçümü yapılıp izin verilmeden kaynak yapılmaz.
+- kaynak|Tüp ve hortumları alevden ve çapaktan uzakta, arkanızda tutun; ezilmeye karşı koruyun.
+x patlayici|Boş sanılan varili kaynakla kesmek
++ sondurucu|Yanında söndürücü bulundurmak
+x yangin|Talaşlı zeminde kaynak yapmak
++ bariyer|Yanmaz perde kullanmak
+?Eskiden yakıt konmuş varil kesilmeden önce?
+*Gaz ölçümü ve izin gerekir;Sallamak yeter;Boşsa gerekmez
+?Yangın gözcüsü ne yapar?
+*Kıvılcımı izler, hemen söndürür;Kaynakçıya malzeme taşır;Mola verir
+?Kıvılcım için önlem hangisi?
+*Yanmaz perde|bariyer;Karton örtü|kutu;Naylon örtü|uyari
+
+@dusmeonleme|Düşmeye karşı güvenli çalışma|hepsi|kayma
+Engel, yükseklik ve kaygan zemin: düşmelerin üç kaynağı da önlenebilir.
+- uyari|Yabancı bir alanda önce zemini gözünüzle tarayın: takılma ve kayma noktası var mı?
+- kayma|Döküleni hemen temizleyin; temizleyemiyorsanız uyarı işareti ve şerit koyun.
+- ayakkabi|Zemine uygun, kaymaz tabanlı ayakkabı giyin; deri taban ıslak ve yağlı zeminde kayar.
+- kutu|Görüşünüzü kapatan yük taşımayın; yerde kablo, koli, alet bırakmayın.
+- rapor|Açık boşluk, çukur, gevşek paspas ya da korkuluk görürseniz bildirin; yükseklik kenarında dikkatli olun.
+x kutu|Önünü görmeden koli taşımak
++ bariyer|Döküntünün çevresini kapatmak
+x kayma|Islak zeminde koşmak
++ rapor|Üstü açık çukuru bildirmek
+?Temizleyemediğiniz döküntü için?
+*Uyarı işareti koyup bildiririm;Bırakıp giderim;Üstünden atlarım
+?Yağlı zeminde hangisi kayar?
+*Deri taban;Kaymaz kauçuk taban;Hiçbiri
+?Büyük koli önünüzü kapatıyorsa?
+*Bölerim ya da araçla taşırım|onay;Yan bakarak yürürüm|uyari;Hızlanırım|yasak
+
+@vardiya|Vardiyalı çalışmada güvenlik|hepsi|saniye
+Gece vücut uyumak ister: yorgunluk, karanlık ve az kişiyle çalışma riski artırır.
+- saniye|Yorgunluk dikkati azaltır, acil duruma tepkiyi yavaşlatır.
+- goz|Karanlıkta görmek zorlaşır; aydınlatma eksikse bildirin, geçitlerde dikkatli yürüyün.
+- kisi|Her gün aynı saatte, karanlık ve sessiz bir odada, yeterince uyumaya çalışın.
+- alkol|Uyku öncesi alkol, sigara ve kafeinden kaçının; hafif ve düzenli yiyin, hareket edin.
+- arac|Gece dönüşünde uyku bastırırsa araç kullanmayın, güvenli yerde dinlenin ya da başka ulaşım bulun.
+x arac|Uykulu halde direksiyona geçmek
++ saniye|Uyku saatini düzenli tutmak
+x ilac|Yorgunluğu gizleyip makine başına geçmek
++ kisi|Uykunuz bastırınca amire söylemek
+?Vardiyalı çalışmanın başlıca sorunu?
+*Yorgunluk;Fazla güneş;Sıcak yemek
+?Uykuya yardımcı olan hangisi?
+*Karanlık, sessiz oda;Yatmadan kahve;Açık televizyon
+?Dönüş yolunda gözleriniz kapanıyorsa?
+*Güvenli yerde durup dinlenirim|onay;Camı açıp devam ederim|uyari;Hızlanırım|yasak
+
+@yanginonleme|Yangını önleme|hepsi|yangin
+Yangın en kolay başlamadan söndürülür: temizlik, düzgün elektrik ve dikkatli ateşli iş.
+- sigara|Sigara yalnız izin verilen açık yerde içilir, izmarit yanmaz kaba söndürülür.
+- kutu|Yağlı bez, karton, talaş, boş boya kutusu biriktirilmez; yağlı bez kapaklı metal kaba atılır.
+- kimyasal|Boya, tiner, benzin yalnız amacı için, onaylı kapta ve günlük ihtiyaç kadar bulundurulur.
+- elektrik|Kırık priz ve soyulmuş kabloyu bildirin; izinsiz ısıtıcı kullanmayın.
+- sondurucu|Alarm düğmesi ve söndürücünün yerini bilin; yangında önce haber verin, tek başınıza mücadele etmeyin.
+x sigara|Depoda sigara içmek
++ kutu|Yağlı bezi metal kaba atmak
+x elektrik|İzinsiz elektrikli ısıtıcı kullanmak
++ rapor|Soyulmuş kabloyu bildirmek
+?Yangın görünce ilk iş?
+*Alarm vermek;Eşyaları toplamak;Fotoğraf çekmek
+?Yağlı bezler nereye?
+*Kapaklı metal kaba;Köşeye;Karton kutuya
+?Hangisi yangın riskidir?
+*Soyulmuş kablo|elektrik;Kapalı metal kap|kutu;Temiz zemin|onay
+
+@yanginkapisi|Yangın kapıları|hepsi|cikis
+Yangın kapısı ancak kapanabilirse dumanı ve alevi tutar.
+- yangin|Kapı dumanın ve alevin yayılmasını yavaşlatıp kaçışa zaman kazandırır.
+- yasak|Kapıyı takozla, ipe ya da eşyayla açık tutmayın; kapanma düzeneğini bozmayın.
+- kutu|Kapının önü, arkası ve oraya giden yol boş kalır; yakınında yanıcı madde bulunmaz.
+- forklift|Forkliftle kapı ve rayına çarpmamaya dikkat edin; sürgülü kapının rayını temiz tutun.
+- rapor|Kapanmayan ya da hasarlı kapıyı hemen bildirin.
+x yasak|Kapıyı takozla açık tutmak
++ goz|Kapının kendi kapandığını kontrol etmek
+x kutu|Kapının önüne koli yığmak
++ rapor|Hasarlı kapıyı bildirmek
+?Yangın kapısı takozla açık tutulur mu?
+*Hayır;Evet, yazın;Evet, mal taşırken unutulabilir
+?Kapı kendiliğinden kapanmıyorsa?
+*Bildiririm;Açık bırakırım;Sökerim
+?Kapının önünde ne olabilir?
+*Hiçbir şey|onay;Koli|kutu;Palet|forklift
+
+@sondurucusinif|Yangın sınıfları ve söndürücüler|hepsi|sondurucu
+Yanan maddeye uygun söndürücü kullanılmazsa yangın büyüyebilir.
+- yangin|A: katı maddeler (ahşap, kâğıt, kumaş, plastik). B: yanıcı sıvılar (benzin, boya, solvent).
+- patlayici|C: gazlar (LPG, doğalgaz, asetilen); önce güvenliyse gazı kesin. D: metaller (magnezyum gibi), özel toz gerekir.
+- sicak|F: mutfaktaki kızgın yağ; su dökülmez, F tipi söndürücü ya da kapak kullanılır.
+- elektrik|Elektrikli ekipmanda su ve köpük kullanmayın; enerjiyi kesin, CO₂ ya da uygun kuru toz kullanın.
+- sondurucu|Söndürücü yalnız başlangıç yangını içindir: önce alarm ve 112, kaçış yolunuz arkanızda olsun.
+x elektrik|Elektrik yangınına su sıkmak
++ sondurucu|Etiketteki sınıfa bakmak
+x sicak|Kızgın yağa su dökmek
++ cikis|Büyüyen yangından çıkmak
+?Kızgın yağ tutuşursa?
+*Kapak kapatılır ya da F tipi kullanılır;Su dökülür;Üflenir
+?B sınıfı yangın hangisi?
+*Benzin;Kâğıt;Magnezyum
+?Söndürücü ne zaman kullanılır?
+*Yangın küçükken|onay;Her yer dumanken|uyari;Kaçış yolu kapanınca|yasak
+
+@parlayicisivi|Yanıcı sıvı yangınlarını önleme|sanayi|patlayici
+Buhar görünmez ama tutuşur: kapalı kap, havalandırma, topraklama ve ateşten uzaklık.
+- kutu|Sıvıyı orijinal ya da emniyetli, kapağı kapalı kapta tutun.
+- elektrik|Varil ve raflar topraklanır; aktarırken kaplar birbirine bağlanır (statik elektrik).
+- sigara|Yakınında sigara, kaynak, kesme ve başka ateşli iş yapılmaz; havalandırma sağlanır.
+- uyari|Dökülme ve sızıntıyı ortada bırakmayın, hemen temizleyip bildirin.
+- yasak|Temizlikte benzin ya da tiner değil, yanmaz temizleyici kullanın.
+x yasak|Yeri benzinle silmek
++ kutu|Kapağı kapalı tutmak
+x kaynak|Boş varili kaynakla kesmek
++ sondurucu|Yakında uygun söndürücü bulundurmak
+?Varil neden topraklanır?
+*Statik kıvılcımı önlemek için;Paslanmasın diye;Devrilmesin diye
+?Buhar kokusu ağırsa?
+*Ateş kaynaklarını uzak tutup havalandırır, bildiririm;Sigara yakarım;Kapıyı kapatırım
+?Temizlikte hangisi?
+*Yanmaz temizleyici|onay;Benzin|yasak;Tiner|uyari
+
+@iyikoruyucu|İyi bir makine koruyucusu nasıl olur?|sanayi|makine
+Koruyucu teması önlemeli, kolay sökülmemeli ve yeni tehlike yaratmamalıdır.
+- makine|Kesen, ezen, sıkıştıran ve dönen her noktaya el, kol ulaşamamalı.
+- zorunlu|Sağlam bağlanmalı, ancak aletle sökülebilmeli; kolayca devre dışı bırakılamamalı.
+- el|Kendisi keskin kenar ya da sıkışma noktası oluşturmamalı.
+- goz|İşi ve görüşü gereksiz engellememeli; yoksa insanlar sökmeye yönelir.
+- elektrik|Bakım için sökülecekse önce enerji kesilip kilitlenir, iş bitince koruyucu geri takılır.
+x makine|Koruyucuyu bantla geçici tutturmak
++ rapor|Rahatsız eden koruyucuyu bildirmek
+x yasak|Emniyet anahtarını devre dışı bırakmak
++ elektrik|Bakımdan sonra koruyucuyu takmak
+?İyi koruyucu nasıl sökülür?
+*Ancak aletle;Elle hemen;Kendiliğinden
+?Koruyucu işi zorlaştırıyorsa?
+*Bildirip düzeltilmesini isterim;Söker atarım;Açık bırakırım
+?Bakım bitince?
+*Koruyucu geri takılır|makine;Kenara konur|kutu;Ertesi gün takılır|saniye
+
+@kiyafet|İşe uygun kıyafet|hepsi|kisi
+İş kıyafeti ve koruyucu, tehlikeye karşı ilk ve bazen tek engeldir.
+- uyari|Bol ve sarkan giysi dönen makineye kapılabilir.
+- ayakkabi|Sağlam, tercihen burun korumalı iş ayakkabısı giyin; spor ayakkabı yeterli korumaz.
+- eldiven|Eldiveni riske göre seçin; elinizi benzin ya da solventle temizlemeyin. Dönen parçanın yanında eldiven takılmasına dikkat edin.
+- yasak|Yüzük, bileklik, kolye takılıp ağır yaralanmaya yol açar; işte çıkarın.
+- kask|Yukarıdan cisim düşme riskinde baret, göze parça riskinde gözlük takın.
+x yasak|Makine başında kolye takmak
++ ayakkabi|İş ayakkabısı giymek
+x makine|Bol kollu giysiyle tezgâhta çalışmak
++ gozluk|Uygun gözlük kullanmak
+?Dönen makinede tehlikeli olan?
+*Bol, sarkan giysi;Oturan iş tulumu;Toplanmış saç
+?Yüzük ve bileklik?
+*İşte çıkarılır;Eldiven üstüne takılır;Koruma sağlar
+?Ayak için uygun olan?
+*Burun korumalı iş ayakkabısı|ayakkabi;Terlik|yasak;Bez ayakkabı|uyari

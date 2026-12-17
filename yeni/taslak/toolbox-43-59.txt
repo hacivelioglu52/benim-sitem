@@ -180,10 +180,10 @@ x kisi|Arkadaşının ihlaline gülüp geçmek
 
 @benzinbidonu|Güvenli benzin bidonu|hepsi|kutu
 Onaylı emniyet bidonu buharı tutar, basıncı boşaltır ve alevin içeri girmesini önler.
-- kutu|Onaylı bidonlar 5 galona (yaklaşık 19 L) kadar benzin taşır, dağıtır, saklar.
+- kutu|Onaylı bidonlar 5 galona (yaklaşık 19 L) kadar benzin taşır, dağıtır, saklar. Boş bidon içindeki buhar yüzünden dolusundan bile tehlikelidir.
 - uyari|Yaylı kapak bırakılınca kendiliğinden kapanır; iç basınç 5 psi’yi (yaklaşık 0,34 bar) aşınca hafif aralanıp basıncı salar.
 - yangin|Ağızdaki alev tutucu süzgeç alevi dışarıda tutar; sökmeyin, delmeyin, bidona yağ doldurmayın.
-- goz|Kapak, yay ve süzgeci düzenli kontrol edin. Kaynakta birçok işyerinde metal bidon istendiği belirtilir.
+- goz|Kapak, yay ve süzgeci düzenli kontrol edin. Aktarırken statik elektriğe karşı metal kapları birbirine değdirin ya da telle bağlayın.
 - arac|Onaylı bidonla bile otomobil bagajında benzin taşımayın: ısınan bagajda buhar birikir, patlar.
 x kutu|Pet şişede benzin saklamak
 + yangin|Alev tutucuyu yerinde bırakmak
