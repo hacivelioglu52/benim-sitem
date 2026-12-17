@@ -280,3 +280,7 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 ## v241 (17.12.2026)
 - Toolbox: 134 konu (taslak/toolbox-161-185.txt).
 - Mevcut konulara eklenenler: 163 (merdiven kusurları konusuna), 167 (bel), 183 (soğuk algınlığı ilacı), 185 (el aletleri). 164 (lazer) ve 165 (ofis) zaten vardı.
+
+## v242 (17.12.2026)
+- Toolbox: 148 konu (taslak/toolbox-186-212.txt).
+- 187, 186 ile birleşti. Benzeri olduğu için ayrı yapılmayanlar: 194 (KKD), 195 (kaza önleme alışkanlıkları), 200 (kapalı alan), 206 (gürültü), 210 (parlayıcı sıvılar).

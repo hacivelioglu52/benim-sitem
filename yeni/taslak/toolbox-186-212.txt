@@ -1,0 +1,251 @@
+@elektriklialet|Elektrikli el aletleri|hepsi|elektrik
+Çalıştırmadan önce alete, kabloya, fişe ve zemine bakın; koruyucuyu sökmeyin.
+- goz|Fiş, priz, tetik, gövde ve kabloda çatlak, soyulma, yanık var mı? Varsa etiketleyin, kullanmayın.
+- elektrik|Topraklı ya da çift yalıtımlı alet ve kaçak akım rölesi kullanın; el, zemin ve alet kuru olsun.
+- yasak|Testere ve taşlama muhafazasını geriye bağlamayın, çıkarmayın; kör uç ve bıçak kullanmayın.
+- el|Ayar ve uç değişiminde fişi çekin; taşırken parmağınız tetikte olmasın, kablosundan sürüklemeyin.
+- platform|Yüksekte dengeli durun, uzanmayın; gerekiyorsa emniyet kemeri bağlayın.
+x yasak|Muhafazayı “bir kesimlik” açmak
++ elektrik|Uç değiştirirken fişi çekmek
+x kayma|Islak zeminde matkap kullanmak
++ rapor|Kusurlu aleti etiketlemek
+?Uç değiştirmeden önce?
+*Fişi çekerim;Tetiğe basılı tutarım;Gerek yok
+?Kablosu soyulmuş alet?
+*Etiketlenip onarıma gider;Bantsız kullanılır;Islak elle tutulur
+?Elektrik çarpmasına karşı hangisi?
+*Kaçak akım rölesi|elektrik;Uzun kablo|uyari;Metal merdiven|yasak
+
+@yenisaha|Yeni çalışma alanında ilk gün|sanayi|soru
+Yeni yerde önce durumu değerlendirin, plan yapın, sonra çalışın.
+- goz|Alanı dolaşın: tehlikeler, çıkışlar, ilk yardım ve söndürücü nerede?
+- soru|İşinizin anlamadığınız her adımını amirinize sorun.
+- kisi|Yanınızdaki yeni kişiye işin anlatıldığından ve yapabileceğinden emin olun.
+- elaleti|Alet, kablo, merdiven ve iskeleyi kullanmadan kontrol edin.
+- kask|Sahaya baret ve gereken koruyucularla girin.
+x soru|Bilmeden işe girişmek
++ goz|Önce alanı incelemek
+x elaleti|Teslim alınan aleti bakmadan kullanmak
++ soru|Amirine sormak
+?Yeni sahada ilk iş?
+*Durumu ve tehlikeleri değerlendirmek;Hemen en ağır işe başlamak;Telefonla oynamak
+?Anlamadığınız adım varsa?
+*Sorarım;Tahmin ederim;Atlarım
+?Kullanmadan önce neye bakılır?
+*Alet ve ekipmanın sağlamlığına|elaleti;Rengine|soru;Markasına|uyari
+
+@istifleme|Güvenli istifleme|sanayi|kutu
+Sağlam taban, ağır altta, sınırı aşmadan: devrilmeyen istif.
+- kutu|İstifi düz ve sağlam zemine, sağlam palete kurun.
+- zorunlu|Ağır ve büyük olanı alta koyun; kutudaki üst üste sınırına uyun.
+- onay|Kutuları birbirine kilitleyerek dizin; kaymaya yatkın istifi bağlayın ya da sarın.
+- forklift|Raf, zemin ve taşıma aracının ağırlık sınırını aşmayın; yükü yayın.
+- uyari|Eğilmiş istifin yanında durmayın; düzeltin ya da bildirin.
+x uyari|Ağır koliyi en üste koymak
++ kutu|Düz zemine istiflemek
+x yasak|Kırık palet üstüne yük dizmek
++ rapor|Eğik istifi bildirmek
+?Ağır malzeme nereye?
+*Alta;En üste;Kenara asılır
+?Koli üstünde “en çok 3 kat” yazıyorsa?
+*3 katı geçmem;5 kat koyarım;Yazıya bakmam
+?Kilitlenmeyen kare kutular?
+*Bağlanır ya da sarılır|onay;Daha yüksek dizilir|uyari;Yaslanır|kisi
+
+@dermatit|Cilt hastalıkları (dermatit)|hepsi|el
+Kaşıntı ve kızarıklığı önemsemeyin: kimyasal, sürtünme, su ve sıcak cildi bozar.
+- eldiven|İşe uygun eldiven ve temiz koruyucu giysi kullanın.
+- gozyikama|Tahriş edici maddeden önce ve sonra ellerinizi ve açık cildi yıkayın.
+- yasak|Cildi tiner, gazyağı, solvent ya da aşındırıcıyla temizlemeyin; kirli bezle silmeyin.
+- soru|Tanımadığınız maddeye, önlemini öğrenmeden dokunmayın.
+- rapor|Kızarıklık, kabarcık ya da çatlak olursa bildirin, hekime gidin.
+x yasak|Ellerini tinerle yıkamak
++ gozyikama|Temastan sonra yıkamak
+x el|İsiliği önemsememek
++ eldiven|Uygun eldiven giymek
+?Elinizdeki boyayı neyle temizlersiniz?
+*Cilde uygun temizleyiciyle;Tinerle;Benzinle
+?Geçmeyen kızarıklık?
+*Bildirip hekime giderim;Kaşırım;Saklarım
+?Koruyan hangisi?
+*Uygun eldiven|eldiven;Kirli bez|uyari;Solvent|yasak
+
+@havadakiyuk|Havadaki yük tehlikelidir|sanayi|vinc
+Yük havadaysa tehlikelidir: altında durulmaz, üstünden insan geçirilmez.
+- vinc|Kaldırılan yükün altında ve yolunda kimse bulunmaz; işaretli alana girmeyin.
+- kisi|Operatöre tek bir kişi, standart el işaretleriyle işaret verir.
+- goz|İşaretçi operatörü görmeli, operatör de onu görmeli.
+- el|Yükü elle değil yönlendirme halatıyla, kaçış yolunuz açıkken yönlendirin.
+- yasak|Yük, insanların başı üzerinden geçirilmez.
+x vinc|Yükün altından kestirmek
++ kisi|Tek işaretçiyle çalışmak
+x uyari|Herkesin aynı anda işaret vermesi
++ bariyer|Alanı kapatmak
+?Operatöre kim işaret verir?
+*Görevli tek kişi;Herkes;En yakındaki yaya
+?Yük insan üstünden geçer mi?
+*Hayır;Evet, hızlıysa;Evet, baretliyse
+?Yük nasıl yönlendirilir?
+*Yönlendirme halatıyla|onay;Altına girip omuzla|yasak;Üstüne binip|uyari
+
+@akusarji|Akü şarjı ve takviye|sanayi|asindirici
+Aküde asit, patlayıcı hidrojen ve kısa devre tehlikesi vardır.
+- siper|Akü yanında gözlük ya da yüz siperi takın; bir damla asit gözü yakar.
+- patlayici|Havalandırılan yerde şarj edin; yakında sigara, alev ve kıvılcım olmasın.
+- yasak|Akünün üstüne alet ve metal koymayın: kısa devre yapar.
+- elektrik|Takviyede voltajlar aynı olsun; önce artılar bağlanır, son eksi ucu boş aküye değil araç şasisine.
+- kisi|Akü ağırdır: taşıma kayışı kullanın, belinizi bükmeden kaldırın.
+x sigara|Şarj yerinde sigara içmek
++ siper|Yüz siperi takmak
+x yasak|Akü üstüne anahtar bırakmak
++ cikis|Kapıyı, havalandırmayı açık tutmak
+?Şarj sırasında çıkan gaz?
+*Patlayıcı hidrojen;Oksijen tüpü gazı;Zararsız buhar
+?Takviyede son bağlantı?
+*Araç şasisine;Boş akünün artısına;Dolu akünün artısına
+?Akü yanında?
+*Gözlük/siper|siper;Açık alev|yasak;Metal alet üstüne|uyari
+
+@elektriktesti|Elektrik testi ve enerji verme|sanayi|elektrik
+Enerji vermeden önce alan boşaltılır, işaretlenir ve görev bellidir.
+- kisi|Testi yetkin kişi yapar ya da gözetir.
+- bariyer|İlgisiz kişiler uzaklaştırılır, barikat ve uyarı konur.
+- zorunlu|Enerjilenecek pano ve devreler belirlenir ve işaretlenir; istenmeyen devreler kilitlenir.
+- soru|Acil durumda testin nasıl durdurulacağını herkes bilir.
+- onay|Test bitince enerji kesilir, biriken yük boşaltılır, sonra işaretler kaldırılır.
+x yasak|Haber vermeden enerji vermek
++ bariyer|Alanı barikatlamak
+x uyari|Uyarı etiketini erken sökmek
++ eldiven|Yalıtkan eldiven ve gözlük kullanmak
+?Enerji vermeden önce?
+*Alan boşaltılır, işaretlenir;Herkes panoya toplanır;Kapaklar sökülür
+?Test bitince?
+*Enerji kesilip yük boşaltılır;Açık bırakılır;Hemen dokunulur
+?Testi kim yapar?
+*Yetkin personel|kisi;Ziyaretçi|yasak;Kim boşsa|soru
+
+@vinchat|Vinç ve enerji hatları|sanayi|elektrik
+Bom hatta değmeden de akım atlayabilir: mesafeyi koruyun.
+- goz|İşi planlarken hatların yerini ve gerilimini belirleyin.
+- elektrik|Mümkünse enerjiyi kestirin; kesildiğinden emin olmadan hat canlı sayılır.
+- vinc|Bom, halat ve yük hattan en az 3 m uzakta kalsın; yüksek gerilimde daha fazlası gerekir.
+- kisi|Bir gözcü yalnız mesafeyi izler ve dur işareti verir.
+- yasak|Hat altında vinç kurmayın; temas olursa kimse araca ya da yüke dokunmaz, 112 ve elektrik idaresi aranır.
+x vinc|Hat altında bom kaldırmak
++ kisi|Gözcüyle çalışmak
+x soru|“Kesiktir herhalde” demek
++ rapor|Enerjiyi kestirmek
+?Hatta en az mesafe?
+*3 m (gerilime göre artar);30 cm;Fark etmez
+?Vinç hatta değerse yerdekiler?
+*Uzak durur, 112’yi aratır;Koşup aracı tutar;Yükü çeker
+?Mesafeyi kim izler?
+*Görevli gözcü|kisi;Kimse|yasak;Yoldan geçen|soru
+
+@ilkyardimhazirlik|İlk yardıma hazır olmak|hepsi|ilkyardim
+Kaza olmadan önce kim, ne, nerede bilinsin.
+- kisi|İşyerinde ilkyardımcı kim? Çok tehlikelide her 10, tehlikelide 15, az tehlikelide 20 çalışana en az bir.
+- ilkyardim|İlk yardım dolabının yerini bilin; kullanılan malzeme tamamlatılır.
+- toplanma|112 ve açık adres görünür yerde olsun; ambulansı karşılayacak biri çıksın.
+- yasak|Gerekmedikçe yaralıyı oynatmayın, yiyecek içecek vermeyin; eğitimsizseniz müdahaleyi ilkyardımcıya bırakın.
+- rapor|Küçük yaralanmayı da bildirin ve kaydettirin.
+x yasak|Düşen kişiyi hemen ayağa kaldırmak
++ ilkyardim|112’yi aramak
+x soru|Küçük kesiği kimseye söylememek
++ kisi|İlkyardımcıyı çağırmak
+?Ciddi kanamada ilk yapılacak?
+*Yara üzerine baskı;Su içirmek;Yaralıyı yürütmek
+?Düşen kişi hareket edemiyorsa?
+*Oynatmadan 112’yi ararım;Sürüklerim;Otururum der kaldırırım
+?Küçük yaralanma?
+*Bildirilir|rapor;Saklanır|yasak;Unutulur|soru
+
+@eldivensecimi|Doğru eldiveni seçmek|hepsi|eldiven
+Her tehlikeye tek eldiven yoktur.
+- eldiven|Pamuk: hafif iş ve ter; kesmeye karşı zayıftır.
+- sicak|Deri: aşınma, delinme ve kıvılcıma karşı; kimyasala uygun değildir.
+- kimyasal|Kauçuk, nitril, neopren, PVC: sıvı ve kimyasal için; maddeye göre güvenlik bilgi formundan seçin.
+- elaleti|Kesilmeye dayanıklı lifli ya da metal örgü eldiven: bıçak ve sac işinde.
+- goz|Yırtık, delik eldiveni değiştirin; dönen makinede eldiven kapılabilir.
+x eldiven|Asitle bez eldiven kullanmak
++ goz|Eldiveni takmadan kontrol etmek
+x makine|Matkapta bol eldivenle çalışmak
++ kimyasal|Maddeye uygun eldiven seçmek
+?Kimyasal sıvı için?
+*Uygun kauçuk eldiven;Pamuk eldiven;Deri eldiven
+?Kıvılcımlı işte?
+*Deri;İnce plastik;Islak bez
+?Delik eldiven?
+*Değiştirilir|onay;Kullanılır|yasak;Ters giyilir|uyari
+
+@betonduvar|Beton ve duvar işleri|sanayi|uyari
+Erken sökülen kalıp, desteksiz duvar ve açık demir ucu öldürür.
+- uyari|Kalıp ve payandalar, yetkili onayı olmadan erken sökülmez.
+- kazi|Desteksiz yeni duvarın devrilme alanına girmeyin; alan şeritle sınırlanır, gerekirse payanda vurulur.
+- zorunlu|Açık inşaat demiri uçlarına koruyucu başlık takılır.
+- vinc|Beton kovasına binilmez, altında çalışılmaz.
+- platform|Yüksekte ve dikey demir işinde düşme koruması; beton pompalarken baret ve yüz koruması.
+x uyari|Kalıbı erken sökmek
++ zorunlu|Demir uçlarını kapatmak
+x vinc|Kovayla yukarı çıkmak
++ bariyer|Duvar alanını sınırlamak
+?Açık demir uçları?
+*Başlıkla kapatılır;Böyle kalır;Basamak yapılır
+?Beton kovasına binilir mi?
+*Asla;Evet, kısa mesafe;Evet, boşken
+?Kalıp ne zaman sökülür?
+*Yetkili onaylayınca|onay;Vakit kalınca|saniye;Malzeme gerekince|uyari
+
+@isitici|Portatif ısıtıcılar|hepsi|sicak
+İzinsiz, kontrolsüz ısıtıcı yangın ve zehirlenme kaynağıdır.
+- zorunlu|Isıtıcı yalnız izinle ve üretici talimatına göre kullanılır; önce hasar kontrolü yapılır.
+- yangin|Yanıcıdan, branda ve perdeden uzak tutun; brandalar savrulmayacak gibi bağlanır.
+- kayma|Devrilmeyecek, düz, yanmaz bir yüzeye koyun.
+- kimyasal|Yakıtlı ısıtıcı oksijen tüketir, karbon monoksit çıkarır: havalandırma şart.
+- sondurucu|Yakında söndürücü olsun; başında kimse yokken çalıştırmayın.
+x yangin|Isıtıcıda bez kurutmak
++ goz|Kullanmadan önce kontrol etmek
+x uyari|Kapalı odada yakıtlı ısıtıcıyla uyumak
++ sondurucu|Yanına söndürücü koymak
+?Yakıtlı ısıtıcının gizli tehlikesi?
+*Karbon monoksit;Fazla nem;Gürültü
+?Branda yanında?
+*Uzak tutulur ve sabitlenir;Brandaya dayanır;Üstü örtülür
+?Başında kimse yoksa?
+*Kapatılır|onay;Açık kalır|uyari;Kısık bırakılır|sicak
+
+@iskele|İskele güvenliği|sanayi|platform
+Kontrolsüz iskeleye çıkılmaz: her gün, kullanmadan önce bakın.
+- goz|Ayak, bağlantı, kelepçe, çapraz, korkuluk ve platform tam mı?
+- zorunlu|Platform tam döşeli, sabit ve korkuluklu olsun; kurulum ve değişiklik yetkili ekibindir.
+- kutu|İskeleyi aşırı yüklemeyin, malzeme biriktirmeyin.
+- uyari|Fırtına ve kuvvetli rüzgârda çıkmayın; buz ve karı temizleyin.
+- arac|Araçla çarpmaya karşı koruyun; eksik parçayı kendiniz sökmeyin, takmayın, bildirin.
+x yasak|Korkuluğu söküp çalışmak
++ goz|Çıkmadan önce kontrol etmek
+x kutu|Platforma malzeme yığmak
++ rapor|Eksik parçayı bildirmek
+?İskele ne sıklıkla kontrol edilir?
+*Her gün, kullanmadan önce;Yılda bir;Devrilince
+?Fırtınada?
+*Çalışılmaz, inilir;Hızlı bitirilir;Brandayla devam edilir
+?Kim değiştirir?
+*Yetkili kurulum ekibi|kisi;İhtiyacı olan|yasak;Kimse bakmaz|soru
+
+@cocuklar|Sahada çocuk güvenliği|hepsi|kisi
+Çocuk tehlikeyi bilmez: çalışma alanına ulaşamamalı.
+- bariyer|Alanı kapatın, kazı ve boşlukları çevirin; çocuk görürseniz işi durdurup çıkarın.
+- elektrik|Elektrikli ekipmanı kapatıp kilitleyin.
+- merdiven|Merdiveni tırmanılabilecek yerde bırakmayın.
+- yangin|Benzin, kimyasal ve kesici aletleri kilitli tutun.
+- arac|Aracı el frenine alıp anahtarı çıkarın; iş makinesinin kepçesini yere indirin.
+x yasak|Anahtarı makinede bırakmak
++ bariyer|Alanı kilitlemek
+x kimyasal|Tineri açıkta bırakmak
++ arac|Kepçeyi yere indirmek
+?Sahada çocuk görürseniz?
+*İşi durdurur, güvenle çıkarırım;İzlemesine izin veririm;Aldırmam
+?Mesai sonunda makine?
+*Kepçe yerde, anahtar alınmış;Kepçe havada;Anahtar üstünde
+?Merdiven?
+*Kaldırılıp kilitlenir|onay;Duvara dayalı kalır|merdiven;Kapıya bırakılır|uyari
