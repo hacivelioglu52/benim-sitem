@@ -67,12 +67,12 @@ window.Toolbox=(function(){
   var KAT=[
     ['Yangın, yanıcılar ve kaynak','kaynak lpg benzin benzinbidonu galvaniz kaynakyangini yanginonleme yanginkapisi sondurucusinif parlayicisivi boskap yangingozcusu alevgeritepme isitici asetilen aracyangini'],
     ['Elektrik','yuksekvoltaj uzatmakablosu carpilma temelelektrik carpilmailkyardim kilitleme santiyeelektrik elektriklialet elektriktesti vinchat kablotamiri statik uzatmalambasi jenerator havaihat'],
-    ['Yüksekte çalışma, düşme ve zemin','yuzey merdiven platform basyaralanma ucnokta merdivenyol korkuluk dusencisim dusmeonleme ismakinesi merdivenkontrol emniyetkemeri iskele geriyuru dosemebosluk'],
+    ['Yüksekte çalışma, düşme ve zemin','yuzey merdiven platform basyaralanma ucnokta merdivenyol korkuluk dusencisim dusmeonleme ismakinesi merdivenkontrol emniyetkemeri iskele geriyuru dosemebosluk dususdurdurma ankraj'],
     ['Kimyasal, gaz ve kapalı alan','karbonmonoksit aseton metalsivi gazlar benzen metilenklorur izosiyanat sulfurik kapalialan cozucu solunum yikamatanki yarimyuz kapaligiris camelyafi kartuslumaske akusarji dermatit asindirici kumlama havalandirma azot'],
     ['Makine ve el aletleri','makine elaleti atolye enjeksiyon elaleti2 dairetestere makinekoruyucu iyikoruyucu cekic basinclihava makinedusun takimcantasi havalialet ekipmanrapor buharyikama hortumsavrulma bicak uzuvkopmasi titresim'],
-    ['Kaldırma, araç ve iş makinesi','ekipman aracbakimi forkliftolum vincbom ikikere forkliftkaldirma torba ceptelefonu palet istifleme havadakiyuk dengeagirligi agirekipman yolhava betonpompasi sahatrafigi vincisareti'],
+    ['Kaldırma, araç ve iş makinesi','ekipman aracbakimi forkliftolum vincbom ikikere forkliftkaldirma torba ceptelefonu palet istifleme havadakiyuk dengeagirligi agirekipman yolhava betonpompasi sahatrafigi vincisareti vincguvenligi zincirvinc takozlama'],
     ['KKD: göz, kulak, baş','gozluk kkd gorus gozyaralanma isitme lazer gunesgozlugu gurultuseviye isitme2 eller gozemniyet kiyafet baret isayakkabisi eldivensecimi kulaksecimi kkdson kulaktikaci'],
-    ['Sağlık, ergonomi ve ofis','alkol algin sogukhava kanyolu stres asirisicak tatil bel ofis ofisuygulama ofisyaralanma vardiya bilgisayar tekrarhareket hayvanbocek kusgribi'],
+    ['Sağlık, ergonomi ve ofis','alkol algin sogukhava kanyolu stres asirisicak tatil bel ofis ofisuygulama ofisyaralanma vardiya bilgisayar tekrarhareket hayvanbocek kusgribi surucubel'],
     ['Acil durum ve ilk yardım','kacis gozyikama acilhazirlik deprem ilkyardimhazirlik'],
     ['Tertip, işaret ve şantiye','isaret barikat kazi tertip tertip2 koridor civilitahta betonduvar cocuklar trafikyonlendirme dorttehlike'],
     ['Davranış, kaza ve güvenlik kültürü','saniye ramak kazalar sifir ucuz yeniisci ucoge ramakneyapmali kazaraporlama tehlikebilinci tutum cirpinmak arkadasgozet guvensizhareket pismanlik riskalma yaziliprogram herkessorumlu tutumdavranis kararin kazaegilimi esaka kazamaliyeti onaliskanlik yesilel yenisaha oneri sagduyu amireiletme']
@@ -107,10 +107,57 @@ window.Toolbox=(function(){
     ana.appendChild(E('p','not','Metinler kısa özetlerdir; firmaya özel durum için eğitimi veren uzman kontrol eder. Hiçbir şey kaydedilmez.'));
   }
 
+  /* ---------- vinç el işaretleri (Sağlık ve Güvenlik İşaretleri Yönetmeliği, Ek-9) ----------
+     İşaretçi karşıdan görünür: onun SAĞ kolu resmin SOLUNDADIR. */
+  function figur(tur,boy){
+    var K='#1f2d3d', T='#e8710a', O='#1565c0';
+    function cz(d,r,w){ return '<path d="'+d+'" fill="none" stroke="'+r+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'; }
+    function uc(x,y,a){ var r=a*Math.PI/180; function n(u,v){ return (x+u*Math.cos(r)-v*Math.sin(r)).toFixed(1)+' '+(y+u*Math.sin(r)+v*Math.cos(r)).toFixed(1); }
+      return '<path d="M'+n(6,0)+'L'+n(-4,-6)+'L'+n(-4,6)+'Z" fill="'+O+'"/>'; }
+    function el(x,y){ return '<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="#f2c29b" stroke="'+K+'" stroke-width="1.5"/>'; }
+    function kol(n){ var son=n[n.length-1]; return cz('M'+n.map(function(p){ return p[0]+' '+p[1]; }).join('L'),K,6)+el(son[0],son[1]); }
+    var yan=tur==='ileri'||tur==='geri';
+    var h=cz(yan?'M58 88L54 132M58 88L66 132':'M60 86L47 132M60 86L73 132',K,7);
+    h+=yan?'<path d="M50 38h15l2 50H49z" fill="'+T+'"/>':'<path d="M46 38h28l-3 50H49z" fill="'+T+'"/>';
+    h+='<circle cx="'+(yan?58:60)+'" cy="25" r="10" fill="#f2c29b" stroke="'+K+'" stroke-width="1.5"/>';
+    var bx=yan?58:60; h+='<path d="M'+(bx-12)+' 21a12 11 0 0 1 24 0z" fill="#f4c20d" stroke="'+K+'" stroke-width="1.5"/>';
+    if(yan) h+='<circle cx="63" cy="26" r="1.6" fill="'+K+'"/>';
+    var R=[46,44], L=[74,44], sagAsagi=kol([R,[39,65],[38,86]]), solAsagi=kol([L,[81,65],[82,86]]), yuk=kol([R,[37,27],[36,8]]);
+    if(tur==='baslat') h+=kol([R,[29,44],[11,44]])+kol([L,[91,44],[109,44]]);
+    else if(tur==='dur') h+=yuk+solAsagi;
+    else if(tur==='tamam') h+=kol([R,[33,62],[56,57]])+kol([L,[87,62],[64,57]]);
+    else if(tur==='kaldir') h+=yuk+solAsagi+cz('M23 4C10 12 14 28 28 25',O,3)+uc(28,25,-12);
+    else if(tur==='indir') h+=kol([R,[34,66],[28,88]])+solAsagi+cz('M13 86C6 100 18 110 32 104',O,3)+uc(32,104,-22);
+    else if(tur==='dusey') h+=kol([R,[34,52],[54,45]])+kol([L,[86,74],[66,82]])+cz('M60 53V73',O,3)+uc(60,51,-90)+uc(60,75,90);
+    else if(tur==='yatay') h+=kol([R,[30,64],[35,54]])+kol([L,[90,64],[85,54]])+cz('M46 58H74',O,3)+uc(44,58,180)+uc(76,58,0);
+    else if(tur==='sag') h+=kol([R,[29,44],[13,44]])+solAsagi+cz('M34 60H12',O,4)+uc(11,60,180);
+    else if(tur==='sol') h+=sagAsagi+kol([L,[91,44],[107,44]])+cz('M86 60H108',O,4)+uc(109,60,0);
+    else if(tur==='acil') h+=yuk+kol([L,[83,27],[84,8]]);
+    else if(tur==='ileri') h+=kol([[57,44],[60,66],[90,62]])+cz('M94 48C90 34 80 32 72 36',O,3.5)+uc(71,37,150);
+    else if(tur==='geri') h+=kol([[57,44],[60,66],[86,66]])+cz('M80 52C92 44 102 46 108 56',O,3.5)+uc(109,58,58);
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 138" width="'+boy+'" height="'+Math.round(boy*1.15)+'">'+h+'</svg>';
+  }
+  var ISARET={vincisareti:[
+    ['baslat','BAŞLAT','Hazır ol: iki kol yana yatay, avuçlar öne.'],
+    ['dur','DUR','Sağ kol yukarıda, avuç içi öne.'],
+    ['tamam','TAMAM (işlem bitti)','İki el göğüs hizasında birleşik.'],
+    ['kaldir','KALDIR','Sağ kol yukarıda, avuç öne; yavaşça daire çizer.'],
+    ['indir','İNDİR','Sağ kol aşağıda, avuç içe; yavaşça daire çizer.'],
+    ['dusey','DÜŞEY MESAFE','Eller alt alta; aradaki açıklık kalan mesafeyi gösterir.'],
+    ['ileri','İLERİ (yandan görünüş)','Avuçlar yukarı; iki ön kol yavaşça gövdeye doğru gelir.'],
+    ['geri','GERİ (yandan görünüş)','Avuçlar aşağı; iki ön kol yavaşça gövdeden uzaklaşır.'],
+    ['sag','SAĞA (işaretçinin sağı)','Sağ kol yatay, avuç aşağı; sağa küçük hareketler.'],
+    ['sol','SOLA (işaretçinin solu)','Sol kol yatay, avuç aşağı; sola küçük hareketler.'],
+    ['yatay','YATAY MESAFE','Eller yan yana açık; aradaki açıklık mesafeyi gösterir.'],
+    ['acil','ACİL DUR','İki kol yukarıda, avuçlar öne. Herkes verebilir.']
+  ]};
+  var ISARETNOT='İşaretçi size dönüktür; “sağ” ve “sol” onun sağı ve solu. Hareketin hızlı yapılması HIZLI, yavaş yapılması YAVAŞ demektir.';
+
   /* ---------- telefon gösterimi ---------- */
   function slaytlar(k){
     var S=[{t:'kapak'}];
     k.md.forEach(function(m,i){ S.push({t:'madde',n:i+1,ik:m[0],x:m[1]}); });
+    (ISARET[k.id]||[]).forEach(function(x,i,L){ S.push({t:'isaret',n:i+1,say:L.length,x:x}); });
     S.push({t:'dy'});
     k.q.forEach(function(q,i){ S.push({t:'soru',n:i+1,q:q,qi:i}); });
     S.push({t:'son'});
@@ -121,6 +168,7 @@ window.Toolbox=(function(){
     function buyuk(i){ var d=E('div'); d.innerHTML=ik(i,150); d.style.margin='6px auto'; return d; }
     if(s.t==='kapak'){ c.appendChild(buyuk(k.i)); var b=E('b',null,k.ad); b.style.fontSize='1.4em'; c.appendChild(b); c.appendChild(E('p',null,k.oz)); }
     else if(s.t==='madde'){ c.appendChild(E('span','not','Madde '+s.n+' / '+k.md.length)); c.appendChild(buyuk(s.ik)); var p=E('p',null,s.x); p.style.fontSize='1.25em'; p.style.lineHeight='1.4'; c.appendChild(p); }
+    else if(s.t==='isaret'){ c.appendChild(E('span','not','El işareti '+s.n+' / '+s.say)); var fg=E('div'); fg.innerHTML=figur(s.x[0],180); fg.style.margin='6px auto'; c.appendChild(fg); var ia=E('b',null,s.x[1]); ia.style.cssText='display:block;font-size:1.35em'; c.appendChild(ia); c.appendChild(E('p',null,s.x[2])); c.appendChild(E('p','not',ISARETNOT)); }
     else if(s.t==='dy'){ var h=E('b',null,'Doğru mu, yanlış mı?'); c.appendChild(h); var g=E('div'); g.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px';
       k.dy.forEach(function(x){ var d=E('div'); d.style.cssText='border:3px solid '+(x[0]?G:R)+';border-radius:10px;padding:8px;position:relative'; d.innerHTML=ik(x[1],60); var bd=E('span'); bd.innerHTML=ik(x[0]?'onay':'hata',24); bd.style.cssText='position:absolute;top:4px;right:4px'; d.appendChild(bd); var t=E('div',null,x[2]); t.style.fontSize='.92em'; d.appendChild(t); g.appendChild(d); }); c.appendChild(g); }
     else if(s.t==='soru'){ c.appendChild(E('span','not','Soru '+s.n+' / '+k.q.length)); if(s.q.i){ var im=E('div'); im.innerHTML=ik(s.q.i,110); c.appendChild(im); } var q=E('p',null,s.q.s); q.style.cssText='font-weight:700;font-size:1.15em'; c.appendChild(q);
@@ -142,6 +190,7 @@ window.Toolbox=(function(){
     k.md.forEach(function(m){ h+='<div class="md">'+ik(m[0],52)+'<span>'+esc(m[1])+'</span></div>'; });
     h+='<div class="dy">'+k.dy.map(function(x){ return '<div class="'+(x[0]?'d':'y')+'"><span class="b">'+ik(x[0]?'onay':'hata',22)+'</span>'+ik(x[1],52)+'<br>'+esc(x[2])+'</div>'; }).join('')+'</div>';
     h+='<p class="imza">Katılanların adı soyadı ve imzası için “Toolbox eğitim katılım tutanağı” kullanılır.</p></section>';
+    if(ISARET[k.id]) h+='<section><h1>'+esc(k.ad)+' — İşaretler</h1><p>'+esc(ISARETNOT)+'</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">'+ISARET[k.id].map(function(x){ return '<div style="border:1px solid #888;border-radius:8px;padding:4px;text-align:center;font-size:12px">'+figur(x[0],120)+'<br><b>'+esc(x[1])+'</b><br>'+esc(x[2])+'</div>'; }).join('')+'</div></section>';
     h+='<section><div class="ust">'+ik('soru',60)+'<div><h1>'+esc(k.ad)+' — Sorular</h1><div>Ad Soyad: ________________________ &nbsp; Tarih: ____/____/______</div></div></div>';
     k.q.forEach(function(q,i){ h+='<div class="so"><b>'+(i+1)+'. '+esc(q.s)+'</b>'+(q.i?'<div>'+ik(q.i,70)+'</div>':'')+'<div class="sec">'+q.o.map(function(o,oi){ return '<div'+(cevapli&&oi===q.d?' class="dg"':'')+'>'+(o[1]?ik(o[1],56)+'<br>':'')+HARF[oi]+') '+esc(o[0])+'</div>'; }).join('')+'</div></div>'; });
     if(cevapli) h+='<p class="cv">Doğru cevaplar: '+k.q.map(function(q,i){ return (i+1)+'-'+HARF[q.d]; }).join(' &nbsp; ')+'</p>';
@@ -167,5 +216,5 @@ window.Toolbox=(function(){
     var pr=E('button','dugme','A4 yazdır (konu + resimli sorular)'); pr.type='button'; pr.addEventListener('click',function(){ yazdir(k,cc.checked); });
     var kt=E('a','dugme','Katılım formu hazırla'); kt.href='#katilim'; b2.appendChild(pr); b2.appendChild(kt);
   }
-  return {liste:liste,konu:konu,ik:ik,IK:IK};
+  return {liste:liste,konu:konu,ik:ik,IK:IK,figur:figur,ISARET:ISARET};
 })();

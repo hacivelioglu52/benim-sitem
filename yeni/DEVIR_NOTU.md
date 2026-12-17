@@ -298,3 +298,8 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 - Kullanıcı isteğiyle "Düğümlü halatla tekneye geçiş" (halattransfer) konusu çıkarıldı.
 - Toolbox 279–308 arasından 20 dosya eklendi: 8 yeni konu (toplam 183). Taslak: `taslak/toolbox-279-308.txt`.
 - Aynı konu olduğu için ayrı açılmayanlar: 280 (kazı), 283 (KKD), 290–291 (işitme), 292 (merdiven), 294–295 (LOTO), 300 (aşırı sıcak), 306–307 (yükseltici platform). 301–302 ve 303–305 birleştirildi.
+
+## v246
+- "Vinçte el işaretleri" konusuna 12 çizimli işaret eklendi (Sağlık ve Güvenlik İşaretleri Yönetmeliği Ek-9'a göre; kod `toolbox.js` içinde `figur` ve `ISARET`). Telefon gösteriminde ve A4'te çıkar.
+- Toolbox 309–327 (19 dosya): 6 yeni konu (toplam 189). Taslak: `taslak/toolbox-309-327.txt`.
+- Açılmayanlar: 309, 311–313, 320–325 (aynı konu var). 318 ve 319 dosyalarında resim dışında neredeyse metin yok.

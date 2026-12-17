@@ -57,7 +57,7 @@ Tek işaretçi, ortak işaretler; anlaşılmayan işarette yük durur.
 - kisi|Operatöre işareti yalnız görevlendirilmiş işaretçi versin.
 - rapor|Kaldırmadan önce kullanılacak el işaretlerini birlikte gözden geçirin; işaret levhası görünür olsun.
 - goz|Operatör ve işaretçi birbirini görsün; görüş kaybolursa hareket durur ya da telsiz kullanılır.
-- uyari|Acil DUR işaretini herkes verebilir; operatör hemen uyar.
+- uyari|Acil DUR işaretini (iki kol yukarıda) herkes verebilir; operatör hemen uyar.
 - yasak|İşaret anlaşılmıyorsa hareket etmeyin; tahminle iş yapmayın.
 x kisi|Aynı anda iki kişinin işaret vermesi
 + rapor|İşaretleri önceden konuşmak

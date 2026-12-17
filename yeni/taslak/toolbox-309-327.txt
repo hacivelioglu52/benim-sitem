@@ -1,0 +1,107 @@
+@surucubel|Operatör ve sürücüde bel sağlığı|hepsi|arac
+Koltuğu ayarlayın, engebede yavaş sürün, araçtan atlamayın.
+- onay|Koltuğu mesafe, sırt desteği ve kilonuza göre ayarlayın; uzanmadan ve dönmeden görebilin.
+- goz|Koltuk süspansiyonu, lastik ve frendeki arızayı bildirin.
+- arac|Bozuk zeminde yavaş sürün; kumandaları yumuşak kullanın.
+- saniye|Uzun süre aynı pozisyonda oturmayın; uygun aralarda inip hareket edin.
+- merdiven|Araçtan atlamayın; yüzünüz araca dönük, tutunarak inin.
+x yasak|Kabinden atlamak
++ onay|Koltuğu işe başlamadan ayarlamak
+x arac|Çukurlu yolda hızlanmak
++ rapor|Bozuk koltuğu bildirmek
+?Koltuk ne zaman ayarlanır?
+*Sürmeye başlamadan;Ağrı başlayınca;Hiçbir zaman
+?Araçtan nasıl inilir?
+*Tutunarak, yüzüm araca dönük|merdiven;Atlayarak|yasak;Koşarak|uyari
+?Bel ağrısını ne artırır?
+*Bozuk zeminde hızlı sürmek;Koltuğu ayarlamak;Kısa mola vermek
+
+@vincguvenligi|Vinç güvenliği|sanayi|vinc
+Yetkili operatör, sağlam zemin, yük tablosu; yükün altında kimse yok.
+- kisi|Vinci yalnız eğitimli ve yetkili kişi kullansın; işaretçi belli olsun.
+- goz|Kullanmadan önce vinci, halatı, sapanı ve kancayı kontrol edin.
+- onay|Vinci sağlam zemine kurun, ayakları yük tablosuna göre açın, alanı bariyerle kapatın.
+- rapor|Yük ağırlığını ve yük tablosunu bilin; kapasiteyi aşmayın, önce az kaldırıp dengeyi deneyin.
+- yasak|Yükü insanların üzerinden geçirmeyin; elektrik hattına yaklaşmayın.
+x yasak|Askıdaki yükün altında durmak
++ onay|Ayakları tam açmak
+x uyari|Ağırlığı tahmin edip kaldırmak
++ goz|Sapanı önceden kontrol etmek
+?Yük kaldırılınca önce ne yapılır?
+*Az kaldırıp denge kontrol edilir;Hızla yükseltilir;İnsanların üstünden döndürülür
+?Kapasite nereden öğrenilir?
+*Yük tablosundan|rapor;Göz kararıyla|goz;Önceki işten|soru
+?Elektrik hattı yakınsa?
+*Güvenli mesafe sağlanmadan çalışılmaz;Dikkatlice devam edilir;Bom hızlı geçirilir
+
+@zincirvinc|El ile çalışan zincirli vinç (caraskal)|sanayi|vinc
+Ağırlığı bilin, kapasiteyi aşmayın, kola ek takmayın.
+- goz|Kanca, zincir, dişli ve kolda eğilme, çatlak, uzama arayın; varsa kullanmayın.
+- rapor|Yükün ağırlığını ve vincin kapasitesini bilin; bağlandığı noktanın da taşıyacağından emin olun.
+- yasak|Kola boru takmayın, kolu iki kişi çekmeyin.
+- onay|Yükü kancanın tam altına alın; sarsmadan, yavaş kaldırın, zinciri keskin kenara sürtmeyin.
+- uyari|Asılı yükü yalnız bırakmayın; altına girmeyin.
+x yasak|Kola boru geçirmek
++ goz|Zinciri önceden kontrol etmek
+x el|Yük zinciriyle parçayı sarmak
++ onay|Askı sapanı kullanmak
+?Kol çok zor çekiliyorsa?
+*Aşırı yük vardır, dururum;İkinci kişiyi çağırırım;Kola boru takarım
+?Eğik kanca görürsem?
+*Kullanmaz, bildiririm|rapor;Düzeltip kullanırım|elaleti;Dikkatli kullanırım|uyari
+?Asılı yük?
+*Altına girilmez;Altında çalışılır;Yalnız bırakılabilir
+
+@dususdurdurma|Düşmeyi önleme ve durdurma|sanayi|platform
+Önce korkuluk; olmuyorsa kenara ulaştırmayan bağlantı, o da olmuyorsa düşüş durdurucu.
+- bariyer|Önce korkuluk ya da bariyer gibi toplu koruma isteyin.
+- onay|Mümkünse halat boyu sizi kenara ulaştırmayacak şekilde bağlanın.
+- platform|Düşüş riski varsa bel kemeri değil, paraşüt tipi tam vücut kemeri kullanın.
+- zorunlu|Düşüş durdururken enerji sönümleyicili halat kullanın, sağlam ankraja bağlanın; aşağıda yeterli boşluk olsun.
+- goz|Kemer, dikiş, toka ve halkaları her kullanımdan önce kontrol edin; D halkası sırtta, kürek kemikleri arasında olsun.
+x yasak|Düşüş riskinde yalnız bel kemeri takmak
++ bariyer|Korkuluk kurmak
+x uyari|Yıpranmış kemeri kullanmak
++ goz|Takmadan önce kontrol etmek
+?İlk tercih hangisi?
+*Korkuluk gibi toplu koruma;Yalnız bel kemeri;Dikkatli olmak
+?Düşüş durdurmada hangi kemer?
+*Paraşüt tipi;Bel tipi;Alet kemeri
+?Sırttaki D halkası nerede olur?
+*Kürek kemikleri arasında;Belin altında;Bacakta
+
+@ankraj|Ankraj (bağlantı noktası)|sanayi|onay
+Kemer ancak bağlandığı nokta kadar güvenlidir.
+- soru|Nereye bağlanacağınızı işe başlamadan öğrenin; rastgele boru, korkuluk ya da tavaya bağlanmayın.
+- onay|Yalnız taşıma kapasitesi yeterli, onaylanmış ankraj kullanın.
+- zorunlu|Düşüş durduran sistem, kenara ulaştırmayan sistemden çok daha güçlü ankraj ister.
+- platform|Ankrajı mümkünse baş üstünde seçin; savrulup çarpacağınız yerden kaçının.
+- goz|Ankraj ve yatay yaşam hattında pas, gevşeklik, hasar arayın; yatay hattı uzman kursun.
+x yasak|Elektrik borusuna kanca takmak
++ onay|Onaylı ankraja bağlanmak
+x el|Yaşam hattını kafadan germek
++ goz|Ankrajı kontrol etmek
+?Nereye bağlanılır?
+*Onaylı ankraja;En yakın boruya;Merdiven basamağına
+?Yatay yaşam hattını kim kurar?
+*Yetkili ve bilen kişi;Herhangi biri;En yeni çalışan
+?Ankraj şüpheliyse?
+*Bağlanmaz, sorarım|soru;Deneyip bağlanırım|uyari;Kemersiz çalışırım|yasak
+
+@takozlama|Takozlama ve yük sabitleme|hepsi|arac
+Yükleme yapılan araç kımıldamamalı, yük kaymamalı.
+- onay|Kontağı kapatıp el frenini çekin; yükleme başlamadan tekerlere takoz koyun.
+- goz|Forklift ya da transpalet araca girmeden takozu ve rampayı gözle kontrol edin.
+- bariyer|Takozlar yükleme yerinde hazır ve sağlam olsun; aracın arkasında ve rampa arasında durmayın.
+- kutu|Yükü kayıp devrilmeyecek şekilde bağlayın ya da bloke edin.
+- kisi|Sürücüyle anlaşın; yükleme bitip haber verilmeden araç hareket etmesin.
+x yasak|Takozsuz araca forklift sokmak
++ onay|El frenini çekip takoz koymak
+x kutu|Yükü bağlamadan yola çıkmak
++ kisi|Sürücüye haber vermek
+?Yüklemeden önce?
+*Araç durdurulup takozlanır;Motor çalışır bırakılır;Yalnız vitese bakılır
+?Yük neden bloke edilir?
+*Kayıp devrilmesin diye;Güzel görünsün diye;Gerek yoktur
+?Araç ne zaman hareket eder?
+*Yükleme bitip onay verilince|onay;Sürücü isteyince|arac;Forklift içerideyken|uyari
