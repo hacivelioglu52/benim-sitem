@@ -289,3 +289,7 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 - Toolbox 213–232 eklendi: 13 yeni konu (toplam 161). Taslak: `taslak/toolbox-213-232.txt`.
 - Aynı konu olduğu için ayrı açılmayanlar: 219 (eller), 220 (kayma/düşme), 222 (kan yoluyla bulaşan), 224 (ramak), 225 (herkes sorumlu), 227 (tehlike bilinci), 229 (iş ayakkabısı).
 - Yanlışlıkla gönderilen risk değerlendirmesi dosyaları açılmadı, depoya konmadı.
+
+## v244
+- Toolbox 233–250, 272, 276–278 (20 dosya) eklendi: 15 yeni konu (toplam 176). Taslak: `taslak/toolbox-233-278.txt`.
+- Aynı konu olduğu için ayrı açılmayanlar: 234 (karbon monoksit), 236 (elektrik), 242 (tekrarlı hareketler), 248 (bel/torba), 277 (kapalı alana giriş).

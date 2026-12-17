@@ -1,0 +1,269 @@
+@ekipmanrapor|Güvensiz ekipmanı bildirin|hepsi|rapor
+Arızayı ilk gören sizsiniz; bildirmezseniz kimse düzeltemez.
+- goz|İşe başlamadan muhafaza, cıvata, kayış, kablo, fiş ve prizlere bakın.
+- elektrik|Kıvılcım, yanık kokusu, kırık düğme ya da açık iletken görürseniz aleti durdurun.
+- yasak|Arızalı ekipmanı kullanmayın; etiketleyin ve ayırın.
+- rapor|Küçük görünse de hemen amirinize ve bakıma bildirin.
+- onay|Onarıldığı doğrulanmadan yeniden kullanmayın.
+x yasak|“Şimdilik idare eder” demek
++ rapor|Gevşek muhafazayı bildirmek
+x elektrik|Kırık prizi kullanmak
++ goz|İşten önce bakmak
+?Kırık muhafaza görürsem?
+*Durdurur ve bildiririm;Dikkatli kullanırım;Vardiya sonunu beklerim
+?Arızalı alete ne yapılır?
+*Etiketlenip ayrılır|rapor;Yerine konur|kutu;Başkasına verilir|kisi
+?Arızayı kim bildirir?
+*Gören herkes;Yalnız bakımcı;Yalnız amir
+
+@uzatmalambasi|Seyyar uzatma lambaları|sanayi|elektrik
+Kablo, duy, ampul ve muhafaza sağlam olmadan lambayı takmayın.
+- goz|Takmadan önce kablo, fiş, duy, conta ve ampulü kontrol edin.
+- elektrik|Topraklı ya da uygun yalıtımlı lamba ve kaçak akım rölesi kullanın; ıslak yerde şarttır.
+- siper|Her ampulde koruyucu kafes olsun.
+- yangin|Yanıcı malzemeye yaklaştırmayın; yanıcı buharda yalnız patlamaya karşı korumalı (ex-proof) lamba kullanın.
+- el|Ampul değiştirirken fişi çekin, kırık cama karşı eldiven takın.
+x yasak|Kafessiz ampul kullanmak
++ elektrik|Kaçak akım rölesi kullanmak
+x yangin|Lambayı bez yığınına asmak
++ el|Ampulden önce fişi çekmek
+?Ampul değiştirmeden önce?
+*Fişi çekerim;Islak bezle tutarım;Gerek yok
+?Yanıcı buharlı alanda?
+*Ex-proof lamba|siper;Sıradan lamba|uyari;Mum ya da çakmak|yangin
+?Muhafaza kafesi neden gerekir?
+*Kırılma, temas ve yanığı önler;Yalnız süs içindir;Işığı artırır
+
+@dengeagirligi|Vincin denge ağırlığı|sanayi|vinc
+Dönen vincin arkası ezilme alanıdır; oraya girmeyin.
+- bariyer|Denge ağırlığının dönüş alanını bariyer ya da şeritle çevirin.
+- goz|Vinci, ağırlık ile duvar ya da malzeme arasında sıkışma olmayacak yere kurun.
+- yasak|Dönüş alanından geçmeyin, orada durmayın ve malzeme bırakmayın.
+- kisi|Girmeniz gerekiyorsa operatörle göz teması kurun, onay almadan girmeyin.
+- onay|İşiniz bitince alandan çıktığınızı operatöre bildirin.
+x yasak|Vincin arkasından kestirme geçmek
++ bariyer|Dönüş alanını çevirmek
+x kisi|Operatör görmeden alana girmek
++ goz|Sıkışma noktalarını kontrol etmek
+?Denge ağırlığının dönüş alanı?
+*Girilmez, çevrilir;Malzeme konur;Dinlenme yeridir
+?Alana girmek gerekirse?
+*Operatörden onay alırım;Hızlıca koşarım;Arkasından yaklaşırım
+?Asıl tehlike nedir?
+*Çarpma ve sıkışma|uyari;Yalnız gürültü|kulak;Yalnız toz|maske
+
+@halattransfer|Düğümlü halatla tekneye geçiş|sanayi|sarkis
+Deniz platformunda halatla geçişte acele etmeyin; emin değilseniz geçmeyin.
+- onay|Can yeleğini tam bağlayıp geçiş bitene kadar çıkarmayın.
+- kisi|Tek başınıza geçmeyin; güvertede yardımcı olsun.
+- kutu|Çanta ve malzemeyle sallanmayın; onları önce ya da vinçle geçirin.
+- goz|Dalga hareketini izleyin; hazır olunca geçin, atlamayın.
+- el|Halatı bacaklarınızın arasına almayın; tekne ile platform arasına ayak ve bacak sokmayın.
+x saniye|Başkası acele ettirince atlamak
++ onay|Can yeleğini bağlamak
+x kutu|Ağır çantayla sallanmak
++ soru|Güvensiz görünce geçmemek
+?Geçiş güvensiz görünüyorsa?
+*Geçmem;Yine de atlarım;Gözümü kapatıp geçerim
+?Malzeme nasıl geçirilir?
+*Ayrıca, gerekirse vinçle|vinc;Sırtta|uyari;Elde sallayarak|yasak
+?İniş tutturulamazsa?
+*Halatı bırakmam;Halatı bırakırım;Suya atlarım
+
+@agirekipman|Ağır iş makinesi çevresinde çalışma|sanayi|arac
+Operatör sizi görmeli; kemer takılı, işaretler ortak olmalı.
+- kisi|Makineyi yalnız yetkili operatör kullansın; herkes aynı el işaretlerini bilsin.
+- goz|Reflektörlü yelek giyin; operatör görmeden makineye yaklaşmayın.
+- zorunlu|Devrilmeye karşı korumalı makinede emniyet kemeri takılı olsun.
+- merdiven|Binerken ve inerken üç nokta teması kurun, atlamayın.
+- onay|İşe başlamadan makinenin çevresini dolaşıp kontrol edin; geri uyarı sesi çalışsın.
+x yasak|Makineden atlayarak inmek
++ zorunlu|Kemer takmak
+x kisi|Operatörün arkasından habersiz geçmek
++ goz|Göz teması kurmak
+?Makineye yaklaşmadan önce?
+*Operatörün beni gördüğünden emin olurum;Arkadan sessizce giderim;Kepçenin altından geçerim
+?Binerken ve inerken?
+*Üç nokta teması|merdiven;Atlayarak|yasak;Tek elle, dolu elle|uyari
+?Devrilirse operatörü ne korur?
+*ROPS ve emniyet kemeri|onay;Açık kapı|uyari;Kulaklık|kulak
+
+@buharyikama|Sıcak su ve buharla temizlik|hepsi|sicak
+Sıcak su, buhar ve basınç ciddi yanık yapar; hortumu ve korumayı kontrol edin.
+- goz|Hortum ve bağlantılarda hasar, sızıntı arayın; sıcaklığa ve basınca uygun hortum kullanın.
+- sicak|Suyu işi yapacak en düşük sıcaklığa ayarlayın; sıçrama varsa yüz siperi, eldiven, önlük ve çizme kullanın.
+- elektrik|Elektrikli ekipmanı kapatın ve örtün; üstüne su tutmayın, kurumadan enerji vermeyin.
+- kimyasal|Temizlik kimyasalını etiketine göre suya azar azar ekleyin; göz yıkama yeri yakın olsun.
+- kayma|Buharı kendinizden uzağa verin; görüş kapanırsa durup bekleyin.
+x yasak|Soğuk su hortumunu buharda kullanmak
++ sicak|Yüz siperi takmak
+x elektrik|Panoya su tutmak
++ goz|Hortumu önceden kontrol etmek
+?Hasarlı buhar hortumu?
+*Kullanılmaz, değiştirilir;Bantlanıp kullanılır;Basınç artırılır
+?Paçalar nasıl olmalı?
+*Çizmenin üstünde;Çizmenin içinde;Kıvrılmış
+?Buhar görüşü kapatınca?
+*Durup beklerim|saniye;Yürümeye devam ederim|kayma;Hortumu bırakıp koşarım|uyari
+
+@yolhava|Kötü havada araç kullanma|hepsi|arac
+Yağmur, kar ve buzda yavaşlayın, takip mesafesini artırın.
+- onay|Yola çıkmadan farları, silecekleri, lastikleri ve kış donanımını kontrol edin.
+- saniye|Kaygan yolda hızı düşürün ve takip mesafesini artırın.
+- yasak|Ani gaz, ani fren ve sert direksiyondan kaçının.
+- arac|ABS varsa frene sıkıca basıp tutun, pompalamayın.
+- goz|Araç kayarsa gazdan ayağınızı çekin, sakin kalıp gitmek istediğiniz yöne bakın ve direksiyonu o yöne çevirin.
+x uyari|Buzda ani fren yapmak
++ onay|Lastikleri kontrol etmek
+x saniye|Yağmurda yakın takip
++ arac|Virajdan önce yavaşlamak
+?ABS'li araçta acil fren?
+*Sıkıca basıp tutarım;Pompalarım;El frenini çekerim
+?Kaygan yolda mesafe?
+*Artırılır;Azaltılır;Değişmez
+?Araç kayınca?
+*Gazı bırakır, gidilecek yöne kırarım;Sert fren yaparım;Gazı köklerim
+
+@hortumsavrulma|Basınçlı hortumun savrulması|sanayi|basinc
+Patlayan ya da ayrılan hortum kırbaç gibi çarpar; bağlantıları sabitleyin.
+- goz|Kullanmadan yırtık, ezik, yumuşak nokta ve gevşek bağlantı arayın.
+- onay|Bağlantılara emniyet pimi ve savrulma önleyici halat takın.
+- bariyer|Hortumu geçitten, araç yolundan ve keskin kenarlardan uzak serin ya da yüksekten geçirin.
+- yasak|Havayı hortumu büküp ya da penseyle sıkıp kesmeyin.
+- uyari|Hortum ayrılırsa yakalamaya çalışmayın; uzaklaşın ve vanayı kapatın.
+x el|Savrulan hortumu tutmak
++ onay|Emniyet pimini takmak
+x yasak|Hortumu büküp hava kesmek
++ goz|Kullanmadan kontrol etmek
+?Savrulan hortum görürsem?
+*Uzaklaşır, vanayı kapatırım;Yakalarım;Üstüne basarım
+?Hortumda yumuşak nokta?
+*Kullanımdan kaldırılır|yasak;Bantlanır|uyari;Sorun değildir|soru
+?Bağlantıda ne olmalı?
+*Emniyet pimi ve halatı|onay;Yalnız bant|uyari;Tel parçasıyla gevşek bağ|yasak
+
+@aracyangini|Araç yangını|hepsi|yangin
+Güvenli yerde durun, kontağı kapatın, 112'yi arayın; kendinizi tehlikeye atmayın.
+- arac|Duman ya da alev görünce güvenle kenara çekin, motoru durdurun ve inin.
+- ilkyardim|112'yi arayın ya da aratın; yolcuları ve çevredekileri uzaklaştırın.
+- sondurucu|Yalnız küçük yangında, güvenliyse kuru kimyevi tozlu söndürücü kullanın.
+- uyari|Kaputu birden açmayın; hava girişi alevi büyütür.
+- toplanma|Yakıt tankı ya da tehlikeli yük tehdit altındaysa çok uzaklaşın, itfaiyeye bırakın.
+x yasak|Kaputu ardına kadar açmak
++ ilkyardim|112'yi aramak
+x uyari|Yakıt tankı yanarken yaklaşmak
++ onay|Yoldaki söndürücüyü kontrol etmek
+?İlk ne yapılır?
+*Güvenle durup motoru kapatırım;Sürmeye devam ederim;Kaputu açıp beklerim
+?Yangın büyükse?
+*Uzaklaşıp 112'yi ararım|ilkyardim;Tek başıma söndürürüm|sondurucu;Eşyaları toplarım|kutu
+?Hangi söndürücü?
+*Kuru kimyevi tozlu;Battaniyeyi sallamak;Benzinli bez
+
+@azot|Azot gazı güvenliği|sanayi|kapali
+Azot renksiz ve kokusuzdur; kapalı yerde oksijeni iter ve uyarmadan bayıltır.
+- basinc|Azot tüp ve hattını iyi havalandırılan yerde açın; kullanınca kapatın, tüpü sabitleyin ve etiketleyin.
+- goz|Kapalı alanda girmeden önce ve çalışırken oksijeni ölçün; alarm verirse hemen çıkın.
+- maske|Gaz maskesi korumaz; yalnız hava beslemeli solunum cihazı korur.
+- yasak|Azotla süpürülen kanal ya da tanka başınızı sokup bakmayın.
+- uyari|Bayılan arkadaşınıza korumasız girmeyin; 112'yi ve kurtarma ekibini çağırın.
+x maske|Gaz maskesiyle azotlu alana girmek
++ goz|Oksijen ölçmek
+x uyari|Korumasız kurtarmaya koşmak
++ rapor|Tüpleri etiketlemek
+?Azot nasıl fark edilir?
+*Ölçümle;Kokusuyla;Rengiyle
+?Azotlu ortamda hangi koruma?
+*Hava beslemeli cihaz|maske;Toz maskesi|uyari;Filtreli gaz maskesi|yasak
+?Arkadaşım tankta bayıldı?
+*112 ve kurtarma ekibi;Hemen içeri atlarım;Biraz beklerim
+
+@bicak|Bıçakla güvenli çalışma|hepsi|elaleti
+Bıçağı kendinizden uzağa doğru kullanın; keskin ve işe uygun olsun.
+- el|Kesme yönünü gövdenizden ve elinizden uzağa verin.
+- elaleti|İşe uygun bıçağı kullanın; körse bileyin ya da değiştirin.
+- eldiven|Gereken işlerde kesilmeye dayanıklı eldiven ve kolluk takın.
+- kutu|Kullanmayınca ağzı kapatın ya da kılıfa koyun; masada, lavaboda açık bırakmayın.
+- yasak|Düşen bıçağı tutmaya çalışmayın; bıçağı tornavida ya da kaldıraç yapmayın.
+x el|Bıçağı kendine doğru çekmek
++ eldiven|Kesilmez eldiven takmak
+x yasak|Düşen bıçağı havada tutmak
++ kutu|Maket bıçağını kapatmak
+?Kesme yönü?
+*Kendimden uzağa;Kendime doğru;Avucumun içine
+?Kör bıçak?
+*Fazla güç ister, tehlikelidir;Daha güvenlidir;Fark etmez
+?Bıçak düşerse?
+*Geri çekilir, düşmesini beklerim;Havada tutarım;Ayağımla durdururum
+
+@amireiletme|Güvenlik sorununu amire iletmek|hepsi|kisi
+Sorun büyümeden açık ve sakin biçimde söyleyin, sonucunu takip edin.
+- saniye|Gevşeyen muhafazayı, bozulan ayarı kritik olmadan bildirin.
+- soru|Ne gördüğünüzü, nerede ve ne kadar ciddi olduğunu abartmadan anlatın; bilmiyorsanız söyleyin.
+- kisi|Suçlamadan konuşun; mümkünse çözüm önerin.
+- rapor|Ne zaman düzeltileceğini sorun, gerekirse hatırlatın.
+- uyari|Yakın ve ciddi tehlikede işi durdurup uzaklaşın, hemen haber verin.
+x yasak|“Nasıl olsa bilir” deyip susmak
++ rapor|Tarih sorup takip etmek
+x uyari|Suçlayarak bağırmak
++ soru|Açık ve net anlatmak
+?Ne zaman bildirilir?
+*Fark eder etmez;Kaza olunca;Yıl sonunda
+?Ciddi ve yakın tehlikede?
+*Uzaklaşır, hemen haber veririm|uyari;Çalışmayı sürdürürüm|saniye;Susarım|yasak
+?Söz verilen tarihte yapılmadıysa?
+*Hatırlatır, takip ederim;Unuturum;Kendim gizlice sökerim
+
+@betonpompasi|Beton pompasının destek ayakları|sanayi|arac
+Zemin ve takoz uygun değilse pompa devrilir; ayakları üretici talimatıyla kurun.
+- kisi|Kurulum yerini şantiye sorumlusuyla belirleyin; boşluk, boru, dolgu ve kazı kenarından uzak durun.
+- goz|Ayağı açmadan altına ve karşı tarafa bakın, gözcü kullanın; kimse ayak alanında durmasın.
+- onay|Beton zeminde bile takoz kullanın; yumuşak zeminde yükü daha geniş yayın.
+- yasak|Talimat izin vermiyorsa ayağı yarım açmayın; toplanmış ayak tarafına bom açmayın.
+- uyari|Gün boyu batmayı izleyin; ayak batıyorsa bomu geri alın, takozu düzeltin.
+x yasak|Takozsuz kurmak
++ goz|Ayak altını kontrol etmek
+x uyari|Kazı kenarına kurmak
++ saniye|Gün içinde yeniden kontrol etmek
+?Ayak batmaya başlarsa?
+*Bomu geri alır, takozlarım;Pompalamayı hızlandırırım;Beklerim
+?Destek ayakları nereye kurulmaz?
+*Dolgu ve boşluk üstüne;Sağlam ve düz zemine;Onaylanan alana
+?Takoz boşluk üstüne köprü yapılır mı?
+*Hayır;Evet, her zaman;Yük azsa evet
+
+@hayvanbocek|Yılan, böcek, kene ve kemirgenler|sanayi|uyari
+Elinizi ve ayağınızı görmediğiniz yere sokmayın; ısırıkta sağlık yardımı alın.
+- goz|Moloz ve istifi kaldırırken eldiven giyin, elinizi nereye koyduğunuza bakın.
+- ayakkabi|Uzun pantolon, uzun kollu giysi ve bilek saran ayakkabı giyin; kene için vücudunuzu kontrol edin.
+- yasak|Yılan, sokak hayvanı ya da ölü hayvana elle dokunmayın; geri çekilip bildirin.
+- ilkyardim|Yılan sokmasında kişiyi sakin ve hareketsiz tutun, 112'yi arayın; kesmeyin, emmeyin.
+- zorunlu|Hayvan ısırığı ya da tırmığında yarayı bol su ve sabunla yıkayıp hemen sağlık kuruluşuna gidin.
+x yasak|Yılan sokan yeri kesmek
++ zorunlu|Isırığı hemen yıkayıp doktora gitmek
+x el|Molozun altına çıplak el sokmak
++ goz|Keneye karşı kontrol
+?Yılan görürsem?
+*Uzaklaşır, bildiririm;Yakalarım;Sopayla kışkırtırım
+?Kedi ya da köpek ısırdı?
+*Yıkar, sağlık kuruluşuna giderim;Üstünü bantlarım;Kendiliğinden geçer derim
+?Üzerimde kene bulursam?
+*Ezmeden, sağlık yardımı alırım;Ateşle yakarım;Kolonya döküp beklerim
+
+@dorttehlike|İnşaatta dört büyük tehlike|sanayi|kask
+Yüksekten düşme, çarpma, sıkışma ve elektrik çarpmasına karşı her gün kontrol edin.
+- platform|Düşme: korkuluk, sağlam ve işaretli boşluk kapağı, gerekirse emniyet kemeri.
+- arac|Çarpma: araç ve makine yakınında reflektörlü yelek; hareketli ve sabit nesne arasına girmeyin.
+- kazi|Sıkışma: korumasız derin kazı ya da hendeğe girmeyin; iksa veya şev isteyin.
+- elektrik|Elektrik: hatların yerini öğrenin, enerjili hatlardan uzak durun, kaçak akım rölesi kullanın.
+- goz|İşe başlamadan bu dört tehlikeyi çalıştığınız yerde arayın.
+x yasak|İksasız hendeğe girmek
++ kask|Yelek ve baret giymek
+x uyari|Havai hattın altında bomu kaldırmak
++ platform|Boşluğu kapatıp işaretlemek
+?Hangisi dört büyük tehlikeden biri?
+*Yüksekten düşme;Kağıt kesiği;Göz yorgunluğu
+?Korumasız derin hendek?
+*Girilmez;Hızlıca girilir;Tek kişi girer
+?Makine ile duvar arası?
+*Durulmaz|yasak;Dinlenme yeridir|saniye;Malzeme alınır|kutu
