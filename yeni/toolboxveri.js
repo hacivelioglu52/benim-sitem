@@ -16,7 +16,7 @@ window.ToolboxVeri={konular:[
     {s:'Hangi resim “elinizi sokmayın” diyen tehlikeli bölgeyi anlatır?',o:[['Dönen parçalar','makine'],['Kask','kask'],['Çıkış','cikis']],d:0}]},
 
 {id:'alkol',ad:'Alkol ve iş güvenliği',s:['hepsi'],i:'alkol',oz:'Alkol dikkati, kararı ve dengeyi bozar. Alkollü ya da etkisi geçmemiş biri işe başlamamalı; fark eden amirine haber vermeli.',
- md:[['alkol','İşte alkol kullanılmaz; gece içilen alkolün etkisi sabaha geçmeyebilir.'],['goz','Alkol karar verme, dikkat ve dengeyi bozar; kaza riski artar.'],['kisi','Arkadaşınızın durumunu görmezden gelmeyin.'],['rapor','Amirinize haber vermek bir ihbar değil, birini korumaktır.'],['kask','Sadece kendisi değil, çevresindekiler de zarar görebilir.']],
+ md:[['alkol','Alkolün etkisi bıraktıktan sonra 18 saate kadar sürebilir; gece içen sabah hâlâ etkilenmiş olabilir.'],['goz','Alkol karar verme, dikkat ve dengeyi bozar; kaza riski artar.'],['kisi','Arkadaşınızın durumunu görmezden gelmeyin.'],['rapor','6331 sayılı Kanun md. 28: işyerine sarhoş gelmek ve işyerinde alkol kullanmak yasaktır (istisnalar var). Şüphede amirinize haber verin; bu birini korumaktır.'],['kask','Sadece kendisi değil, çevresindekiler de zarar görebilir.']],
  dy:[[false,'alkol','“Bir bardak bir şey yapmaz” deyip işe başlamak'],[true,'kisi','Şüpheli durumu amire söylemek'],[false,'uyari','Gördüğünü görmezden gelmek'],[true,'zorunlu','Etkisi geçmeden işe başlamamak']]
  ,q:[{s:'Alkollü olduğundan şüphelendiğiniz arkadaşınız için ne yaparsınız?',o:[['Görmezden gelirim'],['Amirime haber veririm'],['Şaka yaparım']],d:1},
     {s:'Alkol hangisini bozar?',o:[['Dikkat ve denge'],['Yalnız ses'],['Hiçbir şeyi']],d:0},
@@ -30,7 +30,7 @@ window.ToolboxVeri={konular:[
     {s:'Bandı kim kaldırır?',o:[['Geçen herkes'],['Tehlike bittiğinde bandı kuran kişi'],['Hiç kaldırılmaz']],d:1}]},
 
 {id:'isaret',ad:'İşaretleri okuyun',s:['hepsi'],i:'uyari',oz:'İşaret renkleri tehlikeyi anlatır: kırmızı yasak, sarı uyarı, mavi zorunluluk, yeşil acil çıkış ve ilk yardım.',
- md:[['yasak','Kırmızı: yasak ve yangın (örn. sigara içilmez).'],['uyari','Sarı: uyarı, dikkat (örn. kaygan zemin, elektrik).'],['zorunlu','Mavi: zorunluluk (örn. gözlük tak, kask tak).'],['cikis','Yeşil: acil çıkış, ilk yardım, toplanma alanı.'],['goz','İşaretlerin önünü kapatmayın; zarar görmüşse bildirin.']],
+ md:[['yasak','Kırmızı: yasak ve yangın (örn. sigara içilmez).'],['uyari','Sarı: uyarı, dikkat (örn. kaygan zemin, elektrik).'],['zorunlu','Mavi: zorunluluk (örn. gözlük tak, kask tak).'],['cikis','Yeşil: acil çıkış, ilk yardım, toplanma alanı.'],['goz','Günde 100’den fazla işaret görebiliriz; okuyun. Önünü kapatmayın, iş bitince geçici levha ve bariyeri kaldırın.']],
  dy:[[false,'cikis','Acil çıkış işaretinin önüne koli koymak'],[true,'zorunlu','Mavi işarete uymak'],[false,'yasak','“Yasak” işaretini görmezden gelmek'],[true,'rapor','Kopan işareti amire bildirmek']],
  q:[{s:'Acil çıkış levhası hangi renktir?',o:[['Yeşil','cikis'],['Sarı','uyari'],['Kırmızı','yasak']],d:0},
     {s:'Sarı üçgen neyi anlatır?',i:'uyari',o:[['Uyarı / dikkat'],['Yasak'],['Çıkış']],d:0},
@@ -51,7 +51,7 @@ window.ToolboxVeri={konular:[
     {s:'Hangi resim el aletini gösterir?',o:[['Alet','elaleti'],['Kask','kask'],['Yangın','yangin']],d:0}]},
 
 {id:'gozluk',ad:'Göz koruması',s:['hepsi'],i:'gozluk',oz:'Gözü kaybetmek bir anda olur. İşe uygun, yüze tam oturan gözlük takın; güneş gözlüğü koruma yerine geçmez.',
- md:[['gozluk','Yaralanmaların nedeni çoğunlukla gözlük takmamak veya yanlış gözlük kullanmaktır.'],['gozluk','Yan ve alttan gelen parçalar için yüze tam oturan gözlük seçin.'],['uyari','Çizik, eskimiş gözlük görüşü bozar; değiştirin.'],['yasak','Güneş gözlüğü iş gözlüğü yerine kullanılmaz.'],['gozyikama','Göze kimyasal kaçarsa hemen bol su ile yıkayın.']],
+ md:[['gozluk','Kaynağa göre göz yaralanmalarının %94’ü korumasız dolaşmaktan olur; yanlış gözlük de korumaz.'],['gozluk','Yan ve alttan gelen parçalar için yüze tam oturan gözlük seçin.'],['uyari','Çizik, eskimiş gözlük görüşü bozar; değiştirin.'],['yasak','Güneş gözlüğü iş gözlüğü yerine kullanılmaz.'],['gozyikama','Göze kimyasal kaçarsa hemen bol su ile yıkayın.']],
  dy:[[false,'gozluk','Güneş gözlüğüyle işe devam etmek'],[true,'zorunlu','İşe uygun koruyucu gözlük takmak'],[false,'gozluk','Çizilmiş gözlükle çalışmak'],[true,'gozyikama','Kimyasal kaçarsa hemen yıkamak']],
  q:[{s:'İş gözlüğü yerine hangisi kullanılamaz?',o:[['Güneş gözlüğü'],['Koruyucu gözlük'],['Yüz siperi']],d:0},
     {s:'Göze kimyasal sıçrarsa?',i:'gozyikama',o:[['Gözü ovarım'],['Bol suyla yıkarım'],['Beklerim']],d:1},

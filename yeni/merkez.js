@@ -137,15 +137,7 @@ window.Merkez=(function(){
       UI.kutu(g,{ad:'Personel',alt:'liste ve eğitim durumu',href:'#personel/'+encodeURIComponent(l.fid)+'/'+encodeURIComponent(l.sube||'')});
       if(window.Siklik&&rec){ var sg=window.Siklik.gun(sicil); UI.kutu(g,{ad:'Ziyaret sıklığı',alt:sg?window.Siklik.etiket(sg)+' (senin ayarın)':'Teksen: '+(rec.periyot||'bilinmiyor'),tik:function(){ var tum=[]; V.data.f.forEach(function(r){ var lr=V.lk.byRec[r.sicil]; if(lr&&lr.fid===l.fid) tum.push(r.sicil); }); window.Siklik.pencere(UI,sicil,rec.periyot,function(){ firma_yenile(); },tum); }}); }
     } else ana.appendChild(E('p','bilgi','Bu yer firma kartıyla eşleşmedi; Firmalar alanından eşleştirin.'));
-    if(l&&window.Depo&&window.Depo.onDoldur){
-      var FF=UI.firma(l.fid), fa=FF?UI.firmaAd(FF):(rec?rec.ad:''), mg=fa+(l.sube?' '+l.sube:''), tr=bg.slice(8,10)+'.'+bg.slice(5,7)+'.'+bg.slice(0,4);
-      ana.appendChild(E('h2',null,'Atama yazıları')); ana.appendChild(E('p','not','Firma bilgisi gelir; kişi, imza ve yetkili alanları boş kalır, sen yazarsın. PDF yalnız telefona iner.'));
-      if(window.Tatbikat){ var yk=l.fid+'|'+(l.sube||''), ys=E('select'); [['','Tatbikat yer türü: şube adından anla (otomatik)'],['avm','Tatbikat yer türü: AVM içi mağaza'],['cadde','Tatbikat yer türü: cadde / sokak mağazası'],['bina','Tatbikat yer türü: iş hanı / plaza / ofis katı'],['mustakil','Tatbikat yer türü: müstakil işyeri / depo / atölye'],['genel','Tatbikat yer türü: genel']].forEach(function(o){ var op=E('option',null,o[1]); op.value=o[0]; ys.appendChild(op); }); ys.value=window.Tatbikat.yerGet(yk); ys.addEventListener('change',function(){ window.Tatbikat.yerSet(yk,ys.value); }); ana.appendChild(ys); }
-      var ga=UI.izgara();
-      [['Çalışan temsilcisi','b-temsatama'],['Destek elemanı (acil durum)','b-destek'],['Acil durum ekipleri','b-acilekip'],['Engelli refakatçi','b-refe'],['Gebe refakatçi','b-gebe'],['Risk değerlendirme ekibi','b-riskekip'],['Tatbikat: yangın','b-tatbikat','yangin'],['Tatbikat: deprem','b-tatbikat','deprem'],['Tatbikat: işe özgü','b-tatbikat','ozgu'],['Tatbikat: ilkyardım','b-tatbikat','ilkyardim']].forEach(function(x){
-        UI.kutu(ga,{ad:x[0],alt:'hazır form',tik:function(){ window.Depo.onDoldur(x[1],x[1]==='b-tatbikat'?window.Depo.tatbikatHazir(fa,mg,tr,V.kisiler[l.fid+'|'+(l.sube||'')]||[],x[2],window.Tatbikat?window.Tatbikat.yerGet(l.fid+'|'+(l.sube||'')):''):{'Firma adı':fa,'Firma / işyeri adı':fa,'Mağaza adı':mg,'Tarih':tr,'Hazırlanma tarihi':tr},(V.kisiler[l.fid+'|'+(l.sube||'')]||[]).filter(function(k){ return k&&k.ad; }),{fid:l.fid,sube:l.sube||'',geri:location.hash,ad:fa+(l.sube?' · '+l.sube:'')}); location.hash='#depo/sablon/'+encodeURIComponent(x[1]); }});
-      });
-    }
+    (function(){
     var M=null; try{ var ortak=window.Hazirlik.hazirVeri(V,bg), hz=window.Hazirlik.hazirlik(V,sicil,bg,bg,ortak); M=hz?hz.maddeler:null; }catch(e){}
     ana.appendChild(E('h2',null,'Yapılması gerekenler'));
     var L=(M||[]).filter(function(m){ return m.b==='hazirla'||m.b==='yerinde'||m.b==='yaklasan'; });
@@ -156,6 +148,18 @@ window.Merkez=(function(){
       if(l&&/tatbikat/i.test((m.tur||'')+' '+(m.m||''))){ a.href='#depo/sablon/b-tatbikat'; a.addEventListener('click',function(){ var F=UI.firma&&UI.firma(l.fid), fa=F?UI.firmaAd(F):'', bg=H.today(); if(window.Depo&&window.Depo.onDoldur) window.Depo.onDoldur('b-tatbikat',window.Depo.tatbikatHazir(fa,fa+(l.sube?' '+l.sube:''),bg.slice(8,10)+'.'+bg.slice(5,7)+'.'+bg.slice(0,4),((UI.veri().kisiler||{})[l.fid+'|'+(l.sube||'')]||[])),((UI.veri().kisiler||{})[l.fid+'|'+(l.sube||'')]||[]).filter(function(k){return k&&k.ad;}),{fid:l.fid,sube:l.sube||'',geri:location.hash,ad:fa+(l.sube?' · '+l.sube:'')}); }); }
       var mm=m.tur&&m.m.indexOf(m.tur+': ')===0?m.m.slice(m.tur.length+2):m.m; a.appendChild(E('span',null,(m.b==='yerinde'?'Yerinde bakılacak: ':m.b==='yaklasan'?'Yaklaşıyor: ':'')+mm)); d.appendChild(a);
     });
+    })();
+    if(l&&window.Depo&&window.Depo.onDoldur){
+      var FF=UI.firma(l.fid), fa=FF?UI.firmaAd(FF):(rec?rec.ad:''), mg=fa+(l.sube?' '+l.sube:''), tr=bg.slice(8,10)+'.'+bg.slice(5,7)+'.'+bg.slice(0,4);
+      ana.appendChild(E('h2',null,'Atama yazıları')); ana.appendChild(E('p','not','Firma bilgisi gelir; kişi, imza ve yetkili alanları boş kalır, sen yazarsın. PDF yalnız telefona iner.'));
+      var ga=UI.izgara(); ga.style.gridTemplateColumns='1fr 1fr';
+      ana.appendChild(E('h2',null,'Tatbikat formları'));
+      if(window.Tatbikat){ var yk=l.fid+'|'+(l.sube||''), ys=E('select'); ys.style.cssText='width:100%;margin-bottom:8px;padding:8px'; [['','Tatbikat yer türü: şube adından anla (otomatik)'],['avm','Tatbikat yer türü: AVM içi mağaza'],['cadde','Tatbikat yer türü: cadde / sokak mağazası'],['bina','Tatbikat yer türü: iş hanı / plaza / ofis katı'],['mustakil','Tatbikat yer türü: müstakil işyeri / depo / atölye'],['genel','Tatbikat yer türü: genel']].forEach(function(o){ var op=E('option',null,o[1]); op.value=o[0]; ys.appendChild(op); }); ys.value=window.Tatbikat.yerGet(yk); ys.addEventListener('change',function(){ window.Tatbikat.yerSet(yk,ys.value); }); ana.appendChild(ys); }
+      var gt=UI.izgara(); gt.style.gridTemplateColumns='1fr 1fr';
+      [['Çalışan temsilcisi','b-temsatama'],['Destek elemanı (acil durum)','b-destek'],['Acil durum ekipleri','b-acilekip'],['Engelli refakatçi','b-refe'],['Gebe refakatçi','b-gebe'],['Risk değerlendirme ekibi','b-riskekip'],['Yangın','b-tatbikat','yangin'],['Deprem','b-tatbikat','deprem'],['İşe özgü','b-tatbikat','ozgu'],['İlkyardım','b-tatbikat','ilkyardim']].forEach(function(x){
+        UI.kutu(x[1]==='b-tatbikat'?gt:ga,{ad:x[0],tik:function(){ window.Depo.onDoldur(x[1],x[1]==='b-tatbikat'?window.Depo.tatbikatHazir(fa,mg,tr,V.kisiler[l.fid+'|'+(l.sube||'')]||[],x[2],window.Tatbikat?window.Tatbikat.yerGet(l.fid+'|'+(l.sube||'')):''):{'Firma adı':fa,'Firma / işyeri adı':fa,'Mağaza adı':mg,'Tarih':tr,'Hazırlanma tarihi':tr},(V.kisiler[l.fid+'|'+(l.sube||'')]||[]).filter(function(k){ return k&&k.ad; }),{fid:l.fid,sube:l.sube||'',geri:location.hash,ad:fa+(l.sube?' · '+l.sube:'')}); location.hash='#depo/sablon/'+encodeURIComponent(x[1]); }});
+      });
+    }
   }
 
   /* ---- Evrak ---- */

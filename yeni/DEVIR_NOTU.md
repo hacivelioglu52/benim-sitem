@@ -253,3 +253,10 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 - Doğrulandı: H2S 5/10 ppm, yüksek gerilim 1000 V üstü, 30 mA, SGK 3 iş günü. EN 166 yerine EN ISO 16321 geldi (metinde ikisi de yazılı).
 - Kalan: konu 60 ve 82–97 (Word'ler yeniden yüklenecek), 35→alkol ve 64→işaret birleştirmesi, eski 19 konuya sayılar, şube sayfası düzeni (yukarıdaki "Devir" maddeleri 1–3 ve 6). 300 başlıklık Excel sonra gelecek.
 - Telefonda ve gerçek yazdırmada denenmedi.
+
+## v237 (17.12.2026)
+- Toolbox: 89 konu. Yüklenen Word dosyalarından 60 ve 82–97 eklendi (yeni/taslak/toolbox-60-97.txt).
+- 35 alkol konusuyla, 64 işaret konusuyla birleştirildi. Gözlük konusuna %94 sayısı eklendi.
+- Kaynaktan farklı yazılanlar: deprem (kapı eşiği yerine Çök-Kapan-Tutun, AFAD), forkliftle insan kaldırma (yalnız uygun donanım; forklift ancak istisna, önlem ve gözetimle).
+- Şube sayfası (merkez.js firma): üst kartlar, Yapılması gerekenler, Atama yazıları, Tatbikat formları; kutular iki sütun.
+- Bekleyen: levha ve şube sayfasının telefonda kontrolü; 300 başlıklık Excel (kişisel bilgi depoya girmeyecek). 81 numaralı dosya gelmedi.
