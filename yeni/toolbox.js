@@ -66,13 +66,13 @@ window.Toolbox=(function(){
   /* Başlıklar: yeni konu eklenince id'si buraya yazılır; yazılmayan "Diğer" altında görünür. */
   var KAT=[
     ['Yangın, yanıcılar ve kaynak','kaynak lpg benzin benzinbidonu galvaniz kaynakyangini yanginonleme yanginkapisi sondurucusinif parlayicisivi boskap yangingozcusu alevgeritepme isitici asetilen aracyangini'],
-    ['Elektrik','yuksekvoltaj uzatmakablosu carpilma temelelektrik carpilmailkyardim kilitleme santiyeelektrik elektriklialet elektriktesti vinchat kablotamiri statik uzatmalambasi'],
-    ['Yüksekte çalışma, düşme ve zemin','yuzey merdiven platform basyaralanma ucnokta merdivenyol korkuluk dusencisim dusmeonleme ismakinesi merdivenkontrol emniyetkemeri iskele geriyuru dosemebosluk halattransfer'],
+    ['Elektrik','yuksekvoltaj uzatmakablosu carpilma temelelektrik carpilmailkyardim kilitleme santiyeelektrik elektriklialet elektriktesti vinchat kablotamiri statik uzatmalambasi jenerator havaihat'],
+    ['Yüksekte çalışma, düşme ve zemin','yuzey merdiven platform basyaralanma ucnokta merdivenyol korkuluk dusencisim dusmeonleme ismakinesi merdivenkontrol emniyetkemeri iskele geriyuru dosemebosluk'],
     ['Kimyasal, gaz ve kapalı alan','karbonmonoksit aseton metalsivi gazlar benzen metilenklorur izosiyanat sulfurik kapalialan cozucu solunum yikamatanki yarimyuz kapaligiris camelyafi kartuslumaske akusarji dermatit asindirici kumlama havalandirma azot'],
-    ['Makine ve el aletleri','makine elaleti atolye enjeksiyon elaleti2 dairetestere makinekoruyucu iyikoruyucu cekic basinclihava makinedusun takimcantasi havalialet ekipmanrapor buharyikama hortumsavrulma bicak'],
-    ['Kaldırma, araç ve iş makinesi','ekipman aracbakimi forkliftolum vincbom ikikere forkliftkaldirma torba ceptelefonu palet istifleme havadakiyuk dengeagirligi agirekipman yolhava betonpompasi'],
-    ['KKD: göz, kulak, baş','gozluk kkd gorus gozyaralanma isitme lazer gunesgozlugu gurultuseviye isitme2 eller gozemniyet kiyafet baret isayakkabisi eldivensecimi kulaksecimi kkdson'],
-    ['Sağlık, ergonomi ve ofis','alkol algin sogukhava kanyolu stres asirisicak tatil bel ofis ofisuygulama ofisyaralanma vardiya bilgisayar tekrarhareket hayvanbocek'],
+    ['Makine ve el aletleri','makine elaleti atolye enjeksiyon elaleti2 dairetestere makinekoruyucu iyikoruyucu cekic basinclihava makinedusun takimcantasi havalialet ekipmanrapor buharyikama hortumsavrulma bicak uzuvkopmasi titresim'],
+    ['Kaldırma, araç ve iş makinesi','ekipman aracbakimi forkliftolum vincbom ikikere forkliftkaldirma torba ceptelefonu palet istifleme havadakiyuk dengeagirligi agirekipman yolhava betonpompasi sahatrafigi vincisareti'],
+    ['KKD: göz, kulak, baş','gozluk kkd gorus gozyaralanma isitme lazer gunesgozlugu gurultuseviye isitme2 eller gozemniyet kiyafet baret isayakkabisi eldivensecimi kulaksecimi kkdson kulaktikaci'],
+    ['Sağlık, ergonomi ve ofis','alkol algin sogukhava kanyolu stres asirisicak tatil bel ofis ofisuygulama ofisyaralanma vardiya bilgisayar tekrarhareket hayvanbocek kusgribi'],
     ['Acil durum ve ilk yardım','kacis gozyikama acilhazirlik deprem ilkyardimhazirlik'],
     ['Tertip, işaret ve şantiye','isaret barikat kazi tertip tertip2 koridor civilitahta betonduvar cocuklar trafikyonlendirme dorttehlike'],
     ['Davranış, kaza ve güvenlik kültürü','saniye ramak kazalar sifir ucuz yeniisci ucoge ramakneyapmali kazaraporlama tehlikebilinci tutum cirpinmak arkadasgozet guvensizhareket pismanlik riskalma yaziliprogram herkessorumlu tutumdavranis kararin kazaegilimi esaka kazamaliyeti onaliskanlik yesilel yenisaha oneri sagduyu amireiletme']

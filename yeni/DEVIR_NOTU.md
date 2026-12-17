@@ -293,3 +293,8 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 ## v244
 - Toolbox 233–250, 272, 276–278 (20 dosya) eklendi: 15 yeni konu (toplam 176). Taslak: `taslak/toolbox-233-278.txt`.
 - Aynı konu olduğu için ayrı açılmayanlar: 234 (karbon monoksit), 236 (elektrik), 242 (tekrarlı hareketler), 248 (bel/torba), 277 (kapalı alana giriş).
+
+## v245
+- Kullanıcı isteğiyle "Düğümlü halatla tekneye geçiş" (halattransfer) konusu çıkarıldı.
+- Toolbox 279–308 arasından 20 dosya eklendi: 8 yeni konu (toplam 183). Taslak: `taslak/toolbox-279-308.txt`.
+- Aynı konu olduğu için ayrı açılmayanlar: 280 (kazı), 283 (KKD), 290–291 (işitme), 292 (merdiven), 294–295 (LOTO), 300 (aşırı sıcak), 306–307 (yükseltici platform). 301–302 ve 303–305 birleştirildi.

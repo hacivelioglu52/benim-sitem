@@ -1,0 +1,143 @@
+@sahatrafigi|Çalışma sahasında araç trafiği|sanayi|arac
+Araç yolu ile yaya yolu ayrılmalı; herkes planı bilmeli.
+- rapor|Sahanın trafik planını, araç ve yaya yollarını işe başlamadan öğrenin.
+- bariyer|Çalışma alanını koni, duba ya da bariyerle ayırın; uyarı levhası koyun.
+- goz|Reflektörlü yelek giyin; şoför ve operatör sizi görmeden arkasından geçmeyin.
+- uyari|Gece ve loş yerde yolu ve işaretçinin yerini aydınlatın; göz alan ışıktan kaçının.
+- zorunlu|Araç ve iş makinesinde emniyet kemeri takın; sahada hız sınırına uyun.
+x yasak|Araç yolundan kestirme yürümek
++ bariyer|Yaya yolunu ayırmak
+x goz|Yeleksiz sahaya girmek
++ zorunlu|Makinede kemer takmak
+?Yaya olarak nereden yürünür?
+*Ayrılan yaya yolundan;Araçların arasından;En kısa yerden
+?İş makinesinin arkasından geçmeden?
+*Operatörün beni gördüğünden emin olurum;Koşarak geçerim;Sessizce geçerim
+?Loş sahada ne gerekir?
+*Aydınlatma ve reflektör|onay;Koyu kıyafet|uyari;Kulaklık|kulak
+
+@kulaktikaci|Köpük kulak tıkacı nasıl takılır?|hepsi|kulak
+Yanlış takılan tıkaç korumaz; yuvarlayın, kulağı çekin, takıp tutun.
+- el|Temiz elle tıkacı yuvarlayıp ince, düzgün bir çubuk haline getirin.
+- kulak|Öbür elinizle kulağınızı yukarı ve geriye çekin.
+- saniye|Tıkacı yerleştirip genişleyene kadar birkaç saniye tutun.
+- goz|İyi oturmadıysa çıkarıp yeniden takın; gürültülü alana girmeden takın.
+- yasak|Kirlenen, sertleşen ya da yırtılan tıkacı kullanmayın.
+x yasak|Tıkacı yuvarlamadan bastırmak
++ kulak|Kulağı yukarı geriye çekmek
+x el|Yağlı elle takmak
++ saniye|Genişleyene kadar tutmak
+?Takmadan önce tıkaç?
+*Temiz elle ince yuvarlanır;Suya batırılır;Kesilip kısaltılır
+?Kulağı nereye çekerim?
+*Yukarı ve geriye;Aşağı ve öne;Çekmem
+?Ne zaman takılır?
+*Gürültüye girmeden önce|onay;Kulak çınlayınca|uyari;Mola verince|saniye
+
+@jenerator|Taşınabilir jeneratör|hepsi|elektrik
+Jeneratör kapalı yerde çalıştırılmaz; egzoz gazı kokusuz öldürür.
+- yasak|Jeneratörü içeride, garajda ya da yarı kapalı yerde çalıştırmayın.
+- uyari|Dışarıda, kapı, pencere ve hava girişlerinden uzağa koyun; karbon monoksit dedektörü kullanın.
+- elektrik|Bina tesisatına yalnız yetkilinin kurduğu transfer şalteriyle bağlayın.
+- zorunlu|Kuru tutun; sağlam, topraklı kablo ve kaçak akım rölesi kullanın.
+- yangin|Yakıt koymadan önce durdurup soğutun; yakıtı yaşam ve çalışma alanında saklamayın.
+x yasak|Jeneratörü depoda çalıştırmak
++ uyari|Pencereden uzağa koymak
+x yangin|Çalışırken yakıt doldurmak
++ elektrik|Transfer şalteri kullanmak
+?Jeneratör nerede çalışır?
+*Açık havada, pencereden uzak;Kapalı odada, kapı aralık;Bodrumda
+?Baş dönmesi ve bulantı olursa?
+*Temiz havaya çıkar, 112'yi ararım|ilkyardim;Biraz uzanırım|saniye;Çalışmaya devam ederim|uyari
+?Yakıt ne zaman konur?
+*Durup soğuyunca;Çalışırken;Fark etmez
+
+@vincisareti|Vinçte el işaretleri|sanayi|vinc
+Tek işaretçi, ortak işaretler; anlaşılmayan işarette yük durur.
+- kisi|Operatöre işareti yalnız görevlendirilmiş işaretçi versin.
+- rapor|Kaldırmadan önce kullanılacak el işaretlerini birlikte gözden geçirin; işaret levhası görünür olsun.
+- goz|Operatör ve işaretçi birbirini görsün; görüş kaybolursa hareket durur ya da telsiz kullanılır.
+- uyari|Acil DUR işaretini herkes verebilir; operatör hemen uyar.
+- yasak|İşaret anlaşılmıyorsa hareket etmeyin; tahminle iş yapmayın.
+x kisi|Aynı anda iki kişinin işaret vermesi
++ rapor|İşaretleri önceden konuşmak
+x goz|Görmeden yükü hareket ettirmek
++ uyari|Acil durda hemen durmak
+?İşareti kim verir?
+*Görevli işaretçi;Herkes aynı anda;Yük sahibi
+?Acil DUR işaretini kim verebilir?
+*Tehlikeyi gören herkes;Yalnız şef;Yalnız operatör
+?İşaretçiyi göremiyorsam?
+*Dururum|yasak;Tahminle sürdürürüm|uyari;Hızlanırım|saniye
+
+@havaihat|Havai elektrik hatları|sanayi|elektrik
+Her hattı enerjili sayın; yaklaşmayın, kopan tele dokunmayın.
+- goz|İşe başlamadan baş üstündeki hatlara bakın; boru, merdiven ve iskele taşırken dikkat edin.
+- soru|Hattın voltajına göre güvenli yaklaşma mesafesini yetkiliden öğrenin; şüphede daha uzak durun.
+- bariyer|Mesafe korunamıyorsa işi durdurun; enerji kesilmeden ya da önlem alınmadan başlamayın.
+- yasak|Kopmuş tele ve değdiği yere yaklaşmayın; 186 ve 112'yi arayın.
+- arac|Hat aracınıza değerse ve güvenle uzaklaşamıyorsanız içeride kalın, kimseyi yaklaştırmayın.
+x elektrik|Yalıtımlı görünen hatta dokunmak
++ goz|Malzeme taşırken yukarı bakmak
+x yasak|Kopan teli kenara çekmek
++ bariyer|Tehlike alanını çevirmek
+?Kopmuş tel görürsem?
+*Uzak durur, 186 ve 112'yi ararım;Sopayla kaldırırım;Elle kenara çekerim
+?Araca hat değdi, gidemiyorum?
+*İçeride kalır, yardım çağırırım;Hemen inip kapıyı tutarım;Teli elimle atarım
+?Hat enerjili mi?
+*Aksi kanıtlanana kadar evet|onay;Kaplıysa hayır|uyari;Sessizse hayır|soru
+
+@uzuvkopmasi|Uzuv kopmasını önleme|sanayi|uyari
+Pres, testere, kıyma ve dilimleme makinesinde koruyucu yerinde olmalı.
+- zorunlu|Makine koruyucusunu sökmeyin, devre dışı bırakmayın.
+- el|Elinizi kesme ve sıkışma noktasına sokmayın; itme aparatı kullanın.
+- elektrik|Sıkışmayı açmadan ve temizlemeden önce makineyi durdurup enerjisini kesin, kilitleyin.
+- kisi|Makineyi yalnız eğitim alan ve yetkili kişi kullansın.
+- ilkyardim|Kopmada 112'yi arayın, kanamaya temiz bezle bastırın; kopan parçayı temiz torbaya koyup torbayı buzlu suda götürün.
+x yasak|Koruyucuyu hız için çıkarmak
++ el|İtme aparatı kullanmak
+x elektrik|Çalışan makinede sıkışmayı açmak
++ ilkyardim|112'yi hemen aramak
+?Makine sıkışınca?
+*Durdurur, enerjiyi keserim;Elimle çekerim;Daha hızlı çalıştırırım
+?Kopan parça nasıl taşınır?
+*Torbada, torba buzlu suda;Doğrudan buz üstünde;Cebimde
+?Koruyucu işi zorlaştırıyorsa?
+*Bildirir, çözüm isterim|rapor;Sökerim|yasak;Bantla açık tutarım|uyari
+
+@kusgribi|Kuş gribinden korunma|hepsi|biyo
+Hasta ya da ölü kuşa dokunmayın; ellerinizi sık yıkayın.
+- yasak|Ölü ya da hasta kümes hayvanı ve yabani kuşa çıplak elle dokunmayın; yetkililere bildirin.
+- el|Ellerinizi sabun ve suyla en az 20 saniye, sık sık yıkayın.
+- sicak|Tavuk, hindi ve yumurtayı iyi pişirin.
+- maske|Salgın olan yerde görevliyseniz eldiven, gözlük, koruyucu önlük ve en az N95 maske kullanın; atığı eve götürmeyin.
+- ilkyardim|Temas sonrası ateş, öksürük ya da göz iltihabı olursa teması söyleyerek sağlık kuruluşuna gidin.
+x yasak|Ölü kuşu elle kaldırmak
++ el|Temastan sonra elleri yıkamak
+x sicak|Az pişmiş tavuk yemek
++ rapor|Toplu kuş ölümünü bildirmek
+?Ölü kuş görürsem?
+*Dokunmaz, bildiririm;Elle çöpe atarım;Yakından incelerim
+?Eller en az ne kadar yıkanır?
+*20 saniye;2 saniye;Suya tutmak yeter
+?Kuş temasından sonra ateşim çıkarsa?
+*Teması söyleyip sağlık kuruluşuna giderim|ilkyardim;Kimseye söylemem|yasak;Bir hafta beklerim|saniye
+
+@titresim|El-kol titreşimi|sanayi|elaleti
+Kırıcı, matkap ve taşlama titreşimi sinir ve damarlara kalıcı zarar verebilir.
+- soru|İş titreşimsiz ya da daha az titreşimli bir yöntemle yapılabilir mi, sorun.
+- elaleti|Düşük titreşimli, işe uygun ve bakımlı alet, keskin uç kullanın.
+- saniye|Aletle kesintisiz süreyi kısaltın, işi dönüşümlü yapın; aleti gereğinden fazla sıkmayın.
+- el|Elleri sıcak ve kuru tutun, molada parmakları hareket ettirin; sigara dolaşımı bozar.
+- rapor|Karıncalanma, uyuşma ya da parmak beyazlaması olursa hemen bildirin.
+x yasak|Uyuşmayı normal sayıp susmak
++ elaleti|Körelen ucu değiştirmek
+x saniye|Kırıcıyı ara vermeden kullanmak
++ rapor|Belirtiyi erken bildirmek
+?Erken belirti hangisi?
+*Parmakta karıncalanma ve uyuşma;Saç dökülmesi;Diş ağrısı
+?Titreşimi ne azaltır?
+*Bakımlı alet ve keskin uç;Aleti daha sıkı tutmak;Elleri soğutmak
+?Belirti fark edince?
+*Bildirir, sağlık kontrolü isterim|rapor;Beklerim|saniye;Daha çok çalışırım|yasak

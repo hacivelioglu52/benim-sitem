@@ -52,24 +52,6 @@ x kisi|Operatör görmeden alana girmek
 ?Asıl tehlike nedir?
 *Çarpma ve sıkışma|uyari;Yalnız gürültü|kulak;Yalnız toz|maske
 
-@halattransfer|Düğümlü halatla tekneye geçiş|sanayi|sarkis
-Deniz platformunda halatla geçişte acele etmeyin; emin değilseniz geçmeyin.
-- onay|Can yeleğini tam bağlayıp geçiş bitene kadar çıkarmayın.
-- kisi|Tek başınıza geçmeyin; güvertede yardımcı olsun.
-- kutu|Çanta ve malzemeyle sallanmayın; onları önce ya da vinçle geçirin.
-- goz|Dalga hareketini izleyin; hazır olunca geçin, atlamayın.
-- el|Halatı bacaklarınızın arasına almayın; tekne ile platform arasına ayak ve bacak sokmayın.
-x saniye|Başkası acele ettirince atlamak
-+ onay|Can yeleğini bağlamak
-x kutu|Ağır çantayla sallanmak
-+ soru|Güvensiz görünce geçmemek
-?Geçiş güvensiz görünüyorsa?
-*Geçmem;Yine de atlarım;Gözümü kapatıp geçerim
-?Malzeme nasıl geçirilir?
-*Ayrıca, gerekirse vinçle|vinc;Sırtta|uyari;Elde sallayarak|yasak
-?İniş tutturulamazsa?
-*Halatı bırakmam;Halatı bırakırım;Suya atlarım
-
 @agirekipman|Ağır iş makinesi çevresinde çalışma|sanayi|arac
 Operatör sizi görmeli; kemer takılı, işaretler ortak olmalı.
 - kisi|Makineyi yalnız yetkili operatör kullansın; herkes aynı el işaretlerini bilsin.
