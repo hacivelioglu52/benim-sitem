@@ -1,0 +1,233 @@
+@ceptelefonu|İşte cep telefonu|hepsi|uyari
+Bir arama için dikkatinizi kaybetmeyin: çalışırken telefon yok.
+- uyari|Telefon konuşması ve mesaj dikkati işten koparır.
+- yasak|Çalışma alanında telefonu amirinizin izni olmadan kullanmayın.
+- arac|Araç ve iş makinesi kullanırken telefona bakmayın; gerekiyorsa güvenli yere park edin.
+- goz|Yol kenarında, hareketli araç ve makine yakınında bütün dikkatiniz çevrede olsun.
+- toplanma|Zorunlu aramada işi durdurun, güvenli bir alana geçin.
+x yasak|Forklift sürerken mesaja bakmak
++ toplanma|Güvenli alana geçip aramak
+x makine|Makine çalışırken telefonla konuşmak
++ rapor|Acil aramayı amire haber vermek
+?Araç sürerken telefon çalarsa?
+*Güvenli yere park edip bakarım;Kısa konuşurum;Mesajla yanıtlarım
+?Çalışma alanında telefon?
+*İzinsiz kullanılmaz;Her an kullanılır;Yalnız oyun oynanır
+?Telefonun başlıca riski?
+*Dikkat dağınıklığı|uyari;Ağırlığı|kutu;Rengi|soru
+
+@civilitahta|Çivili tahta|sanayi|uyari
+Ortada bırakılan tek çivili tahta ayağı deler, lastiği patlatır, yangını besler.
+- uyari|Sivri ucu yukarıda kalan çivi ayağı delip tetanoza yol açabilir.
+- kutu|Söküm sırasında çıkan tahtayı hemen toplayın; çiviyi çıkarın ya da bükün.
+- arac|Yerdeki çivi araç ve iş makinesi lastiğini patlatıp işi durdurur.
+- ayakkabi|Delinmeye karşı tabanlıklı iş ayakkabısı giyin.
+- ilkyardim|Çivi batarsa bildirin ve sağlık kuruluşuna gidin; tetanos aşınızı takip edin.
+x kutu|Çivili tahtayı yerde bırakmak
++ elaleti|Çiviyi söküp tahtayı istiflemek
+x soru|Küçük yarayı önemsememek
++ ayakkabi|Delinmez tabanlı ayakkabı giymek
+?Çivili tahta görünce?
+*Çivisini söker ya da büker, kaldırırım;Üstünden atlarım;Başkasına bırakırım
+?Çivi batarsa?
+*Bildirir, sağlık kuruluşuna giderim;Bantlayıp devam ederim;Beklerim
+?Hangisi korur?
+*Delinmez tabanlı ayakkabı|ayakkabi;Spor ayakkabı|uyari;Terlik|yasak
+
+@boskap|Boş görünen kap ve variller|sanayi|patlayici
+İçinde sıvı kalmasa da buhar kalır: boş varil dolusundan tehlikeli olabilir.
+- patlayici|Kalan buhar hava ile karışır; kıvılcım ya da ısı patlatır.
+- yasak|Temizlenip ölçülmemiş kaba kaynak, kesme, taşlama yapılmaz; varil tezgâh olarak kullanılmaz.
+- gozyikama|Temizliği eğitimli kişi, iyi havalanan yerde, uygun yıkama ve durulama ile yapar.
+- zorunlu|Sıcak işten önce gaz dedektörüyle ölçün; gerekirse su ya da etkisiz gazla doldurulur.
+- kutu|Boş kapların kapaklarını kapalı tutun; buhar uzağa yayılabilir.
+x kaynak|Boş yağ varilini kesmek
++ rapor|Ölçüm ve izin istemek
+x sigara|Boş kabın yanında sigara içmek
++ kutu|Kapağı kapalı tutmak
+?Boş görünen solvent varili?
+*Patlayabilir;Zararsızdır;Yalnız kirlidir
+?Kesmeden önce ne gerekir?
+*Temizlik, gaz ölçümü ve izin;Kapağı sallamak;Koklamak
+?Boş kap nasıl tutulur?
+*Kapağı kapalı|kutu;Kapağı açık|uyari;Ateşin yanında|yasak
+
+@baret|Baretinizi doğru kullanın|sanayi|kask
+Baret ancak başınızda, ayarlı ve sağlam olduğunda korur.
+- kask|Düşen cisme ve çarpmaya karşı başı korur; beyin yaralanması kalıcıdır.
+- zorunlu|İç askıyı başınıza göre ayarlayın; rüzgârda ve yüksekte çene bağı kullanın.
+- yasak|Delmeyin, boyamayın, ısıtmayın; altına eşya koymayın; üretici izin vermedikçe ters takmayın.
+- goz|Çatlak, darbe izi ya da yıpranmış askı varsa kullanmayın, değiştirilmesini isteyin.
+- elektrik|Elektrik yakınında metal baret kullanılmaz; işe uygun yalıtkan baret seçin.
+x kask|Bareti elde taşımak
++ kask|Askıyı ayarlayıp takmak
+x yasak|Havalansın diye delik açmak
++ goz|Takmadan önce kontrol etmek
+?Çatlak baret?
+*Değiştirilir;Bantlanır;Boyanır
+?Baretin içine eşya konur mu?
+*Hayır;Evet, sigara;Evet, not defteri
+?Elektrik işinde hangisi?
+*Yalıtkan baret|kask;Metal baret|yasak;Bez şapka|uyari
+
+@yangingozcusu|Yangın gözcüsü|sanayi|sondurucu
+Sıcak işte gözcü boş beklemez: tehlikeyi iş başlamadan görür, iş boyunca izler.
+- goz|Başlamadan alanı dolaşın: yanıcı, köpük yalıtım, dağınıklık, unutulmuş tüp ve bidon var mı?
+- sondurucu|Uygun söndürücü elinizin altında olsun; alarm ve kaçış yolunu bilin.
+- yangin|Kıvılcımın düştüğü yeri, alt katı ve duvarın arkasını da izleyin.
+- kisi|Havalandırma ve aydınlatma yetersizse işi başlatmadan bildirin.
+- saniye|İş bitince hemen ayrılmayın; izin belgesindeki süre kadar alanı gözleyin.
+x soru|Gözcülük sırasında başka işe gitmek
++ sondurucu|Söndürücüyle hazır beklemek
+x yangin|Kaynakçıyı yakıt bidonuna oturtmak
++ rapor|Tehlikeyi işten önce bildirmek
+?Gözcü ne zaman ayrılır?
+*Belirlenen bekleme süresi dolunca;Alev sönünce hemen;İstediği zaman
+?Gözcünün elinde ne olmalı?
+*Uygun söndürücü;Kaynak torcu;Cep telefonu oyunu
+?Alanda köpük yalıtım varsa?
+*İşten önce önlem alınır|onay;Aldırılmaz|yasak;Üstünde çalışılır|uyari
+
+@kapaligiris|Kapalı alana giriş adımları|sanayi|kapali
+Tank, kuyu, rögar ve kanala izin, ölçüm ve gözcü olmadan girilmez.
+- soru|İş dışarıdan yapılabiliyorsa içeri girmeyin.
+- kapali|Girmeden önce boru ve enerji hatlarını kapatıp kilitleyin, alanı boşaltıp havalandırın.
+- rapor|Oksijen, yanıcı ve zehirli gaz ölçülür; çalışma boyunca ölçüm ve havalandırma sürer. Koku duyunuza güvenmeyin.
+- kisi|Dışarıda gözcü bekler; emniyet kemeri ve can halatı takılır.
+- yasak|Gözcü yardım gelmeden kurtarmak için içeri girmez; alarm verir.
+x soru|Koklayıp “temiz” demek
++ kisi|Gözcüyle çalışmak
+x saniye|Arkadaşını kurtarmaya hazırlıksız atlamak
++ rapor|Moladan sonra yeniden ölçmek
+?Gözcü içeride arkadaşı bayılınca?
+*Alarm verir, hazırlıksız girmez;Hemen atlar;Bekleyip izler
+?Moladan sonra?
+*Hava yeniden ölçülür;Doğrudan girilir;Koklanır
+?Girmeden önce hangisi?
+*İzin ve gaz ölçümü|onay;Yalnız baret|kask;Sigara molası|sigara
+
+@ismakinesi|İş makinesinden düşmeler|sanayi|platform
+Basamağı temiz tutun, tutamağı kullanın, makineden atlamayın.
+- kayma|Basamak ve platformdaki yağ, çamur, buz ve aleti temizleyin.
+- el|İnip çıkarken yüzünüz makineye dönük olsun, üç noktadan temas edin.
+- yasak|Makineden atlamayın; lastiği, kolu ya da hortumu basamak yapmayın.
+- rapor|Kırık ya da eksik basamak, tutamak ve korkuluğu bildirin; yoksa talep edin.
+- merdiven|Bakımda dar, eğimli yüzeyde denge aramayın; uygun platform ya da merdiven kurun.
+x yasak|Kabinden yere atlamak
++ el|Tutamakları kullanmak
+x kayma|Yağlı basamağa basmak
++ merdiven|Bakım için platform kullanmak
+?Makineden nasıl inilir?
+*Yüz makineye dönük, üç nokta temasıyla;Atlayarak;Sırtı dönük koşarak
+?Basamak kırıksa?
+*Bildirir, onarımını isterim;Lastiğe basarım;Görmezden gelirim
+?Hangisi basamak olmaz?
+*Hidrolik hortum|uyari;Makinenin merdiveni|merdiven;Bakım platformu|platform
+
+@carpilmailkyardim|Elektrik çarpmasında yardım|hepsi|ilkyardim
+Önce akımı kes; kazazedeye akım altındayken dokunma.
+- elektrik|Hasarı vücuttan geçen akım ve izlediği yol belirler; ıslak deri direnci çok düşürür.
+- yasak|Akım kesilmeden kazazedeye çıplak elle dokunmayın.
+- zorunlu|Şalteri kapatın; yapamıyorsanız ve gerilim düşükse kuru, yalıtkan bir cisimle uzaklaştırın. Yüksek gerilime yaklaşmayın.
+- ilkyardim|112’yi arayın; solunum yoksa eğitimliyseniz temel yaşam desteğine başlayın.
+- rapor|Kendini iyi hissetse de çarpılan kişi muayene edilmeli; kalp sonradan etkilenebilir.
+x el|Akım altındaki kişiyi elle çekmek
++ elektrik|Önce enerjiyi kesmek
+x soru|“Bir şeyi yok” deyip işe döndürmek
++ ilkyardim|112’yi aramak
+?İlk yapılacak iş?
+*Akımı kesmek;Su içirmek;Elle çekmek
+?Yüksek gerilimde?
+*Yaklaşılmaz, enerji kestirilip 112 aranır;Tahtayla itilir;Koşup tutulur
+?Ayağa kalkan kazazede?
+*Yine de muayene edilir|ilkyardim;İşe döner|yasak;Yalnız eve gider|uyari
+
+@alevgeritepme|Alev geri tepmesini önlemek|sanayi|kaynak
+Oksi-gaz takımında geri tepme patlamaya dönebilir: valfler takılı, sıra doğru olsun.
+- zorunlu|Regülatör çıkışında ve torç girişinde alev geri tepme emniyeti ile çek valf bulunmalı.
+- basinc|Asetilen çalışma basıncı 1,5 barı geçmemeli.
+- kaynak|Yakmadan önce hortumları tek tek boşaltıp temizleyin; yalnız yakıcı gazı açıp yakın.
+- goz|Hortum, bağlantı ve valfleri işe başlamadan kontrol edin.
+- uyari|Islık ya da cızırtı duyarsanız vanaları üretici talimatındaki sırayla hemen kapatın ve takımı kontrol ettirin.
+x kaynak|Oksijen ve gaz birlikte açıkken yakmak
++ zorunlu|Geri tepme emniyeti takmak
+x basinc|Asetilen basıncını yükseltmek
++ goz|Hortumları kontrol etmek
+?Asetilen basıncı en çok?
+*1,5 bar;10 bar;Sınır yok
+?Torç hangi gazla yakılır?
+*Önce yalnız yakıcı gazla;İkisi birden;Yalnız oksijenle
+?Torçtan ıslık sesi gelirse?
+*Vanaları kapatırım|onay;Devam ederim|yasak;Basıncı artırırım|uyari
+
+@cekic|Çekiçle güvenli çalışma|hepsi|elaleti
+Doğru çekiç, sağlam sap, koruyucu gözlük.
+- elaleti|İşe uygun tip ve ağırlıkta çekiç seçin.
+- goz|Başı gevşek, sapı çatlak çekici kullanmayın.
+- gozluk|Keski, zımba gibi parçalara vururken gözlük takın: çapak uçar.
+- yasak|Çekiçle çekice vurmayın; sertleştirilmiş çelik parçalanabilir.
+- el|Sapın ucundan tutun, yüzün tamamıyla düz vurun; tutulan keskide tutucu maşa kullanın.
+x elaleti|Sapı bantlanmış çekiçle çalışmak
++ gozluk|Vururken gözlük takmak
+x yasak|İki çekici birbirine vurmak
++ goz|Başlamadan sapı kontrol etmek
+?Sapı çatlak çekiç?
+*Kullanılmaz;Bantlanır;Yavaş vurulur
+?Keskiye vururken?
+*Gözlük takılır;Gözler kapatılır;Gerek yok
+?Çekiç nereden tutulur?
+*Sapın ucundan|el;Başından|uyari;Ortasından sıkıp|soru
+
+@torba|Ağır torba kaldırma|sanayi|kutu
+Torbayı bir hamlede değil, dizlerden basamak yaparak kaldırın.
+- kutu|Mümkünse torbaları baştan bel hizasında istifleyin.
+- kisi|Torbanın üstüne eğilip tümünü bir kerede kaldırmayın.
+- zorunlu|Bir dizinizi torbanın yanında yere koyun, torbayı yukarı çekip dizinize alın.
+- saniye|Diğer dizin üzerine aktarın, yükü yakın tutarak bacaklarla kalkın; dönerken ayakla dönün.
+- el|Ağır gelirse iki kişi taşıyın ya da taşıma aracı kullanın.
+x kisi|Belden eğilip hızla kaldırmak
++ zorunlu|Diz koyup aşamalı kaldırmak
+x saniye|Yükle belden dönmek
++ el|Yardım istemek
+?İyi istif yüksekliği?
+*Bel hizası civarı;Yerde dağınık;Baş üstü
+?Kaldırırken güç nereden gelmeli?
+*Bacaklardan;Belden;Boyundan
+?Torba çok ağırsa?
+*Yardım ya da araç isterim|onay;Zorlarım|uyari;Sürükleyip atarım|yasak
+
+@basinclihava|Basınçlı hava|sanayi|basinc
+Basınçlı hava temizlik aracı ya da şaka malzemesi değildir.
+- basinc|Kesikten ya da deriden içeri giren hava ölümcül olabilir; kulağa ve göze zarar verir.
+- yasak|Ucu kendinize ya da başkasına tutmayın; üstünüzü, saçınızı havayla temizlemeyin.
+- goz|Kullanmadan önce hortum ve bağlantıları kontrol edin; havayı açarken ucu sıkıca tutun.
+- uyari|Akışı hortumu kıvırarak değil vanadan kesin; iş bitince hattı kapatın.
+- gozluk|Havayla temizlik zorunluysa gözlük takın, çevreyi boşaltın; hortumu geçide sermeyin.
+x yasak|Üstündeki tozu havayla silkmek
++ goz|Bağlantıları kontrol etmek
+x basinc|Hortumu kıvırıp havayı kesmek
++ gozluk|Gözlük takmak
+?Üst baş havayla temizlenir mi?
+*Hayır;Evet, düşük basınçla;Evet, hızlıca
+?Hava nasıl kesilir?
+*Vanadan;Hortumu kıvırarak;Hortumu çekerek
+?Elinizde kesik varken hava?
+*Yaraya asla tutulmaz|onay;Kurutur|yasak;Zararsızdır|soru
+
+@kilitleme|Kilitleme ve etiketleme (LOTO)|sanayi|elektrik
+Bakımda makine kazara çalışmasın: enerjiyi kes, kilitle, etiketle, dene.
+- kisi|Etkilenen herkese haber verin; makineyi normal yoluyla durdurun.
+- elektrik|Elektrik, hava, hidrolik, ısı, kimyasal: bütün enerji kaynaklarını ayırın.
+- zorunlu|Ayırma noktasına kendi kilidinizi ve etiketinizi takın.
+- basinc|Biriken enerjiyi boşaltın ya da bloke edin; kimse yakında değilken çalışmadığını deneyin.
+- onay|Geri verirken herkes uzakta ve koruyucular yerinde olsun; kilidi takan söker, sonra bilgi verilir.
+x yasak|Başkasının kilidini sökmek
++ elektrik|Bütün enerjileri ayırmak
+x saniye|Kilitsiz hızlıca müdahale etmek
++ onay|Çalışmadığını denemek
+?Kilidi kim söker?
+*Takan kişi;İlk gelen;Herkes
+?Şalter kapatmak yeterli mi?
+*Hayır, kilitle, etiketle, dene;Evet;Yalnız etiket yeter
+?Depolanmış enerji?
+*Boşaltılır ya da bloke edilir|basinc;Bırakılır|uyari;Yok sayılır|yasak

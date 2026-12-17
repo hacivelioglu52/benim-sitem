@@ -266,3 +266,8 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 - 125 (merdiven inip çıkma) 99 ile; 127 (benzin) mevcut benzin bidonu konusuyla birleştirildi.
 - 120'deki ABD sigorta anlatımı yerine SGK'ya 3 iş günü bildirim yazıldı. 131'de sınıflar A, B, C, D, F.
 - 126 numaralı dosya gelmedi.
+
+## v239 (17.12.2026)
+- Toolbox: 120 konu (taslak/toolbox-137-160.txt).
+- Aynı ya da çakışan olduğu için ayrı konu yapılmayanlar: 136 (=120), 139 (düşmeler), 141 (tertip), 155 (=116), 156 (göz), "157 Kaynak Yangınları" (=123), 158 (yeni işçiler konusuna eklendi).
+- Kullanıcı: toplam 600'den fazla toolbox/talimat belgesi var; numaralar atlayabilir, bazılarında numara olmayabilir. 126 yok.

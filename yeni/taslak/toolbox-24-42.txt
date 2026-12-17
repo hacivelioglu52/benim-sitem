@@ -3,7 +3,7 @@ Yeni işçi tehlikeleri henüz bilmez ve sizi örnek alır. Doğru yolu siz gös
 - uyari|Yeni işçi iş sahasındaki çoğu tehlikenin, hatta genel tehlikelerin farkında olmayabilir.
 - soru|Nasıl yapılacağını bilmediği işi kendi başına halletmeye çalışabilir.
 - kisi|Tecrübeli işçiyi örnek alır; fırsat verilirse hemen kapar.
-- goz|Yanlış çalışanı görürseniz doğrusunu gösterin: insan ilk öğrendiği gibi devam eder.
+- goz|Yanlış çalışanı görürseniz doğrusunu gösterin: insan ilk öğrendiği gibi devam eder. Söndürücü ve ilk yardım dolabının yerini gösterin, soru sormaya teşvik edin.
 - zorunlu|Sizin kadar güvenli çalıştığından emin olun; bu sizi de korur.
 + kisi|İşi önce doğru şekilde gösterip örnek olmak
 x saniye|Yeni işçiye kestirme yol öğretmek
