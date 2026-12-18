@@ -62,7 +62,8 @@ window.Toolbox=(function(){
   function ik(k,w){ w=w||64; return '<svg viewBox="0 0 100 100" width="'+w+'" height="'+w+'" role="img" aria-label="'+esc(k)+'" xmlns="http://www.w3.org/2000/svg">'+(IK[k]||IK.uyari)+'</svg>'; }
 
   var HARF=['A','B','C','D'];
-  var SK=[['Tümü',''],['Mağaza / giyim','magaza'],['Yemek / mutfak','yemek'],['Sanayi / şantiye','sanayi']];
+  var MO=' saniye alkol isaret ramak yuzey kacis gozyikama kazalar algin yeniisci tertip uzatmakablosu carpilma merdiven kazaraporlama tehlikebilinci stres arkadasgozet ofis ofisuygulama ofisyaralanma tutumdavranis acilhazirlik tertip2 deprem bel merdivenyol esaka kazamaliyeti vardiya yanginonleme yanginkapisi sondurucusinif kiyafet ceptelefonu carpilmailkyardim merdivenkontrol onaliskanlik bilgisayar isayakkabisi takimcantasi tekrarhareket elektriklialet dermatit ilkyardimhazirlik geriyuru sagduyu oneri amireiletme kusgribi kesikyanik bireyselkalite ilkyardimcantasi yeniyil agirtorba alcakis acilkaza kacisplani adimdikkat herkessorumlu riskalma yaziliprogram tatil ucnokta asirisicak sogukhava kararin gozemniyet kazaegilimi dusmeonleme bicak istifleme palet ilkyardim ';
+  var SK=[['Mağaza / ofis ziyareti (seçme konular)','mo'],['Tümü',''],['Mağaza / giyim','magaza'],['Yemek / mutfak','yemek'],['Sanayi / şantiye','sanayi']];
   /* Başlıklar: yeni konu eklenince id'si buraya yazılır; yazılmayan "Diğer" altında görünür. */
   var KAT=[
     ['Yangın, yanıcılar ve kaynak','kaynak lpg benzin benzinbidonu galvaniz kaynakyangini yanginonleme yanginkapisi sondurucusinif parlayicisivi boskap yangingozcusu alevgeritepme isitici asetilen aracyangini oksiasetilen akaryakit'],
@@ -97,8 +98,8 @@ window.Toolbox=(function(){
       var im=E('span'); im.innerHTML=ik(k.i,48); im.style.flex='0 0 48px'; a.appendChild(im);
       var tx=E('span'); tx.appendChild(E('b',null,k.ad)); tx.appendChild(E('br')); tx.appendChild(E('span',null,k.md.length+' madde · '+k.q.length+' resimli soru')); a.appendChild(tx); return a; }
     function kucuk(x){ return String(x).toLocaleLowerCase('tr'); }
-    function ciz(){ g.textContent=''; var f=SK[+sf.value][1], a=kucuk(ara.value.trim()), n=0, gr=adlar.map(function(){ return []; });
-      veri().forEach(function(k){ if(f&&k.s.indexOf('hepsi')<0&&k.s.indexOf(f)<0) return; if(a&&kucuk(k.ad+' '+k.oz).indexOf(a)<0) return; var i=katBul(k.id); if(sk.value!==''&&+sk.value!==i) return; gr[i].push(k); n++; });
+    function ciz(){ g.textContent=''; var f=SK[+sf.value][1], mo=f==='mo', a=kucuk(ara.value.trim()), n=0, gr=adlar.map(function(){ return []; });
+      veri().forEach(function(k){ if(mo){ if(MO.indexOf(' '+k.id+' ')<0&&k.s.indexOf('magaza')<0) return; } else if(f&&k.s.indexOf('hepsi')<0&&k.s.indexOf(f)<0) return; if(a&&kucuk(k.ad+' '+k.oz).indexOf(a)<0) return; var i=katBul(k.id); if(sk.value!==''&&+sk.value!==i) return; gr[i].push(k); n++; });
       gr.forEach(function(L,i){ if(!L.length) return; var d=document.createElement('details'); d.style.marginBottom='8px'; d.open=!!a||sk.value!=='';
         var bas=E('summary','ana-oge',adlar[i]+' ('+L.length+')'); bas.style.cssText='cursor:pointer;font-weight:700;display:list-item'; d.appendChild(bas);
         var iz=E('div','ana-izgara'); iz.style.marginTop='8px'; L.forEach(function(k){ iz.appendChild(satirKart(k)); }); d.appendChild(iz); g.appendChild(d); });

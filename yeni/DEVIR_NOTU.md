@@ -323,3 +323,8 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 - Katılım formunda "Katılımcılar" bölümü açık gelir.
 - Yeni: birlikte.js ("Birlikte hazırla"), rota #birlikte/fid/sube/paket; şube evrak takımı sayfasının en üstünde. Paketler: temsilci (atama + eğitim katılım), kaza (tutanak + kök neden + araştırma raporu). Ortak alanlar bir kez yazılır, seçili formlar tek ZIP olarak iner. Depo.motor + __OSGB.formPdf kullanır. Yeni paket eklemek için PAKET listesine bir giriş yeterli.
 - Bekleyen fikir: acil durum ekip formları (tablolu) için paket; tablolar ortak sayfada doldurulamadığı için eklenmedi.
+
+## v251
+- Toolbox: "Kime / nerede" listesinin ilk (varsayılan) seçeneği "Mağaza / ofis ziyareti (seçme konular)": toolbox.js `MO` listesi (+ mağaza etiketli konular) = 75 konu. "Tümü" 207 konuyu gösterir. test.py önce 75'i sonra Tümü'yü sayar.
+- depo.js: b-acilekip'ten otomatik b-acilekip-a..e (her ekip tek form, başlık bilgisi + tek tablo).
+- birlikte.js: SERI.acil "Acil durum ekipleri: hepsi sırayla" (toplu form, 5 tek ekip, ekip listesi, destek elemanı, risk ekibi; firma ve tarih hazır gelir, formlar tek tek açılır). Evrak takımı sayfasında 'Birlikte hazırlanacak formlar' altında ve ilgili listelerde tek tek de var.

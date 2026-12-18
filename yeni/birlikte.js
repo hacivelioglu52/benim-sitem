@@ -24,12 +24,30 @@ window.Birlikte=(function(){
         ['Kaza tarihi ve saati',{'b-kaza':'Kaza Tarihi ve Saati','b-arast':'Kaza tarihi ve saati'},'text',''],
         ['Kazanın nasıl olduğu (kısaca)',{'b-kaza':'Kazanın Nasıl Olduğu','b-kok':'Olayın Konusu'},'long','']]}
   };
+  /* Sırayla hazırlananlar: ortak bilgi (firma, tarih) her forma önceden yazılır; formlar tek tek açılır, geri dönünce sıradaki seçilir. Tablolu formlar için. */
+  var SERI={
+    acil:{ad:'Acil durum ekipleri: hepsi sırayla',not:'Firma ve tarih her forma otomatik gelir. Formu açıp ekip tablolarını doldurur, PDF alır, buraya dönersiniz. Ekipleri tek tek ya da toplu form olarak seçebilirsiniz.',
+      formlar:[['b-acilekip','Acil durum ekipleri EK-1 (hepsi bir arada)'],['b-acilekip-a','Genel koordinasyon ekibi'],['b-acilekip-b','Yangın güvenlik ve söndürme ekibi'],['b-acilekip-c','İlk yardım ekibi'],['b-acilekip-d','Tahliye ve kurtarma ekibi'],['b-acilekip-e','Koruma ekibi'],['b-ekiplist','Acil durum ekip listesi (genel düzen)'],['b-destek','Destek elemanı atama formu'],['b-riskekip','Risk değerlendirmesi ekibi atama formu']]}
+  };
+  function seri(UI,fid,sube,pk){
+    var E=UI.E, ana=document.getElementById('ana'), F=UI.firma(fid), V=UI.veri(), enc=encodeURIComponent, P=SERI[pk];
+    var geri=['Firma evrak takımı','#evraktakim/'+enc(fid)+'/'+enc(sube||'~')], fa=UI.firmaAd(F), isim=fa+(sube?' '+sube:'');
+    UI.sayfa('Sırayla hazırla',P.ad+' · '+isim,[geri]);
+    ana.appendChild(E('p','not',P.not));
+    var t=(window.Hesap&&Hesap.today?Hesap.today():new Date().toISOString().slice(0,10)), tr=t.slice(8,10)+'.'+t.slice(5,7)+'.'+t.slice(0,4);
+    var kisiler=((V.kisiler||{})[fid+'|'+(sube||'')]||[]).filter(function(k){ return k&&k.ad; });
+    var iz=UI.izgara(), kendi=location.hash;
+    P.formlar.forEach(function(x,i){ UI.kutu(iz,{ad:(i+1)+'. '+x[1],alt:'firma ve tarih hazır gelir',tik:function(){
+      if(window.Depo&&window.Depo.onDoldur) window.Depo.onDoldur(x[0],{'Firma adı':fa,'Firma / işyeri adı':fa,'Tarih':tr,'Hazırlanma tarihi':tr},kisiler,{fid:fid,sube:sube||'',geri:kendi,ad:isim});
+      location.hash='#depo/sablon/'+enc(x[0]); }}); });
+  }
   function bul(id){ var b=(window.__OSGB&&window.__OSGB.BUILT)||[]; for(var i=0;i<b.length;i++) if(b[i].id===id) return b[i]; return null; }
   function trD(iso){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||''); return m?m[3]+'.'+m[2]+'.'+m[1]:(iso||''); }
   function guv(s){ return String(s||'').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim(); }
   function indir(ad,blob){ var u=URL.createObjectURL(blob), a=document.createElement('a'); a.href=u; a.download=ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },4000); }
   function sayfa(UI,fid,sube,pk){
     var E=UI.E, ana=document.getElementById('ana'), F=fid?UI.firma(fid):null, V=UI.veri(), enc=encodeURIComponent, P=PAKET[pk];
+    if(F&&SERI[pk]) return seri(UI,fid,sube,pk);
     if(!F||!P){ location.replace('#evrak'); return; }
     var geri=['Firma evrak takımı','#evraktakim/'+enc(fid)+'/'+enc(sube||'~')], fa=UI.firmaAd(F), isim=fa+(sube?' '+sube:'');
     UI.sayfa('Birlikte hazırla',P.ad+' · '+isim,[geri]);
@@ -64,5 +82,5 @@ window.Birlikte=(function(){
       bt.disabled=false; });
     ana.appendChild(bt); ana.appendChild(ms);
   }
-  return {sayfa:sayfa,PAKET:PAKET};
+  return {sayfa:sayfa,PAKET:PAKET,SERI:SERI};
 })();
