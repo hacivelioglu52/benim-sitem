@@ -583,9 +583,18 @@
         if(pasif) ana.appendChild(E('p','bilgi','Bu şube pasif.'));
       }
     }
-    var g=izgara(), ad=function(r,x){ return cok?recAd(r)+' · '+x:x; };
-    if(yazilabilir(F)) kutu(g,{ad:'Fotoğraftan personel güncelle',alt:'ziyarette çekilen listeyle karşılaştır · '+L.length+' kişi kayıtlı',href:'#fotoper/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sb||'~')});
-    if(window.Ortak.yerler(UI).some(function(y){ return y.F.id===fid&&y.sube===sb; })) kutu(g,{ad:'Şube ortak bilgileri',alt:window.Ortak.durumYazi(fid,sb),ton:window.Ortak.say(fid,sb)===window.Ortak.ALAN.length?'iyi':'uyari',href:window.Ortak.adres(fid,sb)});
+    var enF=encodeURIComponent(fid), enS=encodeURIComponent(sb||'~'), enS2=encodeURIComponent(sb||'');
+    ana.appendChild(E('h2',null,'Ziyarette yapılacaklar')); var gA=izgara();
+    kutu(gA,{ad:'Evraklar',alt:'şube evrakları, atama yazıları, hazır formlar',href:'#evrak/'+enF+'/'+enS});
+    kutu(gA,{ad:'Ziyaret formu',alt:window.Ziyaret.durumYazi(fid,sb),href:'#ziyaret/'+enF+'/'+enS2});
+    kutu(gA,{ad:'Toolbox',alt:'iş başı konuşması seç',href:'#toolbox'});
+    kutu(gA,{ad:'Kontrol ve ölçüm',alt:window.Kontrol.durumYazi(V,fid,sb),href:'#kontrol/'+enF+'/'+enS});
+    kutu(gA,{ad:'İş kazası',alt:window.Kaza.durumYazi(fid,sb),href:'#kaza/'+enF+'/'+enS});
+    ana.appendChild(E('h2',null,'Durum')); var g=izgara(); var hDurum=ana.lastChild.previousSibling;
+    var ad=function(r,x){ return cok?recAd(r)+' · '+x:x; };
+    ana.appendChild(E('h2',null,'Şube bilgisi')); var gC=izgara();
+    if(yazilabilir(F)) kutu(gC,{ad:'Fotoğraftan personel güncelle',alt:'ziyarette çekilen listeyle karşılaştır · '+L.length+' kişi kayıtlı',href:'#fotoper/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sb||'~')});
+    if(window.Ortak.yerler(UI).some(function(y){ return y.F.id===fid&&y.sube===sb; })) kutu(gC,{ad:'Şube ortak bilgileri',alt:window.Ortak.durumYazi(fid,sb),ton:window.Ortak.say(fid,sb)===window.Ortak.ALAN.length?'iyi':'uyari',href:window.Ortak.adres(fid,sb)});
     if(recs.length){
       var uyar=[], ziy=[], ugAcik=[], ugGec=0, bel=[], belKotu=0, belVar=false, egt=[], gorev=[], gorevEksik=0, tum={f:recs,h:V.data.h,u:V.data.u,d:V.data.d};
       recs.forEach(function(r){ var m=UY[r.sicil]; if(m) m.why.forEach(function(w){ uyar.push({b:w,a:cok?recAd(r):''}); }); });
@@ -623,11 +632,9 @@
       b(null,'Eğitim',egtSorun?'kontrol gerekli':'uyarı yok',egtSorun?'uyari':'iyi',egt);
       b(gorevEksik,'Görevlendirme','eksik görev türü',gorevEksik?'uyari':'',gorev);
     }
-    kutu(g,{ad:'Kontrol ve ölçüm',alt:window.Kontrol.durumYazi(V,fid,sb),href:'#kontrol/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sb||'~')});
-    kutu(g,{ad:'İş kazası',alt:window.Kaza.durumYazi(fid,sb),href:'#kaza/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sb||'~')});
-    if(window.Kurul&&window.Kurul.gerekli(recs)) kutu(g,{ad:'İSG Kurulu',alt:window.Kurul.durumYazi(fid,sb),ton:window.Kurul.durum(fid,sb).k==='gec'?'uyari':'',href:'#kurul/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sb||'~')});
-    kutu(g,{ad:'Ziyaret formu',alt:window.Ziyaret.durumYazi(fid,sb),href:'#ziyaret/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sb||'')});
-    kutu(g,{sayi:L.length,ad:'Personel',alt:'kayıtlı kişi · eğitim durumları',href:'#personel/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sb||'')});
+    if(window.Kurul&&window.Kurul.gerekli(recs)) kutu(gC,{ad:'İSG Kurulu',alt:window.Kurul.durumYazi(fid,sb),ton:window.Kurul.durum(fid,sb).k==='gec'?'uyari':'',href:'#kurul/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sb||'~')});
+    kutu(gC,{sayi:L.length,ad:'Personel',alt:'kayıtlı kişi · eğitim durumları',href:'#personel/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sb||'')});
+    if(!g.children.length){ g.remove(); ana.removeChild(hDurum); }
     if(!recs.length) ana.appendChild(E('p','bilgi','Bu şubeye bağlı Teksen kaydı yok; ziyaret, uygunsuzluk ve belge kutuları bu yüzden görünmüyor.'));
   }
 
@@ -667,6 +674,8 @@
     else if(s==='yillik') window.Yillik.sayfa(UI,p[1]?coz(p[1]):'',p[2]?coz(p[2]):'',p.length>3?coz(p[3]):undefined); else if(s==='degerlendirme') window.Degerlendirme.sayfa(UI); else if(s==='koton') window.Koton.sayfa(UI); else if(s==='acildurum') window.AcilDurum.sayfa(UI,coz(p[1]),(coz(p[2])==='~'?'':coz(p[2]))); else if(s==='fotoper') window.FotoPer.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='risk') window.Risk.sayfa(UI,coz(p[1]),(coz(p[2])==='~'?'':coz(p[2]))); else if(s==='ortak') window.Ortak.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='risk') window.Eski.sayfa(UI,'risk'); else if(s==='sertifika') { if(p[1]) window.Sertifika.sayfa(UI,coz(p[1]),(coz(p[2])==='~'?'':coz(p[2]))); else window.Eski.sayfa(UI,'cert'); } else if(s==='hazirla') window.Hazirla.sayfa(UI,coz(p[1]),coz(p[2]),(coz(p[3])==='~'?'':coz(p[3]))); else if(s==='evraktakim') window.EvrakTakim.sayfa(UI,coz(p[1]),(coz(p[2])==='~'?'':coz(p[2]))); else if(s==='birlikte') window.Birlikte.sayfa(UI,coz(p[1]),(coz(p[2])==='~'?'':coz(p[2])),coz(p[3])); else if(s==='personelevrak') window.PersonelEvrak.sayfa(UI,coz(p[1]),(coz(p[2])==='~'?'':coz(p[2]))); else if(s==='eskievrak') { var ef=coz(p[2]),es=(coz(p[3])==='~'?'':coz(p[3])); window.Eski.sayfa(UI,coz(p[1]),['Şube evrakları','#evrak/'+encodeURIComponent(ef)+'/'+encodeURIComponent(es||'~')],{fid:ef,sube:es}); } else if(s==='sertifikaeski') { var gf=coz(p[1]),gs=(coz(p[2])==='~'?'':coz(p[2])); window.Eski.sayfa(UI,'cert',['Şube evrakları','#evrak/'+encodeURIComponent(gf)+'/'+encodeURIComponent(gs||'~')]); } else if(s==='acilrehber') window.Eski.sayfa(UI,'acilrehber'); else if(s==='afis') window.Eski.sayfa(UI,'afis'); else if(s==='ocr') window.Eski.sayfa(UI,'ocr'); else if(s==='evrak') window.Evrak.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='karne') window.Karne.sayfa(UI); else if(s==='kontrol') window.Kontrol.sayfa(UI,p[1]?coz(p[1]):'',p[2]?coz(p[2]):''); else if(s==='program') window.Program.sayfa(UI,coz(p[1])); else if(s==='takvim') window.Hazirlik.sayfa(UI); else if(s==='raporlar') window.Rapor.sayfa(UI,p[1]?coz(p[1]):null,p[2]?coz(p[2]):null); else if(s==='ziyaret') window.Ziyaret.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='esitle') window.Esitle.sayfa(UI); else if(s==='zform') window.Ziyaret.formSayfa(UI,coz(p[1])); else anaSayfa();
     var grup=(function(){
       if(/^(firma|pano|firmalar)$/.test(s)) return 'firmalar';
+      /* Şubeye bağlı sayfalar (firma/şube adresiyle açılanlar) Firmalar sekmesinde kalır */
+      if(p[1]&&/^(kaza|kontrol|ziyaret|personel|fotoper|kurul)$/.test(s)) return 'firmalar';
       if(/^(prog|yeni|bugun|isler|uyarilar|takvim|ziyaret|zform|kontrol|kaza|karne)$/.test(s)) return 'bugun';
       if(/^(evraklar|evrak|depo|yillik|degerlendirme|risk|acildurum|koton|afis|acilrehber|evrakoku|ocr|raporlar|ortak|fotoper|evraktakim|birlikte)$/.test(s)) return 'evraklar';
       if(/^(egitim|icerik|personel|katilim|sinav|sertifika|talimat)$/.test(s)) return 'egitim';

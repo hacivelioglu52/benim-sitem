@@ -333,3 +333,7 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 - Talimatlar alanı: talimatveri.js (window.TalimatVeri.konular, şimdilik boş; biçim dosyanın başındaki yorumda), talimat.js (liste+arama, ayrıntı, A4 yazdır + 14 satırlık tebliğ/imza tablosu), rota #talimat ve #talimat/<id>, Eğitim sayfasında "Talimatlar" kutusu.
 - Bulgu: "- Talimat" adlı 6 dosya (Ağır ekipman, Ahşap iskele, Akü şarjı, Alkol ve iş emniyeti, Göz yıkama ve duşlar, Yangın söndürücü nerede) toolboxtopics kaynaklı toolbox/eğitim notu; talimat değil. Talimat alanına konmadı; benzerleri v248'de toolbox olarak zaten var.
 - Gerçek talimat belgeleri (…Kullanma Talimatı vb.) gelince talimatveri.js'e eklenecek.
+
+## v253
+- Şube sayfası (#pano/fid/sube) üç başlığa ayrıldı: "Ziyarette yapılacaklar" (Evraklar, Ziyaret formu, Toolbox, Kontrol ve ölçüm, İş kazası), "Durum" (sayılar), "Şube bilgisi" (ortak bilgiler, personel, kurul, fotoğraftan personel). Evraklar ve Toolbox kısa yolu yeniydi.
+- Menü sekmesi: firma/şube adresli kaza, kontrol, ziyaret, personel, fotoper, kurul sayfaları Firmalar sekmesinde kalır.
