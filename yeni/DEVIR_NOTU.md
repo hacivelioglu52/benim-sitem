@@ -318,3 +318,8 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 - Sayfa düzeni: uygulama.js `gruplaSayfa(s)`: isler, evrak, evraktakim, ortak, katilim, karne sayfalarında H2 başlıklarına göre açılır bölümler (ilk ve son açık). Katılım formuna 3 başlık eklendi (sonradan, metin eşleştirmesiyle).
 - Ana sayfadaki "Diğer araçlar"dan Acil durum rehberi, Görsel afiş ve Sertifika (İSG) satırları kaldırıldı (şube içindeki eşdeğerleri durur; rotalar çalışır).
 - Kurul ve Evrak listesi: firma seçilmeden açılmaz (menüden ulaşılmıyor), dokunulmadı.
+
+## v250
+- Katılım formunda "Katılımcılar" bölümü açık gelir.
+- Yeni: birlikte.js ("Birlikte hazırla"), rota #birlikte/fid/sube/paket; şube evrak takımı sayfasının en üstünde. Paketler: temsilci (atama + eğitim katılım), kaza (tutanak + kök neden + araştırma raporu). Ortak alanlar bir kez yazılır, seçili formlar tek ZIP olarak iner. Depo.motor + __OSGB.formPdf kullanır. Yeni paket eklemek için PAKET listesine bir giriş yeterli.
+- Bekleyen fikir: acil durum ekip formları (tablolu) için paket; tablolar ortak sayfada doldurulamadığı için eklenmedi.

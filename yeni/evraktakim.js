@@ -12,6 +12,8 @@ window.EvrakTakim=(function(){
     var fa=UI.firmaAd(F), mg=fa+(sube?' '+sube:''), t=(window.Hesap&&Hesap.today?Hesap.today():new Date().toISOString().slice(0,10)), tr=t.slice(8,10)+'.'+t.slice(5,7)+'.'+t.slice(0,4);
     UI.sayfa('Firma evrak takımı','Bu şube için: '+mg+'. Firma bilgisi ve personel listesi gelir; imza ve yetkili alanlarını siz yazarsınız. PDF yalnız telefona iner.',[['Şube evrakları','#evrak/'+enc(fid)+'/'+enc(sube||'~')]]);
     var kisiler=((V.kisiler||{})[fid+'|'+(sube||'')]||[]).filter(function(k){ return k&&k.ad; });
+    ana.appendChild(E('h2',null,'Birlikte hazırlanacak formlar')); var ib=UI.izgara();
+    ['temsilci','kaza'].forEach(function(k){ UI.kutu(ib,{ad:window.Birlikte.PAKET[k].ad,alt:'ortak bilgi bir kez yazılır, hepsi birlikte PDF olur',href:'#birlikte/'+enc(fid)+'/'+enc(sube||'~')+'/'+k}); });
     GRUP.forEach(function(g){ ana.appendChild(E('h2',null,g[0])); var iz=UI.izgara();
       g[1].forEach(function(x){ UI.kutu(iz,{ad:x[1],alt:'hazır form',tik:function(){
         if(window.Depo&&window.Depo.onDoldur) window.Depo.onDoldur(x[0],{'Firma adı':fa,'Firma / işyeri adı':fa,'Mağaza adı':mg,'Mağaza / firma adı':mg,'Mağaza':mg,'Tarih':tr,'Hazırlanma tarihi':tr},kisiler,{fid:fid,sube:sube||'',geri:location.hash,ad:mg});

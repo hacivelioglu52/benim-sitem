@@ -1,0 +1,68 @@
+/* Birlikte hazırlanacak bağlı formlar: ortak bilgiyi bir kez yazarsınız, bağlı formların hepsi aynı bilgiyle PDF olur.
+   Hiçbir şey kendiliğinden kaydedilmez ya da gönderilmez; indirme sizin tuşa basmanızla olur. */
+window.Birlikte=(function(){
+  /* alan: [ortak etiket, {form id: formdaki etiket}, tür(text|date|long)] */
+  var PAKET={
+    temsilci:{ad:'Çalışan temsilcisi: atama + eğitim',not:'Atama formu ile eğitim katılım formu aynı kişi ve tarihle birlikte hazırlanır.',
+      formlar:[['b-temsatama','Çalışan Temsilcisi Atama Formu'],['b-temseg','Çalışan Temsilcisi Eğitim Katılım Formu']],
+      alanlar:[['Firma',{'b-temsatama':'Firma adı','b-temseg':'Firma'},'text','firma'],
+        ['Çalışan temsilcisinin adı soyadı',{'b-temsatama':'Çalışan adı soyadı','b-temseg':'Eğitime katılanın adı soyadı'},'text','kisi'],
+        ['Görevi',{'b-temsatama':'Görevi','b-temseg':'Görevi'},'text','gorev'],
+        ['Atama tarihi',{'b-temsatama':'Atama tarihi'},'date','bugun'],
+        ['Atama yazısı tarihi',{'b-temsatama':'Tarih'},'date','bugun'],
+        ['Atama yazısı sayısı',{'b-temsatama':'Sayı'},'text',''],
+        ['Eğitim tarihi (atamadan sonra)',{'b-temseg':'Tarih'},'date','bugun'],
+        ['Eğitim süresi',{'b-temseg':'Eğitim süresi'},'text','60 dakika'],
+        ['Eğitimi verenin adı soyadı',{'b-temseg':'Eğitim verenin adı soyadı'},'text',''],
+        ['Eğitimi verenin ünvanı',{'b-temseg':'Eğitim verenin ünvanı'},'text','İş Güvenliği Uzmanı']]},
+    kaza:{ad:'İş kazası: tutanak + kök neden + araştırma raporu',not:'Kazazede, tarih ve işyeri bilgisi üç forma birden yazılır. Her formun kendine özgü alanları PDF\'te boş kalır; elle ya da formu ayrı açarak doldurulur.',
+      formlar:[['b-kaza','İş Kazası Tutanağı'],['b-kok','Kök Neden Analiz Formu'],['b-arast','Kaza Araştırma Raporu']],
+      alanlar:[['İşyeri / mağaza',{'b-kaza':'Mağaza / firma adı','b-arast':'İşyerinin Adı / Unvanı','b-kok':'Olayın Gerçekleştiği Şube'},'text','firma'],
+        ['İşyeri adresi',{'b-kaza':'Kazanın Olduğu Yer Adresi','b-arast':'Adres'},'text','adres'],
+        ['Kazazedenin adı soyadı',{'b-kaza':'Kaza Geçiren İşçinin Adı Soyadı - TC','b-kok':'İş Kazası Geçiren Personel İsim / Soyisim','b-arast':'Kazazedenin Adı Soyadı'},'text','kisi'],
+        ['Kazazedenin görevi',{'b-kaza':'Görevi','b-arast':'İşyerindeki Görevi'},'text','gorev'],
+        ['Kaza tarihi ve saati',{'b-kaza':'Kaza Tarihi ve Saati','b-arast':'Kaza tarihi ve saati'},'text',''],
+        ['Kazanın nasıl olduğu (kısaca)',{'b-kaza':'Kazanın Nasıl Olduğu','b-kok':'Olayın Konusu'},'long','']]}
+  };
+  function bul(id){ var b=(window.__OSGB&&window.__OSGB.BUILT)||[]; for(var i=0;i<b.length;i++) if(b[i].id===id) return b[i]; return null; }
+  function trD(iso){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||''); return m?m[3]+'.'+m[2]+'.'+m[1]:(iso||''); }
+  function guv(s){ return String(s||'').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim(); }
+  function indir(ad,blob){ var u=URL.createObjectURL(blob), a=document.createElement('a'); a.href=u; a.download=ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },4000); }
+  function sayfa(UI,fid,sube,pk){
+    var E=UI.E, ana=document.getElementById('ana'), F=fid?UI.firma(fid):null, V=UI.veri(), enc=encodeURIComponent, P=PAKET[pk];
+    if(!F||!P){ location.replace('#evrak'); return; }
+    var geri=['Firma evrak takımı','#evraktakim/'+enc(fid)+'/'+enc(sube||'~')], fa=UI.firmaAd(F), isim=fa+(sube?' '+sube:'');
+    UI.sayfa('Birlikte hazırla',P.ad+' · '+isim,[geri]);
+    ana.appendChild(E('p','not',P.not+' Hiçbir şey kaydedilmez; PDF telefona iner.'));
+    var L=((V.kisiler||{})[fid+'|'+(sube||'')]||[]).filter(function(k){ return k&&k.ad; }).slice().sort(function(a,b){ return String(a.ad).localeCompare(String(b.ad),'tr'); });
+    var rec=null; try{ var u=UI.birimler(F).filter(function(x){ return (x.sube||'')===(sube||''); })[0]; rec=u&&u.recs&&u.recs[0]; }catch(e){}
+    var bugun=(window.Hesap&&Hesap.today?Hesap.today():new Date().toISOString().slice(0,10));
+    var G=[], dl=document.createElement('datalist'); dl.id='birlikte-kisi'; L.forEach(function(k){ var o=document.createElement('option'); o.value=k.ad; dl.appendChild(o); }); ana.appendChild(dl);
+    var gorevI=null;
+    P.alanlar.forEach(function(a){
+      var l=E('label','alt-alan'); l.appendChild(E('span',null,a[0])); var i=document.createElement(a[2]==='long'?'textarea':'input'); if(a[2]==='long') i.rows=3; else i.type=a[2]==='date'?'date':'text';
+      var d=a[3], v='';
+      if(d==='firma') v=isim; else if(d==='bugun') v=bugun; else if(d==='adres') v=(rec&&rec.adres)||''; else if(d&&d!=='kisi'&&d!=='gorev') v=d;
+      i.value=v; if(d==='kisi') i.setAttribute('list','birlikte-kisi'); if(d==='gorev') gorevI=i;
+      if(d==='kisi') i.addEventListener('change',function(){ var k=L.filter(function(x){ return x.ad===i.value; })[0]; if(k&&k.gorev&&gorevI&&!gorevI.value) gorevI.value=k.gorev; });
+      l.appendChild(i); ana.appendChild(l); G.push({a:a,i:i}); });
+    ana.appendChild(E('h2',null,'Hazırlanacak formlar'));
+    var sec=[]; P.formlar.forEach(function(f){ var l=E('label','alt-alan'); var c=document.createElement('input'); c.type='checkbox'; c.checked=true; l.appendChild(c); l.appendChild(E('span',null,' '+f[1])); ana.appendChild(l); sec.push({f:f,c:c}); });
+    var ms=E('p','not',''), bt=E('button','btn primary','Seçili formları birlikte indir'); bt.type='button';
+    bt.addEventListener('click',async function(){
+      var S=sec.filter(function(x){ return x.c.checked; }); if(!S.length){ alert('En az bir form seçin.'); return; }
+      try{ await window.Depo.motor(); }catch(e){}
+      if(!window.__OSGB){ ms.textContent='Form motoru hazır değil; sayfayı yenileyip tekrar deneyin.'; return; }
+      bt.disabled=true; var dosyalar=[], O=window.__OSGB;
+      try{ for(var n=0;n<S.length;n++){ var id=S[n].f[0], t=bul(id); if(!t) throw new Error(S[n].f[1]+' formu bulunamadı.'); ms.textContent='Hazırlanıyor… '+(n+1)+'/'+S.length;
+          var v={}; G.forEach(function(g){ var et=g.a[1][id]; if(et){ var x=(g.i.value||'').trim(); v[et]=g.a[2]==='date'?trD(x):x; } });
+          var r=await O.formPdf(t,O.virt(t,v)); dosyalar.push({name:r.name,blob:r.blob}); }
+        if(dosyalar.length===1) indir(dosyalar[0].name,dosyalar[0].blob);
+        else { var z=new JSZip(); dosyalar.forEach(function(f){ z.file(f.name,f.blob); }); indir(guv(P.ad)+' - '+guv(isim)+'.zip',await z.generateAsync({type:'blob'})); }
+        ms.textContent=dosyalar.length+' form hazırlandı ve indirildi. Kontrol edip imzalatın.';
+      }catch(e){ ms.textContent='Hazırlanamadı: '+(e&&e.message||e); }
+      bt.disabled=false; });
+    ana.appendChild(bt); ana.appendChild(ms);
+  }
+  return {sayfa:sayfa,PAKET:PAKET};
+})();
