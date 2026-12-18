@@ -313,3 +313,8 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 - Adlı (numarasız) toolbox dosyaları, ilk parti: 6 yeni konu (207 toplam): agirtorba, alcakis, akaryakit, acilkaza, kacisplani, adimdikkat. Taslak: taslak/toolbox-ad1.txt.
 - Atlananlar (mevcutla aynı): ağır ekipman, akü şarjı, alev geri tepmesi, alkol, ABC söndürücü, deprem, acil hazırlık, göz yıkama (iki dosya), söndürücü nerede, ahşap iskele (yabancı kereste), Acil Durum Yangın (boş form).
 - Sayfa düzeni planı onaylandı (uygun); sıradaki iş.
+
+## v249
+- Sayfa düzeni: uygulama.js `gruplaSayfa(s)`: isler, evrak, evraktakim, ortak, katilim, karne sayfalarında H2 başlıklarına göre açılır bölümler (ilk ve son açık). Katılım formuna 3 başlık eklendi (sonradan, metin eşleştirmesiyle).
+- Ana sayfadaki "Diğer araçlar"dan Acil durum rehberi, Görsel afiş ve Sertifika (İSG) satırları kaldırıldı (şube içindeki eşdeğerleri durur; rotalar çalışır).
+- Kurul ve Evrak listesi: firma seçilmeden açılmaz (menüden ulaşılmıyor), dokunulmadı.

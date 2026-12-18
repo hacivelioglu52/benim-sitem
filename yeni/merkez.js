@@ -175,8 +175,6 @@ window.Merkez=(function(){
     liste(UI,'Diğer araçlar',[
       {ad:'Evrak oku',alt:'PDF, fotoğraf veya Excel oku ve düzelt',href:'#evrakoku'},
       {ad:'Resimden yazıya',alt:'fotoğraftan metin çıkar',href:'#ocr'},
-      {ad:'Acil durum rehberi',alt:'ne yapılır, nasıl yapılır',href:'#acilrehber'},
-      {ad:'Görsel afiş',alt:'resimli bilgilendirme afişi',href:'#afis'},
       {ad:'Raporlar',alt:'PDF, Excel veya Word raporu al',href:'#raporlar'}],null,true);
   }
 
@@ -189,7 +187,6 @@ window.Merkez=(function(){
       {ad:'Sınav hazırla',alt:'kişi başına bir sayfa',href:'#sinav'},
       {ad:'Toolbox (iş başı konuşması)',alt:'resimli kısa konular, telefonda ve A4 · '+window.ToolboxVeri.konular.length+' konu',href:'#toolbox'},
       {ad:'Ön test / Son test',alt:'10 soru: temel İSG + sektöre özel, cevap anahtarlı',href:'#ontest'},
-      {ad:'Sertifika (İSG)',alt:'temel İSG eğitim belgesi',href:'#sertifika'},
       {ad:'Yıllık eğitim planı',alt:'firma toplu ya da şube şube',href:'#yillik/egt'},
       {ad:'Eğitim içerikleri',alt:'işe özel slayt, sınav, form · '+window.EgitimIcerik.konular.length+' konu',href:'#icerik'}]);
   }

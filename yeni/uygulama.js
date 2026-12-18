@@ -680,9 +680,36 @@
     var cur=document.querySelector('#yanmenu details [aria-current]'); if(cur) cur.closest('details').open=true;
     if(!window.__izg){ window.__izg=1; var bek=0, yap=function(){ bek=0; var A=document.getElementById('ana'); if(!A) return; A.querySelectorAll('*').forEach(function(p){ if(p.classList.contains('satir-izgara')||p.tagName==='DETAILS'&&false) return; var n=0; for(var c=p.firstElementChild;c;c=c.nextElementSibling){ if(c.classList.contains('satir')) n++; } if(n>=2) p.classList.add('satir-izgara'); }); };
       new MutationObserver(function(){ if(!bek){ bek=1; setTimeout(yap,30); } }).observe(document.getElementById('ana'),{childList:true,subtree:true}); }
+    gruplaSayfa(s);
     ana.setAttribute('data-sayfa',s);
     menuUyari();
     window.scrollTo(0,0);
+  }
+  /* Uzun sayfalarda H2 başlıklarına göre açılır bölümler: ilk ve son bölüm açık (son bölümde kaydet/indir düğmeleri olabilir) */
+  function gruplaSayfa(s){
+    try{
+      var ana=document.getElementById('ana'), kap=null;
+      if(/^(isler|evrak|evraktakim)$/.test(s)) kap=ana;
+      else if(s==='ortak') kap=ana.querySelector('.form');
+      else if(s==='katilim'){
+        kap=ana.querySelector('#katilim'); if(!kap) return;
+        var H=[['Eğitim türü','1. Eğitimin bilgileri'],['Katılımcılar','2. Katılımcılar'],['Çıktı biçimi','3. Çıktı']];
+        H.forEach(function(h){ for(var c=kap.firstElementChild;c;c=c.nextElementSibling){ if(c.tagName==='H2') continue; var sp=c.querySelector&&c.querySelector('span'); var t=(c.tagName==='LABEL'&&sp)?sp.textContent:''; if(t.indexOf(h[0])===0){ var e=document.createElement('h2'); e.textContent=h[1]; kap.insertBefore(e,c); break; } } });
+      }
+      else if(s==='karne'){
+        var B=ana.querySelectorAll('.karne-birim'); if(B.length>1) B.forEach(function(b,i){ var h=b.querySelector('h3'); if(!h||b.parentNode.tagName==='DETAILS') return; var d=document.createElement('details'); d.className='depo-grup'; d.open=i===0; var sm=document.createElement('summary'); sm.textContent=h.textContent; d.appendChild(sm); b.parentNode.insertBefore(d,b); h.remove(); d.appendChild(b); });
+        return;
+      }
+      if(!kap) return;
+      var hs=[].filter.call(kap.children,function(c){ return c.tagName==='H2'; });
+      if(hs.length<2) return;
+      hs.forEach(function(h,i){
+        var d=document.createElement('details'); d.className='depo-grup'; d.open=(i===0||i===hs.length-1);
+        var sm=document.createElement('summary'); sm.textContent=h.textContent; d.appendChild(sm);
+        var n=h.nextSibling; kap.insertBefore(d,h); while(n&&!(n.nodeType===1&&n.tagName==='H2')){ var nx=n.nextSibling; d.appendChild(n); n=nx; }
+        h.remove();
+      });
+    }catch(e){}
   }
   /* Sol menüde eşitleme sorunu veya onay bekleyen iş işareti */
   function menuUyari(){
