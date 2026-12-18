@@ -143,7 +143,7 @@ window.Depo=(function(){
       T.fields.filter(function(f){ return f.g; }).forEach(function(f,i){ var ad=f.l.replace(/^[A-E] - /,''); ad=ad.charAt(0)+ad.slice(1).toLocaleLowerCase('tr'); BUILT.push({id:'b-acilekip-'+'abcde'.charAt(i),compact:true,name:'Acil Durum '+ad.replace(/^Acil durum /,'').replace(/^./,function(c){return c.toLocaleLowerCase('tr');}),meta:'',fields:bas.concat([f]),sigs:T.sigs}); }); })();
     /* GÜNCEL sürümler: Teksen formları aynen kalır; bunlar ayrı kopyalardır. */
     (function(){
-      function kopya(id,yid,ad){ var T=BUILT.filter(function(f){ return f.id===id; })[0]; if(!T) return null; var C=JSON.parse(JSON.stringify(T)); C.id=yid; C.name=ad; C.meta='Güncel sürüm · Aralık 2026 · Teksen formu esas alınarak güncellendi'; C.guncel=true; BUILT.push(C); return C; }
+      function kopya(id,yid,ad){ var T=BUILT.filter(function(f){ return f.id===id; })[0]; if(!T) return null; var C=JSON.parse(JSON.stringify(T)); C.id=yid; C.name=ad; C.meta='Güncel sürüm · Esas alınan Teksen formu: '+(T.meta||T.name).replace('Döküman No: ','').replace('Revizyon No: ','Rev. ').replace('Revizyon Tarihi: ','').replace('Yayın Tarihi: ',''); C.guncel=true; BUILT.push(C); return C; }
       function degis(C,a,b){ ['body','after'].forEach(function(k){ if(C[k]) C[k]=C[k].split(a).join(b); }); }
       var C;
       /* Destek elemanı */

@@ -16,18 +16,18 @@ window.Birlikte=(function(){
         ['Eğitimi verenin adı soyadı',{'b-temseg':'Eğitim verenin adı soyadı'},'text',''],
         ['Eğitimi verenin ünvanı',{'b-temseg':'Eğitim verenin ünvanı'},'text','İş Güvenliği Uzmanı']]},
     kaza:{ad:'İş kazası: tutanak + kök neden + araştırma raporu',not:'Kazazede, tarih ve işyeri bilgisi üç forma birden yazılır. Her formun kendine özgü alanları PDF\'te boş kalır; elle ya da formu ayrı açarak doldurulur.',
-      formlar:[['b-kaza','İş Kazası Tutanağı'],['b-kok','Kök Neden Analiz Formu'],['b-arast','Kaza Araştırma Raporu']],
-      alanlar:[['İşyeri / mağaza',{'b-kaza':'Mağaza / firma adı','b-arast':'İşyerinin Adı / Unvanı','b-kok':'Olayın Gerçekleştiği Şube'},'text','firma'],
-        ['İşyeri adresi',{'b-kaza':'Kazanın Olduğu Yer Adresi','b-arast':'Adres'},'text','adres'],
-        ['Kazazedenin adı soyadı',{'b-kaza':'Kaza Geçiren İşçinin Adı Soyadı - TC','b-kok':'İş Kazası Geçiren Personel İsim / Soyisim','b-arast':'Kazazedenin Adı Soyadı'},'text','kisi'],
-        ['Kazazedenin görevi',{'b-kaza':'Görevi','b-arast':'İşyerindeki Görevi'},'text','gorev'],
-        ['Kaza tarihi ve saati',{'b-kaza':'Kaza Tarihi ve Saati','b-arast':'Kaza tarihi ve saati'},'text',''],
-        ['Kazanın nasıl olduğu (kısaca)',{'b-kaza':'Kazanın Nasıl Olduğu','b-kok':'Olayın Konusu'},'long','']]}
+      formlar:[['g-kaza','İş Kazası Tutanağı (Güncel)'],['b-kok','Kök Neden Analiz Formu'],['b-arast','Kaza Araştırma Raporu']],
+      alanlar:[['İşyeri / mağaza',{'g-kaza':'Mağaza / firma adı','b-kaza':'Mağaza / firma adı','b-arast':'İşyerinin Adı / Unvanı','b-kok':'Olayın Gerçekleştiği Şube'},'text','firma'],
+        ['İşyeri adresi',{'g-kaza':'Kazanın Olduğu Yer Adresi','b-kaza':'Kazanın Olduğu Yer Adresi','b-arast':'Adres'},'text','adres'],
+        ['Kazazedenin adı soyadı',{'g-kaza':'Kaza Geçiren İşçinin Adı Soyadı - TC','b-kaza':'Kaza Geçiren İşçinin Adı Soyadı - TC','b-kok':'İş Kazası Geçiren Personel İsim / Soyisim','b-arast':'Kazazedenin Adı Soyadı'},'text','kisi'],
+        ['Kazazedenin görevi',{'g-kaza':'Görevi','b-kaza':'Görevi','b-arast':'İşyerindeki Görevi'},'text','gorev'],
+        ['Kaza tarihi ve saati',{'g-kaza':'Kaza Tarihi ve Saati','b-kaza':'Kaza Tarihi ve Saati','b-arast':'Kaza tarihi ve saati'},'text',''],
+        ['Kazanın nasıl olduğu (kısaca)',{'g-kaza':'Kazanın Nasıl Olduğu','b-kaza':'Kazanın Nasıl Olduğu','b-kok':'Olayın Konusu'},'long','']]}
   };
   /* Sırayla hazırlananlar: ortak bilgi (firma, tarih) her forma önceden yazılır; formlar tek tek açılır, geri dönünce sıradaki seçilir. Tablolu formlar için. */
   var SERI={
     acil:{ad:'Acil durum ekipleri: hepsi sırayla',not:'Firma ve tarih her forma otomatik gelir. Formu açıp ekip tablolarını doldurur, PDF alır, buraya dönersiniz. Ekipleri tek tek ya da toplu form olarak seçebilirsiniz.',
-      formlar:[['b-acilekip','Acil durum ekipleri EK-1 (hepsi bir arada)'],['b-acilekip-a','Genel koordinasyon ekibi'],['b-acilekip-b','Yangın güvenlik ve söndürme ekibi'],['b-acilekip-c','İlk yardım ekibi'],['b-acilekip-d','Tahliye ve kurtarma ekibi'],['b-acilekip-e','Koruma ekibi'],['b-ekiplist','Acil durum ekip listesi (genel düzen)'],['b-destek','Destek elemanı atama formu'],['b-riskekip','Risk değerlendirmesi ekibi atama formu']]}
+      formlar:[['b-acilekip','Acil durum ekipleri EK-1 (hepsi bir arada)'],['b-acilekip-a','Genel koordinasyon ekibi'],['b-acilekip-b','Yangın güvenlik ve söndürme ekibi'],['b-acilekip-c','İlk yardım ekibi'],['b-acilekip-d','Tahliye ve kurtarma ekibi'],['b-acilekip-e','Koruma ekibi'],['g-ekiplist','Acil durum ekip listesi (Güncel)'],['g-destek','Destek elemanı atama formu (Güncel)'],['b-riskekip','Risk değerlendirmesi ekibi atama formu']]}
   };
   function seri(UI,fid,sube,pk){
     var E=UI.E, ana=document.getElementById('ana'), F=UI.firma(fid), V=UI.veri(), enc=encodeURIComponent, P=SERI[pk];

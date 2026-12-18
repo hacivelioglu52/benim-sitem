@@ -344,3 +344,7 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 - Teksen formları aynen duruyor. Yanlarına "(Güncel)" kopyalar eklendi (depo.js, `kopya()` bloğu): g-destek (imza/belge/eğitim tablosu, sayı notu), g-ekiplist (112/122/114/184, İŞYERİ GENELİ, doğrulanamayan 113 çıkarıldı), g-isbasi (yüz yüze/uygulamalı, ≥2 saat, söndürücü/ilk yardım dolabı), g-talimat (taahhüt cümlesi, çalışmaktan kaçınma hakkı, ramak kala bildirimi, dil düzeltmeleri), g-kaza (yeni alanlar, kolluk derhal / SGK 3 iş günü notu), g-refe, g-gebe (refakatçi imzası).
 - Listelendiği yer: evraktakim.js "Güncel sürümler" grubu. personelevrak.js (toplu işbaşı/talimat) hâlâ Teksen sürümünü kullanıyor; kullanıcı onayı bekleniyor.
 - Acil ekip tek tek formlarında "Acil Durum Acil durum…" ad hatası düzeltildi.
+
+## v255
+- Kullanıcı onayı: personelevrak.js toplu işbaşı/talimat artık g-isbasi/g-talimat kullanıyor (eğitim şekli yalnız "yüz yüze, uygulamalı"); birlikte.js kaza paketi g-kaza, acil serisi g-ekiplist/g-destek kullanıyor.
+- Güncel kopyaların üst bilgisinde "Esas alınan Teksen formu: <döküman no · rev · tarih>" yazar (kendi döküman numarası iddia edilmez).

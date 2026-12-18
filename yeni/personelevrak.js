@@ -17,7 +17,7 @@ window.PersonelEvrak=(function(){
     function alan(et,deg,tip){ var l=E('label','alt-alan'); l.appendChild(E('span',null,et)); var i=document.createElement(tip==='sel'?'select':'input'); if(tip!=='sel'){ i.type=tip||'text'; i.value=deg||''; } l.appendChild(i); ana.appendChild(l); return i; }
     var bugun=(window.Hesap&&Hesap.today?Hesap.today():new Date().toISOString().slice(0,10));
     var eT=alan('Eğitim / evrak tarihi',bugun,'date'), eY=alan('Eğitim yeri',isim), eV=alan('Eğitimi veren (ad soyad / kurum)',''), eS=alan('Eğitim süresi (işbaşı / oryantasyon)','2 SAAT'), eK=alan('Eğitim şekli',null,'sel'), eTur=alan('İşyeri türü (talimat metni için)',null,'sel');
-    [['örgün','Örgün (yüz yüze)'],['online','Online']].forEach(function(o){ var x=document.createElement('option'); x.value=o[0]; x.textContent=o[1]; eK.appendChild(x); });
+    [['yuz','Yüz yüze, uygulamalı (işe başlama eğitimi için zorunlu)']].forEach(function(o){ var x=document.createElement('option'); x.value=o[0]; x.textContent=o[1]; eK.appendChild(x); });
     TAL.TUR.forEach(function(o){ var x=document.createElement('option'); x.value=o[0]; x.textContent=o[1]; eTur.appendChild(x); }); eTur.value='magaza';
     ana.appendChild(E('h2',null,'Evraklar'));
     var D=[['isbasi','İşbaşı ve Oryantasyon Eğitim Katılım Formu','her kişi için ayrı PDF'],['talimat','İSG Talimat ve Taahhütnamesi','her kişi için ayrı PDF · metin işyeri türüne göre']], dsec={};
@@ -29,15 +29,15 @@ window.PersonelEvrak=(function(){
     var ms=E('p','not',''), bt=E('button','btn primary','Seçili kişiler için indir'); bt.type='button';
     async function uret(k,id){
       var O=window.__OSGB, t, v, ad;
-      if(id==='isbasi'){ t=bul('b-isbasi'); v={'Firma adı':isim,'Eğitim tarihi':trD(eT.value),'Eğitim süresi':eS.value,'Eğitim yeri':eY.value,'Eğitimi veren (ad soyad / kurum)':eV.value,'Eğitim alan personelin adı soyadı':k.ad,'T.C. No':k.tc||'','Görevi':k.gorev||'','Eğitim şekli (örgün / online)':eK.value==='online'?'Online':'Örgün'}; ad='İşbaşı Eğitim Katılım Formu - '+guv(k.ad)+'.pdf'; }
-      else { var b=bul('b-talimat'), oz=TAL.OZEL[eTur.value]||'', af=b.after||''; if(oz) af=af.replace('#GÜNCELLEME VE GERİ BİLDİRİM',oz+'\n#GÜNCELLEME VE GERİ BİLDİRİM'); t=Object.assign({},b,{after:af}); v={'Firma / işyeri adı':isim,'Çalışanın adı soyadı':k.ad,'Görevi':k.gorev||'','Tarih':trD(k.giris||eT.value)}; ad='İSG Talimatı ve Taahhütname - '+guv(k.ad)+'.pdf'; }
+      if(id==='isbasi'){ t=bul('g-isbasi'); v={'Firma adı':isim,'Eğitim tarihi':trD(eT.value),'Eğitim süresi':eS.value,'Eğitim yeri':eY.value,'Eğitimi veren (ad soyad / kurum)':eV.value,'Eğitim alan personelin adı soyadı':k.ad,'T.C. No':k.tc||'','Görevi':k.gorev||'','Eğitim şekli (yüz yüze, uygulamalı)':'Yüz yüze, uygulamalı'}; ad='İşbaşı Eğitim Katılım Formu - '+guv(k.ad)+'.pdf'; }
+      else { var b=bul('g-talimat'), oz=TAL.OZEL[eTur.value]||'', af=b.after||''; if(oz) af=af.replace('#GÜNCELLEME VE GERİ BİLDİRİM',oz+'\n#GÜNCELLEME VE GERİ BİLDİRİM'); t=Object.assign({},b,{after:af}); v={'Firma / işyeri adı':isim,'Çalışanın adı soyadı':k.ad,'Görevi':k.gorev||'','Tarih':trD(k.giris||eT.value)}; ad='İSG Talimatı ve Taahhütname - '+guv(k.ad)+'.pdf'; }
       var r=await O.formPdf(t,O.virt(t,v)); return {name:ad,blob:r.blob};
     }
     bt.addEventListener('click',async function(){
       var ks=kut.filter(function(x){ return x.c.checked; }).map(function(x){ return Object.assign({},x.k,{tc:(x.tc.value||'').replace(/\D/g,'')}); }), ds=D.filter(function(d){ return dsec[d[0]].checked; }).map(function(d){ return d[0]; });
       if(!ks.length||!ds.length){ alert('En az bir kişi ve bir evrak seçin.'); return; }
       try{ await window.Depo.motor(); }catch(e){}
-      if(!window.__OSGB||!bul('b-isbasi')||!bul('b-talimat')){ ms.textContent='Form motoru hazır değil; sayfayı yenileyip tekrar deneyin.'; return; }
+      if(!window.__OSGB||!bul('g-isbasi')||!bul('g-talimat')){ ms.textContent='Form motoru hazır değil; sayfayı yenileyip tekrar deneyin.'; return; }
       bt.disabled=true; var n=0, top=ks.length*ds.length, dosyalar=[];
       try{ for(var i=0;i<ks.length;i++) for(var j=0;j<ds.length;j++){ ms.textContent='Hazırlanıyor… '+(++n)+'/'+top; dosyalar.push(await uret(ks[i],ds[j])); }
         if(dosyalar.length===1) indir(dosyalar[0].name,dosyalar[0].blob);
