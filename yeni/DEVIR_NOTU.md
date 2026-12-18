@@ -328,3 +328,8 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 - Toolbox: "Kime / nerede" listesinin ilk (varsayılan) seçeneği "Mağaza / ofis ziyareti (seçme konular)": toolbox.js `MO` listesi (+ mağaza etiketli konular) = 75 konu. "Tümü" 207 konuyu gösterir. test.py önce 75'i sonra Tümü'yü sayar.
 - depo.js: b-acilekip'ten otomatik b-acilekip-a..e (her ekip tek form, başlık bilgisi + tek tablo).
 - birlikte.js: SERI.acil "Acil durum ekipleri: hepsi sırayla" (toplu form, 5 tek ekip, ekip listesi, destek elemanı, risk ekibi; firma ve tarih hazır gelir, formlar tek tek açılır). Evrak takımı sayfasında 'Birlikte hazırlanacak formlar' altında ve ilgili listelerde tek tek de var.
+
+## v252
+- Talimatlar alanı: talimatveri.js (window.TalimatVeri.konular, şimdilik boş; biçim dosyanın başındaki yorumda), talimat.js (liste+arama, ayrıntı, A4 yazdır + 14 satırlık tebliğ/imza tablosu), rota #talimat ve #talimat/<id>, Eğitim sayfasında "Talimatlar" kutusu.
+- Bulgu: "- Talimat" adlı 6 dosya (Ağır ekipman, Ahşap iskele, Akü şarjı, Alkol ve iş emniyeti, Göz yıkama ve duşlar, Yangın söndürücü nerede) toolboxtopics kaynaklı toolbox/eğitim notu; talimat değil. Talimat alanına konmadı; benzerleri v248'de toolbox olarak zaten var.
+- Gerçek talimat belgeleri (…Kullanma Talimatı vb.) gelince talimatveri.js'e eklenecek.
