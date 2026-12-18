@@ -337,3 +337,5 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 ## v253
 - Şube sayfası (#pano/fid/sube) üç başlığa ayrıldı: "Ziyarette yapılacaklar" (Evraklar, Ziyaret formu, Toolbox, Kontrol ve ölçüm, İş kazası), "Durum" (sayılar), "Şube bilgisi" (ortak bilgiler, personel, kurul, fotoğraftan personel). Evraklar ve Toolbox kısa yolu yeniydi.
 - Menü sekmesi: firma/şube adresli kaza, kontrol, ziyaret, personel, fotoper, kurul sayfaları Firmalar sekmesinde kalır.
+- v253 şube sayfası düzeni kullanıcı tarafından "beğendim" olarak işaretlendi (15:37, 18.12.2026). Uygunluğu ilerleyen zamanda, gerçek kullanımda belli olacak; o zamana kadar değişiklik yok.
+- Ayarlar'daki tekrar eden Teksen kutuları ve Firmalar listesi kasıtlı olarak değiştirilmedi.
