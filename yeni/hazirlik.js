@@ -297,7 +297,7 @@ window.Hazirlik=(function(){
     var yer=E('div'); ana.appendChild(yer);
     var nd=E('details','ana-diger'); nd.appendChild(E('summary',null,'Bu sayfa nasıl çalışır')); ana.appendChild(nd);
     nd.appendChild(E('p','not','Planı alınmış ayda günler Teksen aylık planındandır. Planı olmayan ayda (yarım ayda plan dışı günlerde) tarih tahminidir: son hizmet kaydı + ziyaret sıklığı; tarihi hesaplanamayan yerler bu listelerde görünmez, Teksen alanında durur.'));
-    nd.appendChild(E('p','not','Hazırlık listesi uygulamadaki kayıtlardan çıkar; Teksen’e girilip henüz alınmamış bilgiler görünmez. Süreler uygulamanın kurallarıdır, güncel mevzuattan doğrulanmadı. Akkurtlar bu sayfada yoktur.'));
+    nd.appendChild(E('p','not','Hazırlık listesi uygulamadaki kayıtlardan çıkar; Teksen’e girilip henüz alınmamış bilgiler görünmez. Eğitim, risk değerlendirmesi, acil durum planı, tatbikat, destek elemanı, ilkyardımcı ve çalışan temsilcisi sayıları 19.12.2026’da mevzuattan doğrulandı; diğer süreler doğrulanmadı. Akkurtlar bu sayfada yoktur.'));
 
     function uyan(x){ var a=H.trd(SEC.ara.trim()); return !a||H.trd(x.ad).indexOf(a)>=0; }
 
@@ -436,7 +436,7 @@ window.Hazirlik=(function(){
           if(L.yarimAy.length) notlar.push(L.yarimAy.map(ayAd).join(' ve ')+' planı yarım; plan dışı günler tahminidir.');
           if(!ortak.k) notlar.push('Kontrol takvimi kayıtları okunamadı; kontrol ve ölçüm tarihleri listede yok.');
           if(!ortak.z) notlar.push('Ziyaret formu kayıtları okunamadı; önceki formdan kalan işler listede yok.');
-          notlar.push('Uygunsuzluk metinleri ve ziyaret notları yazıldığı gibidir; kişisel bilgi içerebilir. Süreler uygulama kuralıdır, mevzuattan doğrulanmadı. Akkurtlar listede yoktur.');
+          notlar.push('Uygunsuzluk metinleri ve ziyaret notları yazıldığı gibidir; kişisel bilgi içerebilir. Eğitim, risk değerlendirmesi, acil durum planı, tatbikat ve görevlendirme sayıları mevzuattan doğrulandı (19.12.2026); diğer süreler doğrulanmadı. Akkurtlar listede yoktur.');
           return cikti(G,al,{baslik:'Ziyaret hazırlık listesi',dosyaAdi:'ziyaret-hazirlik-'+a[0]+(a[1]!==a[0]?'-'+a[1]:''),notlar:notlar});
         }
         function ihata(e){ idurum.className='durum hata'; idurum.textContent='Çıktı hazırlanamadı: '+(e&&e.message||e); }

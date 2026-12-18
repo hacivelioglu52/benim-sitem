@@ -352,3 +352,7 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 ## v256
 - Ziyaret takvimi (hazirlik.js): boş günde PDF paneli ve "0 ziyaret" satırı gizlendi, hafta sonu notu, kısa plan uyarıları, Teksen verisi yoksa yönlendirme, PDF onay kutusu adı netleştirildi.
 - Tüm sayfa envanteri gözden geçirildi (gez2.py); uzun sayfalar: acildurum, ortak, karne, firmalar (hepsi gruplu).
+
+## v257
+- Mevzuattan doğrulandı (19.12.2026): RD ve acil durum planı yenileme 6/4/2 yıl; tatbikat yılda en az 1; destek elemanı 50/40/30 (söndürme, kurtarma, koruma); ilkyardımcı 20/15/10; çalışan temsilcisi 1-6; eğitim tekrarı 3/2/1. hesap.js değişmedi. Doğrulanmayanlar: kontrol/ölçüm süreleri.
+- g-destek notuna koruma ekibi ve 10dan az çalışan istisnası eklendi.
