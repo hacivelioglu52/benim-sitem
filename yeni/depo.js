@@ -140,7 +140,51 @@ window.Depo=(function(){
     ];
     /* Acil durum ekipleri: toplu EK-1 formunun her ekibi ayrıca tek tek de çıkar (başlık bilgileri + o ekibin tablosu). */
     (function(){ var T=BUILT.filter(function(f){ return f.id==='b-acilekip'; })[0]; if(!T) return; var bas=T.fields.filter(function(f){ return !f.g; });
-      T.fields.filter(function(f){ return f.g; }).forEach(function(f,i){ var ad=f.l.replace(/^[A-E] - /,''); ad=ad.charAt(0)+ad.slice(1).toLocaleLowerCase('tr'); BUILT.push({id:'b-acilekip-'+'abcde'.charAt(i),compact:true,name:'Acil Durum '+ad,meta:'',fields:bas.concat([f]),sigs:T.sigs}); }); })();
+      T.fields.filter(function(f){ return f.g; }).forEach(function(f,i){ var ad=f.l.replace(/^[A-E] - /,''); ad=ad.charAt(0)+ad.slice(1).toLocaleLowerCase('tr'); BUILT.push({id:'b-acilekip-'+'abcde'.charAt(i),compact:true,name:'Acil Durum '+ad.replace(/^Acil durum /,'').replace(/^./,function(c){return c.toLocaleLowerCase('tr');}),meta:'',fields:bas.concat([f]),sigs:T.sigs}); }); })();
+    /* GÜNCEL sürümler: Teksen formları aynen kalır; bunlar ayrı kopyalardır. */
+    (function(){
+      function kopya(id,yid,ad){ var T=BUILT.filter(function(f){ return f.id===id; })[0]; if(!T) return null; var C=JSON.parse(JSON.stringify(T)); C.id=yid; C.name=ad; C.meta='Güncel sürüm · Aralık 2026 · Teksen formu esas alınarak güncellendi'; C.guncel=true; BUILT.push(C); return C; }
+      function degis(C,a,b){ ['body','after'].forEach(function(k){ if(C[k]) C[k]=C[k].split(a).join(b); }); }
+      var C;
+      /* Destek elemanı */
+      C=kopya('b-destek','g-destek','Acil Durum Destek Elemanı Atama Formu (Güncel)');
+      if(C){ C.fields=F(['Firma adı','Tarih','Çalışan sayısı ve tehlike sınıfı (örn. 25 çalışan · az tehlikeli)']).concat([{l:'ATANAN DESTEK ELEMANLARI',g:{c:['GÖREVİ','ADI SOYADI','TELEFON','BELGE / EĞİTİM (tarih, no)','İMZA (tebellüğ)'],w:[0.2,0.24,0.14,0.26,0.16],fx:[0],e:[1,2,3,4],r:[['Koruma','','','',''],['Arama-kurtarma / tahliye','','','',''],['Yangınla mücadele','','','',''],['İlk yardım (ilkyardımcı belgeli)','','','','']]}}]);
+        C.body='{Firma adı} işyerinde 6331 sayılı İş Sağlığı ve Güvenliği Kanunu ve İşyerlerinde Acil Durumlar Hakkında Yönetmelik kapsamında, işveren/işveren vekili tarafından aşağıdaki çalışanlar destek elemanı olarak görevlendirilmiştir. Görevlendirme, atananların bilgisi ve imzası alınarak yapılır. Görev değişikliği olursa bu form güncellenerek yeniden düzenlenir.';
+        C.after='Destek elemanı: Asli görevinin yanında iş sağlığı ve güvenliği ile ilgili önleme, koruma, tahliye, yangınla mücadele, ilk yardım ve benzeri konularda özel olarak görevlendirilmiş uygun donanım ve yeterli eğitime sahip kişiyi ifade eder.\n#Notlar\n• Destek elemanını işveren/işveren vekili görevlendirir; iş güvenliği uzmanı atama yapmaz, planlama ve koordinasyonda destek verir.\n• Arama-kurtarma-tahliye ve yangınla mücadele için: tehlikeli işyerlerinde her 40, az tehlikeli işyerlerinde her 50 çalışana kadar en az birer özel eğitimli destek elemanı bulundurulur.\n• İlk yardım destek elemanı, İlkyardım Yönetmeliği\'ne göre ilkyardımcı belgesi olan çalışanlardan görevlendirilir; belge tarihi ve numarası yukarıdaki tabloya yazılır.\n• Her görev için yedek kişi belirlenmesi önerilir.'; C.sigs=['İŞVEREN / İŞVEREN VEKİLİ']; }
+      /* Acil durum ekip listesi */
+      C=kopya('b-ekiplist','g-ekiplist','Acil Durum Ekip Listesi (Güncel)');
+      if(C){ C.fields.forEach(function(f){ if(!f.g) return; if(f.g.r) f.g.r.forEach(function(r){ r.forEach(function(v,i){ r[i]=v.replace('MAĞAZA GENELİ','İŞYERİ GENELİ').replace('Arama Kurtarma Tahliye','Arama Kurtarma ve Tahliye'); }); });
+          if(/TELEFON LİSTESİ/.test(f.l)){ f.g.r=[['YANGIN İHBAR (İTFAİYE)','112'],['ORMAN YANGIN İHBAR','112'],['ACİL SAĞLIK (AMBULANS)','112'],['POLİS','112'],['JANDARMA','112'],['AFAD (afet ve acil durum)','122'],['ZEHİR DANIŞMA','114'],['ALO ÇEVRE','181'],['ELEKTRİK ARIZA','186'],['DOĞALGAZ ARIZA','187'],['SU ARIZA','185'],['ZABITA','153'],['SAĞLIK DANIŞMA (SABİM)','184'],['AFAD İL MÜDÜRLÜĞÜ (yerel no yazın)','']]; } });
+        C.after='#Notlar\n• Ekip listesi görev değişikliğinde ve en az yılda bir güncellenir.\n• Ekip üyeleri destek elemanı atama formundaki kişilerle aynı olmalıdır.\n• Telefon numaraları belirli aralıklarla denenerek doğrulanmalıdır.'; }
+      /* İşbaşı eğitimi */
+      C=kopya('b-isbasi','g-isbasi','İşbaşı ve Oryantasyon Eğitim Katılım Formu (Güncel)');
+      if(C){ C.fields.forEach(function(f){ if(f.l==='Eğitim şekli (örgün / online)'){ f.l='Eğitim şekli (yüz yüze, uygulamalı)'; f.def='Yüz yüze, uygulamalı'; } if(f.l==='Eğitim süresi') f.def='2 SAAT'; });
+        degis(C,'Yangın tüplerinin yeri','Yangın söndürücülerin yeri'); degis(C,'Ecza dolabı yeri','İlk yardım dolabı/çantasının yeri');
+        C.after=C.after.replace('#Eğitim Konuları','#Eğitim Konuları (işe başlama eğitimi)')+'\n#Notlar\n• İşe başlama eğitimi, çırak ve stajyer dahil herkese fiilen çalışmaya başlamadan önce verilir.\n• En az 2 saat, yüz yüze ve uygulamalı olmalıdır; temel İSG eğitiminden sayılmaz.\n• Bu form eğitim tutanağıdır; çalışanın özlük dosyasında saklanır.'; }
+      /* Talimat ve taahhütname */
+      C=kopya('b-talimat','g-talimat','İş Sağlığı ve Güvenliği Talimat ve Taahhütnamesi (Güncel)');
+      if(C){ var a=C.after;
+        a=a.replace('• Mağaza içinde koşmak, yüksek sesle konuşmak veya dikkatsiz hareket etmek yasaktır.','• Çalışma alanında koşmak veya dikkatsiz hareket etmek yasaktır.');
+        a=a.replace('• Ürün yerleştirirken merdiven','• Yüksekteki ürünlere ulaşırken portatif merdiven');
+        a=a.replace('• Kaldırma sırasında belden eğilmeden, dizlerden destek alarak yük taşımalıdır.','• Yük kaldırılırken belden eğilmeden, dizlerden destek alınmalıdır.');
+        a=a.replace('• Koridorlar, acil çıkışlar ve yangın söndürücü önleri','• Koridorlar, acil çıkışlar ve yangın söndürücülerin önü');
+        a=a.replace('• Mağaza içinde portatif merdiven kullanılmadığı sürece raflara tırmanılmamalıdır.','• Raflara tırmanılmamalı, yüksekteki ürünlere ulaşmak için portatif merdiven kullanılmalıdır.');
+        a=a.replace('• Yangın tüplerinin ve acil çıkışların','• Yangın söndürücülerin ve acil çıkışların');
+        a=a.replace('tahliye planı ezberlenmelidir.','tahliye planı öğrenilmelidir.');
+        a=a.replace('• Mağazada ilk yardım çantasının nerede olduğu bilinmelidir.','• İlk yardım dolabı/çantasının yeri ve ilkyardımcıların kim olduğu bilinmelidir.');
+        a=a.replace('• Basit yaralanmalarda ilk yardım uygulanmalı, ciddi durumlar derhal yönetime bildirilmelidir.','• Her yaralanma ve hastalık durumunda ilkyardımcıya başvurulmalı, ciddi durumlarda 112 aranmalı ve yönetime derhal bildirilmelidir.\n• İş kazaları, ramak kala olaylar ve tehlikeli durumlar gecikmeden amirinize bildirilmelidir.');
+        a=a.replace('• Mağaza içindeki engelli','• İşyerindeki engelli');
+        a=a.replace('#GÜNCELLEME VE GERİ BİLDİRİM','#ÇALIŞANIN HAKLARI\n• Ciddi ve yakın tehlike halinde çalışan, durumu amirine bildirerek çalışmaktan kaçınma hakkına sahiptir (6331 sayılı Kanun md.13).\n• Çalışan, İSG konusundaki görüş ve önerilerini çalışan temsilcisi veya işverene iletebilir.\n#GÜNCELLEME VE GERİ BİLDİRİM');
+        a+='\n#TAAHHÜT\nBu talimatın bir nüshasını teslim aldım. İçeriğini okudum, anladım. İş sağlığı ve güvenliği kurallarına, talimatlara ve işyerinde yapılan eğitimlere uyacağımı, kişisel koruyucu donanımı kullanacağımı kabul, beyan ve taahhüt ederim.';
+        C.after=a; }
+      /* İş kazası tutanağı */
+      C=kopya('b-kaza','g-kaza','İş Kazası Tutanağı (Güncel)');
+      if(C){ var ek=F(['Yaralanmanın yeri ve niteliği','Kazaya neden olan makine / ekipman / etken','İlk yardım uygulandı mı? Sevk edilen sağlık kuruluşu','Alınan acil önlemler (olay yerinin korunması vb.)','Tanık adı soyadı','Kolluğa bildirim tarihi / saati (gerekliyse)','SGK bildirim tarihi (en geç 3 iş günü)']);
+        var son=C.fields.pop(); ek.forEach(function(f){ C.fields.push(f); }); C.fields.push(son);
+        C.after='Önemli not: Tutanak personel yöneticisi/vardiya amiri ile birlikte doldurulur. Kaza hemen işverene (yoksa işveren vekiline) bildirilir; olay yeri korunur, gerekirse 112 aranır. İşveren kazayı kolluk birimine derhal, Sosyal Güvenlik Kurumu\'na (e-Bildirge) kazadan sonraki 3 iş günü içinde bildirir. Ölümlü ve ağır yaralanmalı kazalar vakit kaybetmeden bildirilir. Tutanağın bir nüshası İSG dosyasına takılmak üzere iş güvenliği uzmanına verilir.'; }
+      /* Refakatçi formları */
+      ['b-refe:g-refe:Engelli Personel Refakatçi Atama Yazısı (Güncel)','b-gebe:g-gebe:Gebe Personel Refakatçi Atama Yazısı (Güncel)'].forEach(function(x){ var q=x.split(':'); C=kopya(q[0],q[1],q[2]); if(C){ C.sigs=['EĞİTİM VEREN','İŞVEREN / VEKİLİ','REFAKATÇİ PERSONEL (tebellüğ)']; C.after='Not: Refakatçi personel görevi kabul ettiğini imzasıyla belirtir. Eğitim, özel politika gerektiren çalışan grupları için yapılan eğitim kapsamında verilir; eğitim tutanağı özlük dosyasında saklanır.'; } });
+    })();
     var forms=lj('osgb-forms',[]), cur=null;
     var p2=el('div','panel'); p2.appendChild(el('h2',null,'Teksen OSGB form şablonları'));
     p2.appendChild(el('p','hint','Formu seçip alanları doldurun, PDF alın. Kendi şablonunuzu da tanımlayabilirsiniz (alanları her satıra bir tane yazın; uzun yazı alanı için sonuna “(uzun)” ekleyin). Katılım listesi ve sınav için “Eğitim” bölümünü kullanın.'));

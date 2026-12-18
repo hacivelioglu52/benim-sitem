@@ -339,3 +339,8 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 - Menü sekmesi: firma/şube adresli kaza, kontrol, ziyaret, personel, fotoper, kurul sayfaları Firmalar sekmesinde kalır.
 - v253 şube sayfası düzeni kullanıcı tarafından "beğendim" olarak işaretlendi (15:37, 18.12.2026). Uygunluğu ilerleyen zamanda, gerçek kullanımda belli olacak; o zamana kadar değişiklik yok.
 - Ayarlar'daki tekrar eden Teksen kutuları ve Firmalar listesi kasıtlı olarak değiştirilmedi.
+
+## v254
+- Teksen formları aynen duruyor. Yanlarına "(Güncel)" kopyalar eklendi (depo.js, `kopya()` bloğu): g-destek (imza/belge/eğitim tablosu, sayı notu), g-ekiplist (112/122/114/184, İŞYERİ GENELİ, doğrulanamayan 113 çıkarıldı), g-isbasi (yüz yüze/uygulamalı, ≥2 saat, söndürücü/ilk yardım dolabı), g-talimat (taahhüt cümlesi, çalışmaktan kaçınma hakkı, ramak kala bildirimi, dil düzeltmeleri), g-kaza (yeni alanlar, kolluk derhal / SGK 3 iş günü notu), g-refe, g-gebe (refakatçi imzası).
+- Listelendiği yer: evraktakim.js "Güncel sürümler" grubu. personelevrak.js (toplu işbaşı/talimat) hâlâ Teksen sürümünü kullanıyor; kullanıcı onayı bekleniyor.
+- Acil ekip tek tek formlarında "Acil Durum Acil durum…" ad hatası düzeltildi.
