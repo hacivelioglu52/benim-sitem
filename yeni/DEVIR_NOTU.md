@@ -348,3 +348,7 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 ## v255
 - Kullanıcı onayı: personelevrak.js toplu işbaşı/talimat artık g-isbasi/g-talimat kullanıyor (eğitim şekli yalnız "yüz yüze, uygulamalı"); birlikte.js kaza paketi g-kaza, acil serisi g-ekiplist/g-destek kullanıyor.
 - Güncel kopyaların üst bilgisinde "Esas alınan Teksen formu: <döküman no · rev · tarih>" yazar (kendi döküman numarası iddia edilmez).
+
+## v256
+- Ziyaret takvimi (hazirlik.js): boş günde PDF paneli ve "0 ziyaret" satırı gizlendi, hafta sonu notu, kısa plan uyarıları, Teksen verisi yoksa yönlendirme, PDF onay kutusu adı netleştirildi.
+- Tüm sayfa envanteri gözden geçirildi (gez2.py); uzun sayfalar: acildurum, ortak, karne, firmalar (hepsi gruplu).

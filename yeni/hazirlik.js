@@ -249,7 +249,7 @@ window.Hazirlik=(function(){
     UI.sayfa('Ziyaret takvimi','Gideceğiniz yerler ve her biri için hazırlık listesi. Bu sayfa kayıt değiştirmez.',[['Program','#prog']]);
     var R=window.Program.hesapla(V,bugun), ortak=hazirVeri(V,bugun), bellek={}, R0pt=R.planT;
     var son=V.data.meta.filter(function(m){ return m.k==='son'; })[0], t=son&&son.t?new Date(son.t):null;
-    ana.appendChild(E('p','bilgi'+(son&&son.R&&son.R.kismi?' uyari':''),!V.data.f.length?'Bu tarayıcıda kayıtlı Teksen verisi yok.':
+    ana.appendChild(E('p','bilgi'+(son&&son.R&&son.R.kismi?' uyari':''),!V.data.f.length?'Bu tarayıcıda kayıtlı Teksen verisi yok. Önce Teksen sayfasından veriyi alın (Teksen sekmesi).':
       (t&&!isNaN(t)?'Teksen verisi en son '+t.toLocaleString('tr-TR')+' tarihinde alındı; eksikler bu veriye göredir.':'Teksen verisinin alınma tarihi bilinmiyor.')+(R0pt?' Aylık plan: '+new Date(R0pt).toLocaleString('tr-TR')+'.':'')+(son&&son.R&&son.R.kismi?' Kısmi alma — '+son.R.kismi+'. Diğer bilgiler daha eski olabilir.':'')));
     if(!ortak.k) ana.appendChild(E('p','bilgi uyari','Kontrol takvimi kayıtları okunamadı; kontrol ve ölçüm tarihleri listede yok.'));
     if(!ortak.z) ana.appendChild(E('p','bilgi uyari','Ziyaret formu kayıtları okunamadı; önceki formdan kalan işler listede yok.'));
@@ -372,9 +372,9 @@ window.Hazirlik=(function(){
       var a=aralik(SEC.donem,bugun,SEC.gun), L=liste(R,a[0],a[1],bugun);
       var gelecek=L.gelecek.filter(uyan), kacan=L.kacan.filter(uyan), yapilan=L.yapilan.filter(uyan), gecikmis=L.gecikmis.filter(uyan);
       yer.appendChild(E('h2',null,a[0]===a[1]?gunYazi(a[0]):H.vTr(a[0])+' – '+H.vTr(a[1])));
-      if(L.plansizAy.length&&V.data.f.length) yer.appendChild(E('p','bilgi uyari',L.plansizAy.map(ayAd).join(' ve ')+' planı bu cihazda yok; bu ayın tarihleri tahminidir. Planı Teksen alanındaki “Aylık ziyaret planını al” ile alabilirsiniz.'));
-      if(L.yarimAy.length) yer.appendChild(E('p','bilgi uyari',L.yarimAy.map(ayAd).join(' ve ')+' planı yarım (kendi sayfası alınmadı). Plandaki birkaç gün gösteriliyor, diğer günler tahminidir. Planı Teksen alanındaki “Aylık ziyaret planını al” ile alabilirsiniz.'));
-      var say=E('p','not'); say.setAttribute('role','status'); say.textContent=gelecek.length+' ziyaret'+(kacan.length?' · '+kacan.length+' planlanan ziyaretin kaydı yok':'')+(yapilan.length?' · '+yapilan.length+' tanesinin kaydı var':''); yer.appendChild(say);
+      if(L.plansizAy.length&&V.data.f.length) yer.appendChild(E('p','bilgi uyari',L.plansizAy.map(ayAd).join(' ve ')+' planı alınmamış; tarihler tahmini. Teksen sayfasından “Aylık ziyaret planını al”.'));
+      if(L.yarimAy.length) yer.appendChild(E('p','bilgi uyari',L.yarimAy.map(ayAd).join(' ve ')+' planı yarım alınmış; plan dışı günler tahmini. Teksen sayfasından planı yeniden alın.'));
+      var say=E('p','not'); say.setAttribute('role','status'); say.textContent=gelecek.length+' ziyaret'+(kacan.length?' · '+kacan.length+' planlanan ziyaretin kaydı yok':'')+(yapilan.length?' · '+yapilan.length+' tanesinin kaydı var':''); if(gelecek.length||kacan.length||yapilan.length) yer.appendChild(say);
 
       var hazirlanacak=gelecek.concat(kacan), O=ozet(hazirlanacak,al);
       (function yilSonuKutu(){
@@ -416,9 +416,9 @@ window.Hazirlik=(function(){
         }
         yer.appendChild(kt);
       })();
-      if(hazirlanacak.length||gecikmis.length){
+      if(hazirlanacak.length){
         var ck=E('div','bilgi cikti');
-        var gl=E('label','secim kutucuk'), gc=E('input'); gc.type='checkbox'; gc.checked=!!SEC.gecikmisEkle; gl.appendChild(gc); gl.appendChild(document.createTextNode(' Gecikmiş veya zamanı gelmiş diğer yerleri de ekle ('+gecikmis.length+')'));
+        var gl=E('label','secim kutucuk'), gc=E('input'); gc.type='checkbox'; gc.checked=!!SEC.gecikmisEkle; gl.appendChild(gc); gl.appendChild(document.createTextNode(' PDF’e gecikmiş yerleri de ekle ('+gecikmis.length+')'));
         if(gecikmis.length) ck.appendChild(gl);
         var pb=E('button','dugme ana','Hazırlık listesini yazdır / PDF'); pb.type='button'; pb.id='haz-pdf'; ck.appendChild(pb);
         var ib=E('button','dugme ana','Hazırlık listesini PDF indir'); ib.type='button'; ib.id='haz-pdfindir'; ck.appendChild(document.createTextNode(' ')); ck.appendChild(ib);
@@ -464,7 +464,7 @@ window.Hazirlik=(function(){
       }
 
       if(!gelecek.length){
-        var bos=E('div','bilgi'); bos.appendChild(E('p',null,SEC.ara.trim()?'Bu aramaya uyan ziyaret yok.':a[1]<bugun?'Bu dönem geçmişte kaldı.':'Bu dönemde bugünden sonrası için ziyaret görünmüyor.'));
+        var bos=E('div','bilgi'); bos.appendChild(E('p',null,SEC.ara.trim()?'Bu aramaya uyan ziyaret yok.':a[1]<bugun?'Bu dönem geçmişte kaldı.':(a[0]===a[1]&&[0,6].indexOf(new Date(a[0]+'T12:00:00').getDay())>=0?'Bu gün hafta sonu; ziyaret yok.':'Bu dönemde bugünden sonrası için ziyaret görünmüyor.')));
         if(!SEC.ara.trim()&&V.data.f.length){
           var sonraki=liste(R,gunEkle(a[1]>bugun?a[1]:bugun,1),gunEkle(bugun,62),bugun).gelecek[0];
           if(sonraki){ var b=E('button','dugme ana','Sıradaki ziyaret gününü göster: '+gunYazi(sonraki.d)); b.type='button'; b.addEventListener('click',function(){ SEC.donem='gun'; SEC.gun=sonraki.d; ciz(); }); bos.appendChild(b); }
