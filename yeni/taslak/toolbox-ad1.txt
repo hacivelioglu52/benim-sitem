@@ -1,0 +1,107 @@
+@agirtorba|Ağır torba kaldırma|hepsi|kutu
+Torbayı bir hamlede ve belden eğilerek kaldırmayın; diz üstünde kademeli kaldırın.
+- kutu|Mümkünse torbayı uygun yükseklikte, belden yukarıda istifleyin.
+- yasak|Üzerine eğilip tümünü bir kerede kaldırmaya çalışmayın.
+- el|Torbayı önce yukarı doğru çekin; bir dizinizi torba tarafında yere koyun.
+- kisi|Torbayı bacağınızın üzerine, sonra diğer dizinize alın; sırtınız dik kalsın.
+- onay|Ayağa kalkarken bacak gücüyle kalkın; ağırsa yardım isteyin.
+x yasak|Belden eğilip tek hamlede kaldırmak
++ el|Dizden destekleyerek kaldırmak
+x saniye|Hızlı ve sert çekmek
++ kisi|Ağırsa yardım istemek
+?Torba ilk nereye çekilir?
+*Yukarı doğru bacağa;Doğrudan omuza;Belden eğilip havaya
+?Kaldırırken sırt nasıl olmalı?
+*Dik;Öne eğik;Bükülmüş
+?Torba çok ağırsa?
+*Yardım isterim;Tek başıma denerim;Hızla kaldırırım
+
+@alcakis|Alçak yerde çalışma|hepsi|kutu
+Yere yakın işte eğilmek, uzanmak ve yatmak kas-iskelet yaralanmasına yol açar.
+- kutu|Tekrarlı hareket, uzun süre aynı duruş ve eğik-bükük çalışma riski artırır.
+- kutu|Ağır yükleri tutup kaldırmak ve çok güç uygulamak riski artırır.
+- platform|İşi yükselten stand ya da yüksekliği ayarlanabilir istasyon kullanın.
+- onay|Geriye doğru işte oturma taburesi kullanın.
+- saniye|Sık ara verin; pozisyonunuzu değiştirin ve esneyin.
+x yasak|Saatlerce eğilerek çalışmak
++ platform|İşi yukarı almak
+x el|Ağır yükü bükülü kaldırmak
++ onay|Tabure kullanmak
+?Alçak istasyonda ne yapılır?
+*İş yükseltilir;Eğilmeye devam edilir;Yere yatılır
+?Riski artıran nedir?
+*Uzun süre aynı duruş;Sık mola;Tabure
+?Ağrı başlarsa?
+*Amire bildiririm;Gizlerim;Önemsemem
+
+@akaryakit|Akaryakıt ikmali|sanayi|yangin
+Motoru durdurun, topraklayın, kıvılcım ve ateş yasak.
+- yasak|Motor çalışırken ikmal yapılmaz; el frenini çekin.
+- elektrik|Topraklama bağlantısını tankere takın; zincir toprağa değsin.
+- sigara|Sigara, çakmak, kor ve mum gibi ateş kaynakları kesinlikle yasaktır.
+- sondurucu|Yeterli sayıda seyyar söndürücü hazır bulundurun.
+- kimyasal|Dökülürse o toprağı alıp tehlikeli atık olarak teslim edin; bulaşan yeri su ve sabunla yıkayın.
+x yasak|Motor çalışırken ikmal
++ elektrik|Tankeri topraklamak
+x sigara|Yakında sigara içmek
++ sondurucu|Söndürücü hazır tutmak
+?İkmalde motor?
+*Durdurulur;Çalışır kalır;Yavaşlatılır
+?Dökülme olursa?
+*Tehlikeli atık olarak teslim;Toprağa karıştırılır;Bırakılır
+?Varil açarken?
+*Kıvılcımsız yöntem;Keski ve çekiç;Hızla
+
+@acilkaza|Acil durumda kaza müdahalesi|hepsi|ilkyardim
+Sakin kalın, yardım çağırın, yaralıyı gerekmedikçe oynatmayın.
+- uyari|Ağır yaralıda 112'yi arayın ve acil durum ekip liderine bilgi verin.
+- yasak|Yaralıyı oynatmayın; yalnız tehlike sürüyorsa güvenli yere alın.
+- ilkyardim|Sertifikalı ilkyardımcı bilinç, solunum ve nabzı kontrol etsin; yanında biri kalsın.
+- sicak|Giysi alev aldıysa koşmayın, yere yatıp yuvarlanın.
+- kimyasal|Kimyasal döküldüyse 15 dakika bol suyla yıkayın, kirli giysiyi çıkarın.
+x yasak|Yaralıyı gereksiz taşımak
++ uyari|112'yi aramak
+x saniye|Alev almış giysiyle koşmak
++ gozyikama|Kimyasalı bol suyla yıkamak
+?Yaralı ağırsa ilk iş?
+*112'yi aramak;Taşımak;Beklemek
+?Giysi alev aldıysa?
+*Yere yatıp yuvarlanırım;Koşarım;Üfleyerek söndürürüm
+?Kimyasal dökülürse?
+*Bol suyla yıkanır;Silinir;Bırakılır
+
+@kacisplani|Acil durumda toplanma düzeni|hepsi|toplanma
+Siren çaldığında panik yok: enerjiyi kes, koşmadan toplanma alanına git.
+- elektrik|Elektrikli aletlerin enerjisini kesin; asılı yükü güvenli yere indirin.
+- kutu|Yürüyüş yolundaki takılabilecek aletleri kaldırın.
+- toplanma|Koşmadan, panik yapmadan en yakın toplanma alanına gidin.
+- kisi|Alanda ekip başı arkasında sıraya geçin; sayım yapılsın.
+- onay|İzin verilmeden iş alanına dönmeyin ve alandan ayrılmayın.
+x yasak|Koşarak çıkmak
++ toplanma|Toplanma alanına gitmek
+x saniye|İzinsiz geri dönmek
++ kisi|Sayıma katılmak
+?Siren çalınca?
+*Enerjiyi keser, toplanma alanına giderim;Eşya toplarım;Beklerim
+?Toplanma alanında?
+*Sırada beklenir;Dağılınır;İşe dönülür
+?Geri dönüş?
+*İzinle;Kendi kararımla;Hızlıca
+
+@adimdikkat|Adımınıza dikkat: kayma ve düşme|hepsi|kayma
+Yürüdüğünüz yere bakın; uygun ayakkabı giyin; boşluk ve merdivene dikkat.
+- goz|Dökülen sıvı, alet, malzeme ve kot farkına bakın; aydınlık yerde yürüyün.
+- ayakkabi|Tabanı düz kalmış ayakkabı giymeyin; kaygan zeminde kaymaz ayakkabı kullanın.
+- bariyer|Korumasız zemin açıklıklarından ve kapakların üstünden geçmeyin; üstünden atlamayın.
+- merdiven|Merdivende koşmayın, tırabzanı kullanın, elinize büyük yük almayın.
+- arac|Araçlardan atlamayın; üç nokta kuralıyla inin.
+x yasak|Araçtan atlamak
++ ayakkabi|Uygun ayakkabı giymek
+x saniye|Merdivende koşmak
++ goz|Yürüdüğü yere bakmak
+?Zemin boşluğu?
+*Kapatılır, uyarılır;Atlanır;Geçilir
+?Merdivende?
+*Tırabzan kullanılır;Koşulur;Elde yük taşınır
+?Araçtan inerken?
+*Üç nokta kuralı;Atlama;Hızla

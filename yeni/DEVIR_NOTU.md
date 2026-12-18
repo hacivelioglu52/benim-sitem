@@ -308,3 +308,8 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 - Toolbox 331–350: 12 yeni konu (201 toplam). Eklenenler: kesikyanik, kemerkontrol, varilkaldirma, vinctehlike, elektrikvaka, kazicukur, yukleyici, bireyselkalite, ilkyardimcantasi, yeniyil, kisiselalet, oksiasetilen.
 - Atlananlar (mevcutla aynı): 332, 340, 341, 344, 347, 349, 350. 337+338 tek konuda birleşti. Yabancı sayı/mevzuat değerleri yazılmadı.
 - Sayfa düzeni işi: plan kullanıcıya gösterilecek, "yap" beklenir.
+
+## v248
+- Adlı (numarasız) toolbox dosyaları, ilk parti: 6 yeni konu (207 toplam): agirtorba, alcakis, akaryakit, acilkaza, kacisplani, adimdikkat. Taslak: taslak/toolbox-ad1.txt.
+- Atlananlar (mevcutla aynı): ağır ekipman, akü şarjı, alev geri tepmesi, alkol, ABC söndürücü, deprem, acil hazırlık, göz yıkama (iki dosya), söndürücü nerede, ahşap iskele (yabancı kereste), Acil Durum Yangın (boş form).
+- Sayfa düzeni planı onaylandı (uygun); sıradaki iş.
