@@ -1,0 +1,215 @@
+@kesikyanik|Kesik ve yanıkta ilk yardım|hepsi|ilkyardim
+Küçük yara da temizlenmeli; kanama ya da büyük yanıkta sağlık yardımı alın.
+- eldiven|Yaraya dokunmadan önce eldiven takın; temiz, tercihen steril bezle sürekli bastırın.
+- ilkyardim|Bez ıslanırsa üstüne yenisini koyun; kanama durmazsa 112'yi arayın.
+- gozyikama|Kanama durunca yarayı temiz su ve sabunla yıkayın; içinde yabancı madde kalmasın.
+- sicak|Yanığı akan soğuk suyla soğutun; buzu doğrudan koymayın, kabarcıkları patlatmayın.
+- uyari|Derin, geniş, yüz-el-ayak ya da kara yanıkta, paslı çivi ve hayvan ısırığında doktora gidin.
+x yasak|Yanığa diş macunu ya da yağ sürmek
++ eldiven|Eldivenle müdahale etmek
+x el|Bezi sürekli kaldırıp bakmak
++ ilkyardim|Kanayana sürekli baskı yapmak
+?Kanayan yaraya ilk ne yapılır?
+*Temiz bezle bastırılır;Yara açık bırakılır;Üstüne toz dökülür
+?Yanık nasıl soğutulur?
+*Akan soğuk suyla;Buzla doğrudan;Yağ sürerek
+?Hangi durumda doktora gidilir?
+*Paslı çivi batmasında;Hiçbir durumda;Yalnız kırmızı lekede
+
+@kemerkontrol|Düşme önleyici ekipman kontrolü|sanayi|platform
+Kemer ve halat hayatınızdır; her kullanımdan önce kontrol edin.
+- goz|Kemer ve halatta yıpranma, kesik, yanık, düğüm, sertleşme ve çözülen dikiş arayın.
+- onay|Toka, D halkası ve kancada çatlak, ezik, pas, keskin kenar ve kilit arızası arayın.
+- platform|Kendiliğinden geri çeken halatta gövde çatlağına, gevşek vidaya bakın; ucundan çekip kilidi deneyin.
+- yasak|Kusurlu, düşme geçirmiş ya da şüpheli ekipmanı kullanmayın; etiketleyip ayırın.
+- rapor|Üreticinin talimatına uyun; kayıtlı denetimi yetkili kişi yapsın.
+x yasak|Yıpranmış halatla çalışmak
++ goz|Her kullanımdan önce bakmak
+x uyari|Düşmüş kemeri tekrar kullanmak
++ rapor|Kusuru bildirmek
+?Kontrol ne zaman yapılır?
+*Her kullanımdan önce;Yılda bir kez;Kaza olunca
+?Halatta yanık görürsem?
+*Kullanmaz, bildiririm;Bantlarım;Dikkatli kullanırım
+?Düşme geçiren ekipman?
+*Kullanımdan çıkarılır;Yıkanıp kullanılır;Başkasına verilir
+
+@varilkaldirma|Varil taşıma|sanayi|kutu
+Etiketi okuyun, ağırlığı tahmin edin, elle zorlamayın, araç kullanın.
+- rapor|Önce etiketi ve güvenlik bilgi formunu okuyun; etiketsiz varili tehlikeli sayın.
+- goz|Sızıntı, kapak ve tıpa eksikliğine bakın; sızıyorsa temizliği bilen kişiye bildirin.
+- arac|Dolu varili elle taşımayın; varil arabası ya da forklift kullanın, gerekirse yardım isteyin.
+- ayakkabi|Çelik burunlu ayakkabı, içeriğe göre eldiven, gözlük ve önlük giyin.
+- el|Yuvarlıyorsanız ellerle itin, ayakla değil; parmakları kenar ile zemin arasında bırakmayın.
+x yasak|Varili ayakla itmek
++ rapor|Etiketi okumak
+x el|Dolu varili tek başına kaldırmak
++ arac|Varil arabası kullanmak
+?Etiketsiz varil?
+*Tehlikeli sayılır;Zararsız sayılır;Koklayarak anlaşılır
+?Varil çok ağırsa?
+*Araç ya da yardım alırım;Beline güvenirim;Hızlı çekerim
+?Varil sızdırıyorsa?
+*Bildirir, bilgi formuna bakarım;Silip geçerim;Ayağımla iterim
+
+@vinctehlike|Vinçte 8 tehlike işareti|sanayi|vinc
+Bunlardan birini görürseniz hemen amirinize haber verin.
+- goz|Ayak ya da palet izlerinin zemine gömülmesi: vinç aşırı yüklü olabilir.
+- elektrik|Elektrik hattına yakın çalışma: temas yapılmaz, mesafe korunur.
+- yasak|Kancaya ya da yüke binmek, onaylı personel sepeti dışında insan kaldırmak yasaktır.
+- uyari|Vinçte çatlak, yapısal bozukluk ya da denge ağırlığına ek: kullanımı durdurun.
+- kazi|Kazı yanında ve düz olmayan zeminde çalışma, halat dik değilse yan çekme: devrilme riski.
+x yasak|Kancaya binerek çıkmak
++ goz|Gömülen ayakları bildirmek
+x elektrik|Hatlara yakın bom çevirmek
++ rapor|Yapısal arızayı bildirmek
+?Palet izi zemine gömülüyorsa?
+*Durdurur, bildiririm;Devam ederim;Hızlanırım
+?Vinç kancasına binmek?
+*Yasaktır;Kısa mesafede serbest;Yalnız tecrübeliye serbest
+?Halat dik değilse?
+*Yan çekme vardır, durdururum;Normaldir;Yük az olduğu içindir
+
+@elektrikvaka|Elektrik kazası: bir olayın dersi|sanayi|elektrik
+Tecrübeli de olsanız plan yapmadan, izinsiz ve acele işe girmeyin.
+- rapor|Enerjili iş yapmadan önce yetkili kurumdan ya da sorumludan yazılı izin alın.
+- kisi|Ekip arkadaşıyla ne yapılacağını başta konuşun; kimin ne yaptığı belli olsun.
+- elektrik|Yalıtılmış uygun aletlerle çalışın; iletkenin yerinde durduğundan emin olmadan bırakmayın.
+- saniye|Üretim baskısı güvenliğin önüne geçmesin; acele etmeyin.
+- uyari|Yeni arkadaşı yalnız bırakmayın; deneyimli de olsanız temel kuralları uygulayın.
+x saniye|“Hızlı bitirelim” diye atlamak
++ rapor|İzin almak
+x kisi|Ekibe haber vermeden pozisyon değiştirmek
++ kisi|Önceden plan yapmak
+?Enerjili işe başlamadan önce?
+*İzin ve plan;Yalnız cesaret;Hiçbir şey
+?Çırağı yalnız bırakmak?
+*Yanlıştır;Doğrudur;Eğitimdir
+?Deneyim güvenliği?
+*Kuralı kaldırmaz|onay;Yerine geçer|uyari;Önemsizdir|saniye
+
+@kazicukur|Kazı ve çukur güvenliği|sanayi|kazi
+Küçük çukur da öldürür; destek, uzak yığın, merdiven ve yetkili gözetim.
+- kisi|Kazıyı toprağı ve koruma yöntemini bilen yetkili kişi planlasın ve izlesin.
+- bariyer|Duvarı eğimleyin ya da destek, çukur kutusu kullanın; korumasız çukura girmeyin.
+- kutu|Kazı yığınını, malzemeyi ve makineyi çukur kenarından uzak tutun.
+- merdiven|Çukura sağlam merdiven ya da rampa koyun; çıkış yolu yakın olsun.
+- uyari|Yağmur, su sızması, titreşim ve yakın araç trafiği çökme riskini artırır; kenara korkuluk koyun.
+x yasak|Desteksiz çukurda çalışmak
++ bariyer|Destek ya da şev yapmak
+x kutu|Yığını kenara koymak
++ merdiven|Merdiven koymak
+?Çukur ne zaman tehlikelidir?
+*Derinliği ne olursa olsun;Yalnız çok derinse;Hiçbir zaman
+?Kazı yığını nereye konur?
+*Kenardan uzağa;Tam kenara;Çukurun içine
+?Emin değilsem?
+*Girmem, amire söylerim|rapor;Hızlı girerim|saniye;Arkadaşı sokarım|uyari
+
+@yukleyici|Yükleyici (loder) kullanımı|sanayi|arac
+Geri giderken bakın, yolcu almayın, kenara yaklaşmayın.
+- goz|Geri gitmeden önce arkanıza bakın; ayna, ışık, korna ve geri uyarı sesini kullanın.
+- yasak|Operatör dışında kimse makineye binmesin; düşen yolcu ezilebilir.
+- zorunlu|Kabinde emniyet kemeri takılı olsun; devrilme koruyuculu makinede kemer korur.
+- uyari|Mafsallı yükleyicide dönüş noktasında kimse olmasın; bakım için sabitleme kilidini takın.
+- arac|Yüksek kovanın altına girmeyin; kenara yaklaşmayın, kötü zeminde yavaş gidin.
+x yasak|Yolcu almak
++ zorunlu|Kemer takmak
+x uyari|Kaldırılmış kovanın altında çalışmak
++ goz|Geri giderken bakmak
+?Geri gitmeden önce?
+*Arkama bakar, korna çalarım;Alarma güvenirim;Hızlanırım
+?Kabinde yolcu?
+*Alınmaz;Kısa yolda alınır;Arkadaşsa alınır
+?Mafsal bölgesinde bakım yapılırken?
+*Sabitleme kilidi takılır|onay;Makine yavaş çalışır|saniye;Kimse bakmaz|goz
+
+@bireyselkalite|İşin kalitesi, güvenliğin kalitesi|hepsi|onay
+Bir işi iyi yapmak başkalarını da korur; bilmiyorsanız sorun.
+- onay|İşinizi en iyi şekilde yapın; “idare eder” demeyin.
+- soru|Doğru yolu bilmiyorsanız bilene sorun, utanmayın.
+- kayma|Döküntüyü, bıraktığınız aleti, açık bıraktığınız boşluğu hemen düzeltin; başkası düşebilir.
+- kisi|Sizin hatanız başkasının güvenliğini de etkiler.
+- rapor|Gördüğünüz kusuru bildirin; küçük kusur bile zamanla büyür.
+x yasak|Yağı silmeden işi bırakmak
++ soru|Bilmediğini sormak
+x saniye|“Önemli değil” demek
++ onay|İşi tam bitirmek
+?Yerdeki yağ?
+*Hemen temizlenir ya da bildirilir;Başkası temizler;Yeterince dikkatle geçilir
+?Bilmediğim işte?
+*Bilene sorarım;Tahminle yaparım;Hızlıca geçerim
+?Küçük kusur için?
+*Bildiririm;Önemsemem;Beklerim
+
+@ilkyardimcantasi|İlk yardım çantasını tanıyın|hepsi|ilkyardim
+Çantada ne var, ne işe yarar, bilmek lazım; eksikse tamamlatın.
+- ilkyardim|Steril gaz ve sargı bezi yaraya, yapışkan bant ve bandaj küçük yaraya, üçgen bandaj kol askısına.
+- eldiven|Atılabilir eldiven ve CPR ağız bariyeri, yardım edeni kandan ve salyadan korur.
+- gozyikama|Göz yıkama şişesi küçük bulaşmalar içindir; başka göz yaralanmasında sağlık yardımı alın.
+- kutu|Makas, cımbız, soğuk paket ve ilk yardım rehberi çantada hazır olsun.
+- onay|Çantayı düzenli kontrol edin; eksik ve tarihi geçeni tamamlayın. İlaç vermeyin, ilacı yalnız yetkili verir.
+x yasak|Eksik çantayı bildirmemek
++ onay|Tarihlerini kontrol etmek
+x el|Eldivensiz kanlı yaraya dokunmak
++ eldiven|Eldiven kullanmak
+?Yardım edeni ne korur?
+*Eldiven ve ağız bariyeri;Hiçbir şey;Çıplak el
+?Çantayı kim kontrol eder?
+*Sorumlu ilk yardımcı;Herkes tahmin eder;Hiç kimse
+?Çanta eksikse?
+*Bildiririm, tamamlanır|rapor;Beklerim|saniye;Kendi ilacımı koyarım|ilac
+
+@yeniyil|Yeni yıl kararları|hepsi|onay
+Her yıl güvenliği küçük kararlarla yeniden başlatın.
+- onay|İşte güvenli çalışmaya karar verin; kuralı her zaman uygulayın.
+- ilkyardim|Evde de aynı dikkati gösterin; evde yaralanmalar çok olur.
+- sigara|Sigara, alkol, uyku ve beslenme alışkanlıklarını gözden geçirin.
+- goz|Tehlikeleri tanıyın, arkadaşlarınızla paylaşın.
+- kisi|Güvenlik çalışmalarına katkı verin.
+x yasak|Kuralı sadece denetimde uygulamak
++ onay|Her gün aynı kuralı uygulamak
+x sigara|Alışkanlıkları hiç gözden geçirmemek
++ goz|Tehlikeyi paylaşmak
+?Kazalar nedir?
+*Sebebi vardır;Kaderdir;Yalnız şanstır
+?Evde de önlem?
+*Evet, aynı dikkat;Hayır;Yalnız iş yerinde
+?Yeni yıl için iyi karar?
+*Her gün kuralı uygulamak;Bir kez uygulamak;Hiç uygulamamak
+
+@kisiselalet|Kendi getirdiğiniz alet ve ekipman|sanayi|elaleti
+Kendi aletiniz de olsa güvenli olmak zorunda; sorumluluk işyerinde.
+- elaleti|Evden getirilen alet işyeri kurallarına ve güvenlik şartlarına uygun olmalıdır.
+- siper|Koruyucusu olmayan ya da bozuk aleti kullanmayın.
+- rapor|İşverenin alet ve ekipmanı kontrol etme ve uygunsuzsa kaldırtma hakkı vardır.
+- onay|Üreticinin tarif ettiği bakımı yapın; bakımı eksik aleti kullanmayın.
+- yasak|Dönen testere bıçağının arkasına elinizi uzatmayın; durdurup öyle düzeltin.
+x yasak|Muhafazasız testere getirmek
++ rapor|Aletini kontrole sunmak
+x el|Dönen bıçağın arkasına uzanmak
++ onay|Alet bakımını yapmak
+?Evden getirilen alet?
+*Uygunluk kontrolünden geçer;Kontrolsüz kullanılır;Yalnız sahibine aittir
+?Muhafazasız alet?
+*Kullanılmaz;Dikkatle kullanılır;Hızlı kullanılır
+?Dönen bıçağın arkasını düzeltmek?
+*Durdurduktan sonra yapılır|onay;Çalışırken yapılır|yasak;Elle yapılır|el
+
+@oksiasetilen|Oksi-asetilen kaynağı: geri tepme|sanayi|kaynak
+Boş oksijen, açık hat ve yanlış ateşleme hortumda patlama yapar.
+- basinc|Basıncı üretici ve mevzuatın sınırında tutun; asetilen yüksek basınçta kararsızdır.
+- onay|Ateşlemeden önce hatları temizleyin; yalnız yakıt vanası açıkken ateşleyin.
+- yasak|Oksijen ve yakıt karışmışken şaloma yakmayın; oksijen tüpü boşsa gaz ters akabilir.
+- sondurucu|Geri tepme ve alev tutucu ile çek valfini regülatöre takın; yerinde ve çalışır olsun.
+- uyari|İnce ıslık sesi ya da hortum ısınması varsa oksijeni hemen kapatın, sonra yakıtı.
+x yasak|Hatları temizlemeden ateşlemek
++ sondurucu|Alev tutucu takmak
+x kaynak|Boş oksijen tüpüyle çalışmak
++ goz|Başlamadan donanımı kontrol etmek
+?Geri tepme nedir?
+*Alevin hortuma geri gelmesi;Alevin büyümesi;Kıvılcım atması
+?Alev tutucu?
+*Geri tepmeyi durdurur;Yalnız çek valf gerek;Gerekmez
+?Ateşlemeden önce?
+*Hat temizlenir;Hemen yakılır;Karışım beklenir

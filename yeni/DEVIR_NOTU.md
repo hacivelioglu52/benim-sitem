@@ -303,3 +303,8 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 - "Vinçte el işaretleri" konusuna 12 çizimli işaret eklendi (Sağlık ve Güvenlik İşaretleri Yönetmeliği Ek-9'a göre; kod `toolbox.js` içinde `figur` ve `ISARET`). Telefon gösteriminde ve A4'te çıkar.
 - Toolbox 309–327 (19 dosya): 6 yeni konu (toplam 189). Taslak: `taslak/toolbox-309-327.txt`.
 - Açılmayanlar: 309, 311–313, 320–325 (aynı konu var). 318 ve 319 dosyalarında resim dışında neredeyse metin yok.
+
+## v247
+- Toolbox 331–350: 12 yeni konu (201 toplam). Eklenenler: kesikyanik, kemerkontrol, varilkaldirma, vinctehlike, elektrikvaka, kazicukur, yukleyici, bireyselkalite, ilkyardimcantasi, yeniyil, kisiselalet, oksiasetilen.
+- Atlananlar (mevcutla aynı): 332, 340, 341, 344, 347, 349, 350. 337+338 tek konuda birleşti. Yabancı sayı/mevzuat değerleri yazılmadı.
+- Sayfa düzeni işi: plan kullanıcıya gösterilecek, "yap" beklenir.
