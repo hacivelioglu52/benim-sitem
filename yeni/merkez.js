@@ -33,6 +33,7 @@ window.Merkez=(function(){
     UI.kutu(g,{ad:'Takvim',alt:'hafta ve ay görünümü',href:'#takvim'});
     UI.kutu(g,{ad:'Genel kontrol',alt:'evde veya ofiste: tüm eksik ve gecikenler',href:'#uyarilar'});
     UI.kutu(g,{ad:'Yeni ziyaret',alt:'yeni firma veya şube için sırayla',href:'#yeni'});
+    UI.kutu(g,{ad:'Rapor al',alt:'şubenin eksik evrak, uygunsuzluk, kalan işleri; PDF/Excel/Word',href:'#raporlar'});
   }
 
   /* ---- Bugün: yalnız bugünün ziyaret yerleri ---- */

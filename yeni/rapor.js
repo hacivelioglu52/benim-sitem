@@ -94,7 +94,7 @@ window.Rapor=(function(){
      kisi, kisiDisi:{kod:true}, zaman, zamanKonu:{kod:true}, ufuk:{son,ileri,gecikmis}} */
   function hazirla(V,secim,bugun,simdi){
     if(V.hata&&V.hata.length) throw new Error('Veriler tam okunamadığı için rapor hazırlanmadı. '+V.hata.join(' '));
-    if(!secim.firma&&!secim.hizmet&&!secim.uyg&&!secim.belge&&!secim.zaman&&!secim.kisi) throw new Error('En az bir bölüm seçin.');
+    if(!secim.firma&&!secim.hizmet&&!secim.uyg&&!secim.belge&&!secim.zaman&&!secim.kisi&&!secim.kalan&&!secim.kontrol&&!secim.kaza) throw new Error('En az bir bölüm seçin.');
     var B=birimler(V,secim.pasif), L=B.liste.filter(function(x){ return secim.siciller[x.sicil]; });
     if(!L.length) throw new Error('En az bir firma veya şube seçin.');
     var secilen=L.length;
@@ -115,7 +115,7 @@ window.Rapor=(function(){
     function icinde(g){ return !d||(g>=d.bas&&g<=d.son); }
     function adlar(s){ var x=bil[s]; return [x.ad,x.sube+(x.pasif?(x.sube?' ':'')+'(pasif/arşiv)':'')]; }
     function sirala(a,b){ return H.trd(a.k[0]+' '+a.k[1]).localeCompare(H.trd(b.k[0]+' '+b.k[1]),'tr')||String(b.t).localeCompare(String(a.t)); }
-    var bolumler=[], genel=[];
+    var bolumler=[], genel=[], notlar0=[];
     function bolum(id,ad,kisa,sutunlar,satirlar,bos){ bolumler.push({id:id,ad:ad,kisa:kisa,sutunlar:sutunlar,satirlar:satirlar,bos:bos||'Kayıt yok.'}); }
     function sut(ad,gen){ return {ad:ad,gen:gen}; }
 
@@ -337,8 +337,35 @@ window.Rapor=(function(){
       }
     }
     if(secim.belge) bolum('belge','Belge durumu (bugün itibarıyla; döneme bağlı değil)','Belge durumu',[sut('Firma',32),sut('Şube',20),sut('Belge',24),sut('Durum',22),sut('Açıklama',45),sut('Son dosya tarihi',14)],belgeSatir,'Eksik, yaklaşan veya kontrol edilecek belge görünmüyor.');
+    /* Uygulamada tutulan kayıtlar (bu cihaz): ziyaret formundan kalan işler, kontrol ve ölçüm, kaza/DÖF. Şube eşleşmesi firma|şube anahtarıyladır. */
+    if(secim.kalan||secim.kontrol||secim.kaza){
+      var uyeler={}; L.forEach(function(x){ var l=V.lk.byRec[x.sicil]; if(!l) return; var key=l.fid+'|'+(l.sube||''); if(!uyeler[key]) uyeler[key]=x; });
+      var bugunT=T.today();
+      function yerSat(key){ var x=uyeler[key]; return x?adlar(x.sicil):null; }
+      if(secim.kalan&&window.Ziyaret){
+        var zg={}; Ziyaret.oku().list.forEach(function(z){ if(z.silindi) return; var k=z.fid+'|'+(z.sube||''); if(uyeler[k]&&(!zg[k]||String(z.tarih)>String(zg[k].tarih))) zg[k]=z; });
+        var ks=[]; Object.keys(zg).forEach(function(k){ var z=zg[k]; Ziyaret.kalanlar(z).forEach(function(m){ ks.push({k:yerSat(k),t:z.tarih,r:yerSat(k).concat([H.vTr(z.tarih),Ziyaret.adimAd(m.kod),m.not||'',m.tarih?H.vTr(m.tarih):''])}); }); });
+        ks.sort(sirala);
+        bolum('kalan','Ziyaret formundan kalan işler (son ziyaret kaydına göre)','Kalan işler',[sut('Firma',32),sut('Şube',20),sut('Son ziyaret',13),sut('Kalan iş',36),sut('Not',36),sut('İlk yazıldığı tarih',14)],ks.map(function(o){ return o.r; }),'Son ziyaret formunda kalan iş yok.');
+      }
+      if(secim.kontrol&&window.Kontrol){
+        var kr=[]; Kontrol.oku().list.forEach(function(c){ if(c.silindi) return; var k=c.fid+'|'+(c.sube||''); var y=yerSat(k); if(!y) return; var st=Kontrol.durum(c,bugunT);
+          var dm=st.k==='gec'?'Süresi geçmiş':st.k==='yak'?'Yaklaşıyor':st.k==='ileri'?'Süresi var':st.k==='kon'?'Tarihleri kontrol edin':'Sonraki tarih bilinmiyor';
+          kr.push({k:y,t:st.d||'9999',r:y.concat([Kontrol.ad(c),c.son?H.vTr(c.son):'',st.d?H.vTr(st.d):'',dm])}); });
+        kr.sort(function(a,b){ return String(a.t).localeCompare(String(b.t))||sirala(a,b); });
+        bolum('kontrol','Kontrol ve ölçüm takibi (bugünkü durum)','Kontrol ve ölçüm',[sut('Firma',32),sut('Şube',20),sut('Kontrol',30),sut('Son kontrol',14),sut('Sonraki tarih',14),sut('Durum',22)],kr.map(function(o){ return o.r; }),'Bu firma/şubeler için kontrol ve ölçüm kaydı yok.');
+      }
+      if(secim.kaza&&window.Kaza){
+        var zr=[]; Kaza.oku().list.forEach(function(c){ if(c.silindi) return; var k=c.fid+'|'+(c.sube||''); var y=yerSat(k); if(!y) return; if(c.durum==='kapali'&&!icinde(c.tarih||'')) return;
+          var ac=c.durum!=='kapali', ge=ac&&c.termin&&c.termin<bugunT;
+          zr.push({k:y,t:c.tarih||'',r:y.concat([c.tarih?H.vTr(c.tarih):'',c.sonuc||'',(c.olay||'').slice(0,160),ge?'Açık, süresi geçmiş':ac?'Açık':'Kapandı',c.termin?H.vTr(c.termin):'',c.sorumlu||''].concat(adVar?[c.ad||'']:[]))}); });
+        zr.sort(sirala);
+        bolum('kaza','İş kazası ve ramak kala / DÖF kayıtları','Kaza ve DÖF',[sut('Firma',32),sut('Şube',20),sut('Tarih',13),sut('Sonuç',18),sut('Olay',50),sut('Durum',20),sut('DÖF termini',14),sut('Sorumlu',20)].concat(adVar?[sut('Kazazede',24)]:[]),zr.map(function(o){ return o.r; }),'Kaza veya ramak kala kaydı yok.');
+      }
+      notlar0.push('Ziyaret kalan işleri, kontrol ve ölçüm ile kaza kayıtları bu cihazdaki uygulama kayıtlarından alınır; Teksen verisi değildir.');
+    }
 
-    var an=simdi||new Date(), notlar=[];
+    var an=simdi||new Date(), notlar=[]; notlar0.forEach(function(n){ notlar.push(n); });
     notlar.push('Rapor tarihi: '+an.toLocaleString('tr-TR'));
     notlar.push('Dönem: '+(d?H.vTr(d.bas)+' – '+H.vTr(d.son):'Tüm zamanlar')+(secim.hizmet||secim.uyg?(d?' (hizmette hizmet tarihine, uygunsuzlukta tespit tarihine göre; açık/kapalı durumu bugünkü kayda göredir)':''):''));
     var son=V.data.meta.filter(function(m){ return m.k==='son'; })[0], t=son&&son.t?new Date(son.t):null;
@@ -592,7 +619,7 @@ window.Rapor=(function(){
 
   /* ---- Ekran ---- */
   /* Seçimler, sayfa yenilenince (ör. yazdırma ekranından dönünce) kaybolmasın */
-  var S={firma:true,hizmet:true,uyg:true,belge:false,irtibat:false,pasif:false,cikarilan:{},tur:'tum',bas:'',son:'',acik:false,ara:'',
+  var S={firma:true,hizmet:true,uyg:true,belge:false,kalan:false,kontrol:false,kaza:false,irtibat:false,pasif:false,cikarilan:{},tur:'tum',bas:'',son:'',acik:false,ara:'',
     adlar:false,il:'',tehlike:'',uDurum:'tum',onemDisi:{},bDurum:{eksik:true,yak:true,kontrol:true},turDisi:{},kisi:false,kisiDisi:{},
     zaman:false,zk:{belge:true,ziyaret:true,egitim:true,kisiEgitim:true,termin:true,gorev:true},ufuk:'30',ufukTarih:'',gecikmis:true,
     dizi:'karisik',yeniSayfa:true,ayri:false,gizli:{},sutunAcik:false,hazirAd:''};
@@ -603,11 +630,14 @@ window.Rapor=(function(){
     ['Eksik evrak',{belge:true,bDurum:{eksik:true,kontrol:true,verisiz:true}}],
     ['Açık uygunsuzluklar',{uyg:true,uDurum:'acik'}],
     ['Firma dosyası (bu yıl)',{firma:true,hizmet:true,uyg:true,belge:true,tur:'buyil',dizi:'firma'}],
+    ['Ziyaretten kalan işler',{kalan:true}],
+    ['Kontrol ve ölçüm',{kontrol:true}],
+    ['Kaza ve DÖF',{kaza:true,tur:'tum'}],
     ['Geçen ayın çalışması',{hizmet:true,uyg:true,tur:'gecenay',dizi:'firma'}]
   ];
   function hazirUygula(ad){
     var h=HAZIR.filter(function(x){ return x[0]===ad; })[0]; if(!h) return;
-    var temel={firma:false,hizmet:false,uyg:false,belge:false,kisi:false,zaman:false,irtibat:false,adlar:false,tur:'tum',uDurum:'tum',onemDisi:{},
+    var temel={firma:false,hizmet:false,uyg:false,belge:false,kalan:false,kontrol:false,kaza:false,kisi:false,zaman:false,irtibat:false,adlar:false,tur:'tum',uDurum:'tum',onemDisi:{},
       bDurum:{eksik:true,yak:true,kontrol:true},turDisi:{},kisiDisi:{},zk:{belge:true,ziyaret:true,egitim:true,kisiEgitim:true,termin:true,gorev:true},
       ufuk:'30',gecikmis:true,dizi:'karisik',yeniSayfa:true,ayri:false,gizli:{},hazirAd:ad};
     Object.keys(temel).forEach(function(k){ S[k]=temel[k]; });
@@ -615,7 +645,7 @@ window.Rapor=(function(){
   }
 
   /* Raporlar girişi: önce firma/şube, sonra rapor seçenekleri. Seçim hiçbir kaydı değiştirmez. */
-  function sayfa(UI,a,b){
+  function sayfa(UI,a,b,c){
     var E=UI.E, V=UI.veri(), ana=document.getElementById('ana');
     var L=birimler(V,false).liste;
     function sec(f){ S.cikarilan={}; L.forEach(function(o){ if(!f(o)) S.cikarilan[o.sicil]=true; }); S.hazirAd=''; }
@@ -635,6 +665,12 @@ window.Rapor=(function(){
       var q=E('input','ara'); q.type='search'; q.placeholder='Firma ara'; ana.appendChild(q);
       var g2=UI.izgara(); function ciz(){ g2.textContent=''; var t=H.trd(q.value.trim()); ks.filter(function(k){ return !t||H.trd(ad(k)).indexOf(t)>=0; }).forEach(function(k){ UI.kutu(g2,{ad:ad(k),alt:GR[k].length+' şube',href:'#raporlar/g/'+encodeURIComponent(k)}); }); }
       q.addEventListener('input',ciz); ciz(); return;
+    }
+    if(a==='sube'){
+      var sb=(c==='~'?'':c)||'', hit=L.filter(function(o){ var l=V.lk.byRec[o.sicil]; return l&&l.fid===b&&(l.sube||'')===sb; });
+      if(hit.length){ sec(function(o){ return hit.some(function(h){ return h.sicil===o.sicil; }); }); form(UI,[['Raporlar','#raporlar']]); return; }
+      UI.sayfa('Rapor','Bu şube için Teksen kaydı bulunamadı.',[['Raporlar','#raporlar']]);
+      ana.appendChild(E('p','bilgi','Bu şubenin Teksen kaydı yok; bu yüzden rapor listesinde değil. Tüm firmalar listesinden seçebilirsiniz.')); return;
     }
     if(a==='g'&&GR[b]){
       var back=[['Firma seçimi','#raporlar/firma']];
@@ -690,6 +726,9 @@ window.Rapor=(function(){
     if(Object.keys(onemler).length>1){ var og=grup(ua,'Önem derecesi'); Object.keys(onemler).sort(function(a,b){ return a.localeCompare(b,'tr'); }).forEach(function(o){ kutucuk(og,o,!S.onemDisi[o],function(v){ if(v) delete S.onemDisi[o]; else S.onemDisi[o]=true; }); }); }
 
     bolumKutusu('Hizmet kayıtları (ziyaret, eğitim, görevlendirme, tatbikat)','hizmet');
+    bolumKutusu('Ziyaret formundan kalan işler (uygulama kaydı)','kalan');
+    bolumKutusu('Kontrol ve ölçüm takibi (uygulama kaydı)','kontrol');
+    bolumKutusu('İş kazası ve DÖF kayıtları (uygulama kaydı)','kaza');
     bolumKutusu('Kişiler ve eğitim durumu (personel listesi)','kisi');
     var ka=altKutu(function(){ return S.kisi; });
     var kg=grup(ka,'Hangi kişiler?'); KDURUM.forEach(function(k){ kutucuk(kg,k[1],!S.kisiDisi[k[0]],function(v){ if(v) delete S.kisiDisi[k[0]]; else S.kisiDisi[k[0]]=true; }); });
@@ -797,8 +836,8 @@ window.Rapor=(function(){
     function secimAl(){
       var sic={}; L.forEach(function(o){ if(!S.cikarilan[o.sicil]) sic[o.sicil]=true; });
       var bugun=T.today();
-      return {dizi:S.dizi,yeniSayfa:S.yeniSayfa,gizli:S.gizli,firma:S.firma,hizmet:S.hizmet,uyg:S.uyg,belge:S.belge,irtibat:S.irtibat,pasif:S.pasif,siciller:sic,
-        donem:S.hizmet||S.uyg?donemBul(S.tur,bugun,S.bas,S.son):null,
+      return {dizi:S.dizi,yeniSayfa:S.yeniSayfa,gizli:S.gizli,firma:S.firma,hizmet:S.hizmet,uyg:S.uyg,belge:S.belge,kalan:S.kalan,kontrol:S.kontrol,kaza:S.kaza,irtibat:S.irtibat,pasif:S.pasif,siciller:sic,
+        donem:S.hizmet||S.uyg||S.kaza?donemBul(S.tur,bugun,S.bas,S.son):null,
         adlar:S.adlar,il:S.il,tehlike:S.tehlike,uygSuz:{durum:S.uDurum,onemDisi:S.onemDisi},belgeSuz:{durum:S.bDurum,turDisi:S.turDisi},
         kisi:S.kisi,kisiDisi:S.kisiDisi,zaman:S.zaman,zamanKonu:S.zk,ufuk:S.zaman?ufukBul(S.ufuk,bugun,S.ufukTarih,S.gecikmis):null};
     }

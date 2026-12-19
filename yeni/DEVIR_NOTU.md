@@ -379,3 +379,6 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 
 ## v263
 - Teksen verisi alırken yedek zorunluluğu kaldırıldı (yedek indirme isteğe bağlı). Genel kontrol "Teksen'de görünmeyen" kutusu her zaman görünür: tam alım yapılmadıysa "?" , yapıldıysa kaç kayıt görüldüğünü yazar (veri.js gorulenSay/kayitSay).
+
+## v264
+- Raporlar: yeni bölümler "Ziyaret formundan kalan işler", "Kontrol ve ölçüm takibi", "İş kazası ve DÖF" (uygulama kayıtları, firma|şube anahtarıyla). Hazır raporlar eklendi. Yeni rota #raporlar/sube/<fid>/<sube> (şube sayfasında "Rapor al" kutusu); Program ekranında "Rapor al" kutusu.
