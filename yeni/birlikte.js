@@ -29,6 +29,8 @@ window.Birlikte=(function(){
     acil:{ad:'Acil durum ekipleri: hepsi sırayla',not:'Firma ve tarih her forma otomatik gelir. Formu açıp ekip tablolarını doldurur, PDF alır, buraya dönersiniz. Ekipleri tek tek ya da toplu form olarak seçebilirsiniz.',
       formlar:[['b-acilekip','Acil durum ekipleri EK-1 (hepsi bir arada)'],['b-acilekip-a','Genel koordinasyon ekibi'],['b-acilekip-b','Yangın güvenlik ve söndürme ekibi'],['b-acilekip-c','İlk yardım ekibi'],['b-acilekip-d','Tahliye ve kurtarma ekibi'],['b-acilekip-e','Koruma ekibi'],['g-ekiplist','Acil durum ekip listesi (Güncel)'],['g-destek','Destek elemanı atama formu (Güncel)'],['b-riskekip','Risk değerlendirmesi ekibi atama formu']]}
   };
+  SERI.yeni={ad:'Yeni işyeri evrak paketi',not:'Yeni açılan işyerinde ilk gün gereken evraklar. Firma ve tarih her forma gelir; sırayla açıp doldurur, PDF alır, buraya dönersiniz. Çalışan temsilcisi atama ve eğitimi için ayrı "Çalışan temsilcisi" paketini kullanın.',
+    formlar:[['g-destek','Destek elemanı atama formu (Güncel)'],['g-ekiplist','Acil durum ekip listesi (Güncel)'],['b-acilekip','Acil durum ekipleri EK-1 (hepsi bir arada)'],['b-riskekip','Risk değerlendirmesi ekibi atama formu'],['g-isbasi','İşbaşı eğitim formu (Güncel)'],['g-talimat','Talimat ve taahhütname (Güncel)'],['g-refe','Engelli personel refakatçi (Güncel, varsa)'],['g-gebe','Gebe personel refakatçi (Güncel, varsa)']]};
   function seri(UI,fid,sube,pk){
     var E=UI.E, ana=document.getElementById('ana'), F=UI.firma(fid), V=UI.veri(), enc=encodeURIComponent, P=SERI[pk];
     var geri=['Firma evrak takımı','#evraktakim/'+enc(fid)+'/'+enc(sube||'~')], fa=UI.firmaAd(F), isim=fa+(sube?' '+sube:'');

@@ -139,6 +139,16 @@
     ac("Teksen'de görünmeyen",sat,"Teksen'de görünmeyen firma veya şube yok.");
     if(sat.length) penI.insertBefore(E('p','not','Nedenler yalnız kayıtlardan çıkarılan tahmindir. Siz onaylamadan hiçbir şey değişmez. Tek tek işlem için satıra dokunup firma sayfasını açın.'),penI.firstChild);
   }
+  /* Genel kontrol satırı: kategoriye göre doğrudan ilgili sayfaya (ziyaret, evrak, ekip evrakları, personel) götürür */
+  function hedefAdres(m,kat){
+    var l=V.lk.byRec[m.f.sicil]; if(!l) return null; var e=encodeURIComponent, f=e(l.fid), sb=e(l.sube||'~');
+    if(kat==='Ziyareti gecikmiş'||kat==='Hiç ziyareti yok') return '#ziyaret/'+f+'/'+e(l.sube||'');
+    if(kat==='Belge uyarısı') return '#evrak/'+f+'/'+sb;
+    if(kat==='Görevlendirme eksik') return '#evraktakim/'+f+'/'+sb;
+    if(kat==='Eğitim kaydı yok'||kat==='Eğitim yenilenmeli'||kat==='Kişi eğitimi yenilenmeli') return '#personel/'+f+'/'+sb;
+    return panoAdres(l.fid,l.sube);
+  }
+  function recSatirK(m,kat){ var o=recSatir(m); var h=hedefAdres(m,kat); if(h) o.href=h; return o; }
   function recSatir(m){ var l=V.lk.byRec[m.f.sicil]; return {b:recAd(m.f), a:(m.why.join(' · ')||'uyarı yok'), href:l?panoAdres(l.fid,l.sube):null}; }
 
   function veriYok(){
@@ -190,7 +200,7 @@
      ['Eğitim kaydı yok',c.egy,function(m){ return m.eyok; }],
      ['Eğitim yenilenmeli',c.eyen,function(m){ return m.eyen; }],
      ['Kişi eğitimi yenilenmeli',c.kyen,function(m){ return m.kyen; }]
-    ].map(function(x){ return {ad:x[0],sayi:x[1],tik:function(){ var l=uyarili.filter(x[2]).map(recSatir); if(x[0]==='Belge uyarısı') belgePenceresi(l); else ac(x[0],l,'Bu başlıkta uyarı yok.'); }}; });
+    ].map(function(x){ return {ad:x[0],sayi:x[1],tik:function(){ var l=uyarili.filter(x[2]).map(function(m){ return recSatirK(m,x[0]); }); if(x[0]==='Belge uyarısı') belgePenceresi(l); else ac(x[0],l,'Bu başlıkta uyarı yok.'); }}; });
   }
 
   /* ---- Ana sayfa ---- */
@@ -460,16 +470,20 @@
 
   /* ---- Bugün ---- */
   function bugunSayfa(){
-    sayfa('Uyarılar','Hangi firma ve şubelerde bakılması gereken bir iş olduğunu gösterir.',[['Program','#prog']]);
+    sayfa('Genel kontrol','Evde de ofiste de: tüm firma ve şubelerde bakılacak işler, eksik evraklar ve gecikenler. Bir kutuya dokunun, listeden doğrudan ilgili forma geçin.',[['Program','#prog']]);
     if(veriYok()) return;
     islem('Teksen verisi al',teksenPenceresi);
     if(V.eklenen) ana.appendChild(E('p','bilgi',V.eklenen+' Teksen kaydı firma/şube olarak kaydedildi.'));
     if(K.onayli()&&V.lk.unmatched.length) ana.appendChild(E('p','bilgi uyari',V.lk.unmatched.length+' Teksen kaydı kaydedilemedi (firma adı eksik olabilir): '+V.lk.unmatched.slice(0,5).map(function(r){ return recAd(r)+' (sicil '+r.sicil+')'; }).join(', ')+(V.lk.unmatched.length>5?' …':'')));
-    var g=izgara(), rows=sirali();
+    var g, rows=sirali(), K8=kategoriler();
+    function sec(ad){ ana.appendChild(E('h2',null,ad)); g=izgara(); }
+    function kat(ad){ var x=K8.filter(function(a){ return a.ad===ad; })[0]; if(x) kutu(g,{sayi:x.sayi,ad:x.ad,ton:x.sayi?'uyari':'iyi',tik:x.tik}); }
+    sec('Ziyaretler');
     kutu(g,{sayi:rows.filter(function(m){ return m.pts>0; }).length,ad:'Öncelikli liste',alt:'en önemliden başlar',tik:function(){ ac('Öncelikli liste',rows.filter(function(m){ return m.pts>0; }).map(recSatir),'Uyarı yok.'); }});
-    try{ var gm0=gorunmeyen(), gmN0=gm0.firmalar.length+gm0.subeler.length; if(gmN0) kutu(g,{sayi:gmN0,ad:"Teksen'de görünmeyen",alt:gm0.firmalar.length+' firma · '+gm0.subeler.length+' şube · onayınızla arşive/pasife/silme',ton:'uyari',tik:gmPencere}); }catch(e){}
-    kategoriler().forEach(function(x){ kutu(g,{sayi:x.sayi,ad:x.ad,ton:x.sayi?'uyari':'iyi',tik:x.tik}); });
+kat('Ziyareti gecikmiş'); kat('Hiç ziyareti yok');
     try{ var es=window.Hazirlik&&window.Hazirlik.evrakSayim(V); if(es){ kutu(g,{sayi:es.yer,ad:'Ziyaretten önce hazırlanacak evrak',alt:es.yer?es.evrak+' evrak · bu ay ve gelecek ay · Takvim’de açılır':'bu ay ve gelecek ay için eksik yok',ton:es.yer?'uyari':'iyi',tik:function(){ window.Hazirlik.donemSec(es.donem); location.hash='#takvim'; }}); } }catch(e){}
+    sec('Evrak ve planlar'); kat('Belge uyarısı'); kat('Görevlendirme eksik');
+    try{ var eo=window.Evrak.ozet(UI); kutu(g,{sayi:(eo.eksik||0)+(eo.yak||0),ad:'Evrak durumu',alt:(eo.eksik||0)+' eksik · '+(eo.yak||0)+' yaklaşan belge',ton:eo.eksik?'uyari':'iyi',href:'#evrak'}); }catch(e){}
     /* Yıl sonu hazırlığı: Aralık'ta yeni yılın eğitim/çalışma planı, Aralık-Ocak'ta biten yılın değerlendirme raporu */
     try{ var yy=window.Hazirlik&&window.Hazirlik.yeniYil(V,UI);
       [['egt','Yeni yıl planları','yıllık eğitim ve çalışma planı',['egt','cal']],['deg','Yıllık değerlendirme raporları','biten yılın raporu',['deg']]].forEach(function(t){
@@ -487,6 +501,10 @@
             satirlar.push({b:u.ad,a:eks.join(' + ')+' eksik · açıp hazırla',href:'#yillik/'+(t[0]==='deg'?'deg':(u.egt?'egt':'cal'))+'/'+encodeURIComponent(u.fid)+'/'+encodeURIComponent(u.sube||'~')}); });
           ac(t[1]+' ('+o.yil+')',satirlar,'Eksik yok.'); }}); });
     }catch(e){}
+    sec('Personel ve eğitim'); kat('Eğitim kaydı yok'); kat('Eğitim yenilenmeli'); kat('Kişi eğitimi yenilenmeli');
+    try{ var bp=[]; Object.keys(V.lk.byUnit).forEach(function(a2){ var i2=a2.indexOf('|'), f2=a2.slice(0,i2), s2=a2.slice(i2+1), F2=firma(f2); if(!F2||F2.pasif||F2.arsiv||(s2&&F2.sbp&&F2.sbp[s2])) return; if(!kisiler(f2,s2).length) bp.push({fid:f2,sube:s2}); });
+      kutu(g,{sayi:bp.length,ad:'Personel listesi girilmemiş',alt:bp.length?'kişi listesi boş olan yer':'hepsinde liste var',ton:bp.length?'uyari':'iyi',tik:function(){ ac('Personel listesi girilmemiş',bp.map(function(y){ return {b:firmaAd(firma(y.fid))+(y.sube?' · '+y.sube:''),a:'personel listesini aç',href:'#personel/'+encodeURIComponent(y.fid)+'/'+encodeURIComponent(y.sube||'~')}; }),'Hepsinde personel listesi var.'); }}); }catch(e){}
+    sec('Kontrol, kaza ve uygunsuzluk'); kat('Süresi geçmiş uygunsuzluk');
     var is=window.UygKapat.sayim(V.data.u);
     if(is.elle) ana.appendChild(E('p','bilgi',is.elle+' uygunsuzluk sizin işaretinizle kapalı sayılıyor (Teksen’de açık). Eski uygulamanın sayıları bu yüzden farklı olabilir.'));
     if(is.kontrol) ana.appendChild(E('p','bilgi uyari',is.kontrol+' kapatma işareti kontrol edilmeli: kayıt Teksen’de güncellenmiş ve açık sayılıyor.'));
@@ -494,6 +512,19 @@
       var yerler=V.data.u.filter(function(u){ return u.elle||u.elleKontrol; }).map(function(u){ var l=V.lk.byRec[u.sicil], r=V.data.f.filter(function(x){ return x.sicil===u.sicil; })[0]; return {b:(r?recAd(r):u.sicil)+' · '+(u.tanim||'(tanım yok)'),a:u.elle?'Kapalı işaretli · '+H.vTr(u.elle.tarih):'İşaret kontrol edilmeli',href:l?panoAdres(l.fid,l.sube):''}; });
       kutu(g,{sayi:is.elle+is.kontrol,ad:'Kapatma işaretleriniz',alt:is.kontrol?is.kontrol+' tanesi kontrol edilmeli':'uygulamada kapalı',ton:is.kontrol?'uyari':'',tik:function(){ ac('Kapatma işaretleriniz',yerler,'İşaret yok.'); }});
     }
+    try{ var kc=window.Kontrol.say(V), e3=encodeURIComponent, aY=function(v){ var F3=firma(v.fid); return F3&&!F3.pasif&&!F3.arsiv; };
+      var kl=Object.keys(kc.yerler).map(function(a3){ return kc.yerler[a3]; }).filter(function(v){ return (v.gec||v.yak)&&aY(v); });
+      kutu(g,{sayi:kc.gec,ad:'Kontrol ve ölçüm',alt:kc.gec+' geciken · '+kc.yak+' yaklaşan (30 gün)',ton:kc.gec?'uyari':'iyi',tik:function(){ ac('Kontrol ve ölçüm',kl.map(function(v){ return {b:firmaAd(firma(v.fid))+(v.sube?' · '+v.sube:''),a:(v.gec?v.gec+' geciken ':'')+(v.yak?v.yak+' yaklaşan':''),href:'#kontrol/'+e3(v.fid)+'/'+e3(v.sube||'~')}; }),'Geciken veya yaklaşan kontrol yok.'); }});
+      var kz=window.Kaza.say(), kzl=Object.keys(kz.yerler).map(function(a3){ return kz.yerler[a3]; }).filter(aY);
+      kutu(g,{sayi:kz.acik,ad:'Açık kaza / DÖF',alt:kz.gec?kz.gec+' tanesinin süresi geçmiş':'süresi geçen yok',ton:kz.gec?'uyari':'iyi',tik:function(){ ac('Açık kaza / DÖF',kzl.map(function(v){ return {b:firmaAd(firma(v.fid))+(v.sube?' · '+v.sube:''),a:v.acik+' açık'+(v.gec?' · '+v.gec+' süresi geçmiş':''),href:'#kaza/'+e3(v.fid)+'/'+e3(v.sube||'~')}; }),'Açık kaza kaydı yok.'); }});
+      var ku=[]; Object.keys(V.lk.byUnit).forEach(function(a3){ var i3=a3.indexOf('|'), f3=a3.slice(0,i3), s3=a3.slice(i3+1), F3=firma(f3); if(!F3||F3.pasif||F3.arsiv) return; if(window.Kurul.gerekli(V.lk.byUnit[a3])) ku.push({fid:f3,sube:s3}); });
+      var kg=window.Kurul.say(ku);
+      if(ku.length) kutu(g,{sayi:kg.length,ad:'İSG kurulu',alt:ku.length+' şubede kurul gerekli',ton:kg.length?'uyari':'iyi',tik:function(){ ac('İSG kurulu',kg.map(function(x){ return {b:firmaAd(firma(x.fid))+(x.sube?' · '+x.sube:''),a:x.k==='yok'?'toplantı kaydı yok':'toplantı gecikmiş',href:'#kurul/'+e3(x.fid)+'/'+e3(x.sube||'~')}; }),'Geciken kurul yok.'); }});
+    }catch(e){}
+    sec('Kayıt ve şube bilgisi');
+    try{ var oy=window.Ortak.yerler(UI).filter(function(y){ return !y.F.pasif&&!y.F.arsiv&&window.Ortak.say(y.F.id,y.sube)<window.Ortak.ALAN.length; });
+      kutu(g,{sayi:oy.length,ad:'Şube bilgisi eksik',alt:oy.length?'ortak bilgileri tamamlanmamış yer':'hepsi tamam',ton:oy.length?'uyari':'iyi',tik:function(){ ac('Şube bilgisi eksik',oy.map(function(y){ return {b:firmaAd(y.F)+(y.sube?' · '+y.sube:''),a:window.Ortak.durumYazi(y.F.id,y.sube),href:window.Ortak.adres(y.F.id,y.sube)}; }),'Hepsi tamam.'); }}); }catch(e){}
+    try{ var gm0=gorunmeyen(), gmN0=gm0.firmalar.length+gm0.subeler.length; if(gmN0) kutu(g,{sayi:gmN0,ad:"Teksen'de görünmeyen",alt:gm0.firmalar.length+' firma · '+gm0.subeler.length+' şube · onayınızla arşive/pasife/silme',ton:'uyari',tik:gmPencere}); }catch(e){}
     var son=V.data.meta.filter(function(m){ return m.k==='son'; })[0];
     if(son&&son.t) ana.appendChild(E('p','not','Teksen verisi en son '+new Date(son.t).toLocaleString('tr-TR')+' tarihinde alındı.'+(son.R&&son.R.kismi?' Kısmi alma — '+son.R.kismi+'. Diğer bilgiler daha eski olabilir.':'')));
   }
@@ -521,7 +552,7 @@
     var pasifN=V.firmalar.filter(function(f){ return f.pasif; }).length+V.firmalar.reduce(function(t,f){ return t+Object.keys(f.sbp||{}).length; },0);
     if(pasifN){ var l=E('label','secim'), cb=E('input'); cb.type='checkbox'; cb.checked=PASIF; cb.addEventListener('change',function(){ PASIF=cb.checked; yonlendir(); }); l.appendChild(cb); l.appendChild(document.createTextNode(' Pasif / arşiv olanları da göster ('+pasifN+')')); ana.appendChild(l); }
     islem('Ziyaret sıklıkları',function(){ location.hash='#siklik'; });
-    if(K.onayli()) islem('+ Firma ekle',function(){ form('Firma ekle',[{k:'ad',ad:'Firma adı'}].concat(bilgiAlan()),function(v){ return '#firma/'+encodeURIComponent(K.firmaEkle(v)); }); });
+    if(K.onayli()){ var firmaEkleFn=function(){ form('Firma ekle',[{k:'ad',ad:'Firma adı'}].concat(bilgiAlan()),function(v){ return '#firma/'+encodeURIComponent(K.firmaEkle(v)); }); }; islem('+ Firma ekle',firmaEkleFn); if(window.__firmaEkleAc){ window.__firmaEkleAc=0; setTimeout(firmaEkleFn,50); } }
     if(K.onayli()) islem2('Silinenler',silinenYerlerPenceresi);
     if(GM.firmalar.length||GM.subeler.length){
       var gy=E('p','not',"Teksen'de görünmeyen "+GM.firmalar.length+' firma ve '+GM.subeler.length+' şube var (listede yazar). Silinmez; arşive alınınca listeden kalkar, istediğiniz zaman geri açılır.'); ana.appendChild(gy);
@@ -596,8 +627,8 @@
     }
     var enF=encodeURIComponent(fid), enS=encodeURIComponent(sb||'~'), enS2=encodeURIComponent(sb||'');
     ana.appendChild(E('h2',null,'Ziyarette yapılacaklar')); var gA=izgara();
-    kutu(gA,{ad:'Evraklar',alt:'şube evrakları, atama yazıları, hazır formlar',href:'#evrak/'+enF+'/'+enS});
     kutu(gA,{ad:'Ziyaret formu',alt:window.Ziyaret.durumYazi(fid,sb),href:'#ziyaret/'+enF+'/'+enS2});
+    kutu(gA,{ad:'Evraklar',alt:'şube evrakları, atama yazıları, hazır formlar',href:'#evrak/'+enF+'/'+enS});
     kutu(gA,{ad:'Toolbox',alt:'iş başı konuşması seç',href:'#toolbox'});
     kutu(gA,{ad:'Kontrol ve ölçüm',alt:window.Kontrol.durumYazi(V,fid,sb),href:'#kontrol/'+enF+'/'+enS});
     kutu(gA,{ad:'İş kazası',alt:window.Kaza.durumYazi(fid,sb),href:'#kaza/'+enF+'/'+enS});

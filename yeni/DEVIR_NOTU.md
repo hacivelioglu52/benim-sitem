@@ -366,3 +366,10 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 ## v260
 - Sorun: Teksen alımı yalnız yazar, Teksen'de silinen kayıtlar cihazda kalıyordu (Ev mağazacılık uyarıları). Çözüm: teksen.js tam alımda meta "gorulen" (sicil listesi) yazar; veri.js bununla V.stale çıkarır; uygulama.js gorunmeyen() bu kayıtları saymaz → firma "Teksen'de görünmüyor" listesine girer. Uyarılar sayfasında kutu + pencerede "Hepsini arşive al/pasife al" ve "Hepsini sil" (onay sorulur). veri.js: pasif/arşiv firma ve pasif şube kayıtları uyarı sayılarına girmez.
 - Not: ilk tam Teksen alımından sonra liste dolar; o zamana kadar elle: Firmalar > firma > Pasife al / Arşive al.
+
+## v261
+- "Uyarılar" sayfası **Genel kontrol** oldu (evde/ofiste; rota #uyarilar aynı). Beş bölüm: Ziyaretler, Evrak ve planlar, Personel ve eğitim, Kontrol-kaza-uygunsuzluk, Kayıt ve şube bilgisi. Yeni kutular: Evrak durumu, Personel listesi girilmemiş, Kontrol ve ölçüm, Açık kaza/DÖF, İSG kurulu, Şube bilgisi eksik. Satırlar doğrudan ilgili sayfaya gider (hedefAdres: ziyaret, evrak, evraktakim, personel).
+- Program sırası: Bugün, Takvim, Genel kontrol, Yeni ziyaret. Şube sayfasında Ziyaret formu en üstte.
+- Yeni ziyaret: kutu akışı (firma ekle → yer seç → 6 adım). Eski 9 maddelik kayıtlı liste varsa silinmeden altta durur. birlikte.js SERI.yeni = "Yeni işyeri evrak paketi" (evraktakim kutuları: yeni, temsilci, kaza, acil).
+- Güncel formlar kalan yerlerde: merkez.js (g-destek/g-refe/g-gebe), kaza.js (g-kaza), fotoper.js (g-ekiplist). Teksen orijinalleri evraktakim listelerinde duruyor.
+- Bağlantısız sayfalar (afis, acilrehber) kodda duruyor; kullanıcıya görünmüyor.

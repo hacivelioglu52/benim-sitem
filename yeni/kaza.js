@@ -25,7 +25,8 @@ window.Kaza=(function(){
     s.ay.forEach(function(n,i){ var c=E('div'); c.style.cssText='flex:1;text-align:center;font-size:11px;color:var(--soluk,#666)'; var b=E('div'); b.style.cssText='background:'+(n?'#1d4ed8':'#e5e7eb')+';height:'+(n?Math.max(6,Math.round(n/mx*48)):3)+'px;border-radius:3px;margin-bottom:2px'; b.title=AYAD[i]+': '+n; c.appendChild(E('div',null,n?String(n):'')); c.appendChild(b); c.appendChild(E('div',null,AYAD[i])); cubuk.appendChild(c); });
     kart.appendChild(cubuk); return kart;
   }
-  function haritalar(k,fa,sube){
+  function haritalar(k,fa,sube){ var o=haritalar0(k,fa,sube); o['g-kaza']=o['b-kaza']; return o; }
+  function haritalar0(k,fa,sube){
     var firma=fa+(sube?' - '+sube:''), t=tr(k.tarih), zt=(t+' '+(k.saat||'')).trim(), nd=k.nedenler||[], ad=k.ad||'', gun=parseInt(k.gun,10)||0;
     return {
       'b-kaza':{'Mağaza / firma adı':firma,'Kaza Geçiren İşçinin Adı Soyadı - TC':ad,'Çalıştığı Firma Adı':fa,'Görev Yaptığı Birim':k.bolum,'Görevi':k.gorev,'Kaza Tarihi ve Saati':zt,'Kazanın Nasıl Olduğu':k.olay},
@@ -52,7 +53,7 @@ window.Kaza=(function(){
         kart.appendChild(E('p','not',(acik(k)?(gecmis(k)?'AÇIK, süresi geçmiş':'AÇIK'):'KAPANDI'+(k.kapanis?' ('+tr(k.kapanis)+')':''))+(k.sonuc?' · '+k.sonuc:'')+(k.termin&&acik(k)?' · DÖF termini '+tr(k.termin):'')+(k.sorumlu?' · Sorumlu: '+k.sorumlu:'')));
         if(k.olay) kart.appendChild(E('p',null,k.olay.length>220?k.olay.slice(0,220)+'…':k.olay));
         var is=E('div','islemler'); function dg(ad,fn,ana){ var x=E('button','dugme'+(ana?' ana':''),ad); x.type='button'; x.addEventListener('click',fn); is.appendChild(x); }
-        [['İş kazası tutanağı','b-kaza'],['Kaza araştırma raporu','b-arast'],['Kök neden / DÖF formu','b-kok'],['İşe dönüş eğitimi','b-donus']].forEach(function(f){ dg(f[0],function(){ var m=haritalar(k,b.fa,b.sube)[f[1]], t={}; Object.keys(m).forEach(function(a){ if(m[a]) t[a]=String(m[a]); }); if(window.Depo&&window.Depo.onDoldur) window.Depo.onDoldur(f[1],t); location.hash='#depo/sablon/'+encodeURIComponent(f[1]); }); });
+        [['İş kazası tutanağı (Güncel)','g-kaza'],['Kaza araştırma raporu','b-arast'],['Kök neden / DÖF formu','b-kok'],['İşe dönüş eğitimi','b-donus']].forEach(function(f){ dg(f[0],function(){ var m=haritalar(k,b.fa,b.sube)[f[1]], t={}; Object.keys(m).forEach(function(a){ if(m[a]) t[a]=String(m[a]); }); if(window.Depo&&window.Depo.onDoldur) window.Depo.onDoldur(f[1],t); location.hash='#depo/sablon/'+encodeURIComponent(f[1]); }); });
         dg('Düzenle',function(){ ac(k); });
         dg(acik(k)?'Kapat (DÖF tamamlandı)':'Yeniden aç',function(){ var O2=oku(); O2.list.forEach(function(x){ if(x.id===k.id){ if(acik(x)){ x.durum='kapali'; x.kapanis=bugun(); } else { x.durum='acik'; x.kapanis=''; } x.g=Date.now(); } }); try{ yaz(O2); }catch(e){ st(e.message,'bad'); return; } ciz(); });
         dg('Sil',function(){ if(!confirm('Bu kaza kaydı silinsin mi?')) return; var O2=oku(); O2.list.forEach(function(x){ if(x.id===k.id){ x.silindi=1; x.g=Date.now(); } }); try{ yaz(O2); }catch(e){ st(e.message,'bad'); return; } ciz(); });
