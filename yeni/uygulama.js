@@ -632,7 +632,8 @@ kat('Ziyareti gecikmiş'); kat('Hiç ziyareti yok');
     }
     var enF=encodeURIComponent(fid), enS=encodeURIComponent(sb||'~'), enS2=encodeURIComponent(sb||'');
     ana.appendChild(E('h2',null,'Ziyarette yapılacaklar')); var gA=izgara();
-    kutu(gA,{ad:'Ziyaret formu',alt:window.Ziyaret.durumYazi(fid,sb),href:'#ziyaret/'+enF+'/'+enS2});
+    if(yazilabilir(F)) kutu(gA,{ad:'1. Personeli güncelle',alt:'önce liste: ziyarette çekilen fotoğraf veya liste · '+L.length+' kişi kayıtlı',href:'#fotoper/'+enF+'/'+enS});
+    kutu(gA,{ad:'2. Ziyaret formu',alt:window.Ziyaret.durumYazi(fid,sb),href:'#ziyaret/'+enF+'/'+enS2});
     kutu(gA,{ad:'Evraklar',alt:'şube evrakları, atama yazıları, hazır formlar',href:'#evrak/'+enF+'/'+enS});
     kutu(gA,{ad:'Toolbox',alt:'iş başı konuşması seç',href:'#toolbox'});
     kutu(gA,{ad:'Kontrol ve ölçüm',alt:window.Kontrol.durumYazi(V,fid,sb),href:'#kontrol/'+enF+'/'+enS});
@@ -641,7 +642,6 @@ kat('Ziyareti gecikmiş'); kat('Hiç ziyareti yok');
     ana.appendChild(E('h2',null,'Durum')); var g=izgara(); var hDurum=ana.lastChild.previousSibling;
     var ad=function(r,x){ return cok?recAd(r)+' · '+x:x; };
     ana.appendChild(E('h2',null,'Şube bilgisi')); var gC=izgara();
-    if(yazilabilir(F)) kutu(gC,{ad:'Fotoğraftan personel güncelle',alt:'ziyarette çekilen listeyle karşılaştır · '+L.length+' kişi kayıtlı',href:'#fotoper/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sb||'~')});
     if(window.Ortak.yerler(UI).some(function(y){ return y.F.id===fid&&y.sube===sb; })) kutu(gC,{ad:'Şube ortak bilgileri',alt:window.Ortak.durumYazi(fid,sb),ton:window.Ortak.say(fid,sb)===window.Ortak.ALAN.length?'iyi':'uyari',href:window.Ortak.adres(fid,sb)});
     if(recs.length){
       var uyar=[], ziy=[], ugAcik=[], ugGec=0, bel=[], belKotu=0, belVar=false, egt=[], gorev=[], gorevEksik=0, tum={f:recs,h:V.data.h,u:V.data.u,d:V.data.d};

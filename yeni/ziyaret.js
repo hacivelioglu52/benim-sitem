@@ -26,6 +26,10 @@ window.Ziyaret=(function(){
     ]
   };
   var BILGI={};
+  /* Sihirbazla aynı işi yapan liste maddeleri: sihirbaz adımı tamamlanınca "yapıldı" sayılır (kayda yazılmaz, hesapla bulunur); kişi kendisi işaretlediyse onun işareti geçerlidir. */
+  var SIH={p_hareket:'personel',p_cikis:'personel',p_giris:'egitim',p_olay:'kaza'};
+  function sihKapsar(z,k){ return !!(SIH[k]&&z.tur==='periyodik'&&z.sih&&z.sih.a&&z.sih.a[SIH[k]]&&!(z.adimlar[k]&&z.adimlar[k].d)); }
+  function dur(z,k){ var d=(z.adimlar[k]||{}).d; return d||(sihKapsar(z,k)?'yapildi':''); }
   ['ilk','periyodik'].forEach(function(t){ ADIM[t].forEach(function(b){ b.slice(1).forEach(function(a){ BILGI[a[0]]={ad:a[1],ac:a[2],tur:t}; }); }); });
   function kodlar(tur){ var o=[]; ADIM[tur].forEach(function(b){ b.slice(1).forEach(function(a){ o.push(a[0]); }); }); return o; }
   function adimAd(kod){ return BILGI[kod]?BILGI[kod].ad:kod; }
@@ -55,8 +59,8 @@ window.Ziyaret=(function(){
   function kalanlar(z){
     var out=[];
     kodlar(z.tur).forEach(function(k){
-      var a=z.adimlar[k]||{}, on=(z.onceki||{})[k];
-      if(a.d==='eksik'||(!a.d&&on)) out.push({kod:k,not:a.n||(on&&on.not)||'',tarih:on?on.tarih:z.tarih});
+      var a=z.adimlar[k]||{}, on=(z.onceki||{})[k], dd=dur(z,k);
+      if(dd==='eksik'||(!dd&&on)) out.push({kod:k,not:a.n||(on&&on.not)||'',tarih:on?on.tarih:z.tarih});
     });
     z.devir.forEach(function(x){ if(!x.d||x.d==='eksik') out.push({kod:x.kod,not:x.n||x.not||'',tarih:x.tarih}); });
     return out;
@@ -79,7 +83,7 @@ window.Ziyaret=(function(){
   }
   function isaretsiz(z){
     var o=[];
-    kodlar(z.tur).forEach(function(k){ if(!(z.adimlar[k]||{}).d) o.push(adimAd(k)); });
+    kodlar(z.tur).forEach(function(k){ if(!dur(z,k)) o.push(adimAd(k)); });
     z.devir.forEach(function(x){ if(!x.d) o.push(adimAd(x.kod)); });
     return o;
   }
@@ -96,7 +100,7 @@ window.Ziyaret=(function(){
     function grup(b,l){ if(!l.length) return; s.push('',b+' ('+l.length+'):'); l.forEach(function(x){ s.push('- '+x); }); }
     var y=[], g=[];
     function ekle(kod,d,n){ var m=adimAd(kod)+(n?': '+n:''); if(d==='yapildi') y.push(m); else if(d==='gerekmiyor') g.push(m); }
-    kodlar(z.tur).forEach(function(k){ var a=z.adimlar[k]||{}; ekle(k,a.d,a.n); }); z.devir.forEach(function(x){ ekle(x.kod,x.d,x.n); });
+    kodlar(z.tur).forEach(function(k){ var a=z.adimlar[k]||{}; ekle(k,dur(z,k),a.n); }); z.devir.forEach(function(x){ ekle(x.kod,x.d,x.n); });
     grup('Eksik',eksikler(z).map(function(x){ return x.ad+(x.not?': '+x.not:''); })); grup('Yapıldı',y); grup('Gerekmiyor',g); grup('İşaretlenmedi',isaretsiz(z));
     var t=satirlar(z.tespit); grup('Tespit ve öneriler',t);
     if(window.Sihirbaz) window.Sihirbaz.ozet(z).forEach(function(x){ s.push(x); });
@@ -272,7 +276,7 @@ window.Ziyaret=(function(){
     }
     ADIM[z.tur].forEach(function(b){
       alanlar.appendChild(E('h2',null,b[0]));
-      b.slice(1).forEach(function(a){ var kod=a[0]; isKarti(alanlar,a[1],a[2],(z.onceki||{})[kod],ip[kod],function(){ return z.adimlar[kod]||{}; },function(y,al_,v){ var c=y.adimlar[kod]||(y.adimlar[kod]={d:'',n:''}); c[al_]=v; }); });
+      b.slice(1).forEach(function(a){ var kod=a[0]; if(sihKapsar(z,kod)){ alanlar.appendChild(E('p','not',a[1]+': sihirbazda tamamlandı ✔')); return; } isKarti(alanlar,a[1],a[2],(z.onceki||{})[kod],ip[kod],function(){ return z.adimlar[kod]||{}; },function(y,al_,v){ var c=y.adimlar[kod]||(y.adimlar[kod]={d:'',n:''}); c[al_]=v; }); });
     });
 
     alanlar.appendChild(E('h2',null,'Sahada tespit edilen uygunsuzluk ve öneriler'));

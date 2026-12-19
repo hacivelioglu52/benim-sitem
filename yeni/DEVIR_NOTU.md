@@ -394,3 +394,13 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 
 ## v268
 - Evrak sayfası: Raporlar "Sık kullanılanlar" başına alındı.
+
+## v269
+Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan gün) sonrası düzenlemeler. Kural: ziyarette ÖNCE personel listesi güncellenir, sonra diğer işlere geçilir.
+- Sihirbaz sırası: 1 Personel, 2 Gelmeyenler, 3 Eksikler, 4 Kaza ve ramak kala, 5 Eğitim. İlk ziyarette "Kaza" adımı yok (önceki ziyaret yok). Personel adımının önerilen yolu "Fotoğraftan / listeden güncelle": #fotoper açılır (window.ZiyaretOn ile "Ziyarete dön" bağlantısı gelir); eski panel "Excel, CSV veya yazarak güncelle" olarak altta durur.
+- Çift işaretleme kalktı: periyodik listede p_hareket, p_cikis (Personel), p_giris (Eğitim), p_olay (Kaza) sihirbaz adımı tamamlanınca "yapıldı" sayılır (ziyaret.js SIH/dur; kayda yazılmaz, hesapla bulunur; kişi kendisi işaretlediyse onunki geçerli).
+- Şube sayfası: "1. Personeli güncelle" ve "2. Ziyaret formu" ilk iki kutu; alttaki yinelenen Fotoğraftan personel kutusu kaldırıldı.
+- Bugün'deki firma sayfası: "1. Personeli güncelle", "2. Ziyareti başlat", ..., "Evrak takımı". Atama yazıları ve Tatbikat blokları buradan kaldırıldı; hepsi Evrak takımında (tatbikat yer türü seçimi ve Yangın/Deprem/İşe özgü/İlkyardım kutuları evraktakim.js'e taşındı).
+- Yeni işyeri akışı 8 adım: Şube bilgileri, Personel (fotoper), Personel evrakları (ZIP), Acil durum ekipleri (tablo), Çalışan temsilcisi, Yeni işyeri evrak paketi, Zorunlu belgeler, İlk ziyaret formu. SERI.yeni'den işbaşı/talimat/EK-1 çıkarıldı (kişi başına Personel evrakları ve tablo paketi var).
+- Yeni paket "Acil durum ekipleri: tabloları birlikte doldur" (#birlikte/<fid>/<sube>/ekip, birlikte.js ekip()): 5 ekibin tablosu tek sayfada; ad soyad şube personelinden seçilir, işyerindeki görev otomatik gelir, "Üye satırı ekle"; çıktı EK-1 (hepsi bir arada) ve/veya her ekip ayrı PDF (birden çoksa ZIP). Hiçbir şey kaydedilmez. Evrak takımında kutu var.
+- Değerlendirmede bulunan ama YAPILMAYAN: "Geciken ziyaretler" (#program) sayfasına menüden ulaşılmıyor (işi Genel kontrol ve Takvim görüyor); üç ayrı fotoğraf okuma motoru (sihirbaz, Evrak oku, Resimden yazıya); ziyaret başlatırken firma/şube/tür tekrar soruluyor. Karar kullanıcıya ait.

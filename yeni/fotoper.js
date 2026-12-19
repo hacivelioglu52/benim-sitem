@@ -144,7 +144,8 @@ window.FotoPer=(function(){
     }
     sb=sb==='~'?'':(sb||'');
     var key=fid+'|'+sb, yerAd=UI.firmaAd(F)+(sb?' · '+sb:''), enc=encodeURIComponent;
-    UI.sayfa('Fotoğraftan personel',yerAd+' · ziyarette çektiğiniz listeyi kayıtlı personelle karşılaştırın.',[[sb||'Firma geneli',UI.panoAdres(fid,sb)]]);
+    var zo=window.ZiyaretOn, zg=(zo&&zo.fid===fid&&(zo.sube||'')===sb&&zo.hash)?[['Ziyarete dön',zo.hash]]:[];
+    UI.sayfa('Fotoğraftan personel',yerAd+' · ziyarette çektiğiniz listeyi kayıtlı personelle karşılaştırın.',zg.concat([[sb||'Firma geneli',UI.panoAdres(fid,sb)]]));
     function liste(){ return ((UI.veri().kisiler||{})[key]||[]).filter(function(x){ return x&&x.ad; }); }
 
     if(SON){

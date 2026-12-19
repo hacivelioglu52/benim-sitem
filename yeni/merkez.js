@@ -131,11 +131,13 @@ window.Merkez=(function(){
       kap.appendChild(E('h2',null,'3. Adımlar'));
       var g=UI.izgara();
       UI.kutu(g,{ad:'1. Şube bilgileri',alt:'adres, çalışan sayısı, tehlike sınıfı, hekim, uzman',href:window.Ortak?window.Ortak.adres(fid,sb):'#ortak'});
-      UI.kutu(g,{ad:'2. Personel listesi',alt:'listeyi al veya fotoğraftan oku',href:'#personel/'+f+'/'+s1});
-      UI.kutu(g,{ad:'3. Yeni işyeri evrak paketi',alt:'atama, ekip, risk ekibi, işbaşı eğitimi, talimat',href:'#birlikte/'+f+'/'+s1+'/yeni'});
-      UI.kutu(g,{ad:'4. Çalışan temsilcisi',alt:'atama ve eğitim birlikte',href:'#birlikte/'+f+'/'+s1+'/temsilci'});
-      UI.kutu(g,{ad:'5. İlk ziyaret formu',alt:'yasal atama, saha gezisi, temel dokümanlar, defter',href:'#ziyaret/'+f+'/'+s2});
-      UI.kutu(g,{ad:'6. Evrak durumu',alt:'risk, acil durum, çalışma ve eğitim planı',href:'#evrak/'+f+'/'+s1});
+      UI.kutu(g,{ad:'2. Personel listesi',alt:'önce liste: fotoğraftan oku veya yaz',href:'#fotoper/'+f+'/'+s1});
+      UI.kutu(g,{ad:'3. Personel evrakları',alt:'her kişi için işbaşı eğitimi ve talimat (ZIP)',href:'#personelevrak/'+f+'/'+s1});
+      UI.kutu(g,{ad:'4. Acil durum ekipleri',alt:'beş ekibin tablosunu birlikte doldur',href:'#birlikte/'+f+'/'+s1+'/ekip'});
+      UI.kutu(g,{ad:'5. Çalışan temsilcisi',alt:'atama ve eğitim birlikte',href:'#birlikte/'+f+'/'+s1+'/temsilci'});
+      UI.kutu(g,{ad:'6. Yeni işyeri evrak paketi',alt:'destek elemanı, ekip listesi, risk ekibi',href:'#birlikte/'+f+'/'+s1+'/yeni'});
+      UI.kutu(g,{ad:'7. Zorunlu belgeler',alt:'risk, acil durum, çalışma ve eğitim planı',href:'#evrak/'+f+'/'+s1});
+      UI.kutu(g,{ad:'8. İlk ziyaret formu',alt:'yasal atama, saha gezisi, defter',href:'#ziyaret/'+f+'/'+s2});
     }
     sel.addEventListener('change',ciz); ciz();
     if(L.length){
@@ -153,9 +155,11 @@ window.Merkez=(function(){
     UI.sayfa(rec?H.yerAd(rec):'Firma',tarihYazi(bg),[['Bugün','#bugun']]);
     var g=UI.izgara();
     if(l){
-      UI.kutu(g,{ad:'Ziyareti başlat',alt:'adım adım sihirbaz',href:'#ziyaret/'+encodeURIComponent(l.fid)+'/'+encodeURIComponent(l.sube||'')});
+      UI.kutu(g,{ad:'1. Personeli güncelle',alt:'önce liste: fotoğraf, Excel veya yazarak',href:'#fotoper/'+encodeURIComponent(l.fid)+'/'+encodeURIComponent(l.sube||'~')});
+      UI.kutu(g,{ad:'2. Ziyareti başlat',alt:'adım adım sihirbaz',href:'#ziyaret/'+encodeURIComponent(l.fid)+'/'+encodeURIComponent(l.sube||'')});
       UI.kutu(g,{ad:'Firma panosu',alt:'şube bilgileri ve kayıtlar',href:UI.panoAdres(l.fid,l.sube)});
       UI.kutu(g,{ad:'Personel',alt:'liste ve eğitim durumu',href:'#personel/'+encodeURIComponent(l.fid)+'/'+encodeURIComponent(l.sube||'')});
+      UI.kutu(g,{ad:'Evrak takımı',alt:'atama, ekip, tatbikat ve diğer formlar',href:'#evraktakim/'+encodeURIComponent(l.fid)+'/'+encodeURIComponent(l.sube||'~')});
       if(window.Siklik&&rec){ var sg=window.Siklik.gun(sicil); UI.kutu(g,{ad:'Ziyaret sıklığı',alt:sg?window.Siklik.etiket(sg)+' (senin ayarın)':'Teksen: '+(rec.periyot||'bilinmiyor'),tik:function(){ var tum=[]; V.data.f.forEach(function(r){ var lr=V.lk.byRec[r.sicil]; if(lr&&lr.fid===l.fid) tum.push(r.sicil); }); window.Siklik.pencere(UI,sicil,rec.periyot,function(){ firma_yenile(); },tum); }}); }
     } else ana.appendChild(E('p','bilgi','Bu yer firma kartıyla eşleşmedi; Firmalar alanından eşleştirin.'));
     (function(){
@@ -170,17 +174,6 @@ window.Merkez=(function(){
       var mm=m.tur&&m.m.indexOf(m.tur+': ')===0?m.m.slice(m.tur.length+2):m.m; a.appendChild(E('span',null,(m.b==='yerinde'?'Yerinde bakılacak: ':m.b==='yaklasan'?'Yaklaşıyor: ':'')+mm)); d.appendChild(a);
     });
     })();
-    if(l&&window.Depo&&window.Depo.onDoldur){
-      var FF=UI.firma(l.fid), fa=FF?UI.firmaAd(FF):(rec?rec.ad:''), mg=fa+(l.sube?' '+l.sube:''), tr=bg.slice(8,10)+'.'+bg.slice(5,7)+'.'+bg.slice(0,4);
-      ana.appendChild(E('h2',null,'Atama yazıları')); ana.appendChild(E('p','not','Firma bilgisi gelir; kişi, imza ve yetkili alanları boş kalır, sen yazarsın. PDF yalnız telefona iner.'));
-      var ga=UI.izgara(); ga.style.gridTemplateColumns='1fr 1fr';
-      ana.appendChild(E('h2',null,'Tatbikat formları'));
-      if(window.Tatbikat){ var yk=l.fid+'|'+(l.sube||''), ys=E('select'); ys.style.cssText='width:100%;margin-bottom:8px;padding:8px'; [['','Tatbikat yer türü: şube adından anla (otomatik)'],['avm','Tatbikat yer türü: AVM içi mağaza'],['cadde','Tatbikat yer türü: cadde / sokak mağazası'],['bina','Tatbikat yer türü: iş hanı / plaza / ofis katı'],['mustakil','Tatbikat yer türü: müstakil işyeri / depo / atölye'],['genel','Tatbikat yer türü: genel']].forEach(function(o){ var op=E('option',null,o[1]); op.value=o[0]; ys.appendChild(op); }); ys.value=window.Tatbikat.yerGet(yk); ys.addEventListener('change',function(){ window.Tatbikat.yerSet(yk,ys.value); }); ana.appendChild(ys); }
-      var gt=UI.izgara(); gt.style.gridTemplateColumns='1fr 1fr';
-      [['Çalışan temsilcisi','b-temsatama'],['Destek elemanı (acil durum)','g-destek'],['Acil durum ekipleri','b-acilekip'],['Engelli refakatçi','g-refe'],['Gebe refakatçi','g-gebe'],['Risk değerlendirme ekibi','b-riskekip'],['Yangın','b-tatbikat','yangin'],['Deprem','b-tatbikat','deprem'],['İşe özgü','b-tatbikat','ozgu'],['İlkyardım','b-tatbikat','ilkyardim']].forEach(function(x){
-        UI.kutu(x[1]==='b-tatbikat'?gt:ga,{ad:x[0],tik:function(){ window.Depo.onDoldur(x[1],x[1]==='b-tatbikat'?window.Depo.tatbikatHazir(fa,mg,tr,V.kisiler[l.fid+'|'+(l.sube||'')]||[],x[2],window.Tatbikat?window.Tatbikat.yerGet(l.fid+'|'+(l.sube||'')):''):{'Firma adı':fa,'Firma / işyeri adı':fa,'Mağaza adı':mg,'Tarih':tr,'Hazırlanma tarihi':tr},(V.kisiler[l.fid+'|'+(l.sube||'')]||[]).filter(function(k){ return k&&k.ad; }),{fid:l.fid,sube:l.sube||'',geri:location.hash,ad:fa+(l.sube?' · '+l.sube:'')}); location.hash='#depo/sablon/'+encodeURIComponent(x[1]); }});
-      });
-    }
   }
 
   /* ---- Evrak ---- */

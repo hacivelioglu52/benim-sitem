@@ -6,7 +6,7 @@ window.Sihirbaz=(function(){
   var H=window.Hesap, K=window.Kayit;
   var NEDEN=[['','Sahada'],['mesai','Mesai dışı'],['hafta','Hafta tatili'],['izin','İzinli'],['rapor','Raporlu'],['diger','Diğer']];
   var NEDEN_AD={}; NEDEN.forEach(function(n){ NEDEN_AD[n[0]]=n[1]; });
-  var ADIMLAR=[['eksik','1. Eksikler'],['personel','2. Personel'],['gel','3. Gelmeyenler'],['kaza','4. Kaza ve ramak kala'],['egitim','5. Eğitim']];
+  var ADIMLAR=[['personel','Personel'],['gel','Gelmeyenler'],['eksik','Eksikler'],['kaza','Kaza ve ramak kala'],['egitim','Eğitim']];
 
   function norm(s){ return String(s||'').toLocaleLowerCase('tr-TR').replace(/ı/g,'i').replace(/\s+/g,' ').trim(); }
   function sih(z){ return z.sih||{}; }
@@ -71,8 +71,11 @@ window.Sihirbaz=(function(){
     var recs=V.lk.byUnit[key]||[], tehlike=recs[0]?recs[0].tehlike:'';
     var kap=E('div','bilgi'); kap.appendChild(E('b',null,'Ziyaret sihirbazı'));
     var ilerleme=E('p','not'); kap.appendChild(ilerleme);
+    /* İlk ziyarette "önceki ziyaretten bu yana kaza" adımı anlamsız; sıra: önce personel güncellenir, sonra diğer işler. */
+    var AD=ADIMLAR.filter(function(x){ return !(z.tur==='ilk'&&x[0]==='kaza'); });
+    function bas(kod){ for(var i=0;i<AD.length;i++){ if(AD[i][0]===kod) return (i+1)+'. '+AD[i][1]; } return kod; }
     function acik(ad){ return sih(z).ac===ad; }
-    function durumYaz(){ var a=sih(z).a||{}, n=ADIMLAR.filter(function(x){ return a[x[0]]; }).length; ilerleme.textContent=n+' / '+ADIMLAR.length+' adım tamam · her adımı açıp işaretleyin; sonra aşağıdaki listeyi ve defter taslağını tamamlayın.'; }
+    function durumYaz(){ var a=sih(z).a||{}, n=AD.filter(function(x){ return a[x[0]]; }).length; ilerleme.textContent=n+' / '+AD.length+' adım tamam · önce personel listesini güncelleyin, sonra diğer adımlara geçin; sonra aşağıdaki listeyi ve defter taslağını tamamlayın.'; }
     function ayarla(fn){ return kaydet(function(x){ x.sih=x.sih||{}; fn(x.sih); }); }
     function adimKutusu(kod,baslik,doldur){
       var d=E('details','z-is'); d.open=acik(kod);
@@ -88,28 +91,14 @@ window.Sihirbaz=(function(){
       b.addEventListener('click',function(){ isaret.f(!((sih(z).a||{})[isaret.k])); boya(); }); boya(); d.appendChild(b); return b;
     }
 
-    /* 1. Eksikler */
-    adimKutusu('eksik',ADIMLAR[0][1],function(d,isaret){
-      var ortak=null; try{ ortak=window.Hazirlik.hazirVeri(V,bg); }catch(e){}
-      var satir=[];
-      recs.forEach(function(r){ var M=null; try{ M=ortak?window.Hazirlik.hazirlik(V,r.sicil,bg,bg,ortak):null; }catch(e){} ((M&&M.maddeler)||[]).forEach(function(m){ if(m.b==='hazirla'||m.b==='yerinde'||m.b==='yaklasan') satir.push(m); }); });
-      if(!recs.length) d.appendChild(E('p','bilgi','Bu yer için Teksen kaydı eşleşmedi; eksikler hesaplanamadı.'));
-      else if(!satir.length) d.appendChild(E('p','bilgi','Teksen verisine göre eksik görünmüyor.'));
-      var onceki=Object.keys(z.onceki||{}).length+z.devir.filter(function(x){ return !x.d||x.d==='eksik'; }).length;
-      if(onceki) d.appendChild(E('p','dikkat','Önceki ziyaretten kalan '+onceki+' iş var; aşağıdaki listede işaretlidir.'));
-      satir.forEach(function(m){
-        var a=E('a','satir'); a.href=hedef(UI,m,z.fid,z.sube); a.appendChild(E('b',null,m.tur||'Eksik'));
-        a.appendChild(E('span',null,(m.b==='hazirla'?'Hazırlanacak: ':m.b==='yerinde'?'Yerinde bakılacak: ':'Yaklaşıyor: ')+m.m)); d.appendChild(a);
-      });
-      d.appendChild(E('p','not','Bir satıra dokunursanız ilgili sayfa açılır; işiniz bitince bu ziyarete dönün (geri tuşu).'));
-      tamamDugme(d,{k:'eksik',f:isaret},'Eksiklere baktım');
-    });
-
-    /* 2. Personel */
-    adimKutusu('personel',ADIMLAR[1][1],function(d,isaret){
+    /* Personel (1. adım) */
+    adimKutusu('personel',bas('personel'),function(d,isaret){
       d.appendChild(E('p',null,'Kayıtlı personel: '+kisiler.length+' kişi. Yeni personel veya işten ayrılan var mı?'));
+      var fb=E('button','dugme ana','Fotoğraftan / listeden güncelle (önerilen)'); fb.type='button';
+      fb.addEventListener('click',function(){ window.ZiyaretOn={fid:z.fid,sube:z.sube,hash:location.hash}; location.hash='#fotoper/'+encodeURIComponent(z.fid)+'/'+encodeURIComponent(z.sube||'~'); });
+      d.appendChild(fb); d.appendChild(E('p','not','Güncelleme bitince “Ziyarete dön”e basın; sonra bu adımı işaretleyin. Fotoğraf çerçevelenir, yeni gelenlerin evrakı ve ayrılanların ekip uyarısı orada çıkar.'));
       var sec=E('div','islemler'); d.appendChild(sec);
-      var yok=E('button','dugme','Değişiklik yok'); yok.type='button'; var var_=E('button','dugme ana','Var, listeyi güncelle'); var_.type='button'; sec.appendChild(yok); sec.appendChild(var_);
+      var yok=E('button','dugme','Değişiklik yok'); yok.type='button'; var var_=E('button','dugme','Excel, CSV veya yazarak güncelle'); var_.type='button'; sec.appendChild(yok); sec.appendChild(var_);
       yok.addEventListener('click',function(){ isaret(true); });
       var panel=E('div'); panel.hidden=true; d.appendChild(panel);
       var_.addEventListener('click',function(){ panel.hidden=!panel.hidden; });
@@ -160,8 +149,8 @@ window.Sihirbaz=(function(){
       tamamDugme(d,{k:'personel',f:isaret},'Personel adımı tamam');
     });
 
-    /* 3. Gelmeyenler */
-    adimKutusu('gel',ADIMLAR[2][1],function(d,isaret){
+    /* Gelmeyenler (2. adım) */
+    adimKutusu('gel',bas('gel'),function(d,isaret){
       if(!kisiler.length){ d.appendChild(E('p','bilgi','Kayıtlı personel yok. Önce personel adımını yapın.')); }
       d.appendChild(E('p','not','Ziyarette sahada olmayan kişi için neden seçin. Seçmedikleriniz sahada sayılır.'));
       var say=E('p','not'); function sayYaz(){ var g=sih(z).gel||{}, n=Object.keys(g).filter(function(k){ return g[k]&&g[k].c; }).length; say.textContent='Sahada: '+(kisiler.length-n)+' · Olmayan: '+n; }
@@ -177,8 +166,25 @@ window.Sihirbaz=(function(){
       tamamDugme(d,{k:'gel',f:isaret},'Gelmeyenler tamam');
     });
 
+    /* Eksikler (3. adım) */
+    adimKutusu('eksik',bas('eksik'),function(d,isaret){
+      var ortak=null; try{ ortak=window.Hazirlik.hazirVeri(V,bg); }catch(e){}
+      var satir=[];
+      recs.forEach(function(r){ var M=null; try{ M=ortak?window.Hazirlik.hazirlik(V,r.sicil,bg,bg,ortak):null; }catch(e){} ((M&&M.maddeler)||[]).forEach(function(m){ if(m.b==='hazirla'||m.b==='yerinde'||m.b==='yaklasan') satir.push(m); }); });
+      if(!recs.length) d.appendChild(E('p','bilgi','Bu yer için Teksen kaydı eşleşmedi; eksikler hesaplanamadı.'));
+      else if(!satir.length) d.appendChild(E('p','bilgi','Teksen verisine göre eksik görünmüyor.'));
+      var onceki=Object.keys(z.onceki||{}).length+z.devir.filter(function(x){ return !x.d||x.d==='eksik'; }).length;
+      if(onceki) d.appendChild(E('p','dikkat','Önceki ziyaretten kalan '+onceki+' iş var; aşağıdaki listede işaretlidir.'));
+      satir.forEach(function(m){
+        var a=E('a','satir'); a.href=hedef(UI,m,z.fid,z.sube); a.appendChild(E('b',null,m.tur||'Eksik'));
+        a.appendChild(E('span',null,(m.b==='hazirla'?'Hazırlanacak: ':m.b==='yerinde'?'Yerinde bakılacak: ':'Yaklaşıyor: ')+m.m)); d.appendChild(a);
+      });
+      d.appendChild(E('p','not','Bir satıra dokunursanız ilgili sayfa açılır; işiniz bitince bu ziyarete dönün (geri tuşu).'));
+      tamamDugme(d,{k:'eksik',f:isaret},'Eksiklere baktım');
+    });
+
     /* 4. Kaza ve ramak kala */
-    adimKutusu('kaza',ADIMLAR[3][1],function(d,isaret){
+    if(z.tur!=='ilk') adimKutusu('kaza',bas('kaza'),function(d,isaret){
       d.appendChild(E('p',null,'Önceki ziyaretten bu yana iş kazası veya ramak kala olay oldu mu?'));
       var s=E('div','islemler'); d.appendChild(s);
       var yb=E('button','dugme','Yok'), vb=E('button','dugme ana','Var'); yb.type=vb.type='button'; s.appendChild(yb); s.appendChild(vb);
@@ -198,7 +204,7 @@ window.Sihirbaz=(function(){
     });
 
     /* 5. Eğitim */
-    adimKutusu('egitim',ADIMLAR[4][1],function(d,isaret){
+    adimKutusu('egitim',bas('egitim'),function(d,isaret){
       var eksik=kisiler.map(function(x){ return {x:x,d:window.Personel.durum(x,tehlike)}; }).filter(function(p){ return p.d.k!=='ok'; });
       if(!kisiler.length) d.appendChild(E('p','bilgi','Kayıtlı personel yok.'));
       else if(!eksik.length) d.appendChild(E('p','bilgi','Eğitimi eksik veya yenilenmesi gereken kişi görünmüyor.'));
