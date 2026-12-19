@@ -171,7 +171,7 @@ window.Ziyaret=(function(){
     function secenek(s,v,y){ var op=E('option',null,y); op.value=v; s.appendChild(op); }
     var sF=E('select'), sS=E('select'), sT=E('select'), tarih=E('input'); tarih.type='date'; tarih.value=H.today(); tarih.max=H.today();
     secenek(sF,'','Firma seçin'); firmalar.forEach(function(x){ secenek(sF,x.f.id,x.ad); });
-    alan('Firma',sF); alan('Şube',sS); alan('Ziyaret türü',sT); alan('Ziyaret tarihi',tarih);
+    var lF=alan('Firma',sF), lS=alan('Şube',sS); alan('Ziyaret türü',sT); alan('Ziyaret tarihi',tarih);
     secenek(sT,'periyodik',TUR.periyodik); secenek(sT,'ilk',TUR.ilk);
     var durum=E('div'); kart.appendChild(durum);
     var hata=E('p','hata'); hata.setAttribute('role','alert');
@@ -199,6 +199,8 @@ window.Ziyaret=(function(){
     if(fid&&UI.firma(fid)) sF.value=fid;
     subeDoldur(); if(fid&&Array.prototype.some.call(sS.options,function(x){ return x.value===sube; })) sS.value=sube;
     turOner(); durumCiz();
+    /* Yer zaten biliniyorsa (Bugün, şube sayfası) firma ve şube tekrar sorulmaz; tür ve tarih kalır. */
+    if(fid&&UI.firma(fid)&&sS.value===sube){ lF.hidden=true; lS.hidden=true; var yb=E('p',null); yb.appendChild(E('b',null,yerAdi(UI,fid,sube))); kart.insertBefore(yb,kart.firstChild); }
 
     var L=canli(o).sort(sirala), buYer=fid?L.filter(function(z){ return z.fid===fid&&z.sube===sube; }):L;
     function grup(b,l,bos){ ana.appendChild(E('h2',null,b)); var d=E('div','bilgi'); ana.appendChild(d); if(!l.length) d.appendChild(E('p','not',bos)); l.forEach(function(z){ satirBag(UI,d,z); }); }

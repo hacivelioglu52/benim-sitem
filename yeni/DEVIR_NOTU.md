@@ -404,3 +404,7 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - Yeni işyeri akışı 8 adım: Şube bilgileri, Personel (fotoper), Personel evrakları (ZIP), Acil durum ekipleri (tablo), Çalışan temsilcisi, Yeni işyeri evrak paketi, Zorunlu belgeler, İlk ziyaret formu. SERI.yeni'den işbaşı/talimat/EK-1 çıkarıldı (kişi başına Personel evrakları ve tablo paketi var).
 - Yeni paket "Acil durum ekipleri: tabloları birlikte doldur" (#birlikte/<fid>/<sube>/ekip, birlikte.js ekip()): 5 ekibin tablosu tek sayfada; ad soyad şube personelinden seçilir, işyerindeki görev otomatik gelir, "Üye satırı ekle"; çıktı EK-1 (hepsi bir arada) ve/veya her ekip ayrı PDF (birden çoksa ZIP). Hiçbir şey kaydedilmez. Evrak takımında kutu var.
 - Değerlendirmede bulunan ama YAPILMAYAN: "Geciken ziyaretler" (#program) sayfasına menüden ulaşılmıyor (işi Genel kontrol ve Takvim görüyor); üç ayrı fotoğraf okuma motoru (sihirbaz, Evrak oku, Resimden yazıya); ziyaret başlatırken firma/şube/tür tekrar soruluyor. Karar kullanıcıya ait.
+
+## v270
+- Ziyaret başlatma: yer zaten biliniyorsa (Bugün, şube sayfası) Firma/Şube seçimi gizlenir, yerin adı yazılır; tür ve tarih kalır.
+- Program menüsüne "Geciken ziyaretler" kutusu eklendi (#program: gecikenler + Teksen aylık planı; önceden menüden ulaşılmıyordu).
