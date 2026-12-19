@@ -697,7 +697,7 @@ window.Rapor=(function(){
     var E=UI.E, V=UI.veri(), ana=document.getElementById('ana');
     UI.sayfa('Raporlar','Kayıtlı Teksen verisinden seçtiğiniz bölümlerle PDF, Excel veya Word raporu alın.',geri||[]);
     if(!V.data.f.length){ ana.appendChild(E('p','bilgi','Bu tarayıcıda kayıtlı Teksen verisi yok. Önce Ana sayfadan “Teksen verisi al” işlemini yapın.')); return; }
-    ana.appendChild(E('p','not','Önce neler olacağını, sonra firma/şubeleri ve dönemi seçin. Rapor hiçbir kaydı değiştirmez. Akkurtlar rapora girmez.'));
+    ana.appendChild(E('p','not','1) Rapordaki konuları, 2) firma/şubeleri seçin; sonra en alttan PDF, Excel veya Word alın. Rapor hiçbir kaydı değiştirmez.'));
     var kap=E('div','bilgi secimler'); ana.appendChild(kap);
     function kutucuk(yer,yazi,deger,degisti){ var l=E('label','secim kutucuk'), c=E('input'); c.type='checkbox'; c.checked=deger; l.appendChild(c); l.appendChild(document.createTextNode(' '+yazi)); yer.appendChild(l); c.addEventListener('change',function(){ degisti(c.checked); ciz(); }); return {l:l,c:c}; }
     function dugme(ad,fn,sinif){ var b=E('button',sinif||'dugme',ad); b.type='button'; b.addEventListener('click',fn); return b; }
@@ -705,9 +705,9 @@ window.Rapor=(function(){
     kap.appendChild(E('h3',null,'Hazır raporlar'));
     var hz=E('div','cipler'); kap.appendChild(hz);
     HAZIR.forEach(function(h){ var b=dugme(h[0],function(){ alanSil(); var y=window.scrollY; hazirUygula(h[0]); form(UI,geri); window.scrollTo(0,y); },'cip'); b.setAttribute('aria-pressed',S.hazirAd===h[0]?'true':'false'); hz.appendChild(b); });
-    kap.appendChild(E('p','not','Hazır rapor aşağıdaki seçimleri doldurur; sonra değiştirebilirsiniz. Firma/şube seçiminiz, il ve tehlike süzgeci aynı kalır. Kişi adı ve irtibat kapanır.'));
+    kap.appendChild(E('p','not','Hazır rapor, aşağıdaki seçimleri sizin yerinize doldurur.'));
 
-    kap.appendChild(E('h3',null,'A. Raporda neler olsun?'));
+    kap.appendChild(E('h3',null,'1. Raporda neler olsun?'));
     var altlar=[];
     function altKutu(goster){ var d=E('div','alt-secim'); kap.appendChild(d); altlar.push({d:d,goster:goster}); return d; }
     function altGuncelle(){ altlar.forEach(function(a){ a.d.hidden=!a.goster(); }); }
@@ -716,14 +716,14 @@ window.Rapor=(function(){
     function tarihKutusu(yer,ad,deger,degisti){ var l=E('label','alt-alan'); l.appendChild(E('span',null,ad)); var i=E('input'); i.type='date'; i.value=deger; l.appendChild(i); yer.appendChild(l); i.addEventListener('change',function(){ degisti(i.value); ciz(); }); return l; }
     function bolumKutusu(yazi,anahtar){ kutucuk(kap,yazi,S[anahtar],function(v){ S[anahtar]=v; altGuncelle(); }); }
 
-    bolumKutusu('Zamanı gelenler (gecikmiş ve yaklaşan işler)','zaman');
+    bolumKutusu('Zamanı gelenler (gecikmiş / yaklaşan işler)','zaman');
     var za=altKutu(function(){ return S.zaman; });
     secimKutusu(za,'Ne kadar ileriye bakılsın?',[['gec','Yalnız gecikmiş / eksik olanlar'],['7','7 gün içinde'],['30','30 gün içinde'],['60','60 gün içinde'],['90','90 gün içinde'],['tarih','Seçeceğim tarihe kadar']],S.ufuk,function(v){ S.ufuk=v; });
     var ut=tarihKutusu(za,'Son tarih',S.ufukTarih,function(v){ S.ufukTarih=v; }); altlar.push({d:ut,goster:function(){ return S.ufuk==='tarih'; }});
     var gd=kutucuk(za,'Gecikmiş / eksik olanlar da girsin',S.gecikmis,function(v){ S.gecikmis=v; }); altlar.push({d:gd.l,goster:function(){ return S.ufuk!=='gec'; }});
     var zg=grup(za,'Konular'); KONU.forEach(function(k){ kutucuk(zg,k[1],!!S.zk[k[0]],function(v){ S.zk[k[0]]=v; altGuncelle(); }); });
 
-    bolumKutusu('Belge durumu / eksik evrak (bugünkü durum)','belge');
+    bolumKutusu('Eksik evrak / belge durumu','belge');
     var ba=altKutu(function(){ return S.belge; });
     var bg=grup(ba,'Hangi durumlar?'); BDURUM.forEach(function(k){ kutucuk(bg,k[1],!!S.bDurum[k[0]],function(v){ S.bDurum[k[0]]=v; }); });
     var ta=altKutu(function(){ return S.belge||(S.zaman&&S.zk.belge); });
@@ -735,21 +735,16 @@ window.Rapor=(function(){
     var onemler={}; V.data.u.forEach(function(u){ if(u.state!=='silindi') onemler[onemAdi(u.onem)]=1; });
     if(Object.keys(onemler).length>1){ var og=grup(ua,'Önem derecesi'); Object.keys(onemler).sort(function(a,b){ return a.localeCompare(b,'tr'); }).forEach(function(o){ kutucuk(og,o,!S.onemDisi[o],function(v){ if(v) delete S.onemDisi[o]; else S.onemDisi[o]=true; }); }); }
 
-    bolumKutusu('Hizmet kayıtları (ziyaret, eğitim, görevlendirme, tatbikat)','hizmet');
-    bolumKutusu('Ziyaret formundan kalan işler (uygulama kaydı)','kalan');
-    bolumKutusu('Kontrol ve ölçüm takibi (uygulama kaydı)','kontrol');
-    bolumKutusu('İş kazası ve DÖF kayıtları (uygulama kaydı)','kaza');
-    bolumKutusu('Kişiler ve eğitim durumu (personel listesi)','kisi');
+    bolumKutusu('Hizmet kayıtları (ziyaret, eğitim, tatbikat…)','hizmet');
+    bolumKutusu('Ziyaretten kalan işler','kalan');
+    bolumKutusu('Kontrol ve ölçüm','kontrol');
+    bolumKutusu('Kaza ve DÖF','kaza');
+    bolumKutusu('Personel ve eğitim durumu','kisi');
     var ka=altKutu(function(){ return S.kisi; });
     var kg=grup(ka,'Hangi kişiler?'); KDURUM.forEach(function(k){ kutucuk(kg,k[1],!S.kisiDisi[k[0]],function(v){ if(v) delete S.kisiDisi[k[0]]; else S.kisiDisi[k[0]]=true; }); });
     bolumKutusu('Firma/şube bilgileri','firma');
 
-    kap.appendChild(E('h3',null,'Kişisel bilgiler (seçmezseniz girmez)'));
-    kutucuk(kap,'Kişi adları da girsin (kişi listesi, kişi eğitimleri, eğitime katılanlar, ekipte adı geçenler)',S.adlar,function(v){ S.adlar=v; });
-    kap.appendChild(E('p','not','Ad seçilmezse kişi bilgileri yalnız sayı olarak yazılır. Uygunsuzluk metnine elle yazılmış adlar ayıklanamaz. TC kimlik numarası rapora girmez.'));
-    kutucuk(kap,'İrtibat bilgileri de girsin (yetkili, telefon, e-posta, uygunsuzluk sorumlusu)',S.irtibat,function(v){ S.irtibat=v; });
-
-    kap.appendChild(E('h3',null,'B. Hangi firma ve şubeler?'));
+    kap.appendChild(E('h3',null,'2. Hangi firma ve şubeler?'));
     var pasifVar=birimler(V,false).pasifAtlanan;
     if(pasifVar) kutucuk(kap,'Pasif / arşiv olanları da ekle ('+pasifVar+')',S.pasif,function(v){ S.pasif=v; listeCiz(); });
     var tumKayit=birimler(V,true).liste, iller={}, siniflar={};
@@ -801,7 +796,14 @@ window.Rapor=(function(){
     hepsiBir.appendChild(dugme('Hepsinin seçimini kaldır',function(){ alanSil(); satirlar.forEach(function(r){ isaretle(r,false); }); grupDurum(); ciz(); }));
     ara.addEventListener('input',suz);
 
-    kap.appendChild(E('h3',null,'C. Geçmiş dönem (hizmet kayıtları ve uygunsuzluklar)'));
+    var ek=E('details','ek-ayar'); ek.open=!!S.ekAcik; ek.addEventListener('toggle',function(){ S.ekAcik=ek.open; });
+    ek.appendChild(E('summary',null,'Daha fazla ayar: kişi bilgileri, dönem, diziliş, sütunlar (gerekmedikçe açmayın)')); kap.appendChild(ek); kap=ek;
+    kap.appendChild(E('h3',null,'Kişisel bilgiler (seçmezseniz girmez)'));
+    kutucuk(kap,'Kişi adları da girsin (kişi listesi, kişi eğitimleri, eğitime katılanlar, ekipte adı geçenler)',S.adlar,function(v){ S.adlar=v; });
+    kap.appendChild(E('p','not','Ad seçilmezse kişi bilgileri yalnız sayı olarak yazılır. Uygunsuzluk metnine elle yazılmış adlar ayıklanamaz. TC kimlik numarası rapora girmez.'));
+    kutucuk(kap,'İrtibat bilgileri de girsin (yetkili, telefon, e-posta, uygunsuzluk sorumlusu)',S.irtibat,function(v){ S.irtibat=v; });
+
+    kap.appendChild(E('h3',null,'Geçmiş dönem (hizmet kayıtları ve uygunsuzluklar)'));
     var f=E('div','form'); kap.appendChild(f);
     function alanEkle(ad,e){ var l=E('label'); l.appendChild(E('span',null,ad)); l.appendChild(e); f.appendChild(l); return l; }
     var sec=E('select'); [['tum','Tüm zamanlar'],['buay','Bu ay'],['gecenay','Geçen ay'],['buyil','Bu yıl'],['gecenyil','Geçen yıl'],['son12','Son 12 ay'],['aralik','İki tarih arası']].forEach(function(o){ var op=E('option',null,o[1]); op.value=o[0]; sec.appendChild(op); }); sec.value=S.tur; alanEkle('Dönem',sec);
@@ -811,14 +813,14 @@ window.Rapor=(function(){
     sec.addEventListener('change',function(){ S.tur=sec.value; l1.hidden=l2.hidden=S.tur!=='aralik'; ciz(); });
     t1.addEventListener('change',function(){ S.bas=t1.value; ciz(); }); t2.addEventListener('change',function(){ S.son=t2.value; ciz(); });
 
-    kap.appendChild(E('h3',null,'D. Diziliş ve dosya'));
+    kap.appendChild(E('h3',null,'Diziliş ve dosya'));
     var dz=E('div'); kap.appendChild(dz);
     secimKutusu(dz,'Diziliş',[['karisik','Karışık (konu konu, tüm firmalar bir arada)'],['firma','Firma firma'],['sube','Şube şube']],S.dizi,function(v){ S.dizi=v; });
     var ys=kutucuk(dz,'Her biri yeni sayfada başlasın (Excel’de ayrı sekme)',S.yeniSayfa,function(v){ S.yeniSayfa=v; }); altlar.push({d:ys.l,goster:function(){ return S.dizi!=='karisik'; }});
     secimKutusu(dz,'Dosya',[['tek','Tek dosya'],['ayri','Her firmaya ayrı dosya (zip içinde)']],S.ayri?'ayri':'tek',function(v){ S.ayri=v==='ayri'; });
     var an2=E('p','not','Ayrı dosyalar yalnız Excel ve Word için hazırlanır. PDF için tek dosya seçin ya da listeden tek firma seçip PDF alın. Bir dosyayı firmaya göndermeden önce açıp kontrol edin; elle yazılmış uygunsuzluk metinlerinde başka adlar olabilir.'); dz.appendChild(an2); altlar.push({d:an2,goster:function(){ return S.ayri; }});
 
-    kap.appendChild(E('h3',null,'E. Sütunlar'));
+    kap.appendChild(E('h3',null,'Sütunlar'));
     var st=E('div'); kap.appendChild(st);
     kutucuk(st,'Firma adı (tüm tablolarda)',!S.gizli.Firma,function(v){ if(v) delete S.gizli.Firma; else S.gizli.Firma=true; });
     kutucuk(st,'Şube adı (tüm tablolarda)',!S.gizli['Şube'],function(v){ if(v) delete S.gizli['Şube']; else S.gizli['Şube']=true; });

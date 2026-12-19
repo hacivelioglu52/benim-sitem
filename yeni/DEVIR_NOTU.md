@@ -388,3 +388,6 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 
 ## v266
 - Belge raporu: satırlar seçilen duruma göre (eksik / güncel / ...) süzülür, hücrelerde belgenin gerçek durumu yazılır.
+
+## v267
+- Raporlar formu sadeleşti: 1) konular 2) firma/şube; kişi bilgileri, dönem, diziliş, sütunlar "Daha fazla ayar" altında kapalı; konu adları kısaltıldı.
