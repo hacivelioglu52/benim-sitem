@@ -356,3 +356,6 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 ## v257
 - Mevzuattan doğrulandı (19.12.2026): RD ve acil durum planı yenileme 6/4/2 yıl; tatbikat yılda en az 1; destek elemanı 50/40/30 (söndürme, kurtarma, koruma); ilkyardımcı 20/15/10; çalışan temsilcisi 1-6; eğitim tekrarı 3/2/1. hesap.js değişmedi. Doğrulanmayanlar: kontrol/ölçüm süreleri.
 - g-destek notuna koruma ekibi ve 10dan az çalışan istisnası eklendi.
+
+## v258
+- 2021 Acil Durumlar değişikliği (RG 31615) esas alındı: g-ekiplist'e UNVANI sütunu ve asma/ekip başı notu; g-destek notlarına vardiya, eğitim belgesi imzası, yeniden görevlendirme; g-refe/g-gebe notu md.10(4) refakat tedbiri.
