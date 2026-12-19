@@ -99,7 +99,7 @@ window.Toolbox=(function(){
       var tx=E('span'); tx.appendChild(E('b',null,k.ad)); tx.appendChild(E('br')); tx.appendChild(E('span',null,k.md.length+' madde · '+k.q.length+' resimli soru')); a.appendChild(tx); return a; }
     function kucuk(x){ return String(x).toLocaleLowerCase('tr'); }
     function ciz(){ g.textContent=''; var f=SK[+sf.value][1], mo=f==='mo', a=kucuk(ara.value.trim()), n=0, gr=adlar.map(function(){ return []; });
-      veri().forEach(function(k){ if(mo){ if(MO.indexOf(' '+k.id+' ')<0&&k.s.indexOf('magaza')<0) return; } else if(f&&k.s.indexOf('hepsi')<0&&k.s.indexOf(f)<0) return; if(a&&kucuk(k.ad+' '+k.oz).indexOf(a)<0) return; var i=katBul(k.id); if(sk.value!==''&&+sk.value!==i) return; gr[i].push(k); n++; });
+      veri().forEach(function(k){ if(!a){ if(mo){ if(MO.indexOf(' '+k.id+' ')<0&&k.s.indexOf('magaza')<0) return; } else if(f&&k.s.indexOf('hepsi')<0&&k.s.indexOf(f)<0) return; } if(a&&kucuk(k.ad+' '+k.oz).indexOf(a)<0) return; var i=katBul(k.id); if(sk.value!==''&&+sk.value!==i) return; gr[i].push(k); n++; });
       gr.forEach(function(L,i){ if(!L.length) return; var d=document.createElement('details'); d.style.marginBottom='8px'; d.open=!!a||sk.value!=='';
         var bas=E('summary','ana-oge',adlar[i]+' ('+L.length+')'); bas.style.cssText='cursor:pointer;font-weight:700;display:list-item'; d.appendChild(bas);
         var iz=E('div','ana-izgara'); iz.style.marginTop='8px'; L.forEach(function(k){ iz.appendChild(satirKart(k)); }); d.appendChild(iz); g.appendChild(d); });
