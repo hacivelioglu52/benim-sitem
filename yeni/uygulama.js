@@ -481,6 +481,8 @@
     sec('Ziyaretler');
     kutu(g,{sayi:rows.filter(function(m){ return m.pts>0; }).length,ad:'Öncelikli liste',alt:'en önemliden başlar',tik:function(){ ac('Öncelikli liste',rows.filter(function(m){ return m.pts>0; }).map(recSatir),'Uyarı yok.'); }});
 kat('Ziyareti gecikmiş'); kat('Hiç ziyareti yok');
+    try{ var kyl=window.Ziyaret.kalanYerler().filter(function(y){ var F4=firma(y.fid); return F4&&!F4.pasif&&!F4.arsiv; });
+      kutu(g,{sayi:kyl.length,ad:'Ziyaretten kalan işler',alt:kyl.length?'son ziyaret formunda eksik kalan madde':'kalan iş yok',ton:kyl.length?'uyari':'iyi',tik:function(){ ac('Ziyaretten kalan işler',kyl.map(function(y){ return {b:firmaAd(firma(y.fid))+(y.sube?' · '+y.sube:''),a:y.say+' iş kaldı · son ziyaret '+(window.Hesap&&Hesap.vTr?Hesap.vTr(y.tarih):y.tarih),href:'#ziyaret/'+encodeURIComponent(y.fid)+'/'+encodeURIComponent(y.sube||'')}; }),'Ziyaret formlarında kalan iş yok.'); }}); }catch(e){}
     try{ var es=window.Hazirlik&&window.Hazirlik.evrakSayim(V); if(es){ kutu(g,{sayi:es.yer,ad:'Ziyaretten önce hazırlanacak evrak',alt:es.yer?es.evrak+' evrak · bu ay ve gelecek ay · Takvim’de açılır':'bu ay ve gelecek ay için eksik yok',ton:es.yer?'uyari':'iyi',tik:function(){ window.Hazirlik.donemSec(es.donem); location.hash='#takvim'; }}); } }catch(e){}
     sec('Evrak ve planlar'); kat('Belge uyarısı'); kat('Görevlendirme eksik');
     try{ var eo=window.Evrak.ozet(UI); kutu(g,{sayi:(eo.eksik||0)+(eo.yak||0),ad:'Evrak durumu',alt:(eo.eksik||0)+' eksik · '+(eo.yak||0)+' yaklaşan belge',ton:eo.eksik?'uyari':'iyi',href:'#evrak'}); }catch(e){}

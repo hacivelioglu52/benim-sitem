@@ -373,3 +373,6 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 - Yeni ziyaret: kutu akışı (firma ekle → yer seç → 6 adım). Eski 9 maddelik kayıtlı liste varsa silinmeden altta durur. birlikte.js SERI.yeni = "Yeni işyeri evrak paketi" (evraktakim kutuları: yeni, temsilci, kaza, acil).
 - Güncel formlar kalan yerlerde: merkez.js (g-destek/g-refe/g-gebe), kaza.js (g-kaza), fotoper.js (g-ekiplist). Teksen orijinalleri evraktakim listelerinde duruyor.
 - Bağlantısız sayfalar (afis, acilrehber) kodda duruyor; kullanıcıya görünmüyor.
+
+## v262
+- Genel kontrol kapsam denetimi: sihirbazdaki ilk/periyodik maddeler (KKD, ramak kala, özel politika grupları, taşeron, EK-2, teknik kontrol takvimi vb.) için ayrı veri yok; bunlar ziyaret formunda işaretlenir. Yeni kutu "Ziyaretten kalan işler" (Ziyaret.kalanYerler) bunları Genel kontrol'e taşır. Sağlık muayenesi (EK-2) uygulamada takip edilmiyor (bilinçli: kişisel sağlık verisi).

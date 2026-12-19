@@ -326,5 +326,8 @@ window.Ziyaret=(function(){
     }catch(e){ return 'kayıtlar okunamadı'; }
   }
 
-  return {ANAHTAR:ANAHTAR,ADIM:ADIM,adimAd:adimAd,coz:coz,oku:oku,birlestir:birlestir,kalanlar:kalanlar,yeni:yeni,defterTaslagi:defterTaslagi,ozetMetni:ozetMetni,sayfa:sayfa,formSayfa:formSayfa,durumYazi:durumYazi};
+  /* Genel kontrol için: son ziyaret formunda işi kalan yerler (eksik işaretli veya işaretlenmemiş madde) */
+  function kalanYerler(){ try{ var g={}; canli(oku()).forEach(function(z){ var k=z.fid+'|'+z.sube; (g[k]=g[k]||[]).push(z); });
+    return Object.keys(g).map(function(k){ var L=g[k].sort(sirala), n=kalanlar(L[0]).length; return n?{fid:L[0].fid,sube:L[0].sube,say:n,tarih:L[0].tarih}:null; }).filter(Boolean); }catch(e){ return []; } }
+  return {kalanYerler:kalanYerler,ANAHTAR:ANAHTAR,ADIM:ADIM,adimAd:adimAd,coz:coz,oku:oku,birlestir:birlestir,kalanlar:kalanlar,yeni:yeni,defterTaslagi:defterTaslagi,ozetMetni:ozetMetni,sayfa:sayfa,formSayfa:formSayfa,durumYazi:durumYazi};
 })();
