@@ -167,7 +167,7 @@ window.Rapor=(function(){
     }
 
     /* Belge durumu: bugünkü durum; döneme bağlı değildir */
-    var belgeSatir=[], belgePiv={}, belgePivS=[];
+    var belgeSatir=[], belgePiv={}, belgePivS=[], pivTum={};
     function pivEkle(sic,tad,metin){ if(!belgePiv[sic]){ belgePiv[sic]={}; belgePivS.push(sic); } belgePiv[sic][tad]=metin; }
     if(secim.belge){
       var dM={}; V.data.d.forEach(function(x){ dM[x.sicil]=x.docs; });
@@ -175,6 +175,7 @@ window.Rapor=(function(){
         var dd=dM[x.sicil]; if(!dd||!Object.keys(dd).length){ say[x.sicil].belgeYok=true; if(bDurum.verisiz) { belgeSatir.push(adlar(x.sicil).concat(['Tümü','Belge bilgisi alınmamış','Bu kaydın belge bilgisi alınmamış',''])); turler.forEach(function(t){ pivEkle(x.sicil,t[1],'Bilgi alınmamış'); }); } return; }
         turler.forEach(function(t){
           var e=H.docEval(t[0],dd[t[0]],x.r.tehlike,bugun), kod=e.s==='yok'||e.s==='eski'?'eksik':e.s==='yak'?'yak':e.s==='bil'?'kontrol':'uygun';
+          var dtxt=BDURUM.filter(function(k){ return k[0]===kod; })[0][1]+(e.last?' · son '+H.vTr(e.last):''); pivTum[x.sicil]=pivTum[x.sicil]||{}; pivTum[x.sicil][t[1]]=dtxt;
           if(!bDurum[kod]) return;
           if(kod==='kontrol') say[x.sicil].belgeBil++; else if(kod==='eksik') say[x.sicil].belge++;
           belgeSatir.push(adlar(x.sicil).concat([t[1],BDURUM.filter(function(k){ return k[0]===kod; })[0][1],e.msg,e.last?H.vTr(e.last):'']));
@@ -341,7 +342,7 @@ window.Rapor=(function(){
     if(secim.belge){
       if(turler.length<=4){
         var ps=[sut('Firma',34),sut('Şube',24)].concat(turler.map(function(t){ return sut(t[1],24); }));
-        var prow=belgePivS.map(function(sic){ return adlar(sic).concat(turler.map(function(t){ return belgePiv[sic][t[1]]||'—'; })); });
+        var prow=belgePivS.map(function(sic){ return adlar(sic).concat(turler.map(function(t){ return (pivTum[sic]&&pivTum[sic][t[1]])||belgePiv[sic][t[1]]||'—'; })); });
         prow.sort(function(a,b){ return H.trd(a[0]+' '+a[1]).localeCompare(H.trd(b[0]+' '+b[1]),'tr'); });
         bolum('belge','Belge durumu: her şube tek satır (bugün itibarıyla)','Belge durumu',ps,prow,'Eksik, yaklaşan veya kontrol edilecek belge görünmüyor.');
       } else if(secim.belge) bolum('belge','Belge durumu (bugün itibarıyla; döneme bağlı değil)','Belge durumu',[sut('Firma',32),sut('Şube',20),sut('Belge',24),sut('Durum',22),sut('Açıklama',45),sut('Son dosya tarihi',14)],belgeSatir,'Eksik, yaklaşan veya kontrol edilecek belge görünmüyor.');

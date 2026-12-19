@@ -385,3 +385,6 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 
 ## v265
 - Raporlar: şube adı il yerine gerçek şube/AVM adı (Hesap.yerSube); belge raporu ≤4 belge türünde her şube tek satır (sütunlar belge türleri); yalnız belge seçilince "Firma ve şube bazında sayılar" tablosu çıkmaz; bölümlerin varsayılanı boş (kullanıcı seçer).
+
+## v266
+- Belge raporu: satırlar seçilen duruma göre (eksik / güncel / ...) süzülür, hücrelerde belgenin gerçek durumu yazılır.
