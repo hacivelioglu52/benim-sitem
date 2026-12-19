@@ -187,6 +187,7 @@ window.Merkez=(function(){
   function evrak(UI){
     UI.sayfa('Evrak','Firma evrakları, hazırlanacak evraklar ve raporlar.');
     liste(UI,'Sık kullanılanlar',[
+      {ad:'Raporlar',alt:'eksik evrak, uygunsuzluk, kalan işler; PDF, Excel, Word',href:'#raporlar'},
       {ad:'Evrak durumu',alt:'firma belgelerinin bugünkü durumu',href:'#evrak'},
       {ad:'Yıllık plan ve raporlar',alt:'eğitim, çalışma, değerlendirme; PDF, Word, Excel',href:'#yillik'},
       {ad:'Risk değerlendirme (RD)',alt:'risk analizi taslağı',href:'#risk'},
@@ -195,8 +196,7 @@ window.Merkez=(function(){
       {ad:'Koton yıl sonu raporu',alt:'Koton formu, mağaza başına',href:'#koton'}]);
     liste(UI,'Diğer araçlar',[
       {ad:'Evrak oku',alt:'PDF, fotoğraf veya Excel oku ve düzelt',href:'#evrakoku'},
-      {ad:'Resimden yazıya',alt:'fotoğraftan metin çıkar',href:'#ocr'},
-      {ad:'Raporlar',alt:'PDF, Excel veya Word raporu al',href:'#raporlar'}],null,true);
+      {ad:'Resimden yazıya',alt:'fotoğraftan metin çıkar',href:'#ocr'}],null,true);
   }
 
   /* ---- Eğitim ---- */

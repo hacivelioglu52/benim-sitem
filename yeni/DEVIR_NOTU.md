@@ -391,3 +391,6 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 
 ## v267
 - Raporlar formu sadeleşti: 1) konular 2) firma/şube; kişi bilgileri, dönem, diziliş, sütunlar "Daha fazla ayar" altında kapalı; konu adları kısaltıldı.
+
+## v268
+- Evrak sayfası: Raporlar "Sık kullanılanlar" başına alındı.
