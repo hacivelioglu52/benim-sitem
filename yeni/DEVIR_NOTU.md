@@ -376,3 +376,6 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 
 ## v262
 - Genel kontrol kapsam denetimi: sihirbazdaki ilk/periyodik maddeler (KKD, ramak kala, özel politika grupları, taşeron, EK-2, teknik kontrol takvimi vb.) için ayrı veri yok; bunlar ziyaret formunda işaretlenir. Yeni kutu "Ziyaretten kalan işler" (Ziyaret.kalanYerler) bunları Genel kontrol'e taşır. Sağlık muayenesi (EK-2) uygulamada takip edilmiyor (bilinçli: kişisel sağlık verisi).
+
+## v263
+- Teksen verisi alırken yedek zorunluluğu kaldırıldı (yedek indirme isteğe bağlı). Genel kontrol "Teksen'de görünmeyen" kutusu her zaman görünür: tam alım yapılmadıysa "?" , yapıldıysa kaç kayıt görüldüğünü yazar (veri.js gorulenSay/kayitSay).

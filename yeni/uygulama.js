@@ -362,7 +362,7 @@
   function ikili(yer,ad1,f1,ad2,f2){ var s=E('div','islemler'); [[ad1,f1],[ad2,f2]].forEach(function(x){ var b=E('button','dugme',x[0]); b.type='button'; b.addEventListener('click',x[1]); s.appendChild(b); }); yer.appendChild(s); }
   /* Neler, hangi firma/şubeler ve hangi dönem alınacak; özet her değişiklikte yeniden hesaplanır */
   function secimEkrani(alan,P,d,goster,girdiler){
-    var T=window.Teksen, ex={firms:d.f,hizmet:d.h,uyg:d.u,docs:d.d,meta:d.meta}, yedekOk=!d.f.length&&!localStorage.getItem('isg-firms-v1'), kaydediliyor=false;
+    var T=window.Teksen, ex={firms:d.f,hizmet:d.h,uyg:d.u,docs:d.d,meta:d.meta}, yedekOk=true, kaydediliyor=false;
     var kutular=E('fieldset','secimler'), form_=E('div','form'); alan.appendChild(kutular);
 
     /* A: veri türleri */
@@ -413,8 +413,8 @@
 
     var ozet=E('div'), alt=E('div'), yedek=E('div'), sonuc=E('p','durum'), git, opt=null; sonuc.setAttribute('role','status');
     alan.appendChild(ozet); alan.appendChild(alt);
-    if(!yedekOk) indirDugmesi(yedek,'1) Önce yedeği indir',function(){ yedekOk=true; if(!kaydediliyor) git.disabled=!opt; });
-    git=dugme('2) Onaylıyorum, kaydet',function(){
+    indirDugmesi(yedek,'İsterseniz önce yedeği indirin (zorunlu değil)',function(){ });
+    git=dugme('Onaylıyorum, kaydet',function(){
       if(!opt) return; var o=opt; kaydediliyor=true;
       var kilit=girdiler.concat([goster,git,kutular]); kilit.forEach(function(e){ e.disabled=true; }); yukleniyor=true; sonuc.className='durum'; sonuc.textContent='Kaydediliyor, sayfayı kapatmayın…';
       /* Firma listesi kayıt anında yeniden okunur */
@@ -526,7 +526,10 @@ kat('Ziyareti gecikmiş'); kat('Hiç ziyareti yok');
     sec('Kayıt ve şube bilgisi');
     try{ var oy=window.Ortak.yerler(UI).filter(function(y){ return !y.F.pasif&&!y.F.arsiv&&window.Ortak.say(y.F.id,y.sube)<window.Ortak.ALAN.length; });
       kutu(g,{sayi:oy.length,ad:'Şube bilgisi eksik',alt:oy.length?'ortak bilgileri tamamlanmamış yer':'hepsi tamam',ton:oy.length?'uyari':'iyi',tik:function(){ ac('Şube bilgisi eksik',oy.map(function(y){ return {b:firmaAd(y.F)+(y.sube?' · '+y.sube:''),a:window.Ortak.durumYazi(y.F.id,y.sube),href:window.Ortak.adres(y.F.id,y.sube)}; }),'Hepsi tamam.'); }}); }catch(e){}
-    try{ var gm0=gorunmeyen(), gmN0=gm0.firmalar.length+gm0.subeler.length; if(gmN0) kutu(g,{sayi:gmN0,ad:"Teksen'de görünmeyen",alt:gm0.firmalar.length+' firma · '+gm0.subeler.length+' şube · onayınızla arşive/pasife/silme',ton:'uyari',tik:gmPencere}); }catch(e){}
+    try{ var gm0=gorunmeyen(), gmN0=gm0.firmalar.length+gm0.subeler.length; if(gmN0) kutu(g,{sayi:gmN0,ad:"Teksen'de görünmeyen",alt:gm0.firmalar.length+' firma · '+gm0.subeler.length+' şube · onayınızla arşive/pasife/silme',ton:'uyari',tik:gmPencere}); 
+      else if(V.gorulenSay!=null) kutu(g,{sayi:0,ad:"Teksen'de görünmeyen",alt:'son tam alımda '+V.gorulenSay+' kayıt görüldü; cihazda fazla kayıt yok ('+V.kayitSay+' kayıtlı)',ton:'iyi'});
+      else kutu(g,{sayi:'?',ad:"Teksen'de görünmeyen",alt:'henüz tam Teksen alımı yapılmadı; “Teksen verisi al” ile tüm firmaları alın',ton:'uyari',tik:teksenPenceresi});
+    }catch(e){}
     var son=V.data.meta.filter(function(m){ return m.k==='son'; })[0];
     if(son&&son.t) ana.appendChild(E('p','not','Teksen verisi en son '+new Date(son.t).toLocaleString('tr-TR')+' tarihinde alındı.'+(son.R&&son.R.kismi?' Kısmi alma — '+son.R.kismi+'. Diğer bilgiler daha eski olabilir.':'')));
   }
