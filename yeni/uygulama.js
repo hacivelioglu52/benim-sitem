@@ -18,6 +18,8 @@
     return ads.slice().sort(function(a,b){ return a.length-b.length; })[0]||F.name||'(adsız firma)';
   }
   /* Teksen'de görünmeyen firma ve şubeler (Akkurtlar Teksen'de olmadığı için sayılmaz; kısmi alımda hesaplanmaz) */
+  /* Son tam Teksen alımında artık bulunmayan kayıtlar sayılmaz (veri.js stale) */
+  function gercekKayit(u){ var st=(V&&V.stale)||{}; return (u.recs||[]).filter(function(r){ return !st[r.sicil]; }); }
   function gorunmeyen(){
     var o={firmalar:[],subeler:[],yok:''};
     if(!V.data.f.length){ o.yok='Teksen verisi alınmamış.'; return o; }
@@ -25,9 +27,9 @@
     if(son&&son.R&&son.R.kismi){ o.yok='Son Teksen alımı kısmi; eksik görünenler güvenilir değil.'; return o; }
     V.firmalar.forEach(function(F){
       if(F.pasif||F.arsiv||K.akkurt(F.name)) return;
-      var b=birimler(F), tum=b.every(function(u){ return !u.recs.length; });
+      var b=birimler(F), tum=b.every(function(u){ return !gercekKayit(u).length; });
       if(tum){ o.firmalar.push(F); return; }
-      (F.sb||[]).forEach(function(n){ if(!n||(F.sbp&&F.sbp[n])) return; var u=b.filter(function(x){ return x.sube===n; })[0]; if(u&&!u.recs.length) o.subeler.push({F:F,sube:n}); });
+      (F.sb||[]).forEach(function(n){ if(!n||(F.sbp&&F.sbp[n])) return; var u=b.filter(function(x){ return x.sube===n; })[0]; if(u&&!gercekKayit(u).length) o.subeler.push({F:F,sube:n}); });
     });
     return o;
   }
@@ -115,13 +117,27 @@
     if(benzer.length) n.push('benzer adlı bağlanmamış Teksen kaydı: '+benzer.map(function(r){ return recAd(r)+' ('+r.sicil+')'; }).join('; '));
     return n.join(' · ');
   }
+  function gmArsivle(GM){
+    if(!confirm(GM.firmalar.length+' firma arşive, '+GM.subeler.length+' şube pasife alınsın mı? Kayıtlar silinmez, geri açılabilir.')) return;
+    uygula(function(){ GM.firmalar.forEach(function(F){ K.firmaDurum(F.id,'arsiv'); }); GM.subeler.forEach(function(x){ K.subeDurum(x.F.id,x.sube,true); }); });
+  }
+  function gmSil(GM){
+    var kisi=0; GM.firmalar.forEach(function(F){ Object.keys(V.kisiler).forEach(function(k){ if(k.indexOf(F.id+'|')===0) kisi+=(V.kisiler[k]||[]).length; }); }); GM.subeler.forEach(function(x){ kisi+=(V.kisiler[x.F.id+'|'+x.sube]||[]).length; });
+    if(!confirm(GM.firmalar.length+' firma ve '+GM.subeler.length+' şube SİLİNSİN mi?'+(kisi?'\nDİKKAT: Bunlarda '+kisi+' kişi kayıtlı; silinen kayıt geri alınana kadar görünmez.':'')+'\nÖnce yedek aldığınızdan emin olun. 30 gün içinde “Silinenler” bölümünden geri alınabilir.')) return;
+    var is=[]; GM.firmalar.forEach(function(F){ is.push(function(){ return K.yerSil(F.id,null); }); }); GM.subeler.forEach(function(x){ is.push(function(){ return K.yerSil(x.F.id,x.sube); }); });
+    var hata=0; is.reduce(function(p,f){ return p.then(function(){ return f(); }).catch(function(){ hata++; }); },Promise.resolve()).then(function(){ if(hata) alert(hata+' kayıt silinemedi (Teksen kaydı bağlı olabilir).'); yukle(); });
+  }
   function gmPencere(){
     var gm=gorunmeyen(), sat=[];
     if(gm.yok){ ac("Teksen'de görünmeyen",[{b:'Liste çıkarılamadı',a:gm.yok}]); return; }
     gm.firmalar.forEach(function(F){ sat.push({b:F.name,a:"Firma · hiçbir birimi Teksen'de görünmüyor · "+gmNeden(F,''),href:'#firma/'+encodeURIComponent(F.id)}); });
     gm.subeler.forEach(function(x){ sat.push({b:x.F.name+' › '+x.sube,a:"Şube · Teksen'de görünmüyor · "+gmNeden(x.F,x.sube),href:panoAdres(x.F.id,x.sube)}); });
+    if(K.onayli()&&sat.length){
+      sat.push({b:'Hepsini arşive al / pasife al',a:'önce onay sorulur; kayıtlar silinmez, geri açılabilir',tik:function(){ pen.close(); gmArsivle(gm); }});
+      sat.push({b:'Hepsini sil',a:'önce onay sorulur; 30 gün içinde Silinenler bölümünden geri alınır',tik:function(){ pen.close(); gmSil(gm); }});
+    }
     ac("Teksen'de görünmeyen",sat,"Teksen'de görünmeyen firma veya şube yok.");
-    if(sat.length) penI.insertBefore(E('p','not','Nedenler yalnız kayıtlardan çıkarılan tahmindir. Hiçbir şey silinmez; arşive almak için Firmalar sayfasını kullanın.'),penI.firstChild);
+    if(sat.length) penI.insertBefore(E('p','not','Nedenler yalnız kayıtlardan çıkarılan tahmindir. Siz onaylamadan hiçbir şey değişmez. Tek tek işlem için satıra dokunup firma sayfasını açın.'),penI.firstChild);
   }
   function recSatir(m){ var l=V.lk.byRec[m.f.sicil]; return {b:recAd(m.f), a:(m.why.join(' · ')||'uyarı yok'), href:l?panoAdres(l.fid,l.sube):null}; }
 
@@ -451,6 +467,7 @@
     if(K.onayli()&&V.lk.unmatched.length) ana.appendChild(E('p','bilgi uyari',V.lk.unmatched.length+' Teksen kaydı kaydedilemedi (firma adı eksik olabilir): '+V.lk.unmatched.slice(0,5).map(function(r){ return recAd(r)+' (sicil '+r.sicil+')'; }).join(', ')+(V.lk.unmatched.length>5?' …':'')));
     var g=izgara(), rows=sirali();
     kutu(g,{sayi:rows.filter(function(m){ return m.pts>0; }).length,ad:'Öncelikli liste',alt:'en önemliden başlar',tik:function(){ ac('Öncelikli liste',rows.filter(function(m){ return m.pts>0; }).map(recSatir),'Uyarı yok.'); }});
+    try{ var gm0=gorunmeyen(), gmN0=gm0.firmalar.length+gm0.subeler.length; if(gmN0) kutu(g,{sayi:gmN0,ad:"Teksen'de görünmeyen",alt:gm0.firmalar.length+' firma · '+gm0.subeler.length+' şube · onayınızla arşive/pasife/silme',ton:'uyari',tik:gmPencere}); }catch(e){}
     kategoriler().forEach(function(x){ kutu(g,{sayi:x.sayi,ad:x.ad,ton:x.sayi?'uyari':'iyi',tik:x.tik}); });
     try{ var es=window.Hazirlik&&window.Hazirlik.evrakSayim(V); if(es){ kutu(g,{sayi:es.yer,ad:'Ziyaretten önce hazırlanacak evrak',alt:es.yer?es.evrak+' evrak · bu ay ve gelecek ay · Takvim’de açılır':'bu ay ve gelecek ay için eksik yok',ton:es.yer?'uyari':'iyi',tik:function(){ window.Hazirlik.donemSec(es.donem); location.hash='#takvim'; }}); } }catch(e){}
     /* Yıl sonu hazırlığı: Aralık'ta yeni yılın eğitim/çalışma planı, Aralık-Ocak'ta biten yılın değerlendirme raporu */
@@ -508,14 +525,8 @@
     if(K.onayli()) islem2('Silinenler',silinenYerlerPenceresi);
     if(GM.firmalar.length||GM.subeler.length){
       var gy=E('p','not',"Teksen'de görünmeyen "+GM.firmalar.length+' firma ve '+GM.subeler.length+' şube var (listede yazar). Silinmez; arşive alınınca listeden kalkar, istediğiniz zaman geri açılır.'); ana.appendChild(gy);
-      if(K.onayli()) islem2("Teksen'de görünmeyenleri arşive al",function(){
-        if(!confirm(GM.firmalar.length+' firma arşive, '+GM.subeler.length+' şube pasife alınsın mı? Kayıtlar silinmez, geri açılabilir.')) return;
-        uygula(function(){ GM.firmalar.forEach(function(F){ K.firmaDurum(F.id,'arsiv'); }); GM.subeler.forEach(function(x){ K.subeDurum(x.F.id,x.sube,true); }); }); });
-      if(K.onayli()) islem2("Teksen'de görünmeyenleri sil",function(){
-        var kisi=0; GM.firmalar.forEach(function(F){ Object.keys(V.kisiler).forEach(function(k){ if(k.indexOf(F.id+'|')===0) kisi+=(V.kisiler[k]||[]).length; }); }); GM.subeler.forEach(function(x){ kisi+=(V.kisiler[x.F.id+'|'+x.sube]||[]).length; });
-        if(!confirm(GM.firmalar.length+' firma ve '+GM.subeler.length+' şube SİLİNSİN mi?'+(kisi?'\nDİKKAT: Bunlarda '+kisi+' kişi kayıtlı; silinen kayıt geri alınana kadar görünmez.':'')+'\nÖnce yedek aldığınızdan emin olun. 30 gün içinde “Silinenler” bölümünden geri alınabilir.')) return;
-        var iş=[]; GM.firmalar.forEach(function(F){ iş.push(function(){ return K.yerSil(F.id,null); }); }); GM.subeler.forEach(function(x){ iş.push(function(){ return K.yerSil(x.F.id,x.sube); }); });
-        var hata=0; iş.reduce(function(p,f){ return p.then(function(){ return f(); }).catch(function(){ hata++; }); },Promise.resolve()).then(function(){ if(hata) alert(hata+' kayıt silinemedi (Teksen kaydı bağlı olabilir).'); yukle(); }); });
+      if(K.onayli()) islem2("Teksen'de görünmeyenleri arşive al",function(){ gmArsivle(GM); });
+      if(K.onayli()) islem2("Teksen'de görünmeyenleri sil",function(){ gmSil(GM); });
     }
     }
     window.Akis.ciz(UI,fid,sb,{pasif:PASIF,gorunmeyen:GM});

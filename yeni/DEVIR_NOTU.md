@@ -362,3 +362,7 @@ Gürültü 80/85/87 dB(A) ve aseton 500 ppm arama ile doğrulandı; CO 20/100 pp
 
 ## v259
 - Toolbox: arama kutusuna yazı girilince seçili "Kime / nerede" süzgeci uygulanmaz; tüm konularda aranır (vinç gibi sanayi konuları mağaza seçiliyken bulunsun diye). Kullanıcı vinç çizimlerini kontrol etti: anlaşılır.
+
+## v260
+- Sorun: Teksen alımı yalnız yazar, Teksen'de silinen kayıtlar cihazda kalıyordu (Ev mağazacılık uyarıları). Çözüm: teksen.js tam alımda meta "gorulen" (sicil listesi) yazar; veri.js bununla V.stale çıkarır; uygulama.js gorunmeyen() bu kayıtları saymaz → firma "Teksen'de görünmüyor" listesine girer. Uyarılar sayfasında kutu + pencerede "Hepsini arşive al/pasife al" ve "Hepsini sil" (onay sorulur). veri.js: pasif/arşiv firma ve pasif şube kayıtları uyarı sayılarına girmez.
+- Not: ilk tam Teksen alımından sonra liste dolar; o zamana kadar elle: Firmalar > firma > Pasife al / Arşive al.

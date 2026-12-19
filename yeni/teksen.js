@@ -231,6 +231,7 @@ window.Teksen=(function(){
               var tNow=new Date().toISOString(), gl=[];
               ex.meta.forEach(function(m){ if(m&&m.k==='gunluk'&&Array.isArray(m.n)) gl=m.n; });
               out.W.meta.push({k:'son', t:tNow, R:out.R});
+              if(!out.R.kismi){ var gsc={}; out.W.firms.forEach(function(x){ if(x&&x.sicil) gsc[x.sicil]=1; }); out.W.meta.push({k:'gorulen', t:tNow, sicil:Object.keys(gsc)}); }
               out.W.meta.push({k:'gunluk', n:[{t:tNow,R:out.R}].concat(gl).slice(0,60)});
               ADLAR.forEach(function(n){ var s=tx.objectStore(n); out.W[n].forEach(function(x){ s.put(x); }); });
               sonuc=out.R;

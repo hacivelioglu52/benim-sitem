@@ -48,7 +48,14 @@ window.Veri=(function(){
     try{ P=json('isg-evrakp-v1')||{}; }catch(e){ hata.push('Personel listesi okunamadı.'); }
     var firmalar=((FM&&Array.isArray(FM.list))?FM.list:[]).filter(function(f){ return f&&!bosFirma(f)&&!f.draft; });
     return teksen().catch(function(){ hata.push('Teksen verisi okunamadı.'); return {f:[],h:[],u:[],d:[],meta:[]}; }).then(function(data){
-      var v={firmalar:firmalar, kisiler:P, data:data, lk:baglantilar(firmalar,data), hata:hata};
+      var lk0=baglantilar(firmalar,data), stale={}, gor=null;
+      (data.meta||[]).forEach(function(m){ if(m&&m.k==='gorulen'&&Array.isArray(m.sicil)) gor=m.sicil; });
+      if(gor){ var gs={}; gor.forEach(function(x){ gs[x]=1; }); data.f.forEach(function(r){ if(!gs[r.sicil]) stale[r.sicil]=1; }); }
+      /* Pasif/arşiv firma ve pasif şubelerin Teksen kayıtları uyarı sayılarına girmez (kayıtlar silinmez) */
+      var gizli={}; firmalar.forEach(function(F){ if(!F.pasif&&!F.arsiv&&!F.sbp) return; Object.keys(lk0.byRec||{}).forEach(function(sic){ var l=lk0.byRec[sic]; if(l&&l.fid===F.id&&(F.pasif||F.arsiv||(F.sbp&&l.sube&&F.sbp[l.sube]))) gizli[sic]=1; }); });
+      var D=data;
+      if(Object.keys(gizli).length){ D=Object.assign({},data,{f:data.f.filter(function(r){ return !gizli[r.sicil]; }),h:data.h.filter(function(r){ return !gizli[r.sicil]; }),u:data.u.filter(function(r){ return !gizli[r.sicil]; }),d:data.d.filter(function(r){ return !gizli[r.sicil]; })}); }
+      var v={firmalar:firmalar, kisiler:P, data:D, lk:lk0, hata:hata, stale:stale};
       window.UygKapat.uygula(v); /* elle kapatma işaretleri yalnız okunan kopyaya uygulanır */
       return v;
     });
