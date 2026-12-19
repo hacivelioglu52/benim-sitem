@@ -408,3 +408,7 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v270
 - Ziyaret başlatma: yer zaten biliniyorsa (Bugün, şube sayfası) Firma/Şube seçimi gizlenir, yerin adı yazılır; tür ve tarih kalır.
 - Program menüsüne "Geciken ziyaretler" kutusu eklendi (#program: gecikenler + Teksen aylık planı; önceden menüden ulaşılmıyordu).
+
+## v271
+- Hata düzeltmesi (v268 öncesinden kalma): ziyaret sihirbazında bir adım işaretlenince kayıt doğru yazılıyordu ama ekrandaki sayaç ("n / m adım tamam"), "✔ tamam" rozeti ve "geri al" düğmesi eski kalıyordu (ciz'e verilen z, kaydet'ten sonra yenilenmiyordu). sihirbaz.js ayarla() artık yerel z.sih'i de günceller.
+- Tarama: 55 rota boş veriyle, ~40 rota sahte firma/şube/personelle (geçici test tarayıcısı, gerçek veri yok) açıldı; sayfa hatası çıkmadı.

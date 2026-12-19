@@ -76,7 +76,8 @@ window.Sihirbaz=(function(){
     function bas(kod){ for(var i=0;i<AD.length;i++){ if(AD[i][0]===kod) return (i+1)+'. '+AD[i][1]; } return kod; }
     function acik(ad){ return sih(z).ac===ad; }
     function durumYaz(){ var a=sih(z).a||{}, n=AD.filter(function(x){ return a[x[0]]; }).length; ilerleme.textContent=n+' / '+AD.length+' adım tamam · önce personel listesini güncelleyin, sonra diğer adımlara geçin; sonra aşağıdaki listeyi ve defter taslağını tamamlayın.'; }
-    function ayarla(fn){ return kaydet(function(x){ x.sih=x.sih||{}; fn(x.sih); }); }
+    /* Kayıt güncel nesneye yazılır; ekrandaki z de aynı değişiklikle eşlenir (yoksa sayaç ve ✔ işareti eski kalır). */
+    function ayarla(fn){ var ok=kaydet(function(x){ x.sih=x.sih||{}; fn(x.sih); }); if(ok){ z.sih=z.sih||{}; fn(z.sih); } return ok; }
     function adimKutusu(kod,baslik,doldur){
       var d=E('details','z-is'); d.open=acik(kod);
       var s=E('summary'); s.appendChild(document.createTextNode(baslik)); var rozet=E('span','not',''); s.appendChild(rozet); d.appendChild(s);
