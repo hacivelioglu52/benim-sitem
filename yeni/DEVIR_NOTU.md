@@ -426,3 +426,7 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - `talimat.js`: personelin serbest yazılı görevi `sade()` ile normalleştirilip `GRUP` kalıplarıyla gruba eşlenir (örn. "MAĞAZA MÜDÜRÜ" → satış + ofis). Tanınmayan görev uyarıyla gösterilir.
 - Talimat listesinde "Göreve göre" seçimi ve "Şube personeline göre" seçimi. Şube seçilince her talimatın yanında kaç kişiye uyduğu yazar; talimata tıklayınca işyeri adı ve uygun kişilerin ad/görevi A4 imza listesine hazır gelir (`window.TalimatOn`, hiçbir şey kaydedilmez).
 - Not: görev eşleme kalıpları ilk sürüm; gerçek personel görevleri görüldükçe `GRUP` genişletilecek.
+
+## v274 — Bahçıvan / peyzaj talimatı
+- Yeni görev grubu `bahce` (bahçıvan, peyzaj, ziraat, park) ve "Bahçıvan ve peyzaj görevlisi talimatı" (taslak, kendi cümlelerimle). Elle taşıma, kimyasal, portatif merdiven ve elektrikli el aleti talimatlarına bahçe görevi eklendi. Toplam 20 talimat.
+- Test: görevi "BAHÇIVAN" olan kişi tanındı, talimat şube listesinde 1 kişi olarak çıktı.

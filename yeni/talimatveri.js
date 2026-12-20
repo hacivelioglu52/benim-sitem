@@ -32,7 +32,8 @@ window.TalimatVeri={konular:[
    "istif",
    "temizlik",
    "teknik",
-   "sofor"
+   "sofor",
+   "bahce"
   ]
  },
  {
@@ -125,7 +126,8 @@ window.TalimatVeri={konular:[
    "satis",
    "depo",
    "teknik",
-   "temizlik"
+   "temizlik",
+   "bahce"
   ]
  },
  {
@@ -182,7 +184,8 @@ window.TalimatVeri={konular:[
   "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur.",
   "gorev": [
    "temizlik",
-   "teknik"
+   "teknik",
+   "bahce"
   ]
  },
  {
@@ -264,7 +267,8 @@ window.TalimatVeri={konular:[
   "kkd": "İş gözlüğü, uygun eldiven, işe göre kulak ve toz koruyucu, iş ayakkabısı.",
   "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur.",
   "gorev": [
-   "teknik"
+   "teknik",
+   "bahce"
   ]
  },
  {
@@ -540,5 +544,34 @@ window.TalimatVeri={konular:[
   ],
   "kkd": "Yük işlerinde eldiven ve iş ayakkabısı; gece ya da yolda reflektörlü yelek.",
   "sorumlu": "Araç sorumlusu bakım ve belgeleri takip eder; sürücü kurallara uyar ve arızayı bildirir."
+ },
+ {
+  "id": "bahcivan",
+  "ad": "Bahçıvan ve peyzaj görevlisi talimatı",
+  "kat": "Göreve özgü",
+  "gorev": [
+   "bahce"
+  ],
+  "amac": "Bahçe ve açık alan işlerinde kesilme, makine, kimyasal, sıcak hava, böcek ve düşme kaynaklı kazaları önlemek.",
+  "kapsam": "Bahçe, çevre düzenleme, sulama, budama ve çim bakımı yapan tüm çalışanlar.",
+  "md": [
+   "İşe başlamadan önce alanı gezin; çukur, taş, kablo, sulama borusu ve diğer engelleri kontrol edin.",
+   "Çim biçme makinesi, tırpan ve budama aletinin koruyucularının yerinde olduğunu kontrol edin; makine çalışırken yakınına kimseyi yaklaştırmayın.",
+   "Makinenin bıçağına temizlik, ayar ya da taş çıkarma gibi işlerde önce motoru durdurun, bujiyi ya da fişi çekin, bıçağın durmasını bekleyin.",
+   "Budama ve ağaç kesimi gibi yüksek işlerde sağlam merdiven kullanın, ağaca çıkmayın; elektrik tellerine yakın dal kesmeyin.",
+   "Akülü ve elektrikli aletleri sulama ve yağmurda ya da ıslak zeminde kullanmayın; uzatma kablosunu su birikintisinden uzak tutun.",
+   "İlaç, gübre ve zirai kimyasalı etiketine göre kullanın; rüzgârlı havada püskürtmeyin, eldiven ve maske takın, kullandıktan sonra ellerinizi yıkayın.",
+   "Sıcak havada gölgede mola verin, bol su için; şapka ve açık renkli, uzun kıyafet giyin, öğle sıcağında ağır işi mümkünse sabaha ya da akşama alın.",
+   "Arı, kene, yılan ve zehirli bitkilere karşı dikkatli olun; sokma ya da ısırma olursa hemen sorumluya haber verin ve sağlık kuruluşuna başvurun.",
+   "Atık dal, yaprak ve alet yürüme yollarını kapatmasın; iş bitince aletleri temizleyip kilitli yerinde saklayın."
+  ],
+  "yasak": [
+   "Koruyucusu çıkarılmış makineyi çalıştırmak.",
+   "Motor çalışırken bıçağa elle müdahale etmek.",
+   "Kimyasal ilacı içecek şişesinde saklamak.",
+   "Ağaca ya da çatıya merdivensiz çıkmak."
+  ],
+  "kkd": "İş eldiveni, gözlük, kulak koruyucu, kapalı ve kaymayan iş ayakkabısı; ilaçlamada maske; gerektiğinde şapka ve uzun kıyafet.",
+  "sorumlu": "İşyeri yetkilisi alet ve kimyasal tedarikini sağlar; çalışan talimata uyar, arıza ve kazaları bildirir."
  }
 ]};
