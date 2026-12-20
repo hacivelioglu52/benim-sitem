@@ -124,7 +124,7 @@ window.Program=(function(){
     if(mod&&mod!=='plan'&&!GADI) mod='';
     if(!mod){
       UI.sayfa('Geciken ziyaretler','Hangi firmaya ne zaman gidilmesi gerektiği. Bir kutuya basınca o firmalar açılır.',[['Program','#prog']]);
-      if(!V.data.f.length){ ana.appendChild(E('p','bilgi','Bu tarayıcıda kayıtlı Teksen verisi yok. Teksen alanından veri alın.')); return; }
+      if(!V.data.f.length){ ana.appendChild(E('p','bilgi','Bu tarayıcıda kayıtlı Teksen verisi yok. Teksen alanından veri alın.')); UI.teksenYok(); return; }
       var gh=UI.izgara();
       GRUP.forEach(function(g){ var n=R.satirlar.filter(function(x){ return x.g===g[0]; }).length; if(!n) return; UI.kutu(gh,{sayi:n,ad:g[1],ton:g[0]==='gec'?'uyari':'',href:'#program/'+g[0]}); });
       UI.kutu(gh,{sayi:R.planAylari.length||'',ad:'Teksen aylık planı',alt:'plan ve karşılaştırma',href:'#program/plan'});

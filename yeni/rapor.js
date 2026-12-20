@@ -696,7 +696,7 @@ window.Rapor=(function(){
   function form(UI,geri){
     var E=UI.E, V=UI.veri(), ana=document.getElementById('ana');
     UI.sayfa('Raporlar','Kayıtlı Teksen verisinden seçtiğiniz bölümlerle PDF, Excel veya Word raporu alın.',geri||[]);
-    if(!V.data.f.length){ ana.appendChild(E('p','bilgi','Bu tarayıcıda kayıtlı Teksen verisi yok. Önce Ana sayfadan “Teksen verisi al” işlemini yapın.')); return; }
+    if(!V.data.f.length){ ana.appendChild(E('p','bilgi','Bu tarayıcıda kayıtlı Teksen verisi yok. Önce Ana sayfadan “Teksen verisi al” işlemini yapın.')); UI.teksenYok(); return; }
     ana.appendChild(E('p','not','1) Rapordaki konuları, 2) firma/şubeleri seçin; sonra en alttan PDF, Excel veya Word alın. Rapor hiçbir kaydı değiştirmez.'));
     var kap=E('div','bilgi secimler'); ana.appendChild(kap);
     function kutucuk(yer,yazi,deger,degisti){ var l=E('label','secim kutucuk'), c=E('input'); c.type='checkbox'; c.checked=deger; l.appendChild(c); l.appendChild(document.createTextNode(' '+yazi)); yer.appendChild(l); c.addEventListener('change',function(){ degisti(c.checked); ciz(); }); return {l:l,c:c}; }

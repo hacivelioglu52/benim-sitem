@@ -45,7 +45,7 @@ window.Evrak=(function(){
   function sayfa(UI,fid,sube){
     var E=UI.E, ana=document.getElementById('ana');
     var R=satirlar(UI), bk=[['Evrak','#evraklar']];
-    if(!R.liste.length){ UI.sayfa('Evrak durumu','Firma belgelerinin bugünkü durumu.',bk); ana.appendChild(E('p','bilgi',R.gizlenen?'Yalnız pasif veya arşivdeki kayıtlar var; bunlar listelenmez.':'Bu tarayıcıda kayıtlı Teksen verisi yok.')); return; }
+    if(!R.liste.length){ UI.sayfa('Evrak durumu','Firma belgelerinin bugünkü durumu.',bk); ana.appendChild(E('p','bilgi',R.gizlenen?'Yalnız pasif veya arşivdeki kayıtlar var; bunlar listelenmez.':'Bu tarayıcıda kayıtlı Teksen verisi yok.')); UI.teksenYok(); return; }
     var firmalar={}; R.liste.forEach(function(s){ if(s.fid){ var f=firmalar[s.fid]=firmalar[s.fid]||{ad:s.firma,sube:{},say:0}; var sb=f.sube[s.sube]=f.sube[s.sube]||{say:0,satir:[]}; sb.satir.push(s); if(s.d==='eksik'||s.d==='yak'){ f.say++; sb.say++; } } });
     function adr(f,sb){ return '#evrak/'+encodeURIComponent(f)+(sb==null?'':'/'+encodeURIComponent(sb===''?'~':sb)); }
     var acik=!!sube; if(sube==='~'){ sube=''; acik=true; }

@@ -51,7 +51,7 @@ window.Merkez=(function(){
     ok('Önceki gün','‹ Önceki gün',gunKay(bg,-1)); if(bg!==bugunIso) ok('Bugüne dön','Bugün',bugunIso); ok('Sonraki gün','Sonraki gün ›',gunKay(bg,1));
     var dp=document.createElement('input'); dp.type='date'; dp.className='bg-tarih'; dp.value=bg; dp.setAttribute('aria-label','Tarih seç'); dp.addEventListener('change',function(){ if(dp.value) location.hash='#bugun'+(dp.value===bugunIso?'':'/'+dp.value); }); nav.appendChild(dp);
     ana.appendChild(nav);
-    if(!V.data.f.length){ ana.appendChild(E('p','bilgi','Bu tarayıcıda kayıtlı Teksen verisi yok. Önce Teksen alanından veri alın.')); return; }
+    if(!V.data.f.length){ ana.appendChild(E('p','bilgi','Bu tarayıcıda kayıtlı Teksen verisi yok. Önce Teksen alanından veri alın.')); UI.teksenYok(); return; }
     var B=bugunYerleri(V,bg), yerler=B.yerler.slice(), ortak=window.Hazirlik.hazirVeri(V,bugunIso);
     var ek=ekstraOku(bg), var_={}; yerler.forEach(function(x){ var_[x.sicil]=1; });
     ek.forEach(function(s){ if(var_[s]) return; V.data.f.forEach(function(r){ if(r.sicil===s) yerler.push({sicil:s,ad:H.yerAd(r),ekstra:true}); }); });

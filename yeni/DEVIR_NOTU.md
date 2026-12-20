@@ -466,3 +466,8 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - Şube sayfasına (Ziyarette yapılacaklar) "Talimatlar" kutusu eklendi: tıklayınca Talimatlar sayfası o şubenin personeline göre açılır (`window.TalimatSube`).
 - Talimat arama kutusu diğer alanlarla aynı görünsün diye `type='text'` yapıldı.
 - Not: Teksen verisi olmayan tohum verisiyle denendi; Bugün, Program ve şube "ziyaret/uygunsuzluk/belge" kutuları gerçek Teksen verisiyle ayrıca denenmeli.
+
+## v282 — Teksen verisi yokken yol gösterme
+- `UI.teksenYok()` (uygulama.js): Teksen verisi olmayan Evrak, Bugün, Program ve Raporlar sayfalarında boş uyarı yerine iki kutu çıkar: "Teksen verisi al" (#tek) ve "Firmalar" (Teksen olmadan personel, evrak ve talimat işleri).
+- Karışıklık değerlendirmesi (karar): parametresiz `#acildurum`, `#risk`, `#hazirla` yolları hep "Evrak durumu" sayfasına düşer; menüden erişilmediği için dokunulmadı. Aynı konuya bakan sayfalar (Evrak durumu / Evrak listesi / Şube evrakları) şimdilik ayrı bırakıldı; gerçek Teksen verisiyle denendikten sonra sadeleştirilecek.
+- Sürüm yazısı (appver) 282 yapıldı.

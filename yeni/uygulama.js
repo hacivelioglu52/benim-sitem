@@ -713,6 +713,7 @@ kat('Ziyareti gecikmiş'); kat('Hiç ziyareti yok');
 
   /* Personel sayfasının kullandığı ortak ekran parçaları */
   var UI={E:E,sayfa:sayfa,izgara:izgara,kutu:kutu,islem:islem,firma:firma,firmaAd:firmaAd,birimler:birimler,panoAdres:panoAdres,
+    teksenYok:function(){ var g=izgara(); kutu(g,{ad:'Teksen verisi al',alt:'ziyaret, uygunsuzluk ve belge bilgisi için',href:'#tek'}); kutu(g,{ad:'Firmalar',alt:'Teksen olmadan da personel, evrak ve talimat işleri yapılır',href:'#firmalar'}); },
     veri:function(){ return V; },pencere:function(b){ pencereAc(b); return penI; },kapat:function(){ pen.close(); },yenileSonra:function(){ pen.addEventListener('close',function(){ yukle(); },{once:true}); },yenile:function(){ yukle(); },ciz:function(){ yonlendir(); },isaretYenile:isaretYenile};
 
   function coz(x){ try{ return decodeURIComponent(x||''); }catch(e){ return ''; } }
