@@ -695,7 +695,7 @@ window.TalimatVeri={konular:[
    "Temizlik kimyasallarını etiketli kaplarında kullanın, karıştırmayın ve çocukların ulaşamayacağı kilitli yerde saklayın.",
    "Asansörde sıkışma olursa kapıyı zorla açmaya çalışmayın; sakinleri sakinleştirin, asansör firmasına ve gerekirse itfaiyeye (112) haber verin.",
    "Yangın merdiveni, kaçış yolu ve bina girişlerini eşya ve çöple kapatmayın; sakinlerin koyduğu eşyayı yönetime bildirin.",
-   "Yangın söndürücünün, yangın dolabının ve toplanma yerinin yerini bilin; yangın ve gaz kokusunda binayı boşaltmaya yardım edin.",
+   "Yangın söndürücünün ve yangın dolabının nerede olduğunu, toplanma yerini bilin; yangın ve gaz kokusunda binayı boşaltmaya yardım edin.",
    "Çatı, teras ve balkon gibi yüksek yerlerde emniyetsiz çalışmayın; gerektiğinde uzman bir firma çağırın.",
    "Kaza ve ramak kalayı hemen site yöneticisine bildirin; yönetici ile iletişimi her zaman açık tutun.",
    "Yalnızca görev tanımınızdaki işi ve yetkili olduğunuz alanı kullanın; görev ve yetkinizin dışında kalan bir iş ya da alan için sorumlunuza başvurun. Ayrıntı için \"Görev, yetki ve alan sınırları talimatı\"."

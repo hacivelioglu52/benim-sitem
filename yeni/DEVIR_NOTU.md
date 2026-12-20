@@ -471,3 +471,6 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - `UI.teksenYok()` (uygulama.js): Teksen verisi olmayan Evrak, Bugün, Program ve Raporlar sayfalarında boş uyarı yerine iki kutu çıkar: "Teksen verisi al" (#tek) ve "Firmalar" (Teksen olmadan personel, evrak ve talimat işleri).
 - Karışıklık değerlendirmesi (karar): parametresiz `#acildurum`, `#risk`, `#hazirla` yolları hep "Evrak durumu" sayfasına düşer; menüden erişilmediği için dokunulmadı. Aynı konuya bakan sayfalar (Evrak durumu / Evrak listesi / Şube evrakları) şimdilik ayrı bırakıldı; gerçek Teksen verisiyle denendikten sonra sadeleştirilecek.
 - Sürüm yazısı (appver) 282 yapıldı.
+
+## v283 — Talimat A4 çıktısı
+- 24 talimatın A4 yazdırma görünümü denendi: hepsi 1–1,3 sayfa; imza tablosu artık sayfa arasında bölünmez (`table,tr{page-break-inside:avoid}`), başlık ile içeriği ayrılmaz. Kapıcı talimatında bozuk cümle düzeltildi. Sürüm yazısı 283.
