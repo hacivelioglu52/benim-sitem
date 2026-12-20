@@ -12,6 +12,7 @@ window.Talimat=(function(){
     UI.sayfa('Talimatlar','Ziyarette tebliğ edilecek iş ve ekipman talimatları. Seçin, işyeri adını yazın, A4 yazdırın; imza listesi sayfada gelir.',[['Eğitim','#egitim']]);
     var K=veri();
     if(!K.length){ ana.appendChild(E('p','not','Henüz talimat eklenmedi. Talimat belgeleri geldikçe buraya eklenir. Eğitim notu ya da toolbox niteliğindekiler Toolbox bölümünde durur.')); var g0=UI.izgara(); UI.kutu(g0,{ad:'İSG talimatı ve taahhütname',alt:'kişi başına; Personel evrakları',href:'#evrak'}); UI.kutu(g0,{ad:'Toolbox',alt:'iş başı konuşmaları',href:'#toolbox'}); return; }
+    var gd=UI.izgara(); UI.kutu(gd,{ad:'İlaçlama duyuru yazısı',alt:'sakinlere/çalışanlara asılacak A4',href:'#talimat/duyuru'});
     var la=E('label','form-alan'); la.appendChild(E('span',null,'Talimat ara')); var ara=document.createElement('input'); ara.type='search'; ara.placeholder='Örn. forklift, merdiven'; la.appendChild(ara); ana.appendChild(la);
     /* Göreve göre süzme: tek görev ya da bir şubenin personeli (hiçbir şey kaydedilmez) */
     var lg=E('label','form-alan'); lg.appendChild(E('span',null,'Göreve göre')); var sg=document.createElement('select'); sg.appendChild(new Option('Tüm görevler','')); GRUP.forEach(function(x){ sg.appendChild(new Option(x[1],x[0])); }); lg.appendChild(sg); ana.appendChild(lg);
@@ -24,7 +25,28 @@ window.Talimat=(function(){
       Object.keys(kat).sort().forEach(function(c){ var d=document.createElement('details'); d.className='depo-grup'; d.open=!!a; var s=E('summary',null,c+' ('+kat[c].length+')'); d.appendChild(s); var iz=UI.izgara(); d.appendChild(iz); g.appendChild(d); kat[c].forEach(function(k){ var kisi=b?b.L.filter(function(p){ return uygun(k,gruplar(p.gorev)); }):null; UI.kutu(iz,{ad:k.ad,alt:(k.md||[]).length+' madde'+(kisi?' · '+kisi.length+' kişi':''),href:b?null:'#talimat/'+k.id,tik:b?function(){ window.TalimatOn={isim:UI.firmaAd(b.F)+(b.u.sube?' '+b.u.sube:''),kisiler:kisi.map(function(p){ return {ad:p.ad,gorev:p.gorev||''}; })}; location.hash='#talimat/'+k.id; }:null}); }); }); }
     ara.addEventListener('input',ciz); sg.addEventListener('change',function(){ ss.value=''; ciz(); }); ss.addEventListener('change',function(){ if(ss.value!=='') sg.value=''; ciz(); }); ciz();
   }
+
+  function duyuru(UI){
+    var E=UI.E, ana=document.getElementById('ana'), f={};
+    UI.sayfa('İlaçlama duyuru yazısı','İlaç uygulamadan önce sakinlere, çalışanlara ve ziyaretçilere asılacak A4 duyuru. Boş bıraktığınız alan çizgi olarak çıkar. Hiçbir şey kaydedilmez.',[['Talimatlar','#talimat']]);
+    function al(k,et,tip,deg){ var l=E('label','form-alan'); l.appendChild(E('span',null,et)); var i=document.createElement('input'); i.type=tip||'text'; if(deg) i.value=deg; l.appendChild(i); ana.appendChild(l); f[k]=i; }
+    al('yer','Site / işyeri adı'); al('alan','İlaçlanacak alan (örn. bahçe, oyun alanı, otopark)'); al('tarih','İlaçlama tarihi','date'); al('bas','Başlangıç saati','time'); al('bit','Bitiş saati','time'); al('uyg','Uygulayan firma / yetkili kişi'); al('urun','Ürünün adı (etikete göre)'); al('bekle','Alana yeniden giriş için bekleme süresi (etikete göre)'); al('tel','İletişim telefonu (yönetim)');
+    var b=E('button','btn primary','A4 yazdır'); b.type='button'; b.addEventListener('click',function(){ duyuruYazdir(function(k){ return (f[k].value||'').trim(); }); }); ana.appendChild(b);
+  }
+  function duyuruYazdir(v){
+    var w=window.open('','_blank'); if(!w){ alert('Açılır pencereye izin ver.'); return; }
+    function d(k,gen){ var x=v(k); return x?'<b>'+esc(x)+'</b>':'<span class="c" style="min-width:'+(gen||220)+'px"></span>'; }
+    function tr(iso){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||''); return m?m[3]+'.'+m[2]+'.'+m[1]:''; }
+    var t=tr(v('tarih'));
+    var h='<meta charset="utf-8"><title>İlaçlama duyurusu</title><style>@page{size:A4;margin:16mm}body{font-family:Arial,sans-serif;font-size:16px;color:#111;line-height:1.5}h1{font-size:34px;text-align:center;border:4px solid #b00020;color:#b00020;padding:10px;margin:0 0 14px}.c{display:inline-block;border-bottom:1px solid #000;height:18px}table{width:100%;border-collapse:collapse;margin:10px 0}td{border:1px solid #444;padding:8px;vertical-align:middle}td.e{width:34%;background:#f2f2f2;font-weight:bold}h2{font-size:18px;margin:14px 0 4px}li{margin:4px 0}.u{border:3px solid #b00020;padding:8px;text-align:center;font-weight:bold;font-size:20px;margin-top:12px}</style>';
+    h+='<h1>İLAÇLAMA DUYURUSU</h1><p>Sayın sakinler, çalışanlar ve ziyaretçiler,<br>'+d('yer',260)+' içinde aşağıda belirtilen alanda ilaçlama yapılacaktır. Lütfen aşağıdaki bilgi ve uyarılara uyunuz.</p>';
+    h+='<table><tr><td class="e">İlaçlanacak alan</td><td>'+d('alan',300)+'</td></tr><tr><td class="e">Tarih</td><td>'+(t?'<b>'+t+'</b>':'<span class="c" style="min-width:160px"></span>')+'</td></tr><tr><td class="e">Saat</td><td>'+(v('bas')||v('bit')?'<b>'+esc(v('bas'))+' - '+esc(v('bit'))+'</b>':'<span class="c" style="min-width:90px"></span> - <span class="c" style="min-width:90px"></span>')+'</td></tr><tr><td class="e">Uygulayan</td><td>'+d('uyg',300)+'</td></tr><tr><td class="e">Kullanılacak ürün</td><td>'+d('urun',300)+'</td></tr><tr><td class="e">Yeniden giriş için bekleme süresi</td><td>'+d('bekle',200)+'</td></tr></table>';
+    h+='<h2>Dikkat edilecekler</h2><ol><li>İlaçlama sırasında ve bekleme süresi dolana kadar alana girmeyiniz; uyarı levhaları ve şeritler kaldırılmadan geçmeyiniz.</li><li>Çocukları, yaşlıları ve evcil hayvanları alandan uzak tutunuz.</li><li>Alana bakan pencere ve balkon kapılarını kapatınız; balkondaki oyuncak, yiyecek ve çamaşırları içeri alınız.</li><li>Bahçedeki yiyecek, içecek ve oyuncakları önceden alanın dışına çıkarınız.</li><li>Yağmur ya da kuvvetli rüzgâr olursa ilaçlama ertelenebilir; yeni tarih ayrıca duyurulur.</li><li>İlaçlanan yere temas ettiyseniz ellerinizi bol su ve sabunla yıkayınız. Baş ağrısı, bulantı, göz ya da cilt tahrişi olursa sağlık kuruluşuna başvurunuz. Ulusal Zehir Danışma Merkezi: 114, acil durum: 112.</li></ol>';
+    h+='<div class="u">Bekleme süresi bitmeden ilaçlı alana girmeyiniz.</div><p style="margin-top:14px">Bilgi için: '+d('tel',200)+'<br>Duyuruyu asan: ______________________ &nbsp; Asılma tarihi/saati: ____/____/______ ____:____</p>';
+    w.document.write(h); w.document.close(); setTimeout(function(){ w.print(); },500);
+  }
   function konu(UI,id){
+    if(id==='duyuru') return duyuru(UI);
     var E=UI.E, ana=document.getElementById('ana'), k=veri().filter(function(x){ return x.id===id; })[0];
     if(!k){ location.replace('#talimat'); return; }
     var on=window.TalimatOn||null; window.TalimatOn=null;

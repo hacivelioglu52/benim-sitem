@@ -445,3 +445,7 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - Personel evrakları "İşyeri türü" listesine "Site / apartman" eklendi (`personelevrak.js` TAL.TUR + TAL.OZEL.site: işyerine özel 8 kural; İSG talimat/taahhütname PDF'ine eklenir).
 - Yeni görev grubu `site` (kapıcı, site görevlisi, apartman, blok/kat görevlisi) ve "Site ve apartman görevlisi (kapıcı) talimatı" (12 madde, taslak). Elle taşıma, kimyasal, portatif merdiven, elektrikli el aleti talimatlarına `site` eklendi. Toplam 23 talimat.
 - Test: tür listesinde "Site / apartman" görünüyor; görevi KAPICI olan kişi tanındı; hata yok. PDF'e özel kuralların girdiği ayrıca gözle denenmedi.
+
+## v278 — İlaçlama duyuru yazısı
+- Talimatlar sayfasının başında "İlaçlama duyuru yazısı" kutusu (`#talimat/duyuru`, `talimat.js` duyuru/duyuruYazdir). Alanlar: site/işyeri, alan, tarih, saat aralığı, uygulayan, ürün, bekleme süresi, telefon. Boş alan çizgi olarak çıkar; A4 tek sayfa, dikkat edilecekler listesi, 114/112, asan kişi ve asılma tarihi satırı. Hiçbir şey kaydedilmez.
+- Test: doldurulan alanlar doğru geldi, boşlar çizgi, görsel kontrol yapıldı (A4 tek sayfa).
