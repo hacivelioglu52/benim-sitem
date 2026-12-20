@@ -419,3 +419,10 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - Bunlar TASLAK: kullanıcının gerçek talimat belgeleri gelince yenisiyle değiştirilecek/eklenecek.
 - Kontrol: liste ve 11 detay sayfası hatasız açıldı.
 - Sıra: önce toolbox dosyaları (toolboxveri*.js), sonra gerçek talimatlar.
+
+## v273 — Talimatlar görev/ünvana göre
+- Her talimata `gorev:[...]` alanı eklendi (`hepsi` ya da görev grupları: satis, kasa, depo, istif, temizlik, ofis, guvenlik, teknik, sofor).
+- 8 yeni "Göreve özgü" talimat: satış/reyon, kasiyer, depo görevlisi, temizlik, ofis, güvenlik, teknik-bakım, şoför/sevkiyat (kendi cümlelerimle, taslak). Toplam 19.
+- `talimat.js`: personelin serbest yazılı görevi `sade()` ile normalleştirilip `GRUP` kalıplarıyla gruba eşlenir (örn. "MAĞAZA MÜDÜRÜ" → satış + ofis). Tanınmayan görev uyarıyla gösterilir.
+- Talimat listesinde "Göreve göre" seçimi ve "Şube personeline göre" seçimi. Şube seçilince her talimatın yanında kaç kişiye uyduğu yazar; talimata tıklayınca işyeri adı ve uygun kişilerin ad/görevi A4 imza listesine hazır gelir (`window.TalimatOn`, hiçbir şey kaydedilmez).
+- Not: görev eşleme kalıpları ilk sürüm; gerçek personel görevleri görüldükçe `GRUP` genişletilecek.

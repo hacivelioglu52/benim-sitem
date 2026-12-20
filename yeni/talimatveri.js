@@ -25,7 +25,15 @@ window.TalimatVeri={konular:[
    "Yükü dönerek veya atarak yere bırakmak."
   ],
   "kkd": "İş ayakkabısı (burun korumalı olması önerilir), kaymaz eldiven.",
-  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur."
+  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur.",
+  "gorev": [
+   "satis",
+   "depo",
+   "istif",
+   "temizlik",
+   "teknik",
+   "sofor"
+  ]
  },
  {
   "id": "manueltranspalet",
@@ -50,7 +58,12 @@ window.TalimatVeri={konular:[
    "Ayakları transpaletin tekerleği yönünde tutmak."
   ],
   "kkd": "Burun korumalı iş ayakkabısı, eldiven.",
-  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur."
+  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur.",
+  "gorev": [
+   "depo",
+   "istif",
+   "satis"
+  ]
  },
  {
   "id": "istifmakinesi",
@@ -76,7 +89,11 @@ window.TalimatVeri={konular:[
    "Yükün altında veya çatalların önünde durmak."
   ],
   "kkd": "Burun korumalı iş ayakkabısı, uyarı yeleği; gerekirse kask.",
-  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur."
+  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur.",
+  "gorev": [
+   "istif",
+   "depo"
+  ]
  },
  {
   "id": "portatifmerdiven",
@@ -103,7 +120,13 @@ window.TalimatVeri={konular:[
    "Kutu, sandalye veya palet üzerine çıkarak merdiven yerine kullanmak."
   ],
   "kkd": "Kaymaz tabanlı iş ayakkabısı.",
-  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur."
+  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur.",
+  "gorev": [
+   "satis",
+   "depo",
+   "teknik",
+   "temizlik"
+  ]
  },
  {
   "id": "yangintupu",
@@ -128,7 +151,10 @@ window.TalimatVeri={konular:[
    "Tehlikeli duruma girerek müdahaleye devam etmek."
   ],
   "kkd": "Gerekmedikçe ek koruyucu donanım kullanılmaz; kendi güvenliğiniz öncelikli.",
-  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur."
+  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur.",
+  "gorev": [
+   "hepsi"
+  ]
  },
  {
   "id": "kimyasaltemizlik",
@@ -153,7 +179,11 @@ window.TalimatVeri={konular:[
    "Etiketsiz ürünü kullanmak."
   ],
   "kkd": "Kimyasala uygun eldiven, gerekirse göz koruyucu ve önlük; etiket ve güvenlik bilgi formuna göre.",
-  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur."
+  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur.",
+  "gorev": [
+   "temizlik",
+   "teknik"
+  ]
  },
  {
   "id": "ekranliarac",
@@ -176,7 +206,11 @@ window.TalimatVeri={konular:[
    "Ekran başında yemek yerken sıvı dökülmesine açık çalışmak."
   ],
   "kkd": "Gerekmez; gerekiyorsa hekimin önerdiği gözlük kullanılır.",
-  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur."
+  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur.",
+  "gorev": [
+   "ofis",
+   "kasa"
+  ]
  },
  {
   "id": "maketbicagi",
@@ -199,7 +233,11 @@ window.TalimatVeri={konular:[
    "Bıçağı başka işler (açma, kazıma) için kullanmak."
   ],
   "kkd": "Kesilmeye dayanıklı eldiven, iş ayakkabısı.",
-  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur."
+  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur.",
+  "gorev": [
+   "satis",
+   "depo"
+  ]
  },
  {
   "id": "elektrikliel",
@@ -224,7 +262,10 @@ window.TalimatVeri={konular:[
    "Kablodan tutarak aleti taşımak."
   ],
   "kkd": "İş gözlüğü, uygun eldiven, işe göre kulak ve toz koruyucu, iş ayakkabısı.",
-  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur."
+  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur.",
+  "gorev": [
+   "teknik"
+  ]
  },
  {
   "id": "rafistif",
@@ -248,7 +289,11 @@ window.TalimatVeri={konular:[
    "Kapıyı veya geçidi kapatacak şekilde istif yapmak."
   ],
   "kkd": "Burun korumalı iş ayakkabısı, eldiven.",
-  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur."
+  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur.",
+  "gorev": [
+   "satis",
+   "depo"
+  ]
  },
  {
   "id": "elektrikgenel",
@@ -272,6 +317,228 @@ window.TalimatVeri={konular:[
    "Cihazı fişten çekmeden temizlemek."
   ],
   "kkd": "Yetkili kişi için işe uygun yalıtkan eldiven ve ayakkabı.",
-  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur."
+  "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur.",
+  "gorev": [
+   "hepsi"
+  ]
+ },
+ {
+  "id": "satisgorevli",
+  "ad": "Mağaza satış danışmanı ve reyon görevlisi talimatı",
+  "kat": "Göreve özgü",
+  "gorev": [
+   "satis"
+  ],
+  "amac": "Satış alanında ve reyonda çalışırken kayma, düşme, kesilme ve yük kaldırma kazalarını önlemek.",
+  "kapsam": "Mağazada satış, reyon düzeni, ürün dizme ve müşteriyle ilgilenme görevi yapan tüm çalışanlar.",
+  "md": [
+   "Reyon aralarını ve geçişleri açık tutun; koli, palet ve arabaları yürüme yoluna ya da yangın çıkışının önüne bırakmayın.",
+   "Yere dökülen sıvıyı, kırık ürünü ve kopan ambalajı görür görmez temizleyin; temizlenene kadar uyarı levhası koyun.",
+   "Üst raflara ulaşmak için sandalyeye, koliye ya da kasaya çıkmayın; portatif merdiven veya basamaklı platform kullanın.",
+   "Ağır ürünleri alt raflara, hafif ürünleri üst raflara dizin; rafın taşıma sınırını aşmayın.",
+   "Ağır kolileri belinizi bükerek değil, dizlerinizi kırarak kaldırın; ağır geliyorsa yardım isteyin ya da araç kullanın.",
+   "Koli açarken bıçağı vücudunuzdan uzağa doğru kullanın, işiniz bitince bıçağı kapatıp yerine koyun.",
+   "Kırılan cam, ayna ya da vitrin parçalarını çıplak elle toplamayın; eldiven kullanın ve alanı kapatıp yetkiliye haber verin.",
+   "Yangın söndürücünün, acil çıkışın ve toplanma yerinin nerede olduğunu bilin; acil durumda müşterileri yönlendirin.",
+   "Kaza ve ramak kalayı hemen mağaza sorumlusuna bildirin."
+  ],
+  "yasak": [
+   "Rafa tırmanmak.",
+   "Acil çıkışı ya da elektrik panosunun önünü ürünle kapatmak.",
+   "Arızalı merdiveni, arabayı veya bıçağı kullanmak."
+  ],
+  "kkd": "Ürün taşırken ve koli açarken iş eldiveni; kaymayan, kapalı ayakkabı.",
+  "sorumlu": "Mağaza sorumlusu uygulamayı izler; her çalışan kendi reyonunda bu kuralları uygular."
+ },
+ {
+  "id": "kasiyer",
+  "ad": "Kasiyer iş güvenliği talimatı",
+  "kat": "Göreve özgü",
+  "gorev": [
+   "kasa"
+  ],
+  "amac": "Kasada uzun süre çalışmaktan doğan bel, boyun ve bilek yakınmalarını, kayma ve düşme riskini ve kasa güvenliği risklerini azaltmak.",
+  "kapsam": "Kasada çalışan, ödeme alan ve paket hazırlayan tüm çalışanlar.",
+  "md": [
+   "Kasa sandalyenizi ve ekran yüksekliğini size göre ayarlayın; sırtınız dayalı, ayaklarınız yere basar şekilde oturun.",
+   "Ürünü okutmak için gövdenizi çevirerek uzanmayın; ağır ürünlerde yardım isteyin ya da bant kullanın.",
+   "Aynı hareketi saatlerce tekrar etmemek için kısa aralarla esneme hareketi yapın; bilek ve omuz ağrısını sorumlunuza söyleyin.",
+   "Kasa çevresindeki kabloları sabitleyin; yerde sarkan kablo bırakmayın.",
+   "Kasa altı ve çevresi ıslak veya kaygansa hemen silin ya da uyarı levhası koyun.",
+   "Etiket ve fiş rulosunu değiştirirken cihazın fişini çekmeden içini kurcalamayın; kesici bıçak kısmına elinizi sokmayın.",
+   "Kasadaki parayı, bu konudaki işyeri kurallarına göre teslim edin; para ve güvenlik konusunda tek başınıza risk almayın.",
+   "Sert ya da saldırgan bir müşteriyle tartışmayın; sakin kalın, sorumluya haber verin, gerekirse güvenliği çağırın."
+  ],
+  "yasak": [
+   "Islak elle kasa cihazına ya da prize dokunmak.",
+   "Kasa arkasını ve çıkış yolunu koliyle kapatmak."
+  ],
+  "kkd": "Genellikle gerekmez; nemli ya da ıslak zeminde kaymayan ayakkabı önerilir.",
+  "sorumlu": "Mağaza sorumlusu kasa düzenini ve molaları izler; kasiyer şikâyetlerini zamanında bildirir."
+ },
+ {
+  "id": "depogorevli",
+  "ad": "Depo görevlisi talimatı",
+  "kat": "Göreve özgü",
+  "gorev": [
+   "depo"
+  ],
+  "amac": "Depoda mal kabul, istif, sevkiyat ve toplama işlerinde ezilme, düşme, çarpma ve yük kaldırma kazalarını önlemek.",
+  "kapsam": "Depoda ve mal kabul alanında çalışan tüm çalışanlar ve geçici personel.",
+  "md": [
+   "Yürüme yollarını ve araç yollarını net ayırın; yaya geçişlerini ürünle kapatmayın.",
+   "Forklift ve transpalet çalışırken yaklaşmayın; sürücüyle göz teması kurmadan önünden geçmeyin.",
+   "Palet ve kolileri raf güvenli yüksekliğini aşmadan, düzgün ve devrilmeyecek biçimde istifleyin.",
+   "Ağır yükleri alt raflara yerleştirin; hasarlı palet ve raf düzeneğini kullanmayın, yetkiliye bildirin.",
+   "Kamyon yükleme-boşaltmada araç sabitlenmeden ve kapı rampası kontrol edilmeden içeri girmeyin.",
+   "Yük taşırken görüşünüzü kapatacak kadar yüklenmeyin; gerekirse yardım isteyin.",
+   "Koli bıçağını, çemberleme ve streç filmi dikkatle kullanın; kesilmiş çemberi hemen toplayın.",
+   "Yangın söndürücü, acil çıkış ve toplanma yerini bilin; koridor ve çıkışlarda malzeme bırakmayın.",
+   "Kaza ve ramak kalayı hemen depo sorumlusuna bildirin."
+  ],
+  "yasak": [
+   "Forklift çatalının altında veya yük altında durmak.",
+   "Palet üzerinde insan taşımak.",
+   "Rafa tırmanmak.",
+   "Sigara içmek veya açık alev kullanmak."
+  ],
+  "kkd": "İş eldiveni, çelik burunlu iş ayakkabısı, gerekirse reflektörlü yelek ve baret.",
+  "sorumlu": "Depo sorumlusu düzeni izler; çalışanlar kuralları uygular ve tehlikeyi bildirir."
+ },
+ {
+  "id": "temizlikgorevli",
+  "ad": "Temizlik görevlisi talimatı",
+  "kat": "Göreve özgü",
+  "gorev": [
+   "temizlik"
+  ],
+  "amac": "Temizlik işlerinde kayma, düşme, kimyasal teması ve elektrik kazalarını önlemek.",
+  "kapsam": "Mağaza, ofis, depo ve ortak alanlarda temizlik yapan tüm çalışanlar.",
+  "md": [
+   "Islak zemine temizlik başlamadan önce uyarı levhası koyun ve işiniz bitip zemin kuruyana kadar kaldırmayın.",
+   "Kimyasalları etiketli kaplarında kullanın; farklı ürünleri, özellikle çamaşır suyu ile asitli ürünü asla karıştırmayın.",
+   "Ürünün etiketini ve güvenlik bilgi formunu okuyun; eldiven ve gerekiyorsa gözlük takın.",
+   "Kapalı alanda kimyasal kullanırken kapı ve pencereyi açın, havalandırın.",
+   "Elektrikli temizlik makinesini, kablosu ve fişi sağlam değilse kullanmayın; ıslak elle prize dokunmayın.",
+   "Yüksek yerleri silmek için sandalye yerine uygun merdiven kullanın; ihtiyaç halinde yardım isteyin.",
+   "Çöp torbasındaki kırık cam ve iğne gibi kesici maddelere karşı torbayı tutarak değil, kenarından ve dikkatle taşıyın.",
+   "Boş kimyasal kabını gıda kabı olarak ya da içecek şişesine koyarak kullanmayın.",
+   "Kimyasal sıçrarsa ya da kaza olursa hemen sorumluya haber verin, göze sıçrarsa bol suyla yıkayın."
+  ],
+  "yasak": [
+   "Kimyasalları karıştırmak.",
+   "Kimyasalı içecek şişesine boşaltmak.",
+   "Islak zemini uyarısız bırakmak."
+  ],
+  "kkd": "Kimyasala dayanıklı eldiven, gerekirse gözlük ve önlük; kaymayan ayakkabı.",
+  "sorumlu": "Birim sorumlusu kimyasal ve malzeme tedarikini sağlar; çalışan talimata uyar."
+ },
+ {
+  "id": "ofispersonel",
+  "ad": "Ofis çalışanı talimatı",
+  "kat": "Göreve özgü",
+  "gorev": [
+   "ofis"
+  ],
+  "amac": "Ofis ortamında ekran, oturma, elektrik, yangın ve kayma-düşme kaynaklı riskleri azaltmak.",
+  "kapsam": "Ofiste ve genel müdürlükte masa başı veya idari işlerde çalışan tüm çalışanlar.",
+  "md": [
+   "Ekranınızı göz hizasında ve kolay bakacağınız uzaklıkta tutun; pencere ya da lamba ışığı ekranda parlama yapmasın.",
+   "Düzenli aralıklarla ayağa kalkın, esneyin ve gözlerinizi dinlendirin.",
+   "Sandalyenizi sırtınızı destekleyecek, ayaklarınız yere basacak biçimde ayarlayın.",
+   "Kabloların yürüme yoluna uzanmasını önleyin; çoklu prizleri üst üste takmayın.",
+   "Yazıcı, çay-kahve makinesi ve ısıtıcı gibi cihazları iş bittiğinde ya da arıza durumunda fişten çekin.",
+   "Çekmeceleri aynı anda birden fazla açmayın; kullandıktan sonra kapatın.",
+   "Yüksek dolaplara ulaşmak için sandalyeye çıkmayın; uygun merdiven kullanın.",
+   "Yangın söndürücü, acil çıkış, toplanma yeri ve ilk yardım dolabının yerini bilin; koridorları kapatmayın."
+  ],
+  "yasak": [
+   "Sandalyeye çıkıp yüksek yere uzanmak.",
+   "Prizi aşırı yüklemek.",
+   "Acil çıkış kapısını kilitli tutmak ya da önünü kapatmak."
+  ],
+  "kkd": "Genellikle gerekmez.",
+  "sorumlu": "İşveren veya vekili ortam düzenini sağlar; çalışan bu kurallara uyar ve tehlikeyi bildirir."
+ },
+ {
+  "id": "guvenlikgorevli",
+  "ad": "Güvenlik görevlisi talimatı",
+  "kat": "Göreve özgü",
+  "gorev": [
+   "guvenlik"
+  ],
+  "amac": "Nöbet, devriye ve acil durum görevlerinde görevliyi ve işyerini korumak.",
+  "kapsam": "İşyerinde güvenlik görevi yapan tüm çalışanlar.",
+  "md": [
+   "Görev yerinizi, nöbet defterini, telefon ve acil numaraları ve yangın alarm panosunu nöbetin başında kontrol edin.",
+   "Devriyede el feneri kullanın, kaygan, merdivenli ve karanlık yerlere dikkat edin.",
+   "Tüm acil çıkışların açık ve yolların boş olduğunu düzenli olarak kontrol edin; eksiği yetkiliye bildirin.",
+   "Araç trafiğini yönlendirirken yansıtıcı yelek giyin, araçların önünde ve arkasında durmayın.",
+   "Tehlikeli ya da şüpheli bir durumla karşılaşırsanız tek başınıza müdahale etmeyin; haber verin ve yardım isteyin.",
+   "Yangın, deprem ve benzeri olayda alarmı verin, acil ekibe ve ilgili kişilere haber verin; ziyaretçileri çıkışa yönlendirin.",
+   "Uzun süre ayakta ya da dışarıda kalırken sıcak ve soğuk hava önlemlerini alın; su ve mola ihtiyacınızı bildirin.",
+   "Ziyaretçi ve araç girişlerini işyeri kurallarına göre kaydedin."
+  ],
+  "yasak": [
+   "Görev yerini haber vermeden terk etmek.",
+   "Çıkış kapısını kilitli bırakmak."
+  ],
+  "kkd": "Reflektörlü yelek, havaya uygun kıyafet, kaymayan ayakkabı.",
+  "sorumlu": "Güvenlik amiri ya da işyeri yetkilisi nöbet düzenini kurar; görevli kuralları uygular."
+ },
+ {
+  "id": "teknikbakim",
+  "ad": "Teknik servis ve bakım onarım talimatı",
+  "kat": "Göreve özgü",
+  "gorev": [
+   "teknik"
+  ],
+  "amac": "Bakım ve onarım işlerinde elektrik, yüksekte çalışma, el aleti ve enerji kaynaklı kazaları önlemek.",
+  "kapsam": "İşyerinde bakım, onarım, montaj ve tamirat işi yapan tüm çalışanlar.",
+  "md": [
+   "İşe başlamadan önce işi, riskleri ve gereken donanımı belirleyin; yetkiniz olmayan işe girişmeyin.",
+   "Elektrikli, mekanik veya basınçlı cihazda çalışmadan önce enerjiyi kesin, kilitleyip etiketleyin ve gerilim olmadığını doğrulayın.",
+   "Alet ve ekipmanı iş öncesi kontrol edin; hasarlı kablo, kırık sap ve aşınmış ucu kullanmayın.",
+   "Yüksekte çalışırken sağlam, kurallara uygun merdiven ya da platform kullanın; gerekiyorsa emniyet kemeri takın.",
+   "Sıcak iş (kaynak, taşlama, kesme) yaparken yakında yanıcı madde bırakmayın, söndürücüyü yanınıza alın.",
+   "İş yapılan alanı bariyer veya şeritle çevirin, yetkisiz kişileri yaklaştırmayın.",
+   "İş bitince aleti, atığı ve malzemeyi toplayın; enerjiyi açmadan önce herkesin güvende olduğunu kontrol edin.",
+   "Kaza, yaralanma ve ramak kalayı hemen yetkiliye bildirin."
+  ],
+  "yasak": [
+   "Enerjisi kesilmemiş cihazda çalışmak.",
+   "Başkasının kilidini ya da etiketini kaldırmak.",
+   "Koruyucu kapağı çıkarılmış makineyi çalıştırmak."
+  ],
+  "kkd": "İş eldiveni, gözlük, iş ayakkabısı; işe göre kulak koruyucu, maske veya baret.",
+  "sorumlu": "Bakım sorumlusu işleri planlar ve kontrol eder; çalışan talimata ve yetkisine uyar."
+ },
+ {
+  "id": "sofor",
+  "ad": "Şoför ve sevkiyat görevlisi talimatı",
+  "kat": "Göreve özgü",
+  "gorev": [
+   "sofor"
+  ],
+  "amac": "Araç kullanırken ve yükleme-boşaltma sırasında trafik, çarpma, ezilme ve yük kaynaklı kazaları azaltmak.",
+  "kapsam": "İşyeri aracı kullanan, yük taşıyan veya sevkiyat işi yapan tüm çalışanlar.",
+  "md": [
+   "Yola çıkmadan önce lastik, fren, far, silecek, yakıt ve araç belgelerini kontrol edin; arızalı aracı kullanmayın.",
+   "Emniyet kemerini her zaman takın; sürüş sırasında telefonla konuşmayın ya da mesaj yazmayın.",
+   "Yorgunken, uykusuzken veya ilaç kullanmışken araç sürmeyin; uzun yolda düzenli mola verin.",
+   "Hız limitine ve yol-hava şartlarına göre mesafe bırakın.",
+   "Yükü bağlayıp sabitlemeden yola çıkmayın; yükü aracın taşıma sınırını aşmadan yerleştirin.",
+   "Geri manevrada yardımcı kişi veya kamera kullanın; görmüyorsanız araçtan inip kontrol edin.",
+   "Yük indirirken çevreyi kontrol edin; araç park halindeyken el frenini çekin, motoru durdurun.",
+   "Yakıt ikmalinde motoru durdurun, sigara içmeyin ve telefonu kullanmayın.",
+   "Kaza olursa aracı güvenli yere çekin, uyarı üçgenini koyun, gerekirse 112 ve yetkiliye haber verin."
+  ],
+  "yasak": [
+   "Alkollüyken araç kullanmak.",
+   "Aracın yük kasasında insan taşımak.",
+   "Yükü sabitlemeden yola çıkmak."
+  ],
+  "kkd": "Yük işlerinde eldiven ve iş ayakkabısı; gece ya da yolda reflektörlü yelek.",
+  "sorumlu": "Araç sorumlusu bakım ve belgeleri takip eder; sürücü kurallara uyar ve arızayı bildirir."
  }
 ]};
