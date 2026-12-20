@@ -33,7 +33,8 @@ window.TalimatVeri={konular:[
    "temizlik",
    "teknik",
    "sofor",
-   "bahce"
+   "bahce",
+   "site"
   ]
  },
  {
@@ -127,7 +128,8 @@ window.TalimatVeri={konular:[
    "depo",
    "teknik",
    "temizlik",
-   "bahce"
+   "bahce",
+   "site"
   ]
  },
  {
@@ -185,7 +187,8 @@ window.TalimatVeri={konular:[
   "gorev": [
    "temizlik",
    "teknik",
-   "bahce"
+   "bahce",
+   "site"
   ]
  },
  {
@@ -268,7 +271,8 @@ window.TalimatVeri={konular:[
   "sorumlu": "İşveren veya vekili uygulamanın sağlanmasından, amirler denetimden, çalışanlar kurallara uymaktan ve güvensiz durumu bildirmekten sorumludur.",
   "gorev": [
    "teknik",
-   "bahce"
+   "bahce",
+   "site"
   ]
  },
  {
@@ -640,5 +644,37 @@ window.TalimatVeri={konular:[
   ],
   "kkd": "Reflektörlü yelek, iş eldiveni, koruyucu gözlük, kulak koruyucu, kaymaz kapalı iş ayakkabısı; ilaçlamada kimyasala uygun eldiven ve maske.",
   "sorumlu": "Site yöneticisi saatleri, duyuruları ve yetkili uygulayıcıyı organize eder; bahçe görevlisi talimata uyar, tehlike ve şikâyetleri yönetime bildirir."
+ },
+ {
+  "id": "kapici",
+  "ad": "Site ve apartman görevlisi (kapıcı) talimatı",
+  "kat": "Göreve özgü",
+  "gorev": [
+   "site"
+  ],
+  "amac": "Site ve apartman ortak alanlarında temizlik, bakım ve gözetim işleri sırasında görevlinin ve sakinlerin zarar görmesini önlemek.",
+  "kapsam": "Konut sitesi ve apartmanda kapıcı, site görevlisi veya ortak alan görevlisi olarak çalışan kişiler.",
+  "md": [
+   "Merdiven, giriş ve ortak alanları ıslak temizlediğinizde uyarı levhası koyun; kuruyana kadar kaldırmayın, kaygan zemin bırakmayın.",
+   "Çöp ve atık toplarken eldiven takın; torbaları sıkıştırıp bastırmayın, içindeki kırık cam ve iğneye karşı torbayı gövdenizden uzakta tutun.",
+   "Ağır çöp, kömür, odun ve eşyaları tek başınıza taşımayın; el arabası kullanın ya da yardım isteyin, bel ve dizlerinizi zorlamayın.",
+   "Kazan dairesi, elektrik panosu, hidrofor ve asansör makine dairesine yalnızca yetkiniz varsa girin; yetkisiz müdahale etmeyin, arıza olursa site yönetimine bildirin.",
+   "Ortak alan lambası ve ampul değiştirirken enerjiyi kesin, sağlam merdiven kullanın; ıslak elle ya da ıslak zeminde elektrikli cihaza dokunmayın.",
+   "Kış aylarında buzlanma, kar ve don olan yolları tuzlayın ya da temizleyin; çatı ve saçak buzlarına karşı alanı işaretleyin.",
+   "Temizlik kimyasallarını etiketli kaplarında kullanın, karıştırmayın ve çocukların ulaşamayacağı kilitli yerde saklayın.",
+   "Asansörde sıkışma olursa kapıyı zorla açmaya çalışmayın; sakinleri sakinleştirin, asansör firmasına ve gerekirse itfaiyeye (112) haber verin.",
+   "Yangın merdiveni, kaçış yolu ve bina girişlerini eşya ve çöple kapatmayın; sakinlerin koyduğu eşyayı yönetime bildirin.",
+   "Yangın söndürücünün, yangın dolabının ve toplanma yerinin yerini bilin; yangın ve gaz kokusunda binayı boşaltmaya yardım edin.",
+   "Çatı, teras ve balkon gibi yüksek yerlerde emniyetsiz çalışmayın; gerektiğinde uzman bir firma çağırın.",
+   "Kaza ve ramak kalayı hemen site yöneticisine bildirin; yönetici ile iletişimi her zaman açık tutun."
+  ],
+  "yasak": [
+   "Yetkisiz olarak kazan dairesi ya da elektrik panosuna müdahale etmek.",
+   "Kaçış yolunu kilitli ya da dolu bırakmak.",
+   "Kimyasalı içecek şişesine boşaltmak.",
+   "Asansör boşluğuna girmek."
+  ],
+  "kkd": "İş eldiveni, kaymaz kapalı iş ayakkabısı; temizlikte kimyasala dayanıklı eldiven ve gerekirse gözlük; gece ya da dışarıda yansıtıcı yelek.",
+  "sorumlu": "Site yöneticisi görev dağılımını, yetkileri ve malzemeyi sağlar; görevli talimata uyar, tehlikeleri ve arızaları yönetime bildirir."
  }
 ]};

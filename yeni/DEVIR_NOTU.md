@@ -440,3 +440,8 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - "Site içi bahçe görevlisi talimatı" (grup `bahce`): çalışma saatleri/gürültü, çocuk oyun alanı ve otopark, havuz/sulama, ağaç budama, ilaçlama duyurusunun site yönetimince asılması, sakin ve hayvanlarla ilişki. Toplam 22 talimat (taslak, kendi cümlelerimle).
 - "SİTE BAHÇE GÖREVLİSİ" ünvanı mevcut `bahce` kalıbıyla tanınıyor (test edildi); üç bahçe talimatı da şube listesinde çıkıyor.
 - Sistemde "site/apartman" iş türü yok. İstenirse kapıcı/site görevlisi grubu ve personel evraklarındaki işyeri türü listesine "Site / apartman" eklenebilir.
+
+## v277 — Site / apartman işyeri türü ve kapıcı talimatı
+- Personel evrakları "İşyeri türü" listesine "Site / apartman" eklendi (`personelevrak.js` TAL.TUR + TAL.OZEL.site: işyerine özel 8 kural; İSG talimat/taahhütname PDF'ine eklenir).
+- Yeni görev grubu `site` (kapıcı, site görevlisi, apartman, blok/kat görevlisi) ve "Site ve apartman görevlisi (kapıcı) talimatı" (12 madde, taslak). Elle taşıma, kimyasal, portatif merdiven, elektrikli el aleti talimatlarına `site` eklendi. Toplam 23 talimat.
+- Test: tür listesinde "Site / apartman" görünüyor; görevi KAPICI olan kişi tanındı; hata yok. PDF'e özel kuralların girdiği ayrıca gözle denenmedi.
