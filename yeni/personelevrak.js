@@ -6,12 +6,14 @@ window.PersonelEvrak=(function(){
   function trD(iso){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||''); return m?m[3]+'.'+m[2]+'.'+m[1]:(iso||''); }
   function guv(s){ return String(s||'').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim(); }
   function indir(ad,blob){ var u=URL.createObjectURL(blob), a=document.createElement('a'); a.href=u; a.download=ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },4000); }
+
+  var SINIR_METIN='Amaç: Her çalışanın yalnızca görev tanımındaki işi ve yetkili olduğu alanı kullanmasını sağlayarak iş kazalarını ve yetkisiz müdahaleleri önlemektir.\n#1. GÖREV VE YETKİ\n• Görev tanımımdaki işi yaparım; görev dışı bir iş istenirse, yetkim ve eğitimim yoksa yapmaz, sorumlumu bilgilendiririm.\n• Forklift, yüksekte çalışma, elektrik, kimyasal ve ilaç uygulaması gibi eğitim ve yetki gerektiren işleri, bu eğitimi almadan ve yetkilendirilmeden yapmam.\n• Başkasının makinesini ya da aracını izinsiz kullanmam; arızalı ekipmanı kendim onarmaya çalışmam, sorumluya haber veririm.\n• Koruyucu kapak, emniyet düzeneği ve alarm gibi güvenlik sistemlerini devre dışı bırakmam, çıkarmam ya da değiştirmem.\n#2. ALAN SINIRLARI\n• Görev yerim dışındaki alanlara, iş gerekmedikçe girmem.\n• Elektrik odası, kazan ve makine dairesi, depo, çatı ve teras gibi yetkili personele ayrılmış yerlere izinsiz girmem.\n• Levhalı ya da kilitli yerlere girmeye çalışmam, kilit ve kapıları zorlamam; yetkisiz girenleri görürsem sorumluya bildiririm.\n#3. BELİRSİZ DURUMLAR VE ACİL DURUM\n• Sınırı belirsiz durumda önce sorumluma sorarım; acil durumda eğitimim dahilinde müdahale eder, yardım isterim, tehlikeli ortama kendi başıma girmem.\n#TAAHHÜT\nBu kuralları okudum, anladım. Görev tanımım dışındaki işi yapmayacağımı, yetkim olmayan alanlara girmeyeceğimi ve güvenlik düzeneklerine müdahale etmeyeceğimi kabul ve taahhüt ederim.';
   function sayfa(UI,fid,sube){
     var E=UI.E, ana=document.getElementById('ana'), F=fid?UI.firma(fid):null, V=UI.veri(), enc=encodeURIComponent;
     if(!F){ location.replace('#evrak'); return; }
     var ON=window.PersonelEvrak.on; window.PersonelEvrak.on=null;
     var geri=['Şube evrakları','#evrak/'+enc(fid)+'/'+enc(sube||'~')], fa=UI.firmaAd(F), isim=fa+(sube?' '+sube:'');
-    UI.sayfa('Personel evrakları','Bu şube için: '+isim+'. Kişi başına işbaşı eğitim formu ve İSG talimat ve taahhütnamesi.',[geri]);
+    UI.sayfa('Personel evrakları','Bu şube için: '+isim+'. Kişi başına işbaşı eğitim formu, İSG talimat ve taahhütnamesi ve görev-yetki sınırları taahhütnamesi.',[geri]);
     var L=((V.kisiler||{})[fid+'|'+(sube||'')]||[]).filter(function(k){ return k&&k.ad; }).slice().sort(function(a,b){ return String(a.ad).localeCompare(String(b.ad),'tr'); });
     if(!L.length){ ana.appendChild(E('p','not','Bu şubede kayıtlı personel yok. Önce personel listesini güncelleyin.')); var g0=UI.izgara(); UI.kutu(g0,{ad:'Personel listesi',alt:'bu şube',href:'#personel/'+enc(fid)+'/'+enc(sube||'~')}); return; }
     function alan(et,deg,tip){ var l=E('label','alt-alan'); l.appendChild(E('span',null,et)); var i=document.createElement(tip==='sel'?'select':'input'); if(tip!=='sel'){ i.type=tip||'text'; i.value=deg||''; } l.appendChild(i); ana.appendChild(l); return i; }
@@ -20,7 +22,7 @@ window.PersonelEvrak=(function(){
     [['yuz','Yüz yüze, uygulamalı (işe başlama eğitimi için zorunlu)']].forEach(function(o){ var x=document.createElement('option'); x.value=o[0]; x.textContent=o[1]; eK.appendChild(x); });
     TAL.TUR.forEach(function(o){ var x=document.createElement('option'); x.value=o[0]; x.textContent=o[1]; eTur.appendChild(x); }); eTur.value='magaza';
     ana.appendChild(E('h2',null,'Evraklar'));
-    var D=[['isbasi','İşbaşı ve Oryantasyon Eğitim Katılım Formu','her kişi için ayrı PDF'],['talimat','İSG Talimat ve Taahhütnamesi','her kişi için ayrı PDF · metin işyeri türüne göre']], dsec={};
+    var D=[['isbasi','İşbaşı ve Oryantasyon Eğitim Katılım Formu','her kişi için ayrı PDF'],['talimat','İSG Talimat ve Taahhütnamesi','her kişi için ayrı PDF · metin işyeri türüne göre'],['sinir','Görev, Yetki ve Alan Sınırları Taahhütnamesi (yeni)','her kişi için ayrı PDF · eskileri değiştirmez']], dsec={};
     D.forEach(function(d){ var l=E('label','alt-alan'); var c=document.createElement('input'); c.type='checkbox'; c.checked=true; dsec[d[0]]=c; l.appendChild(c); l.appendChild(E('span',null,' '+d[1]+' · '+d[2])); ana.appendChild(l); });
     ana.appendChild(E('h2',null,'Kişiler'));
     var onK=ON&&ON.adlar?ON.adlar.map(function(a){ return String(a).toLocaleUpperCase('tr'); }):null, kut=[];
@@ -30,6 +32,7 @@ window.PersonelEvrak=(function(){
     async function uret(k,id){
       var O=window.__OSGB, t, v, ad;
       if(id==='isbasi'){ t=bul('g-isbasi'); v={'Firma adı':isim,'Eğitim tarihi':trD(eT.value),'Eğitim süresi':eS.value,'Eğitim yeri':eY.value,'Eğitimi veren (ad soyad / kurum)':eV.value,'Eğitim alan personelin adı soyadı':k.ad,'T.C. No':k.tc||'','Görevi':k.gorev||'','Eğitim şekli (yüz yüze, uygulamalı)':'Yüz yüze, uygulamalı'}; ad='İşbaşı Eğitim Katılım Formu - '+guv(k.ad)+'.pdf'; }
+      else if(id==='sinir'){ var bs=bul('g-talimat'); t=Object.assign({},bs,{id:'g-sinir',name:'Görev, Yetki ve Alan Sınırları Taahhütnamesi',meta:'',after:SINIR_METIN}); v={'Firma / işyeri adı':isim,'Çalışanın adı soyadı':k.ad,'Görevi':k.gorev||'','Tarih':trD(k.giris||eT.value)}; ad='Görev ve Yetki Sınırları Taahhütnamesi - '+guv(k.ad)+'.pdf'; }
       else { var b=bul('g-talimat'), oz=TAL.OZEL[eTur.value]||'', af=b.after||''; if(oz) af=af.replace('#GÜNCELLEME VE GERİ BİLDİRİM',oz+'\n#GÜNCELLEME VE GERİ BİLDİRİM'); t=Object.assign({},b,{after:af}); v={'Firma / işyeri adı':isim,'Çalışanın adı soyadı':k.ad,'Görevi':k.gorev||'','Tarih':trD(k.giris||eT.value)}; ad='İSG Talimatı ve Taahhütname - '+guv(k.ad)+'.pdf'; }
       var r=await O.formPdf(t,O.virt(t,v)); return {name:ad,blob:r.blob};
     }

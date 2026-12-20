@@ -453,3 +453,8 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v279 — Görev, yetki ve alan sınırları
 - Yeni genel talimat "Görev, yetki ve alan sınırları talimatı" (herkes için): görev dışı iş yapılmaz, yetki gerektiren işi yalnız yetkili yapar, kilitli/levhalı alana girilmez, güvenlik düzeneği devre dışı bırakılmaz, ziyaretçi/taşeron/yeni çalışan bilgilendirme ve eşlik, belirsizlikte sorumluya sorulur. Toplam 24 talimat.
 - 12 göreve özgü talimata (satış, kasiyer, depo, temizlik, ofis, güvenlik, teknik, şoför, bahçıvan, ilaçlama, site bahçe, kapıcı) o göreve uygun "görev dışı" yasaklar ve "yalnız görevinizdeki işi yapın" maddesi eklendi.
+
+## v280 — Yeni personel evrakı: Görev, Yetki ve Alan Sınırları Taahhütnamesi
+- `personelevrak.js`: Personel evrakları sayfasına üçüncü evrak "Görev, Yetki ve Alan Sınırları Taahhütnamesi (yeni)". Kişi başına ayrı PDF; mevcut iki evrak (işbaşı eğitim formu, İSG talimat ve taahhütnamesi) aynen durur. Şablon g-talimat'tan türetilir (`id:'g-sinir'`, metin `SINIR_METIN`), alanlar aynı: işyeri adı, ad soyad, görev, tarih; tebliğ/tebellüğ imzası.
+- Test: tek kişilik PDF üretildi, tek A4 sayfa, alanlar dolu, imza kutuları aynı sayfada. Üç evrak birlikte seçilince ZIP içine girer (mevcut mantık).
+- Not: bu belge Teksen'in formu değil, kendi metnimizdir; Teksen formlarının yerine geçmez.
