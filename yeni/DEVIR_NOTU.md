@@ -435,3 +435,8 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - "Bahçe ve peyzaj ilaçlaması talimatı" (görev grubu `bahce`): yetkili uygulayıcı, ruhsatlı ürün, önceden duyuru, uyarı levhası, bekleme süresi, KKD, ambalaj/atık, saklama, kayıt, zehirlenmede 114. Toplam 21 talimat.
 - Kaynak: Tarım ve Orman Bakanlığı uygulama yönetmelikleri ve rehberleri (uyarı levhası, boş ambalaj, yetkili uygulayıcı, etiket). Metin kendi cümlelerimle, taslak. Bekleme süresi gün sayısı bilerek yazılmadı: ürün etiketine göre.
 - Dikkat: 13.12.2025 tarihli yeni uygulama yönetmeliğinin süs bahçesi/peyzaj kapsamı doğrulanmadı; ilaçlamayı yetkili bir firmaya yaptırma ve kayıt şartı yetkili kuruma sorulmalı.
+
+## v276 — Site içi bahçe görevlisi talimatı
+- "Site içi bahçe görevlisi talimatı" (grup `bahce`): çalışma saatleri/gürültü, çocuk oyun alanı ve otopark, havuz/sulama, ağaç budama, ilaçlama duyurusunun site yönetimince asılması, sakin ve hayvanlarla ilişki. Toplam 22 talimat (taslak, kendi cümlelerimle).
+- "SİTE BAHÇE GÖREVLİSİ" ünvanı mevcut `bahce` kalıbıyla tanınıyor (test edildi); üç bahçe talimatı da şube listesinde çıkıyor.
+- Sistemde "site/apartman" iş türü yok. İstenirse kapıcı/site görevlisi grubu ve personel evraklarındaki işyeri türü listesine "Site / apartman" eklenebilir.

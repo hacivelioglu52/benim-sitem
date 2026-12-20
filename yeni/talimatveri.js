@@ -608,5 +608,37 @@ window.TalimatVeri={konular:[
   ],
   "kkd": "Kimyasala dayanıklı eldiven, koruyucu gözlük, ilaç etiketinin gerektirdiği maske, uzun kollu koruyucu kıyafet ve kapalı iş ayakkabısı.",
   "sorumlu": "İşyeri yetkilisi yetkili uygulayıcıyı seçer, duyuruyu yaptırır ve kaydı tutturur; uygulayıcı etikete ve bu talimata uyar; diğer çalışanlar yasaklı alana girmez."
+ },
+ {
+  "id": "sitebahce",
+  "ad": "Site içi bahçe görevlisi talimatı",
+  "kat": "Göreve özgü",
+  "gorev": [
+   "bahce"
+  ],
+  "amac": "Konut sitesi ve apartman bahçelerinde çalışırken çalışanın ve site sakinlerinin, özellikle çocukların ve evcil hayvanların zarar görmesini önlemek.",
+  "kapsam": "Site ve apartman yönetimine bağlı bahçe, peyzaj, sulama ve çevre düzenleme işlerini yapan görevliler.",
+  "md": [
+   "Gürültülü makineleri (çim biçme, tırpan, üfleyici) site yönetiminin belirlediği saatlerde kullanın; sabah erken ve akşam geç saatlerde ve dinlenme saatlerinde çalıştırmayın.",
+   "Çocuk oyun alanı, yürüyüş yolu ve otopark çevresinde çalışırken alanı koni, bant ya da levha ile işaretleyin; makine çalışırken çocukları ve sakinleri uzak tutun.",
+   "Çim biçerken ve tırpan kullanırken taş, kum ve parça fırlayabilir; araçlara, camlara ve insanlara doğru yönelmeyin, bu tür yerlerde koruyucu siper ya da bariyer kullanın.",
+   "Otopark ve araç yollarında çalışırken reflektörlü yelek giyin; araç geçişinde işi durdurun, sürücülerle göz teması kurun.",
+   "Havuz, süs havuzu ve sulama gölünün kenarında kayma ve düşme riskine karşı kaymaz ayakkabı giyin; sulama sistemini ve elektrikli pompaları ıslak elle ya da ıslak zeminde açıp kapatmayın.",
+   "Sulama sistemi saat ve otomatiğini kontrol edin; yürüyüş yolunun ıslanıp kaymasına ve sakinlerin yolunun kapanmasına izin vermeyin, gerekirse uyarı levhası koyun.",
+   "Ağaç budarken dal düşme alanını çevirin; yüksek dal için merdivenle tek başınıza çalışmayın, elektrik hatları ve aydınlatma direklerine yakın dallara dokunmayın; gerekiyorsa uzman kişi çağırın.",
+   "İlaç ve gübre kullanılacaksa önceden site yönetimine bildirin; yönetim giriş kapısına, blok girişlerine, asansöre ve ilan panosuna tarih, saat ve ürün adı ile bekleme süresini yazan duyuruyu asar. İşlem yetkili kişi tarafından \"Bahçe ve peyzaj ilaçlaması talimatı\"na göre yapılır.",
+   "İlaç uygulanmış alanı çocuk, yaşlı ve evcil hayvanlara kapalı tutun; etiketteki bekleme süresi bitmeden levhayı kaldırmayın.",
+   "Çöp, dal ve yaprak yığınlarını yürüme yollarında ve otopark girişinde bırakmayın; atığı site yönetiminin gösterdiği yere taşıyın.",
+   "Sakinlerle ve evcil hayvanlarla karşılaşırsanız sakin olun; tartışmayın, sorunu site yönetimine bildirin. Arı kovanı, yılan ya da agresif hayvan görürseniz müdahale etmeyin, yönetimi bilgilendirin.",
+   "Alet ve ilaçları işiniz bitince kilitli depoya koyun; çocukların girebileceği bir yerde bırakmayın."
+  ],
+  "yasak": [
+   "Makineyi çocuğun ya da sakinin yakınında çalıştırmak.",
+   "Dinlenme saatlerinde gürültülü makine kullanmak.",
+   "İlaç ya da yakıtı sakinlerin ulaşabileceği yerde bırakmak.",
+   "Duyuru yapmadan ilaçlamak."
+  ],
+  "kkd": "Reflektörlü yelek, iş eldiveni, koruyucu gözlük, kulak koruyucu, kaymaz kapalı iş ayakkabısı; ilaçlamada kimyasala uygun eldiven ve maske.",
+  "sorumlu": "Site yöneticisi saatleri, duyuruları ve yetkili uygulayıcıyı organize eder; bahçe görevlisi talimata uyar, tehlike ve şikâyetleri yönetime bildirir."
  }
 ]};
