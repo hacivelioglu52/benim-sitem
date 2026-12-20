@@ -636,6 +636,7 @@ kat('Ziyareti gecikmiş'); kat('Hiç ziyareti yok');
     kutu(gA,{ad:'2. Ziyaret formu',alt:window.Ziyaret.durumYazi(fid,sb),href:'#ziyaret/'+enF+'/'+enS2});
     kutu(gA,{ad:'Evraklar',alt:'şube evrakları, atama yazıları, hazır formlar',href:'#evrak/'+enF+'/'+enS});
     kutu(gA,{ad:'Toolbox',alt:'iş başı konuşması seç',href:'#toolbox'});
+    kutu(gA,{ad:'Talimatlar',alt:'personelin görevine göre · '+L.length+' kişi',tik:function(){ window.TalimatSube={fid:fid,sube:sb||''}; location.hash='#talimat'; }});
     kutu(gA,{ad:'Kontrol ve ölçüm',alt:window.Kontrol.durumYazi(V,fid,sb),href:'#kontrol/'+enF+'/'+enS});
     kutu(gA,{ad:'İş kazası',alt:window.Kaza.durumYazi(fid,sb),href:'#kaza/'+enF+'/'+enS});
     kutu(gA,{ad:'Rapor al',alt:'bu şubenin eksik evrak, uygunsuzluk, kalan iş… PDF/Excel/Word',href:'#raporlar/sube/'+enF+'/'+enS});

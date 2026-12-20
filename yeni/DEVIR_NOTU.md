@@ -458,3 +458,11 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - `personelevrak.js`: Personel evrakları sayfasına üçüncü evrak "Görev, Yetki ve Alan Sınırları Taahhütnamesi (yeni)". Kişi başına ayrı PDF; mevcut iki evrak (işbaşı eğitim formu, İSG talimat ve taahhütnamesi) aynen durur. Şablon g-talimat'tan türetilir (`id:'g-sinir'`, metin `SINIR_METIN`), alanlar aynı: işyeri adı, ad soyad, görev, tarih; tebliğ/tebellüğ imzası.
 - Test: tek kişilik PDF üretildi, tek A4 sayfa, alanlar dolu, imza kutuları aynı sayfada. Üç evrak birlikte seçilince ZIP içine girer (mevcut mantık).
 - Not: bu belge Teksen'in formu değil, kendi metnimizdir; Teksen formlarının yerine geçmez.
+
+## v281 — Genel sayfa kontrolü sonrası düzeltmeler
+- Kontrol: 57 sayfa/yol tohum verisiyle gezildi (firma, şube, personel, fotoper, personel evrakları, evrak takımı, ziyaret, talimat, duyuru, eğitim, raporlar, kontrol, ayarlar…); sayfa hatası ve konsol hatası yok.
+- HATA (v269'dan beri): `index.html` içindeki `<span id="appver">` metni "Yeni sürüm 268" olarak kalmıştı. Uygulamadaki "Yeni sürüm var · Yenile" düğmesi bu metni karşılaştırdığı için v269–v280 boyunca hiç çıkmadı. v281'de "Yeni sürüm 281 · 20.12.2026" yapıldı.
+- KURAL: her sürümde `appver` metni de güncellenmeli (sed `v=NNN`, `kigu-vNNN` ile birlikte: `Yeni sürüm NNN · gg.aa.yyyy`).
+- Şube sayfasına (Ziyarette yapılacaklar) "Talimatlar" kutusu eklendi: tıklayınca Talimatlar sayfası o şubenin personeline göre açılır (`window.TalimatSube`).
+- Talimat arama kutusu diğer alanlarla aynı görünsün diye `type='text'` yapıldı.
+- Not: Teksen verisi olmayan tohum verisiyle denendi; Bugün, Program ve şube "ziyaret/uygunsuzluk/belge" kutuları gerçek Teksen verisiyle ayrıca denenmeli.
