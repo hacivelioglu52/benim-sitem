@@ -489,3 +489,9 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - "aaaa - Yıllık Çalışma Planı - 2026.pdf" incelendi (Teksen çıktısı örneği, 1 sayfa, 14 faaliyet: risk revizyonu, tehlike kaynak analizi, asansör, basınçlı kap, elektrik tesisatı, topraklama, söndürücü kontrolü, gürültü/toz/aydınlatma ölçümü, yangın ve deprem tatbikatı, İSG kurulu, periyodik sağlık muayenesi; imza: İG Uzmanı, İşveren, İşyeri Hekimi). Uygulamanın plan.js'inde "Tehlike Kaynak Analizi" adlı faaliyet yok; diğerleri var. Ekleme için kullanıcı kararı bekleniyor. PDF depoya konmadı.
 - Yapılamayan: Gerçek Teksen verisi (kişi adsız) bu oturuma gelmedi; Bugün/Program/şube kontrolü sürüyor. Gerçek talimat belgeleri henüz yok.
 - Sürüm yazısı (appver) 285, index.html v=285, sw.js kigu-v285.
+
+## Fotoğraftan risk analizi (karar, 20.12.2026; henüz uygulanmadı)
+- Yükleme: gizli depo `isg-kutuphane`, `foto/<firma-sube-tarih>/` klasörü, en fazla 20 fotoğraf, küçük boyut, yüz görünmesin. Teksen örnek verisi `teksen/` klasörüne (kişi adsız).
+- Akış: fotoğraf başına analiz → kullanıcıya numaralı sorular → cevaplarla RD taslağı → kullanıcı kontrol eder. Çıktı: Word (RD raporu), PDF (aynısı), Excel (risk tablosu). Fotoğraftan yalnız görünen çıkarılır; olasılık/şiddet/çalışan sayısı kullanıcı cevabından gelir.
+- Silme: fotoğraflar teslimden sonra yalnız kullanıcı onayıyla silinir. Teslimden sonra 3 kez onay sorulur; cevap gelmezse 7. günde silinir. Ücretsiz planda zamanlanmış görev yok: bu 7 gün kuralını oturum açıldığında kontrol et ya da GitHub Actions önerisini (kullanıcı onayı bekliyor) uygula.
+- Toolbox için yüklenen dosyalar 20.12.2026'da gizli depodan silindi (geçmişte kalır).
