@@ -573,5 +573,40 @@ window.TalimatVeri={konular:[
   ],
   "kkd": "İş eldiveni, gözlük, kulak koruyucu, kapalı ve kaymayan iş ayakkabısı; ilaçlamada maske; gerektiğinde şapka ve uzun kıyafet.",
   "sorumlu": "İşyeri yetkilisi alet ve kimyasal tedarikini sağlar; çalışan talimata uyar, arıza ve kazaları bildirir."
+ },
+ {
+  "id": "bahceilaclama",
+  "ad": "Bahçe ve peyzaj ilaçlaması talimatı",
+  "kat": "Göreve özgü",
+  "gorev": [
+   "bahce"
+  ],
+  "amac": "Bahçede ve açık alanda zirai ilaç, böcek ve ot ilacı uygulanırken çalışanların, müşterilerin ve çevredekilerin zehirlenme ve temas riskini önlemek.",
+  "kapsam": "İşyeri bahçesinde, peyzaj alanında ve çevresinde ilaç uygulayan ya da bu alanda bulunan tüm çalışanlar.",
+  "md": [
+   "İlaçlama yalnızca yetkili ve eğitimli kişiye yaptırılır; yetki belgesi olmayan kişi, ilacı kendi başına uygulamaz.",
+   "Ruhsatlı ve etiketi Türkçe olan ürün kullanılır; ruhsatsız ya da etiketsiz ilaç kullanılmaz. Uygulamadan önce etiket ve güvenlik bilgi formu okunur.",
+   "İlaçlama günü ve saati önceden işyeri yetkilisine, çalışanlara ve gerekiyorsa komşu işyerlerine duyurulur; yazılı duyuru ya da panoya ilan asılır.",
+   "İlaçlama; müşteri, çocuk ve çalışan yoğunluğunun az olduğu saatlerde (mesai dışı ya da kapalı gün) ve rüzgârsız, yağmursuz havada planlanır.",
+   "Uygulama başlamadan alanın girişlerine \"İlaçlama var, girilmez\" uyarı levhası konur; alan şeritle çevrilir ve yetkisiz kişi yaklaştırılmaz.",
+   "Yakındaki yiyecek, içecek, oyuncak, havalandırma girişi, açık pencere ve su kaynakları örtülür ya da uzaklaştırılır; ilaç bu yerlere bulaşmasın.",
+   "İlaç etiketteki dozda hazırlanır; hazırlayan kişi eldiven, maske ve gözlük takar; yemek, içmek ve sigara içmek yasaktır.",
+   "Aynı gün kullanılacak kadar ilaç hazırlanır; tank aşırı doldurulmaz, kalan karışım gelişigüzel dökülmez.",
+   "İlaçlama bitince etiketteki bekleme süresi dolmadan alana girilmez ve levhalar kaldırılmaz; ilgili alan bu süre bitince açılır.",
+   "Uygulayan kişi ellerini ve yüzünü sabunla yıkar, kıyafetini ayrı yıkar, mümkünse duş alır.",
+   "Boş ilaç ambalajı çevreye atılmaz; ilaç artığı dere, göl ve kanalizasyona dökülmez, alet bu sularda yıkanmaz. Yetkilinin gösterdiği yere teslim edilir.",
+   "İlaç, kilitli, havalı ve gıdadan uzak ayrı bir yerde, kendi ambalajında saklanır; başka şişeye boşaltılmaz.",
+   "İlaçlama tarihi, yeri, ürünün adı, miktarı ve yapanın adı kayda geçirilir; kayıt işyerinde saklanır.",
+   "Baş ağrısı, bulantı, göz ya da deride tahriş gibi belirtilerde ilaçlamayı bırakın, temiz havaya çıkın, bulaşan giysiyi çıkarıp teni bol suyla yıkayın ve sağlık kuruluşuna başvurun; ürün etiketini yanınıza alın. Ulusal Zehir Danışma Merkezi 114."
+  ],
+  "yasak": [
+   "Yetkisiz kişinin ilaç uygulaması.",
+   "Önceden haber vermeden ilaçlamak.",
+   "Rüzgârlı havada püskürtmek.",
+   "Boş ambalajı yeniden kullanmak ya da çöpe gelişigüzel atmak.",
+   "İlaçlı alana bekleme süresi dolmadan girmek."
+  ],
+  "kkd": "Kimyasala dayanıklı eldiven, koruyucu gözlük, ilaç etiketinin gerektirdiği maske, uzun kollu koruyucu kıyafet ve kapalı iş ayakkabısı.",
+  "sorumlu": "İşyeri yetkilisi yetkili uygulayıcıyı seçer, duyuruyu yaptırır ve kaydı tutturur; uygulayıcı etikete ve bu talimata uyar; diğer çalışanlar yasaklı alana girmez."
  }
 ]};

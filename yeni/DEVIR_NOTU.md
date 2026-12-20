@@ -430,3 +430,8 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v274 — Bahçıvan / peyzaj talimatı
 - Yeni görev grubu `bahce` (bahçıvan, peyzaj, ziraat, park) ve "Bahçıvan ve peyzaj görevlisi talimatı" (taslak, kendi cümlelerimle). Elle taşıma, kimyasal, portatif merdiven ve elektrikli el aleti talimatlarına bahçe görevi eklendi. Toplam 20 talimat.
 - Test: görevi "BAHÇIVAN" olan kişi tanındı, talimat şube listesinde 1 kişi olarak çıktı.
+
+## v275 — Bahçe ilaçlaması talimatı
+- "Bahçe ve peyzaj ilaçlaması talimatı" (görev grubu `bahce`): yetkili uygulayıcı, ruhsatlı ürün, önceden duyuru, uyarı levhası, bekleme süresi, KKD, ambalaj/atık, saklama, kayıt, zehirlenmede 114. Toplam 21 talimat.
+- Kaynak: Tarım ve Orman Bakanlığı uygulama yönetmelikleri ve rehberleri (uyarı levhası, boş ambalaj, yetkili uygulayıcı, etiket). Metin kendi cümlelerimle, taslak. Bekleme süresi gün sayısı bilerek yazılmadı: ürün etiketine göre.
+- Dikkat: 13.12.2025 tarihli yeni uygulama yönetmeliğinin süs bahçesi/peyzaj kapsamı doğrulanmadı; ilaçlamayı yetkili bir firmaya yaptırma ve kayıt şartı yetkili kuruma sorulmalı.
