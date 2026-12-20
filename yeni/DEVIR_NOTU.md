@@ -449,3 +449,7 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v278 — İlaçlama duyuru yazısı
 - Talimatlar sayfasının başında "İlaçlama duyuru yazısı" kutusu (`#talimat/duyuru`, `talimat.js` duyuru/duyuruYazdir). Alanlar: site/işyeri, alan, tarih, saat aralığı, uygulayan, ürün, bekleme süresi, telefon. Boş alan çizgi olarak çıkar; A4 tek sayfa, dikkat edilecekler listesi, 114/112, asan kişi ve asılma tarihi satırı. Hiçbir şey kaydedilmez.
 - Test: doldurulan alanlar doğru geldi, boşlar çizgi, görsel kontrol yapıldı (A4 tek sayfa).
+
+## v279 — Görev, yetki ve alan sınırları
+- Yeni genel talimat "Görev, yetki ve alan sınırları talimatı" (herkes için): görev dışı iş yapılmaz, yetki gerektiren işi yalnız yetkili yapar, kilitli/levhalı alana girilmez, güvenlik düzeneği devre dışı bırakılmaz, ziyaretçi/taşeron/yeni çalışan bilgilendirme ve eşlik, belirsizlikte sorumluya sorulur. Toplam 24 talimat.
+- 12 göreve özgü talimata (satış, kasiyer, depo, temizlik, ofis, güvenlik, teknik, şoför, bahçıvan, ilaçlama, site bahçe, kapıcı) o göreve uygun "görev dışı" yasaklar ve "yalnız görevinizdeki işi yapın" maddesi eklendi.

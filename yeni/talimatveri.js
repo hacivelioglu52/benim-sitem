@@ -348,12 +348,15 @@ window.TalimatVeri={konular:[
    "Koli açarken bıçağı vücudunuzdan uzağa doğru kullanın, işiniz bitince bıçağı kapatıp yerine koyun.",
    "Kırılan cam, ayna ya da vitrin parçalarını çıplak elle toplamayın; eldiven kullanın ve alanı kapatıp yetkiliye haber verin.",
    "Yangın söndürücünün, acil çıkışın ve toplanma yerinin nerede olduğunu bilin; acil durumda müşterileri yönlendirin.",
-   "Kaza ve ramak kalayı hemen mağaza sorumlusuna bildirin."
+   "Kaza ve ramak kalayı hemen mağaza sorumlusuna bildirin.",
+   "Yalnızca görev tanımınızdaki işi ve yetkili olduğunuz alanı kullanın; görev ve yetkinizin dışında kalan bir iş ya da alan için sorumlunuza başvurun. Ayrıntı için \"Görev, yetki ve alan sınırları talimatı\"."
   ],
   "yasak": [
    "Rafa tırmanmak.",
    "Acil çıkışı ya da elektrik panosunun önünü ürünle kapatmak.",
-   "Arızalı merdiveni, arabayı veya bıçağı kullanmak."
+   "Arızalı merdiveni, arabayı veya bıçağı kullanmak.",
+   "Kasa, depo, elektrik panosu ve çalışan odası gibi görevi dışındaki alanlarda yetkisiz işlem yapmak.",
+   "Yetkisiz olarak forklift, transpalet ya da elektrikli makine kullanmak."
   ],
   "kkd": "Ürün taşırken ve koli açarken iş eldiveni; kaymayan, kapalı ayakkabı.",
   "sorumlu": "Mağaza sorumlusu uygulamayı izler; her çalışan kendi reyonunda bu kuralları uygular."
@@ -375,11 +378,14 @@ window.TalimatVeri={konular:[
    "Kasa altı ve çevresi ıslak veya kaygansa hemen silin ya da uyarı levhası koyun.",
    "Etiket ve fiş rulosunu değiştirirken cihazın fişini çekmeden içini kurcalamayın; kesici bıçak kısmına elinizi sokmayın.",
    "Kasadaki parayı, bu konudaki işyeri kurallarına göre teslim edin; para ve güvenlik konusunda tek başınıza risk almayın.",
-   "Sert ya da saldırgan bir müşteriyle tartışmayın; sakin kalın, sorumluya haber verin, gerekirse güvenliği çağırın."
+   "Sert ya da saldırgan bir müşteriyle tartışmayın; sakin kalın, sorumluya haber verin, gerekirse güvenliği çağırın.",
+   "Yalnızca görev tanımınızdaki işi ve yetkili olduğunuz alanı kullanın; görev ve yetkinizin dışında kalan bir iş ya da alan için sorumlunuza başvurun. Ayrıntı için \"Görev, yetki ve alan sınırları talimatı\"."
   ],
   "yasak": [
    "Islak elle kasa cihazına ya da prize dokunmak.",
-   "Kasa arkasını ve çıkış yolunu koliyle kapatmak."
+   "Kasa arkasını ve çıkış yolunu koliyle kapatmak.",
+   "Kasa dışında depo ve idari odalarda izinsiz dolaşmak.",
+   "Kasa cihazının içini açıp onarmaya çalışmak."
   ],
   "kkd": "Genellikle gerekmez; nemli ya da ıslak zeminde kaymayan ayakkabı önerilir.",
   "sorumlu": "Mağaza sorumlusu kasa düzenini ve molaları izler; kasiyer şikâyetlerini zamanında bildirir."
@@ -402,13 +408,16 @@ window.TalimatVeri={konular:[
    "Yük taşırken görüşünüzü kapatacak kadar yüklenmeyin; gerekirse yardım isteyin.",
    "Koli bıçağını, çemberleme ve streç filmi dikkatle kullanın; kesilmiş çemberi hemen toplayın.",
    "Yangın söndürücü, acil çıkış ve toplanma yerini bilin; koridor ve çıkışlarda malzeme bırakmayın.",
-   "Kaza ve ramak kalayı hemen depo sorumlusuna bildirin."
+   "Kaza ve ramak kalayı hemen depo sorumlusuna bildirin.",
+   "Yalnızca görev tanımınızdaki işi ve yetkili olduğunuz alanı kullanın; görev ve yetkinizin dışında kalan bir iş ya da alan için sorumlunuza başvurun. Ayrıntı için \"Görev, yetki ve alan sınırları talimatı\"."
   ],
   "yasak": [
    "Forklift çatalının altında veya yük altında durmak.",
    "Palet üzerinde insan taşımak.",
    "Rafa tırmanmak.",
-   "Sigara içmek veya açık alev kullanmak."
+   "Sigara içmek veya açık alev kullanmak.",
+   "Eğitimi ve yetkisi olmadan forklift, istif makinesi ya da vinç kullanmak.",
+   "Elektrik panosu ve makine dairesine izinsiz girmek."
   ],
   "kkd": "İş eldiveni, çelik burunlu iş ayakkabısı, gerekirse reflektörlü yelek ve baret.",
   "sorumlu": "Depo sorumlusu düzeni izler; çalışanlar kuralları uygular ve tehlikeyi bildirir."
@@ -431,12 +440,15 @@ window.TalimatVeri={konular:[
    "Yüksek yerleri silmek için sandalye yerine uygun merdiven kullanın; ihtiyaç halinde yardım isteyin.",
    "Çöp torbasındaki kırık cam ve iğne gibi kesici maddelere karşı torbayı tutarak değil, kenarından ve dikkatle taşıyın.",
    "Boş kimyasal kabını gıda kabı olarak ya da içecek şişesine koyarak kullanmayın.",
-   "Kimyasal sıçrarsa ya da kaza olursa hemen sorumluya haber verin, göze sıçrarsa bol suyla yıkayın."
+   "Kimyasal sıçrarsa ya da kaza olursa hemen sorumluya haber verin, göze sıçrarsa bol suyla yıkayın.",
+   "Yalnızca görev tanımınızdaki işi ve yetkili olduğunuz alanı kullanın; görev ve yetkinizin dışında kalan bir iş ya da alan için sorumlunuza başvurun. Ayrıntı için \"Görev, yetki ve alan sınırları talimatı\"."
   ],
   "yasak": [
    "Kimyasalları karıştırmak.",
    "Kimyasalı içecek şişesine boşaltmak.",
-   "Islak zemini uyarısız bırakmak."
+   "Islak zemini uyarısız bırakmak.",
+   "Elektrik panosu, kazan dairesi ve makine odasında temizlik dışı işlem yapmak ya da bu alanlarda yetkisiz temizlik yapmak.",
+   "Yetkisiz olarak ilaçlama yapmak."
   ],
   "kkd": "Kimyasala dayanıklı eldiven, gerekirse gözlük ve önlük; kaymayan ayakkabı.",
   "sorumlu": "Birim sorumlusu kimyasal ve malzeme tedarikini sağlar; çalışan talimata uyar."
@@ -458,12 +470,15 @@ window.TalimatVeri={konular:[
    "Yazıcı, çay-kahve makinesi ve ısıtıcı gibi cihazları iş bittiğinde ya da arıza durumunda fişten çekin.",
    "Çekmeceleri aynı anda birden fazla açmayın; kullandıktan sonra kapatın.",
    "Yüksek dolaplara ulaşmak için sandalyeye çıkmayın; uygun merdiven kullanın.",
-   "Yangın söndürücü, acil çıkış, toplanma yeri ve ilk yardım dolabının yerini bilin; koridorları kapatmayın."
+   "Yangın söndürücü, acil çıkış, toplanma yeri ve ilk yardım dolabının yerini bilin; koridorları kapatmayın.",
+   "Yalnızca görev tanımınızdaki işi ve yetkili olduğunuz alanı kullanın; görev ve yetkinizin dışında kalan bir iş ya da alan için sorumlunuza başvurun. Ayrıntı için \"Görev, yetki ve alan sınırları talimatı\"."
   ],
   "yasak": [
    "Sandalyeye çıkıp yüksek yere uzanmak.",
    "Prizi aşırı yüklemek.",
-   "Acil çıkış kapısını kilitli tutmak ya da önünü kapatmak."
+   "Acil çıkış kapısını kilitli tutmak ya da önünü kapatmak.",
+   "Teknik oda, elektrik panosu ve sunucu alanına izinsiz girmek.",
+   "Arızalı cihazı kendi başına onarmaya çalışmak."
   ],
   "kkd": "Genellikle gerekmez.",
   "sorumlu": "İşveren veya vekili ortam düzenini sağlar; çalışan bu kurallara uyar ve tehlikeyi bildirir."
@@ -485,11 +500,14 @@ window.TalimatVeri={konular:[
    "Tehlikeli ya da şüpheli bir durumla karşılaşırsanız tek başınıza müdahale etmeyin; haber verin ve yardım isteyin.",
    "Yangın, deprem ve benzeri olayda alarmı verin, acil ekibe ve ilgili kişilere haber verin; ziyaretçileri çıkışa yönlendirin.",
    "Uzun süre ayakta ya da dışarıda kalırken sıcak ve soğuk hava önlemlerini alın; su ve mola ihtiyacınızı bildirin.",
-   "Ziyaretçi ve araç girişlerini işyeri kurallarına göre kaydedin."
+   "Ziyaretçi ve araç girişlerini işyeri kurallarına göre kaydedin.",
+   "Yalnızca görev tanımınızdaki işi ve yetkili olduğunuz alanı kullanın; görev ve yetkinizin dışında kalan bir iş ya da alan için sorumlunuza başvurun. Ayrıntı için \"Görev, yetki ve alan sınırları talimatı\"."
   ],
   "yasak": [
    "Görev yerini haber vermeden terk etmek.",
-   "Çıkış kapısını kilitli bırakmak."
+   "Çıkış kapısını kilitli bırakmak.",
+   "Görev tanımı dışındaki işi (satış, temizlik, teknik onarım gibi) yapmak.",
+   "Yetkisiz kişiye anahtar ya da kapı açmak."
   ],
   "kkd": "Reflektörlü yelek, havaya uygun kıyafet, kaymayan ayakkabı.",
   "sorumlu": "Güvenlik amiri ya da işyeri yetkilisi nöbet düzenini kurar; görevli kuralları uygular."
@@ -511,12 +529,15 @@ window.TalimatVeri={konular:[
    "Sıcak iş (kaynak, taşlama, kesme) yaparken yakında yanıcı madde bırakmayın, söndürücüyü yanınıza alın.",
    "İş yapılan alanı bariyer veya şeritle çevirin, yetkisiz kişileri yaklaştırmayın.",
    "İş bitince aleti, atığı ve malzemeyi toplayın; enerjiyi açmadan önce herkesin güvende olduğunu kontrol edin.",
-   "Kaza, yaralanma ve ramak kalayı hemen yetkiliye bildirin."
+   "Kaza, yaralanma ve ramak kalayı hemen yetkiliye bildirin.",
+   "Yalnızca görev tanımınızdaki işi ve yetkili olduğunuz alanı kullanın; görev ve yetkinizin dışında kalan bir iş ya da alan için sorumlunuza başvurun. Ayrıntı için \"Görev, yetki ve alan sınırları talimatı\"."
   ],
   "yasak": [
    "Enerjisi kesilmemiş cihazda çalışmak.",
    "Başkasının kilidini ya da etiketini kaldırmak.",
-   "Koruyucu kapağı çıkarılmış makineyi çalıştırmak."
+   "Koruyucu kapağı çıkarılmış makineyi çalıştırmak.",
+   "Yetki ve eğitimi olmadığı iş türünde (örneğin elektrik, kaynak, yüksekte çalışma) çalışmak.",
+   "Yetkisiz kişiye bakım alanında iş yaptırmak."
   ],
   "kkd": "İş eldiveni, gözlük, iş ayakkabısı; işe göre kulak koruyucu, maske veya baret.",
   "sorumlu": "Bakım sorumlusu işleri planlar ve kontrol eder; çalışan talimata ve yetkisine uyar."
@@ -539,12 +560,15 @@ window.TalimatVeri={konular:[
    "Geri manevrada yardımcı kişi veya kamera kullanın; görmüyorsanız araçtan inip kontrol edin.",
    "Yük indirirken çevreyi kontrol edin; araç park halindeyken el frenini çekin, motoru durdurun.",
    "Yakıt ikmalinde motoru durdurun, sigara içmeyin ve telefonu kullanmayın.",
-   "Kaza olursa aracı güvenli yere çekin, uyarı üçgenini koyun, gerekirse 112 ve yetkiliye haber verin."
+   "Kaza olursa aracı güvenli yere çekin, uyarı üçgenini koyun, gerekirse 112 ve yetkiliye haber verin.",
+   "Yalnızca görev tanımınızdaki işi ve yetkili olduğunuz alanı kullanın; görev ve yetkinizin dışında kalan bir iş ya da alan için sorumlunuza başvurun. Ayrıntı için \"Görev, yetki ve alan sınırları talimatı\"."
   ],
   "yasak": [
    "Alkollüyken araç kullanmak.",
    "Aracın yük kasasında insan taşımak.",
-   "Yükü sabitlemeden yola çıkmak."
+   "Yükü sabitlemeden yola çıkmak.",
+   "Yetkisi ve belgesi olmayan araç ya da iş makinesi kullanmak.",
+   "Görevi olmayan araca ve depoya girmek."
   ],
   "kkd": "Yük işlerinde eldiven ve iş ayakkabısı; gece ya da yolda reflektörlü yelek.",
   "sorumlu": "Araç sorumlusu bakım ve belgeleri takip eder; sürücü kurallara uyar ve arızayı bildirir."
@@ -567,13 +591,16 @@ window.TalimatVeri={konular:[
    "İlaç, gübre ve zirai kimyasalı etiketine göre kullanın; rüzgârlı havada püskürtmeyin, eldiven ve maske takın, kullandıktan sonra ellerinizi yıkayın.",
    "Sıcak havada gölgede mola verin, bol su için; şapka ve açık renkli, uzun kıyafet giyin, öğle sıcağında ağır işi mümkünse sabaha ya da akşama alın.",
    "Arı, kene, yılan ve zehirli bitkilere karşı dikkatli olun; sokma ya da ısırma olursa hemen sorumluya haber verin ve sağlık kuruluşuna başvurun.",
-   "Atık dal, yaprak ve alet yürüme yollarını kapatmasın; iş bitince aletleri temizleyip kilitli yerinde saklayın."
+   "Atık dal, yaprak ve alet yürüme yollarını kapatmasın; iş bitince aletleri temizleyip kilitli yerinde saklayın.",
+   "Yalnızca görev tanımınızdaki işi ve yetkili olduğunuz alanı kullanın; görev ve yetkinizin dışında kalan bir iş ya da alan için sorumlunuza başvurun. Ayrıntı için \"Görev, yetki ve alan sınırları talimatı\"."
   ],
   "yasak": [
    "Koruyucusu çıkarılmış makineyi çalıştırmak.",
    "Motor çalışırken bıçağa elle müdahale etmek.",
    "Kimyasal ilacı içecek şişesinde saklamak.",
-   "Ağaca ya da çatıya merdivensiz çıkmak."
+   "Ağaca ya da çatıya merdivensiz çıkmak.",
+   "Elektrik panosu, kazan ve makine odasında işlem yapmak.",
+   "Yetkisi olmadan ilaç uygulamak."
   ],
   "kkd": "İş eldiveni, gözlük, kulak koruyucu, kapalı ve kaymayan iş ayakkabısı; ilaçlamada maske; gerektiğinde şapka ve uzun kıyafet.",
   "sorumlu": "İşyeri yetkilisi alet ve kimyasal tedarikini sağlar; çalışan talimata uyar, arıza ve kazaları bildirir."
@@ -601,14 +628,16 @@ window.TalimatVeri={konular:[
    "Boş ilaç ambalajı çevreye atılmaz; ilaç artığı dere, göl ve kanalizasyona dökülmez, alet bu sularda yıkanmaz. Yetkilinin gösterdiği yere teslim edilir.",
    "İlaç, kilitli, havalı ve gıdadan uzak ayrı bir yerde, kendi ambalajında saklanır; başka şişeye boşaltılmaz.",
    "İlaçlama tarihi, yeri, ürünün adı, miktarı ve yapanın adı kayda geçirilir; kayıt işyerinde saklanır.",
-   "Baş ağrısı, bulantı, göz ya da deride tahriş gibi belirtilerde ilaçlamayı bırakın, temiz havaya çıkın, bulaşan giysiyi çıkarıp teni bol suyla yıkayın ve sağlık kuruluşuna başvurun; ürün etiketini yanınıza alın. Ulusal Zehir Danışma Merkezi 114."
+   "Baş ağrısı, bulantı, göz ya da deride tahriş gibi belirtilerde ilaçlamayı bırakın, temiz havaya çıkın, bulaşan giysiyi çıkarıp teni bol suyla yıkayın ve sağlık kuruluşuna başvurun; ürün etiketini yanınıza alın. Ulusal Zehir Danışma Merkezi 114.",
+   "Yalnızca görev tanımınızdaki işi ve yetkili olduğunuz alanı kullanın; görev ve yetkinizin dışında kalan bir iş ya da alan için sorumlunuza başvurun. Ayrıntı için \"Görev, yetki ve alan sınırları talimatı\"."
   ],
   "yasak": [
    "Yetkisiz kişinin ilaç uygulaması.",
    "Önceden haber vermeden ilaçlamak.",
    "Rüzgârlı havada püskürtmek.",
    "Boş ambalajı yeniden kullanmak ya da çöpe gelişigüzel atmak.",
-   "İlaçlı alana bekleme süresi dolmadan girmek."
+   "İlaçlı alana bekleme süresi dolmadan girmek.",
+   "Yetki belgesi olmayan kişinin ilaç hazırlaması ya da uygulaması."
   ],
   "kkd": "Kimyasala dayanıklı eldiven, koruyucu gözlük, ilaç etiketinin gerektirdiği maske, uzun kollu koruyucu kıyafet ve kapalı iş ayakkabısı.",
   "sorumlu": "İşyeri yetkilisi yetkili uygulayıcıyı seçer, duyuruyu yaptırır ve kaydı tutturur; uygulayıcı etikete ve bu talimata uyar; diğer çalışanlar yasaklı alana girmez."
@@ -634,13 +663,15 @@ window.TalimatVeri={konular:[
    "İlaç uygulanmış alanı çocuk, yaşlı ve evcil hayvanlara kapalı tutun; etiketteki bekleme süresi bitmeden levhayı kaldırmayın.",
    "Çöp, dal ve yaprak yığınlarını yürüme yollarında ve otopark girişinde bırakmayın; atığı site yönetiminin gösterdiği yere taşıyın.",
    "Sakinlerle ve evcil hayvanlarla karşılaşırsanız sakin olun; tartışmayın, sorunu site yönetimine bildirin. Arı kovanı, yılan ya da agresif hayvan görürseniz müdahale etmeyin, yönetimi bilgilendirin.",
-   "Alet ve ilaçları işiniz bitince kilitli depoya koyun; çocukların girebileceği bir yerde bırakmayın."
+   "Alet ve ilaçları işiniz bitince kilitli depoya koyun; çocukların girebileceği bir yerde bırakmayın.",
+   "Yalnızca görev tanımınızdaki işi ve yetkili olduğunuz alanı kullanın; görev ve yetkinizin dışında kalan bir iş ya da alan için sorumlunuza başvurun. Ayrıntı için \"Görev, yetki ve alan sınırları talimatı\"."
   ],
   "yasak": [
    "Makineyi çocuğun ya da sakinin yakınında çalıştırmak.",
    "Dinlenme saatlerinde gürültülü makine kullanmak.",
    "İlaç ya da yakıtı sakinlerin ulaşabileceği yerde bırakmak.",
-   "Duyuru yapmadan ilaçlamak."
+   "Duyuru yapmadan ilaçlamak.",
+   "Görevi dışındaki elektrik, kazan ve asansör işlerine müdahale etmek."
   ],
   "kkd": "Reflektörlü yelek, iş eldiveni, koruyucu gözlük, kulak koruyucu, kaymaz kapalı iş ayakkabısı; ilaçlamada kimyasala uygun eldiven ve maske.",
   "sorumlu": "Site yöneticisi saatleri, duyuruları ve yetkili uygulayıcıyı organize eder; bahçe görevlisi talimata uyar, tehlike ve şikâyetleri yönetime bildirir."
@@ -666,15 +697,49 @@ window.TalimatVeri={konular:[
    "Yangın merdiveni, kaçış yolu ve bina girişlerini eşya ve çöple kapatmayın; sakinlerin koyduğu eşyayı yönetime bildirin.",
    "Yangın söndürücünün, yangın dolabının ve toplanma yerinin yerini bilin; yangın ve gaz kokusunda binayı boşaltmaya yardım edin.",
    "Çatı, teras ve balkon gibi yüksek yerlerde emniyetsiz çalışmayın; gerektiğinde uzman bir firma çağırın.",
-   "Kaza ve ramak kalayı hemen site yöneticisine bildirin; yönetici ile iletişimi her zaman açık tutun."
+   "Kaza ve ramak kalayı hemen site yöneticisine bildirin; yönetici ile iletişimi her zaman açık tutun.",
+   "Yalnızca görev tanımınızdaki işi ve yetkili olduğunuz alanı kullanın; görev ve yetkinizin dışında kalan bir iş ya da alan için sorumlunuza başvurun. Ayrıntı için \"Görev, yetki ve alan sınırları talimatı\"."
   ],
   "yasak": [
    "Yetkisiz olarak kazan dairesi ya da elektrik panosuna müdahale etmek.",
    "Kaçış yolunu kilitli ya da dolu bırakmak.",
    "Kimyasalı içecek şişesine boşaltmak.",
-   "Asansör boşluğuna girmek."
+   "Asansör boşluğuna girmek.",
+   "Görevi dışındaki elektrik, tesisat ya da asansör onarımına girişmek.",
+   "Sakinlerin dairesine yetkisiz girmek."
   ],
   "kkd": "İş eldiveni, kaymaz kapalı iş ayakkabısı; temizlikte kimyasala dayanıklı eldiven ve gerekirse gözlük; gece ya da dışarıda yansıtıcı yelek.",
   "sorumlu": "Site yöneticisi görev dağılımını, yetkileri ve malzemeyi sağlar; görevli talimata uyar, tehlikeleri ve arızaları yönetime bildirir."
+ },
+ {
+  "id": "gorevsinir",
+  "ad": "Görev, yetki ve alan sınırları talimatı",
+  "kat": "Genel",
+  "gorev": [
+   "hepsi"
+  ],
+  "amac": "Herkesin yalnızca kendi görevini ve yetkisi dahilindeki işi yapmasını, yetkisi olmayan iş ve alanlara girmemesini sağlayarak kazaları ve yetkisiz müdahaleleri önlemek.",
+  "kapsam": "İşyerinde çalışan tüm personel, geçici çalışanlar, stajyerler, taşeron çalışanları ve ziyaretçiler.",
+  "md": [
+   "Her çalışan, görev tanımında yazan işi yapar; görev dışı bir iş istendiğinde yetkisi ve eğitimi yoksa yapmaz, sorumlusuna bildirir.",
+   "Yetki ve eğitim gerektiren işleri (forklift, yüksekte çalışma, elektrik, kimyasal ve ilaç uygulaması, kazan ve pano işleri gibi) yalnızca bu eğitimi almış ve yetkilendirilmiş kişi yapar.",
+   "Çalışan, görev yeri dışındaki alanlara iş gerekmedikçe girmez; elektrik odası, kazan dairesi, depo, makine dairesi, çatı ve teras gibi yerler yetkisiz kişilere kapalıdır.",
+   "\"Yetkili personel dışında giremez\" ve benzeri levha ya da kilitli kapı olan yere izinsiz girilmez; kapı ve kilit açılmaya çalışılmaz.",
+   "Başkasının görevini ya da makinesini, sahibinin bilgisi olmadan kullanmayın; aracı, aleti ve anahtarı yetkili kişiden izinle alın.",
+   "Arızalı ya da bozuk bir makine, elektrik panosu veya ekipmanı kendiniz onarmaya çalışmayın; kullanmayı bırakın, uyarı levhası koyun ve sorumluya haber verin.",
+   "Koruyucu kapak, emniyet düzeneği ve alarm gibi güvenlik sistemlerini kimse devre dışı bırakmaz, değiştirmez ya da çıkarmaz.",
+   "Yeni gelen, geçici ve taşeron çalışanlara hangi alanlara girebilecekleri, hangi işleri yapabilecekleri ve kimden talimat alacakları ilk gün anlatılır.",
+   "Ziyaretçiler ve dışarıdan gelen kişiler yalnızca kendilerine gösterilen alanda ve eşlikle dolaşır; çalışma alanına yetkisiz girenleri görenler sorumluya haber verir.",
+   "Acil bir durumda herkes, kendi eğitimi dahilinde ilk müdahaleyi yapar ve yardım ister; tehlikeli bir ortama kendi başına girmez.",
+   "Görev ve yetki sınırı belirsiz bir durumda, işi yapmadan önce sorumluya sorulur."
+  ],
+  "yasak": [
+   "Yetkisi ve eğitimi olmadığı işi yapmak.",
+   "Yetkisiz olarak kilitli, kapalı ya da levhalı alana girmek.",
+   "Güvenlik düzeneğini devre dışı bırakmak.",
+   "Başkasının makinesini ya da aracını izinsiz kullanmak."
+  ],
+  "kkd": "Girilen alana ve yapılan işe göre ilgili talimattaki donanım kullanılır.",
+  "sorumlu": "İşveren veya vekili görev ve yetkileri belirler, yetki gerektiren alanları işaretler ve kilitler; çalışan bu sınırlara uyar; amir yetkisiz işe ve alana girişi engeller."
  }
 ]};
