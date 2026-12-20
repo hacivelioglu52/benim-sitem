@@ -412,3 +412,10 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v271
 - Hata düzeltmesi (v268 öncesinden kalma): ziyaret sihirbazında bir adım işaretlenince kayıt doğru yazılıyordu ama ekrandaki sayaç ("n / m adım tamam"), "✔ tamam" rozeti ve "geri al" düğmesi eski kalıyordu (ciz'e verilen z, kaydet'ten sonra yenilenmiyordu). sihirbaz.js ayarla() artık yerel z.sih'i de günceller.
 - Tarama: 55 rota boş veriyle, ~40 rota sahte firma/şube/personelle (geçici test tarayıcısı, gerçek veri yok) açıldı; sayfa hatası çıkmadı.
+
+## v272 — Talimatlar: 11 taslak belge
+- `talimatveri.js` dolduruldu: elle taşıma, manuel transpalet, istif makinesi/forklift, portatif merdiven, yangın söndürücü, temizlik kimyasalları, ekranlı araç, maket bıçağı, elektrikli el aleti, raf istifleme, elektrik genel.
+- Kaynak: kamuya açık İSG rehberleri ve yönetmelikler (ÇSGB/İSGGM, Ekranlı Araçlar, Elle Taşıma). Metinler kendi sözlerimle yazıldı, kopya değildir. Kilo sınırı gibi sayısal değerler bilerek yazılmadı.
+- Bunlar TASLAK: kullanıcının gerçek talimat belgeleri gelince yenisiyle değiştirilecek/eklenecek.
+- Kontrol: liste ve 11 detay sayfası hatasız açıldı.
+- Sıra: önce toolbox dosyaları (toolboxveri*.js), sonra gerçek talimatlar.
