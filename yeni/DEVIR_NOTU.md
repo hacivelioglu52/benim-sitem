@@ -522,3 +522,11 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - Rapora "Cevaplanan RD soruları" bölümü eklendi (AVM içi, Küçük ölçek: 46 sorudan 14'ü cevaplı).
 - "RD Soru Listesi v3.xlsx" üretildi (v2 + 6.5/6.8 bölünmesi; 108 madde, 119 soru; uygulamadaki rdsoruveri.js ile birebir aynı). Gizli depoya yükleme kullanıcı onayı bekliyor.
 - v287 ve v288 GitHub'a gönderildi (087875d).
+
+## v289 · 21.12.2026 — RD soruları: adım adım sihirbaz
+- `rdsoru.js` iki görünüm: "Adım adım" (varsayılan) ve "Liste". Kayıt alanları: `sinif` (tehlike sınıfı 0-2), `olcek`, `kol` (Mağaza/Ofis/Depo/Üretim), `yer` (AVM içi/Cadde/Diğer; yalnız Mağaza için), `g` (kapı cevapları E/H), `mod`.
+- Akış: 1) işyeri bilgileri (tehlike sınıfı, ölçek, iş kolu, yer → `tur` hesaplanır) 2) her soru tek ekranda; bağlı sorulardan önce "var mı?" (kapı) sorusu. Kapı "Yok" ise bağlı sorular sorulmaz, "Gerekmez" sayılır (sayımda ve PDF'te "Gerekmez (yok)").
+- Kapılar `rdsoruveri.js` içinde `KAPI:[[id,soru,[kodlar]]]` (47 adet). Bir soru birden çok kapıya bağlıysa hepsi "Yok" olunca elenir (örnek: 17.1 → Asansör, Yürüyen merdiven).
+- Tehlike sınıfına göre ipucu: A-03 (yenileme 6/4/2 yıl), 12.2 (ilkyardımcı 20/15/10 çalışana 1).
+- Cevap verilince otomatik sonraki adım; Geri / Atla / İşyeri bilgileri düğmeleri; son ekranda "Hayır" → Risk satırı (kullanıcı düğmeye basınca).
+- Testler: `/tmp/test285/rd2.py` (sihirbaz baştan sona), `dbg2.py` (asansör zinciri), `rd.py` (liste modu), `tara.py`.
