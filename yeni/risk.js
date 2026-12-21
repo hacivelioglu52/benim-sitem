@@ -188,11 +188,12 @@ window.Risk=(function(){
   }
 
   var RENK={'Tolerans gösterilemez':['#8b0000','#fff'],'Esaslı risk':['#e53935','#fff'],'Önemli risk':['#ffb300','#000'],'Olası risk':['#fff176','#000'],'Önemsiz risk':['#a5d6a7','#000']};
+  function soruBolum(k){ var SL=(SORULAR[+(k.soruGrup||0)]||SORULAR[0])[1], C=k.sorular||{}; return {id:'sorular',ad:'Cevaplanacak sorular',kisa:'Sorular',bos:'',sutunlar:[{ad:'Soru',gen:30},{ad:'Cevap',gen:30}],satirlar:SL.map(function(q){ var c=(C[q[0]]||'').trim(); return [q[1],c||'CEVAPLANMADI']; })}; }
   function excel(ad,k){
     var S=k.rows.slice().sort(function(a,b){ return puan(b.o,b.f,b.s)-puan(a.o,a.f,a.s); });
     var sut=[['No',4],['Bölüm / faaliyet',10],['Tehlike',14],['Risk ve sonuç',12],['Etkilenen',8],['Mevcut durum',10],['O',3],['F',3],['Ş',3],['Risk',5],['Sınıf',9],['Düzeltici ve önleyici tedbirler',16],['Sorumlu / termin',8],['O',3],['F',3],['Ş',3],['Risk',5],['Sınıf',9]];
     var satir=S.map(function(r,i){ var p=puan(r.o,r.f,r.s), p2=puan(r.o2,r.f2,r.s2); return [String(i+1),[r.bolum,r.faaliyet].filter(Boolean).join(' / '),r.tehlike||'',[r.risk,r.sonuc].filter(Boolean).join('; '),r.etk||'',r.mevcut||'',String(r.o),String(r.f),String(r.s),sayiYaz(p),sinifi(p),r.onlem||'',[r.sorumlu,tr(r.termin)].filter(Boolean).join(' / '),String(r.o2),String(r.f2),String(r.s2),sayiYaz(p2),sinifi(p2)]; });
-    return Promise.resolve(window.Rapor.excel({baslik:'Risk Değerlendirmesi (Fine-Kinney) - Taslak',notlar:[ad+' · Tehlike sınıfı: '+k.sinif+' · Hazırlanma: '+tr(k.tarih)+' · Azami yenileme: '+gecerlilik(k.tarih,k.sinif)+(k.sgk?' · SGK sicil: '+k.sgk:''),'Risk = Olasılık x Frekans x Şiddet. 400 üstü tolerans gösterilemez, 200 ve üstü esaslı, 70 ve üstü önemli, 20 ve üstü olası, 20 altı önemsiz risk.'],bolumler:[{id:'risk',ad:'Risk tablosu',kisa:'Risk tablosu',bos:'',sutunlar:sut.map(function(c){ return {ad:c[0],gen:c[1]}; }),satirlar:satir}]}));
+    return Promise.resolve(window.Rapor.excel({baslik:'Risk Değerlendirmesi (Fine-Kinney) - Taslak',notlar:[ad+' · Tehlike sınıfı: '+k.sinif+' · Hazırlanma: '+tr(k.tarih)+' · Azami yenileme: '+gecerlilik(k.tarih,k.sinif)+(k.sgk?' · SGK sicil: '+k.sgk:''),'Risk = Olasılık x Frekans x Şiddet. 400 üstü tolerans gösterilemez, 200 ve üstü esaslı, 70 ve üstü önemli, 20 ve üstü olası, 20 altı önemsiz risk.'],bolumler:[{id:'risk',ad:'Risk tablosu',kisa:'Risk tablosu',bos:'',sutunlar:sut.map(function(c){ return {ad:c[0],gen:c[1]}; }),satirlar:satir},soruBolum(k)]}));
   }
   function yazdir(ad,k,F){
     var y=document.getElementById('yazdir'); if(!y){ y=document.createElement('div'); y.id='yazdir'; document.body.appendChild(y); }

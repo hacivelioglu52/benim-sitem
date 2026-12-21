@@ -503,3 +503,7 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - Dikkat (test aracı): firma verisi `isg-firms-v1` = `{list:[...]}` biçimindedir; sayfalar sayfa yüklendikten sonra `location.hash` ile açılmalıdır (adres çubuğundan doğrudan açış testte ana sayfaya düşüyor). v285'te yapılan "sahte veri" taramasında veri yanlış biçimde yüklenmişti; v286'da düzeltilip yeniden tarandı.
 - RD taslağı (Word/PDF/Excel, ADL) uygulamadan farklı sınıf adları kullanıyor ("Çok yüksek/Yüksek..."), uygulama "Tolerans gösterilemez / Esaslı / Önemli / Olası / Önemsiz risk" der; cevaplar gelince dosyalar uygulamanın adlarıyla yenilenecek. Dosyalar çalışma alanında `/home/claude/rd285` içinde.
 - Bekleyen: kullanıcı 8 doğrulama sorusunu cevaplayacak; RD yenilenecek, gizli depoya yüklenecek (kullanıcı onayıyla), fotoğraflar teslimden sonra onayla silinecek (GitHub kuralı 7 gün).
+
+## v287 — Risk Excel çıktısına "Cevaplanacak sorular" sayfası (21.12.2026)
+- `risk.js` `soruBolum(k)`: Excel'e ikinci sayfa eklendi (Soru / Cevap; boşlar "CEVAPLANMADI"). Test: Excel çağrısı iki bölümle (Risk tablosu + Cevaplanacak sorular) yapıldı. v286 GitHub'a gönderildi (63f4404).
+- Kullanıcı yönlendirmesi: Teksen örnek dosyası gizli depoda `teksen/`, fotoğraflar `foto/`, RD çıktıları `cikti/` klasörüne.
