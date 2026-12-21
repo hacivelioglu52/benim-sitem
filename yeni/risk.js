@@ -95,7 +95,7 @@ window.Risk=(function(){
   function yaz(o){ try{ localStorage.setItem(ANAHTAR,JSON.stringify(o)); }catch(e){ throw new Error('Kaydedilemedi: tarayıcının veri alanı dolu olabilir.'); } if(window.Esitle&&window.Esitle.degisti) window.Esitle.degisti(); }
   function say(v){ return parseFloat(String(v).replace(',','.'))||0; }
   function puan(o,f,s){ return Math.round(say(o)*say(f)*say(s)*100)/100; }
-  function sinifi(r){ if(!r) return ''; if(r>400) return 'Tolerans gösterilemez'; if(r>=200) return 'Esaslı risk'; if(r>=70) return 'Önemli risk'; if(r>=20) return 'Olası risk'; return 'Önemsiz risk'; }
+  function sinifi(r){ if(!r) return ''; if(r>400) return 'Tolerans gösterilemez'; if(r>200) return 'Esaslı risk'; if(r>70) return 'Önemli risk'; if(r>20) return 'Olası risk'; return 'Önemsiz risk'; }
   function sayiYaz(r){ return String(r).replace('.',','); }
   function bugun(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
   function tr(v){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||''); return m?m[3]+'.'+m[2]+'.'+m[1]:(v||''); }
@@ -157,6 +157,7 @@ window.Risk=(function(){
     }
     hazirCiz();
     dugme('Boş satır ekle',function(){ var o=K(); o.y[yer].rows.push(yeniSatir(null)); kaydet(o); satirlar(); });
+    dugme('RD soruları',function(){ location.hash='#rdsoru/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~'); });
     dugme('PDF al',function(){ var k=K().y[yer]; if(!k.rows.length){ durum.textContent='Önce satır ekleyin.'; return; } yazdir(ad,k,F); },'dugme ana');
     dugme('Excel indir',function(){ var k=K().y[yer]; if(!k.rows.length){ durum.textContent='Önce satır ekleyin.'; return; } excel(ad,k).then(function(b){ window.Rapor.indir(b,'Risk analizi - '+ad.replace(/[\\\/:*?"<>|]+/g,' ')+'.xlsx'); durum.textContent='Excel indirildi.'; },function(e){ durum.textContent='Excel hazırlanamadı: '+(e&&e.message||e); }); });
 

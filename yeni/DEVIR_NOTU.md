@@ -507,3 +507,12 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v287 — Risk Excel çıktısına "Cevaplanacak sorular" sayfası (21.12.2026)
 - `risk.js` `soruBolum(k)`: Excel'e ikinci sayfa eklendi (Soru / Cevap; boşlar "CEVAPLANMADI"). Test: Excel çağrısı iki bölümle (Risk tablosu + Cevaplanacak sorular) yapıldı. v286 GitHub'a gönderildi (63f4404).
 - Kullanıcı yönlendirmesi: Teksen örnek dosyası gizli depoda `teksen/`, fotoğraflar `foto/`, RD çıktıları `cikti/` klasörüne.
+
+## v288 · 21.12.2026 — RD soruları sayfası
+- Yeni: `rdsoruveri.js` (Excel "ISG_Risk_Degerlendirmesi_Konu_Basliklari_Guncel_v2.xlsx" Soru Listesi'nden üretildi; 6.5 ve 6.8 ikiye bölündü → 119 soru: 108 madde sorusu + 11 denetim A-01..A-11) ve `rdsoru.js` (sayfa `#rdsoru/fid/sube`).
+- Şubede işyeri türü (5) + ölçek (Küçük / Orta=Küçük+Orta / Büyük=hepsi) seçilir; uygun sorular listelenir. Cevap: Evet/Hayır/Kısmen/Gerekmez + not. Kayıt: `kigu-rdsoru-v1` (yedek.js'e eklendi).
+- "Hayır" cevaplılar, kullanıcı düğmeye basınca Risk listesine satır olarak eklenir (satırda `rdkod`; aynı kod ikinci kez eklenmez; puan varsayılan 3·3·7, kullanıcı düzeltir). Habersiz otomatik ekleme YOK.
+- Risk sayfasına "RD soruları" düğmesi eklendi. PDF: sayfadan "Cevapları PDF al".
+- Risk sınıfı sınırları Excel ile eşitlendi: >400 Tolerans gösterilemez, >200 Esaslı, >70 Önemli, >20 Olası, aksi Önemsiz (önceden ≥ idi).
+- Veri güncelleme: Excel değişirse `rdsoruveri.js` yeniden üretilir (sütunlar dosyanın başındaki yorumda).
+- Test: `/tmp/test285/rd.py` (sayfa, filtre, Hayır→Risk, tekrar eklememe) ve `tara.py` temiz.
