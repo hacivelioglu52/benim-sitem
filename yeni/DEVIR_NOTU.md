@@ -516,3 +516,9 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - Risk sınıfı sınırları Excel ile eşitlendi: >400 Tolerans gösterilemez, >200 Esaslı, >70 Önemli, >20 Olası, aksi Önemsiz (önceden ≥ idi).
 - Veri güncelleme: Excel değişirse `rdsoruveri.js` yeniden üretilir (sütunlar dosyanın başındaki yorumda).
 - Test: `/tmp/test285/rd.py` (sayfa, filtre, Hayır→Risk, tekrar eklememe) ve `tara.py` temiz.
+
+## 21.12.2026 — ADL RD raporu (çalışma alanı, depoda değil)
+- ADL RD: 23 madde (Tolerans 1, Esaslı 1, Önemli 10, Olası 9, Önemsiz 2). Kullanıcı cevapları işlendi (2 KKT + 1 CO2 son kullanma 2030; FM200/sprinkler Ekim 2026 yeni, belge yok; acil çıkış fotoğraf 24; ilkyardımcı yok; defter yok; prova kabini kapıları içeri açılıyor, kapı altı boşluk önerilir).
+- Rapora "Cevaplanan RD soruları" bölümü eklendi (AVM içi, Küçük ölçek: 46 sorudan 14'ü cevaplı).
+- "RD Soru Listesi v3.xlsx" üretildi (v2 + 6.5/6.8 bölünmesi; 108 madde, 119 soru; uygulamadaki rdsoruveri.js ile birebir aynı). Gizli depoya yükleme kullanıcı onayı bekliyor.
+- v287 ve v288 GitHub'a gönderildi (087875d).
