@@ -27,11 +27,29 @@ window.Risk=(function(){
     ['Depo','Depoda raf ve yüklerin devrilmesi, düzensiz istif','Malzeme düşmesi, ezilme','Yaralanma','Raflar yere sabitlenmeli, taşıma kapasitesi yazılmalı, ağır yükler alt rafa konmalı, istif yüksekliği sınırlanmalı.',3,6,7],
     ['Depo','Merdiven veya tabure ile yüksek rafa çıkılması','Düşme','Yaralanma','Platformlu uygun merdiven kullanılmalı, sandalye veya koli üzerine çıkılmamalı.',3,3,15],
     ['Depo','Ağır yükün elle taşınması','Bel ve sırt rahatsızlıkları','Kas-iskelet hastalığı','Elle taşıma eğitimi verilmeli, arabalar kullanılmalı, ağır yükte yardım alınmalı.',3,6,7],
+    ['Depo','Seyyar merdivenin standart dışı olması (gergi yok, basamak/ayak kusuru)','Düşme, devrilme','Yaralanma','Standartlara uygun, gergili, etiketli merdiven kullanılmalı; kullanılmadığında pano önü ve kaçış yolundan kaldırılmalı.',6,3,7],
+    ['Depo','Yüksek raflarda koli istifi, rafta yük sınırı levhasının olmaması','Düşen cisim, raf devrilmesi','Yaralanma','Raf yük sınırı levhayla belirtilmeli; ağır koli alt rafa konmalı; raflar duvar/zemine sabitlenmeli.',3,6,7],
+    ['Depo','Plastik kılıflı giysiyle yoğun yangın yükü, sigara içilmez levhasının olmaması','Yangın çıkışı ve hızlı yayılma','Yaralanma, maddi hasar','Sigara içilmez levhası asılmalı; ısı ve kıvılcım kaynağı bulundurulmamalı.',0.5,10,15],
+    ['Depo','Depo zemininde geçiş yolu ve istif alanı çizgisinin olmaması','Takılma, yolun kapanması','Yaralanma','Geçiş yolları sarı-siyah çizgiyle belirlenmeli, yol açık tutulmalı.',3,6,3],
+    ['Depo','Elektrik panosunun depoda, önünde giysi askısı ve merdiven bulunması','Elektrik yangını, panoya geç müdahale','Yangın, yaralanma','Pano önünde güvenli boşluk bırakılmalı; yanıcı malzeme uzaklaştırılmalı; uygun harici söndürücü konmalı.',1,10,15],
     ['Satış alanı','Kayma, takılma ve düşme (ıslak zemin, kablo, kutu)','Düşme, takılma','Yaralanma','Zemin temiz ve kuru tutulmalı, ıslak zemin uyarısı kullanılmalı, geçiş yolları kutu ve kablodan arındırılmalı.',3,6,7],
     ['Satış alanı','Vitrin, ayna ve cam yüzeylerin kırılması','Kesik, ezilme','Yaralanma','Camlar sağlam monte edilmeli, kırık veya çatlak olanlar değiştirilmeli, cam yüzeyler işaretlenmeli.',1,2,15],
     ['Satış alanı','Dekor, vitrin ve ürün askılarının düşmesi','Çarpma, ezilme','Yaralanma','Askı sistemleri ve dekor ürünleri sabitlenmeli, yüksek dekor işlerinde uygun ekipman kullanılmalı.',1,3,15],
+    ['Satış alanı','Halı kenarı ve alçak mobilyanın yürüme alanında olması','Takılma, düşme','Yaralanma','Halı kenarları sabitlenmeli; alçak mobilya geçiş yolundan uzak tutulmalı.',1,6,3],
+    ['Satış alanı','Işıklı vitrin görsel panelinin sabit olmaması veya öne eğik durması','Devrilme','Ağır yaralanma','Panel zemin ve duvara sabitlenmeli; yetkili statik kontrol yapmalı.',3,6,15],
+    ['Satış alanı','Cam bölme ve vitrinde çarpma uyarı işaretinin olmaması','Çarpma, cam kesiği','Yaralanma','Göz hizasında uyarı bandı veya sticker yapıştırılmalı.',3,6,3],
+    ['Satış alanı','Yer aynalarının sabitlenmemesi','Devrilme, cam kesiği','Yaralanma','Aynalar duvara sabitlenmeli veya devrilmeyi önleyen ayakla desteklenmeli.',3,6,3],
+    ['Satış alanı','Prova kabini kapılarının dışarıdan müdahaleye izin vermemesi','Fenalaşan kişiye geç müdahale','Yaralanma, ölüm','Kapılar dışarıdan acil açılabilmeli; kapı altında görülebilir boşluk olmalı.',1,6,15],
     ['Kasa','Uzun süre ayakta çalışma, oturma alanı bulunmaması','Bel, bacak ve damar rahatsızlıkları','Kas-iskelet ve dolaşım hastalığı','Oturma/tabure sağlanmalı, ara dinlenme verilmeli, uygun zemin paspası kullanılmalı.',3,6,3],
     ['Kasa','Müşteri kaynaklı şiddet, tehdit veya hırsızlık','Fiziksel/psikolojik zarar','Yaralanma, stres','Olay bildirim ve güvenlik prosedürü belirlenmeli, çalışanlara bilgilendirme yapılmalı.',1,3,15],
+    ['Mağaza acil çıkış ve yangın','Mağaza içi acil çıkış kapısının kilitli olması veya uygun olmaması','Tahliyenin engellenmesi','Ölüm','Kapı kullanılacaksa kilitsiz ve panik barlı olmalı; kullanılmayacaksa levha kaldırılıp güzergâh düzenlenmeli.',1,10,40],
+    ['Mağaza acil çıkış ve yangın','Acil çıkış levhalarının eski tip olması','Tahliyede yanlış yönlenme','Yaralanma','Levhalar güncel standartlara uygun yenilenmeli.',1,10,15],
+    ['Mağaza acil çıkış ve yangın','Söndürücü, yangın dolabı ve acil durum butonunun önünün kapanması, yer gösterir işaretin olmaması','Yangına geç müdahale','Yaralanma, ölüm','Önü açık tutulmalı; yer gösterir levha eklenmeli; söndürücüler duvara monte edilmeli.',1,10,15],
+    ['Mağaza acil çıkış ve yangın','Gizli sprinkler ve gazlı söndürme sistemi bakım kaydının bulunmaması','Sistemin devreye girmemesi','Yangın, ölüm','Bakım raporu istenmeli; sprinkler kapağı boyanmamalı ve önü kapanmamalı.',0.5,10,15],
+    ['Mağaza yasal uygunluk','Kamera kaydı olup KVKK bilgilendirme levhasının bulunmaması','Hukuki uygunsuzluk','İdari yaptırım','Kamera alanları girişine KVKK aydınlatma levhası asılmalı.',1,10,1],
+    ['Mağaza yasal uygunluk','Tespit öneri defterinin bulunmaması','Hukuki uygunsuzluk','İdari yaptırım','Defter temin edilip işyerinde bulundurulmalı.',1,10,1],
+    ['Mağaza ortak alan','Personel dolaplarının duvara sabitlenmemesi, üstüne eşya konması','Devrilme, düşen cisim','Yaralanma','Dolaplar duvara monte edilmeli; üstüne eşya konmamalı.',3,3,7],
+    ['Mağaza ortak alan','Su sebilinin priz yanında olması, temizlik etiketinin bulunmaması','Elektrik teması, hijyen','Yaralanma, hastalık','Priz korumalı veya uzakta olmalı; temizlik tarihi etiketlenmeli.',3,6,3],
     ['Genel','Soyunma, yemek ve tuvalet alanlarının kadın/erkek için uygun ve hijyenik olmaması','Bulaşıcı hastalık, uygunsuz çalışma koşulu','Hastalık, memnuniyetsizlik','Ayrı ve temiz soyunma alanı, dolaplar, sabun ve havlu sağlanmalı, temizlik takibi yapılmalı.',3,6,3],
     ['Genel','Temizlik kimyasallarının uygunsuz kullanımı ve karıştırılması','Zehirlenme, cilt ve solunum tahrişi','Yaralanma, hastalık','Kimyasallar orijinal ambalajında saklanmalı, güvenlik bilgi formu bulundurulmalı, çamaşır suyu ve asit karıştırılmamalı.',3,3,7],
     ['Genel','Havalandırma, aydınlatma ve ısı konforunun yetersizliği','Baş ağrısı, göz yorgunluğu, kas ağrısı','Sağlık sorunları','Havalandırma ve klima bakımı yapılmalı, aydınlatma yeterli ve arızasız olmalı.',3,6,3],
@@ -66,6 +84,12 @@ window.Risk=(function(){
     ['Zararlı','Haşere ve kemirgen','Gıda bulaşması, hastalık','Hastalık','İlaçlama sözleşmesi ve kayıtları bulunmalı, giriş noktaları kapatılmalı, atıklar kapalı kaplarda tutulmalı.',3,6,7]
   ]);
   var LISTELER=[['Mağaza',MAGAZA],['Ofis',OFIS],['Yemekhane / mutfak',YEMEK]];
+  /* Şubede mutlaka cevaplanacak sorular: puanların doğru verilmesi için bilgi gerekir. Cevaplanmayan soru PDF'te "CEVAPLANMADI" yazar. [id, soru] */
+  var SORU_ORTAK=[['calisan','Çalışan sayısı ve vardiya düzeni nedir?'],['alan','Şube alanı (m²) ve kat sayısı nedir?'],['sondurucu','Kaç söndürücü var; türü, ağırlığı ve kontrol tarihi nedir?'],['sistem','Yangın algılama, sprinkler veya gazlı söndürme sistemi için güncel bakım belgesi var mı?'],['cikis','Acil çıkış kapıları açılabiliyor mu; çıkış yolları açık mı?'],['ilkyardim','İlk yardım çantası nerede, tarihi geçmiş malzeme var mı; ilkyardımcı kim?'],['defter','Tespit öneri defteri işyerinde mevcut mu?'],['kamera','Kamera var mı; KVKK bilgilendirmesi asılı mı?'],['onceki','Önceki tespitlerden hangileri giderildi?']];
+  var SORU_MAGAZA=[['kabin','Prova kabini kapıları içeriden açılıyor mu; kapı altı boşluğu yaklaşık kaç cm?'],['vitrin','Vitrin paneli veya büyük görseli kim, nasıl sabitlemiş?'],['merdiven','Seyyar merdiven standartlara uygun mu; gergisi var mı?'],['depopano','Elektrik panosu nerede; önünde yanıcı malzeme var mı?']];
+  var SORU_OFIS=[['ekran','Ekranlı araçla günde kaç saat çalışan var; masa ve sandalye ayarlanabilir mi?']];
+  var SORU_YEMEK=[['gaz','Doğalgaz/LPG tesisat kontrol belgesi var mı; kaçak algılama dedektörü var mı?'],['davlumbaz','Davlumbaz ve yağ filtresi ne sıklıkla temizleniyor?']];
+  var SORULAR=[['Mağaza',SORU_ORTAK.concat(SORU_MAGAZA)],['Ofis',SORU_ORTAK.concat(SORU_OFIS)],['Yemekhane / mutfak',SORU_ORTAK.concat(SORU_YEMEK)]];
   function coz(ham){ var o=null; try{ o=ham?JSON.parse(ham):null; }catch(e){} if(!o||typeof o.y!=='object'||!o.y) o={v:1,y:{}}; return o; }
   function oku(){ return coz(localStorage.getItem(ANAHTAR)); }
   function yaz(o){ try{ localStorage.setItem(ANAHTAR,JSON.stringify(o)); }catch(e){ throw new Error('Kaydedilemedi: tarayıcının veri alanı dolu olabilir.'); } if(window.Esitle&&window.Esitle.degisti) window.Esitle.degisti(); }
@@ -76,7 +100,7 @@ window.Risk=(function(){
   function bugun(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
   function tr(v){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||''); return m?m[3]+'.'+m[2]+'.'+m[1]:(v||''); }
   function gecerlilik(t,sinif){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(t||''); var y=SINIF[sinif]; if(!m||!y) return ''; return tr((+m[1]+y)+'-'+m[2]+'-'+m[3]); }
-  function bosKayit(){ return {tarih:bugun(),sinif:'Az tehlikeli',sgk:'',ekip:{},rows:[]}; }
+  function bosKayit(){ return {tarih:bugun(),sinif:'Az tehlikeli',sgk:'',ekip:{},rows:[],sorular:{},soruGrup:'0'}; }
   function yeniSatir(b){ return {id:'r'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36),bolum:(b&&b[0])||'',faaliyet:'',tehlike:(b&&b[1])||'',risk:(b&&b[2])||'',sonuc:(b&&b[3])||'',etk:'Çalışanlar, müşteriler',mevcut:'',onlem:(b&&b[4])||'',sorumlu:'İşveren / işveren vekili',termin:'',o:b?String(b[5]).replace('.',','):'3',f:b?String(b[6]).replace('.',','):'3',s:b?String(b[7]).replace('.',','):'7',o2:'1',f2:b?String(b[6]).replace('.',','):'3',s2:b?String(b[7]).replace('.',','):'7'}; }
 
   function sayfa(UI,fid,sube){
@@ -102,6 +126,19 @@ window.Risk=(function(){
     var bar=E('div','islemler'); ana.appendChild(bar); ana.appendChild(durum);
     function dugme(ad2,fn,sn){ var b=E('button',sn||'dugme',ad2); b.type='button'; b.addEventListener('click',fn); bar.appendChild(b); return b; }
     var kutuHazir=E('details','depo-grup'); kutuHazir.appendChild(E('summary',null,'Hazır tehlike listelerinden ekle')); ana.appendChild(kutuHazir);
+    var kutuSoru=E('details','depo-grup'), sumSoru=E('summary'); kutuSoru.appendChild(sumSoru); ana.appendChild(kutuSoru);
+    function soruCiz(){
+      kutuSoru.querySelectorAll('.sq').forEach(function(x){ x.remove(); });
+      var kap=E('div','form sq'); kutuSoru.appendChild(kap);
+      var k0=K().y[yer]; if(!k0.sorular) k0.sorular={};
+      var g=+(k0.soruGrup||0), SL=SORULAR[g][1], dolu=0; SL.forEach(function(q){ if((k0.sorular[q[0]]||'').trim()) dolu++; });
+      sumSoru.textContent='Şubede mutlaka cevaplanacak sorular ('+dolu+' / '+SL.length+' cevaplandı)';
+      var sg=document.createElement('select'); SORULAR.forEach(function(x,i){ var op=E('option',null,x[0]); op.value=String(i); if(i===g) op.selected=true; sg.appendChild(op); });
+      alan(kap,'Soru grubu',sg); sg.addEventListener('change',function(){ var o=K(); o.y[yer].soruGrup=sg.value; kaydet(o); soruCiz(); });
+      kap.appendChild(E('p','not','Puanların doğru verilmesi için bu bilgiler gerekir. Cevaplanmayan sorular PDF\'te "CEVAPLANMADI" olarak görünür.'));
+      SL.forEach(function(q){ var t=document.createElement('textarea'); t.rows=2; t.value=k0.sorular[q[0]]||''; alan(kap,q[1],t); t.addEventListener('change',function(){ var o=K(); var kk=o.y[yer]; if(!kk.sorular) kk.sorular={}; kk.sorular[q[0]]=t.value.trim(); kaydet(o); var d2=0; SL.forEach(function(z){ if((kk.sorular[z[0]]||'').trim()) d2++; }); sumSoru.textContent='Şubede mutlaka cevaplanacak sorular ('+d2+' / '+SL.length+' cevaplandı)'; }); });
+    }
+    soruCiz();
     var secL=document.createElement('select'); LISTELER.forEach(function(x,i){ var op=E('option',null,x[0]); op.value=String(i); secL.appendChild(op); }); var lSec=E('label'); lSec.appendChild(E('span',null,'Liste')); lSec.appendChild(secL); kutuHazir.appendChild(lSec); secL.addEventListener('change',function(){ hazirCiz(); });
     var liste=E('div'); ana.appendChild(liste);
     function hazirCiz(){
@@ -172,11 +209,14 @@ window.Risk=(function(){
       var tr1=el('tr',null,tb), p=puan(r.o,r.f,r.s), p2=puan(r.o2,r.f2,r.s2);
       [i+1,[r.bolum,r.faaliyet].filter(Boolean).join(' / '),r.tehlike,[r.risk,r.sonuc].filter(Boolean).join('; '),r.etk,r.mevcut,r.o,r.f,r.s,sayiYaz(p),sinifi(p),r.onlem,[r.sorumlu,tr(r.termin)].filter(Boolean).join(' / '),r.o2,r.f2,r.s2,sayiYaz(p2),sinifi(p2)].forEach(function(v,ix){ var td=el('td',v,tr1); var c=(ix===9||ix===10)?RENK[sinifi(p)]:((ix===16||ix===17)?RENK[sinifi(p2)]:null); if(c){ td.style.backgroundColor=c[0]; td.style.color=c[1]; td.style.fontWeight='bold'; } });
     });
+    (function(){ var g=+(k.soruGrup||0), SL=(SORULAR[g]||SORULAR[0])[1], C=k.sorular||{}; el('h2','Cevaplanması gereken sorular');
+      var ts=el('table'), hs=el('tr',null,el('thead',null,ts)); ['Soru','Cevap'].forEach(function(h){ el('th',h,hs); });
+      var bs=el('tbody',null,ts); SL.forEach(function(q){ var r1=el('tr',null,bs); el('td',q[1],r1); var c=(C[q[0]]||'').trim(); var td=el('td',c||'CEVAPLANMADI',r1); if(!c) td.style.fontWeight='bold'; }); })();
     el('h2','Risk değerlendirme ekibi');
     var te=el('table'), ht=el('tr',null,el('thead',null,te)); ['Görev','Ad soyad','İmza'].forEach(function(h){ el('th',h,ht); });
     var tb2=el('tbody',null,te); EKIP.forEach(function(g){ var r1=el('tr',null,tb2); el('td',g,r1); el('td',(k.ekip||{})[g]||'',r1); el('td','',r1).style.height='28px'; });
     var onceki=document.title; document.title='Risk analizi - '+ad; window.print(); document.title=onceki;
   }
   window.addEventListener('hashchange',function(){ var y=document.getElementById('yazdir'); if(y&&y.className==='risk') y.remove(); });
-  return {sayfa:sayfa,coz:coz,MAGAZA:MAGAZA,OFIS:OFIS,YEMEK:YEMEK,puan:puan,sinifi:sinifi};
+  return {sayfa:sayfa,coz:coz,MAGAZA:MAGAZA,OFIS:OFIS,YEMEK:YEMEK,SORULAR:SORULAR,puan:puan,sinifi:sinifi};
 })();
