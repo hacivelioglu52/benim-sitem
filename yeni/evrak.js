@@ -29,6 +29,21 @@ window.Evrak=(function(){
     return {liste:out,gizlenen:gizlenen};
   }
 
+  /* Tatbikat notu: tatbikat yapılamadığında açıklama ve AVM yönetimine başvuru kaydı. Yalnız cihazda durur, yedeğe girer. Belge durumunu (uyarıyı) değiştirmez. */
+  var TNOT='kigu-tatnot-v1';
+  function tatOku(){ var o=null; try{ o=JSON.parse(localStorage.getItem(TNOT)||'null'); }catch(e){} if(!o||typeof o.n!=='object'||!o.n) o={v:1,n:{}}; return o; }
+  function tatbikatNot(UI,s,p){
+    var E=UI.E, o=tatOku(), k=o.n[s.sicil]||{ac:'',bas:false,tarih:''};
+    p.appendChild(E('h3',null,'Tatbikat notu'));
+    p.appendChild(E('p','not','Tatbikat yapılamadıysa nedenini yazın. AVM yönetimine yazılı başvuru yaptıysanız işaretleyin. Bu not uyarıyı kaldırmaz; yalnız kayıt tutar.'));
+    var ta=E('textarea'); ta.rows=3; ta.style.width='100%'; ta.value=k.ac||''; ta.placeholder='Açıklama (örn. AVM yönetiminden cevap bekleniyor)'; p.appendChild(ta);
+    var l=E('label','satir'); var cb=E('input'); cb.type='checkbox'; cb.checked=!!k.bas; l.appendChild(cb); l.appendChild(E('span',null,' AVM yönetimine yazılı başvuru yapıldı')); p.appendChild(l);
+    var dt=E('input'); dt.type='date'; dt.value=k.tarih||''; dt.style.margin='4px 0'; p.appendChild(dt);
+    var ms=E('p','not',''); var bt=E('button','satir ana','Notu kaydet'); bt.type='button';
+    bt.addEventListener('click',function(){ try{ var x=tatOku(); x.n[s.sicil]={ac:ta.value.trim(),bas:cb.checked,tarih:dt.value}; localStorage.setItem(TNOT,JSON.stringify(x)); if(window.Esitle&&window.Esitle.degisti) window.Esitle.degisti(); ms.textContent='Kaydedildi.'; }catch(e){ ms.textContent='Kaydedilemedi: tarayıcının veri alanı dolu olabilir.'; } });
+    p.appendChild(bt); p.appendChild(ms);
+  }
+  function tatbikatOzet(sicil){ var k=tatOku().n[sicil]; if(!k||(!k.ac&&!k.bas)) return ''; return (k.bas?'AVM başvurusu yapıldı'+(k.tarih?' ('+H.vTr(k.tarih)+')':''):'')+(k.bas&&k.ac?' · ':'')+(k.ac?'not: '+k.ac:''); }
   function ayrinti(UI,s){
     var E=UI.E, p=UI.pencere(s.ad);
     [['Firma / şube',s.yer],['Durum',durumAdi(s.d)],['Açıklama',s.msg],['Son dosya tarihi',s.last?H.vTr(s.last):'–'],['Dosya adı',s.dosya||'–']].forEach(function(x){
@@ -38,6 +53,7 @@ window.Evrak=(function(){
     if(s.fid&&(s.d==='eksik'||s.d==='yak'||s.d==='kontrol')&&window.Akis){ var Fh=UI.firma(s.fid), rh=null; UI.veri().data.f.forEach(function(x){ if(x.sicil===s.sicil) rh=x; }); var h=null; try{ h=Fh&&window.Akis.hedef(UI,Fh,s.sube,rh,s.tur); }catch(er){}
       if(h){ var ah=E('a','satir ana'); ah.href=h.href; ah.appendChild(E('b',null,'Hazırla: '+h.yazi+' ›')); ah.addEventListener('click',function(){ if(h.once) h.once(); UI.kapat(); }); p.appendChild(ah); }
       else p.appendChild(E('p','not',s.tur==='sozlesme_dosya'?'İSG Katip sözleşmesi İSG-Katip’ten alınıp yüklenir; bu uygulamada hazırlanmaz.':'Bu belge için uygulamada hazır bir araç yok; belgeyi Teksen’e yükleyin.')); }
+    if(s.fid&&s.tur==='tatbikat_plani_dosya') tatbikatNot(UI,s,p);
     if(s.fid){ var a=E('a','satir'); a.href=UI.panoAdres(s.fid,s.sube); a.appendChild(E('b',null,'Şube panosuna git ›')); a.addEventListener('click',function(){ UI.kapat(); }); p.appendChild(a); }
   }
 
@@ -89,7 +105,7 @@ window.Evrak=(function(){
     var g3=UI.izgara(), sira={}; DURUM.forEach(function(d,i){ sira[d[0]]=i; });
     function hedefAl(s){ if(!(s.fid&&(s.d==='eksik'||s.d==='yak'||s.d==='kontrol')&&window.Akis)) return null; var Fh=UI.firma(s.fid), rh=null; UI.veri().data.f.forEach(function(x){ if(x.sicil===s.sicil) rh=x; }); try{ return Fh&&window.Akis.hedef(UI,Fh,s.sube,rh,s.tur); }catch(er){ return null; } }
     B.satir.slice().sort(function(a,b){ return sira[a.d]-sira[b.d]; }).forEach(function(s){
-      var h=hedefAl(s), ek=(s.d==='eksik'||s.d==='yak'), alt=(s.msg&&s.msg!=='Güncel'?s.msg:durumAdi(s.d))+(s.last?' · son dosya '+H.vTr(s.last):'')+(h?' · hazırla ›':'');
+      var h=hedefAl(s), ek=(s.d==='eksik'||s.d==='yak'), alt=(s.msg&&s.msg!=='Güncel'?s.msg:durumAdi(s.d))+(s.last?' · son dosya '+H.vTr(s.last):'')+(s.tur==='tatbikat_plani_dosya'&&tatbikatOzet(s.sicil)?' · '+tatbikatOzet(s.sicil):'')+(h?' · hazırla ›':'');
       UI.kutu(g3,{ad:s.ad,alt:alt,ton:ek?'uyari':'',tik:function(){ if(h){ if(h.once) h.once(); location.hash=h.href; } else ayrinti(UI,s); }});
     });
     ana.appendChild(E('h2',null,'Sık kullanılanlar'));

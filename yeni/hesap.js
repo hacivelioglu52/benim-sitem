@@ -35,11 +35,19 @@ window.Hesap=(function(){
         else if(kalan<=90){ r.s='yak'; r.msg=kalan+' gün sonra yenilenmeli ('+vTr(due)+')'; }
         else r.msg='Yenileme tarihi '+vTr(due);
       } else if(key==='calisma_plani_dosya'||key==='degerlendirme_plani_dosya'||key==='egitim_plani_dosya'){
-        if(ly!==y){ r.s='eski'; r.msg='Bu yıl için güncellenmeli'; }
+        /* Yıllık plan: dosyanın yılı geçmişse eksik (Ocak dahil, Ocak sonrası da eksik kalır). Cari yıl planı varsa Aralık ayında (1-31 Aralık) yeni yıl planı için "yaklaşıyor". Gelecek yıl dosyası varsa güncel. */
+        r.due=ly+'-12-31';
+        if(ly<y){ r.s='eski'; r.msg='Bu yıl için güncellenmeli'; }
+        else if(ly===y&&m===12){ r.s='yak'; r.msg='Yeni yıl planı hazırlanmalı (1 Aralık-31 Ocak)'; }
       } else if(key==='sozlesme_dosya'){
         if(ly!==y||lm!==m){ r.s='eski'; r.msg='Sözleşme dosyası aylık yenilenmeli'; }
       } else if(key==='tatbikat_plani_dosya'){
-        if(y-ly>=1){ r.s='eski'; r.msg='Tatbikat yıllık yenilenmeli'; }
+        /* En geç yılda bir (İşyerlerinde Acil Durumlar Yönetmeliği md.13/2): son dosya tarihinden 1 yıl sonrası yenileme tarihi; 90 gün kala yaklaşıyor. */
+        var tdue=(ly+1)+last.slice(4,10), tkalan=dayNum(tdue)-dayNum(bugun);
+        r.due=tdue;
+        if(bugun>=tdue){ r.s='eski'; r.msg='Tatbikat en geç yılda bir yapılmalı; yenileme tarihi '+vTr(tdue); }
+        else if(tkalan<=90){ r.s='yak'; r.msg=tkalan+' gün sonra tatbikat yenilenmeli ('+vTr(tdue)+')'; }
+        else r.msg='Yenileme tarihi '+vTr(tdue);
       }
       return r;
     }

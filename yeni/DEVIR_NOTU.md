@@ -530,3 +530,10 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - Tehlike sınıfına göre ipucu: A-03 (yenileme 6/4/2 yıl), 12.2 (ilkyardımcı 20/15/10 çalışana 1).
 - Cevap verilince otomatik sonraki adım; Geri / Atla / İşyeri bilgileri düğmeleri; son ekranda "Hayır" → Risk satırı (kullanıcı düğmeye basınca).
 - Testler: `/tmp/test285/rd2.py` (sihirbaz baştan sona), `dbg2.py` (asansör zinciri), `rd.py` (liste modu), `tara.py`.
+
+## v290 · 22.12.2026 — Belge süreleri (hesap.js docEval) ve tatbikat notu
+- Çalışma, Değerlendirme, Eğitim planı: dosyanın yılı geçmişse `eski` (Ocak dahil, Ocak sonrası da eksik kalır); cari yıl dosyası varsa 1-31 Aralık `yak` ("Yeni yıl planı hazırlanmalı (1 Aralık-31 Ocak)"); gelecek yıl tarihli dosya varsa güncel. `due` = dosya yılı 31 Aralık. Önceden `ly!==y` idi (gelecek yıllı dosya da eski sayılıyordu).
+- Tatbikat planı: son dosya tarihi + 1 yıl yenileme tarihi (İşyerlerinde Acil Durumlar Yönetmeliği md.13/2 "en geç yılda bir"); 90 gün kala `yak`, tarih gelince `eski`. Eskiden takvim yılı farkıydı. Kullanıcı "yönetmelik artık 2 tatbikat istiyor" dedi; mevzuat taramasında doğrulanamadı (md.13: en geç yılda bir; yeni Bina Yangın Yönetmeliği md.134: yılda en az bir yangın tahliye ve söndürme tatbikatı, 1.1.2028'de yürürlüğe giriyor). Yıllık plan PDF'inde "yangın ve deprem tatbikatı" ayrı yazıyor; iki tür kastedilmiş olabilir. Doğrulanmadan kural 2'ye çıkarılmadı.
+- Tatbikat notu (`evrak.js` `tatbikatNot`, anahtar `kigu-tatnot-v1`, yedeğe girer): belge ayrıntı penceresinde açıklama, "AVM yönetimine yazılı başvuru yapıldı" işareti ve tarih. Not satırda görünür ama uyarıyı kaldırmaz (AVM'de tatbikat yapılamıyor; yönetmeliğe aykırı işlem yapılmaz, AVM yönetimine yazılı başvuru yapılır).
+- Eski uygulama (index.html v234) kuralları değişmedi; iki uygulamanın sayıları artık plan ve tatbikat için farklı çıkabilir.
+- Test: `node` ile 14 durum denendi (Aralık/Ocak sınırları, gelecek yıl dosyası, tatbikat 90 gün ve yıldönümü).
