@@ -34,8 +34,7 @@ window.TalimatVeri={konular:[
    "teknik",
    "sofor",
    "bahce",
-   "site"
-  ]
+   "site", "mutfak"]
  },
  {
   "id": "manueltranspalet",
@@ -188,8 +187,7 @@ window.TalimatVeri={konular:[
    "temizlik",
    "teknik",
    "bahce",
-   "site"
-  ]
+   "site", "mutfak"]
  },
  {
   "id": "ekranliarac",
@@ -741,5 +739,177 @@ window.TalimatVeri={konular:[
   ],
   "kkd": "Girilen alana ve yapılan işe göre ilgili talimattaki donanım kullanılır.",
   "sorumlu": "İşveren veya vekili görev ve yetkileri belirler, yetki gerektiren alanları işaretler ve kilitler; çalışan bu sınırlara uyar; amir yetkisiz işe ve alana girişi engeller."
+ },
+ {
+   "id": "mutfakgorevli",
+   "ad": "Mutfak ve üretim görevlisi talimatı",
+   "kat": "Göreve özgü",
+   "gorev": [
+     "mutfak"
+   ],
+   "amac": "Mutfakta yanık, kesik, kayma ve yangın risklerini azaltmak; çalışanın kendisini ve çevresindekileri korumasını sağlamak.",
+   "kapsam": "Mutfakta ve üretim alanında yemek hazırlayan, pişiren, bulaşık yıkayan ve temizlik yapan tüm çalışanlar.",
+   "md": [
+     "Vardiya başında çalışma alanına bakın; zemin kuru, yürüyüş yolu açık ve ocak, fritöz, makine ve aydınlatma çalışır durumda olmalıdır. Bir eksik görürseniz işe başlamadan sorumluya bildirin.",
+     "Kaymaz tabanlı, kapalı ve rahat iş ayakkabısı giyin; uzun saçı toplayın, kolye, bileklik ve sarkan takıları çıkarın.",
+     "Sıcak tencere, tava ve tepsiyi taşırken yolun açık olduğundan emin olun, yüksek sesle \"arkanızdan geçiyorum, sıcak\" gibi uyarı verin; kapları aşırı doldurmayın.",
+     "Sıcak kaplara, fırın ve ocak yüzeylerine kuru ve kalın tutuş bezi ya da eldivenle dokunun; ıslak bez buharla yakabilir, kullanmayın.",
+     "Kapak açarken buhar yüzünüze gelmeyecek şekilde kapağı kendinizden uzağa doğru kaldırın.",
+     "Bıçakları keskin tutun, kesme tahtası üzerinde ve kendinizden uzağa kesin; kullanmadığınız bıçağı yerine koyun, bulaşık suyunun içinde bırakmayın.",
+     "Yere dökülen su, yağ ve yiyeceği hemen temizleyin; temizlenene kadar uyarı levhası koyun.",
+     "Ağır gıda kutusu, gaz tüpü ve çuvalı tek başınıza zorlanarak taşımayın; yardım isteyin ya da el arabası kullanın.",
+     "Temizlik kimyasallarını yalnızca etiketinde yazan şekilde kullanın, farklı ürünleri birbirine karıştırmayın ve başka bir kaba boşaltmayın.",
+     "Yanık, kesik ya da kayma gibi her kazayı ve az kalan olayı, küçük de olsa, sorumluya bildirin.",
+     "Görev tanımınızın dışında kalan makine ve alana girmeyin; ayrıntı için \"Görev, yetki ve alan sınırları talimatı\"."
+   ],
+   "yasak": [
+     "Islak elle elektrikli makineye, prize ya da fişe dokunmak.",
+     "Sıcak kabı, yolu kapatan ya da kalabalık bir yerde taşımak.",
+     "Acil çıkışı ve yangın söndürücünün önünü kasa, koli ya da araçla kapatmak.",
+     "Koruyucu kapağı çıkarılmış ya da arızalı makineyi kullanmak."
+   ],
+   "kkd": "Kaymaz iş ayakkabısı; sıcak yüzeyle çalışırken ısıya dayanıklı eldiven ya da tutuş bezi; bulaşık ve kimyasalda su geçirmez eldiven; gerektiğinde önlük ve gözlük.",
+   "sorumlu": "Mutfak sorumlusu alanı vardiya başında kontrol eder, eksikleri giderir; çalışan bu talimata uyar, kazaları ve tehlikeli durumları bildirir."
+ },
+ {
+   "id": "sicakyag",
+   "ad": "Sıcak yağ ve fritöz kullanma talimatı",
+   "kat": "Mutfak",
+   "gorev": [
+     "mutfak"
+   ],
+   "amac": "Fritöz ve kızartma yağından kaynaklanan yanık ve yağ yangını risklerini önlemek.",
+   "kapsam": "Fritöz, tava ya da kızartma ocağı kullanan, yağ filtresi ve temizliği yapan çalışanlar.",
+   "md": [
+     "Kullanmadan önce fritöz ve çevresine bakın; kablo ve fiş sağlam, zemin kuru ve yağ damlası ya da sızıntısı olmamalıdır.",
+     "Yağ kabını, üreticinin gösterdiği seviye çizgisini aşmayacak şekilde doldurun; hem çok az hem çok fazla yağ tehlikelidir.",
+     "Donmuş ürünün buzunu ve ıslak ürünün suyunu, yağa atmadan önce giderin; su sıcak yağda sıçrayarak yanığa neden olur.",
+     "Ürünü sepetle yağa yavaşça ve kendinizden uzaktan bırakın; yağa atlayarak ya da yukarıdan fırlatarak bırakmayın.",
+     "Yağı sürekli kontrol edin; duman çıkarmaya başlayan ya da yanık kokan yağı kullanmayın, sorumluya haber verin.",
+     "Fritöz çalışırken başından ayrılmayın; ayrılmanız gerekiyorsa cihazı kapatın ya da yerinize birini bırakın.",
+     "Yağı değiştirirken ve süzerken cihazın kapalı olduğundan ve yağın yeterince soğuduğundan emin olun; yağı uygun, sağlam ve kapaklı kaba alın, yola ya da gideri dökmeyin.",
+     "Yağ yangınında suya ve hortuma asla yönelmeyin: cihazı kapatın, mümkünse kapakla ya da yangın battaniyesiyle üzerini örtün, yağ yangınına uygun söndürücü varsa onu kullanın; yangın büyürse 112'yi arayın ve herkesi dışarı çıkarın."
+   ],
+   "yasak": [
+     "Yağ yangınına su dökmek.",
+     "Isınmış yağı taşımak ve kullanılmış yağı gidere dökmek.",
+     "Yağı fritöz kapağı açıkken, çalışırken başsız bırakmak.",
+     "Islak ya da buzlu ürünü yağa doğrudan atmak."
+   ],
+   "kkd": "Isıya dayanıklı eldiven ya da tutuş bezi, kol örten önlük, kaymaz ayakkabı, gerektiğinde yüz koruyucu.",
+   "sorumlu": "Mutfak sorumlusu fritöz bakımını, yağ değişimini ve yağ yangınına uygun söndürücünün yerini takip eder; çalışan talimata uyar, arızayı bildirir."
+ },
+ {
+   "id": "ocakizgara",
+   "ad": "Ocak, ızgara ve fırın kullanma talimatı",
+   "kat": "Mutfak",
+   "gorev": [
+     "mutfak"
+   ],
+   "amac": "Ocak, ızgara ve fırın kullanımında yanık, patlama ve yangın risklerini azaltmak.",
+   "kapsam": "Gazlı ya da elektrikli ocak, ızgara, tava ve fırın kullanan çalışanlar.",
+   "md": [
+     "Kullanmadan önce ocak, ızgara ve fırının çevresine bakın; yanıcı bez, kâğıt, karton ve yağlı malzeme yakında olmamalıdır.",
+     "Gazlı cihazı yakmadan önce gaz kokusu olup olmadığına bakın; koku varsa yakmayın (gaz kokusu talimatına bakın).",
+     "Ocağı, kullanılmayan gözün kapalı olduğundan emin olarak yakın; yanma düzgün değilse ya da alev dalgalanıyorsa durdurun ve sorumluya bildirin.",
+     "Tencere ve tavanın sapını, başkasının çarpmayacağı şekilde içe doğru çevirin.",
+     "Cihazın havalandırma ve davlumbaz sistemlerini açık tutun; yağlı filtreler dolmadan temizlenmelidir.",
+     "Çalışan ocak, ızgara ve fırının başından uzun süre ayrılmayın; ayrılmanız gerekirse kapatın ya da birine devredin.",
+     "Fırını açarken yüzünüzü ve gövdenizi kapaktan uzak tutun; sıcak hava ve buhar çıkabilir. Sıcak tepsiyi ısıya dayanıklı eldivenle çıkarın.",
+     "Vardiya sonunda tüm cihazları ve gaz vanasını kapatın, gaz tüpü varsa vanasının kapalı olduğunu kontrol edin.",
+     "Cihazlarda arıza, sızıntı ya da olağan dışı ses görürseniz kullanmayı bırakın, uyarı levhası koyun ve sorumluya haber verin."
+   ],
+   "yasak": [
+     "Gaz kokusu varken ocak, çakmak ya da kibrit yakmak.",
+     "Cihazın üzerine ya da çevresine yanıcı malzeme koymak.",
+     "Çalışırken cihazın gaz bağlantısını ya da hortumunu kendi başına sökmek.",
+     "Cihazı ıslak elle ya da ıslak zeminde elektrik bağlantısına dokunarak kullanmak."
+   ],
+   "kkd": "Isıya dayanıklı eldiven ya da tutuş bezi, kapalı ve kaymaz ayakkabı, gerekirse önlük.",
+   "sorumlu": "Mutfak sorumlusu cihaz bakımını, davlumbaz temizliğini ve gaz tesisatının yetkili kişilerce kontrolünü takip eder; çalışan talimata uyar."
+ },
+ {
+   "id": "gazkokusu",
+   "ad": "Gaz kokusu ve gaz tüpü güvenliği talimatı",
+   "kat": "Acil durum",
+   "gorev": ["mutfak", "teknik"],
+   "amac": "Gaz kaçağı ve tüp kullanımından doğabilecek patlama ve yangını önlemek, kaçak durumunda doğru davranışı bilmek.",
+   "kapsam": "Doğal gaz ya da tüp gaz bulunan mutfak, kafe ve kazan dairesinde çalışan veya bulunan herkes.",
+   "md": [
+     "Gaz kokusu alırsanız hemen ocağı, cihazları ve gaz vanasını kapatın.",
+     "Ateş yakmayın; kibrit, çakmak ve ocak kullanmayın; elektrik düğmesini açıp kapatmayın, zil ve telefonu aynı ortamda kullanmayın, vantilatör çalıştırmayın.",
+     "Pencere ve kapıları açarak ortamı havalandırın.",
+     "Çalışanları ve müşterileri dışarıya, güvenli yere çıkarın; sorumluya ve yetkili gaz dağıtım firmasına dışarıdan haber verin, tehlike büyükse 112'yi arayın.",
+     "Gaz tüpünü, üretici ve yetkili servisin gösterdiği şekilde, dik, sağlam, sıcaktan ve ateşten uzak durumda tutun; tüpü yatırmayın.",
+     "Tüp bağlantısını ve hortumu kullanmadan önce eksik, çatlak, yıpranma ya da koku açısından kontrol edin; sızıntıyı sabunlu su ile arayın, kibrit ve çakmakla aramayın.",
+     "Tüp değişimini yalnızca bu konuda bilgilendirilmiş ve yetkilendirilmiş kişi yapar; boş ve dolu tüpleri ayrı ve havadar bir yerde saklayın.",
+     "Doğal gaz tesisatı ve cihaz bakımı yalnızca yetkili kişilerce yapılır."
+   ],
+   "yasak": [
+     "Gaz kaçağını kibrit ya da çakmakla aramak.",
+     "Tüp ya da gaz hortumunu çatlak, yıpranmış ya da süresi geçmiş haliyle kullanmak.",
+     "Tüpü ısı kaynağının yanında, tahliye yolunda ya da kapalı, havasız dolapta tutmak.",
+     "Gaz tesisatına yetkisiz müdahale etmek."
+   ],
+   "kkd": "Normal koşullarda gerekmez; tüp taşırken iş eldiveni ve koruyucu ayakkabı.",
+   "sorumlu": "İşveren ya da vekili gaz tesisatının ve cihazların yetkili kişilerce kontrolünü, vanaların yerinin işaretlenmesini ve acil durum numaralarının görünür yerde bulunmasını sağlar; çalışan bu talimata uyar."
+ },
+ {
+   "id": "mutfakbicak",
+   "ad": "Mutfakta bıçak ve dilimleme makinesi kullanma talimatı",
+   "kat": "Mutfak",
+   "gorev": [
+     "mutfak"
+   ],
+   "amac": "Bıçak, döner bıçağı ve dilimleme/kıyma makinelerinden doğan kesik ve uzuv yaralanması risklerini önlemek.",
+   "kapsam": "Mutfakta bıçak, et ve sebze dilimleme makinesi, kıyma makinesi ve döner bıçağı kullanan çalışanlar.",
+   "md": [
+     "Yalnızca bu makine ve bıçağı kullanması için eğitim almış kişi çalıştırır.",
+     "Makineyi çalıştırmadan önce koruyucu kapak ve emniyet düzeneğinin yerinde ve sağlam olduğunu kontrol edin; eksikse kullanmayın.",
+     "Makineyi temizlemeden, bıçağı değiştirmeden ya da sıkışmayı gidermeden önce kapatın ve fişini çekin; bıçağın tam durmasını bekleyin.",
+     "Ürünü makineye iterken eliniz yerine itme aparatını kullanın; ürünün son kısmını elle bastırmayın.",
+     "Bıçağı kesme tahtasının üzerinde, ıslak ve kaygan olmayan sabit bir yüzeyde kullanın; tahtanın altına ıslak bez koyarak kaymasını önleyin.",
+     "Düşen bıçağı tutmaya çalışmayın, geri çekilin ve düşmesine izin verin.",
+     "Bıçağı taşırken ucunu aşağı ve vücudunuzdan uzağa doğru tutun; yere ya da önünüzdeki kişiye doğrultmayın.",
+     "Kesici aleti temizlerken bıçağın kesmeyen sırtından başlayın ve bulaşık suyunda bırakmayın; bıçağı yerine ya da bıçaklığına koyun.",
+     "Kesik ya da yaralanmada temiz bir bezle baskı uygulayın ve sorumluya bildirin; kanama durmuyorsa 112'yi arayın."
+   ],
+   "yasak": [
+     "Makine çalışırken koruyucu kapağı açmak ya da çıkarmak.",
+     "Makine çalışırken elle ürün itmek, temizlemek ya da sıkışmayı gidermek.",
+     "Eğitimi olmayan kişinin makineyi kullanması.",
+     "Bıçağı yere atmak ya da elde tutarak başka bir işe geçmek."
+   ],
+   "kkd": "Kesilmeye dayanıklı eldiven (tezgâhta tutan elde), kapalı ve kaymaz ayakkabı; makine temizliğinde su geçirmez eldiven.",
+   "sorumlu": "Mutfak sorumlusu makine eğitimini, bakımını ve koruyucu kapakların yerinde olmasını sağlar; çalışan talimata uyar."
+ },
+ {
+   "id": "kayma",
+   "ad": "Islak zemin, kayma ve düşmeyi önleme talimatı",
+   "kat": "Genel",
+   "gorev": [
+     "hepsi"
+   ],
+   "amac": "Islak, yağlı ya da dağınık zeminden doğan kayma, takılma ve düşme yaralanmalarını önlemek.",
+   "kapsam": "Mağaza, mutfak, depo ve ortak alanlarda çalışan, temizlik yapan ve geçiş yapan herkes.",
+   "md": [
+     "Yola çıkarken zemine bakın; ıslak, yağlı ya da kaygan bir yer görürseniz üstünden geçmeyin, etrafından dolaşın ya da temizleyin.",
+     "Döküntüyü fark eden kişi, ilgisi olmasa da, ya hemen siler ya da temizlenene kadar başında bekler ve sorumluya haber verir.",
+     "Silme ve paspas yaparken uyarı levhasını ıslak alanın hem başlangıcına hem sonuna koyun, işi bitince kaldırın; paspasın zemini kuruturken geride ıslak bırakmamasına dikkat edin.",
+     "Yağmurlu havada girişteki paspası ve zemini sık kontrol edin; ıslak ayakkabı zemini kayganlaştırır.",
+     "Geçiş yollarını, merdiven başını ve acil çıkışı koli, kablo, hortum ve çöp torbasıyla kapatmayın.",
+     "Kabloları geçiş yolunda sarkıtmayın; zorunluysa kablo koruyucuyla sabitleyin ya da yola paralel yerleştirin.",
+     "Uygun, kaymaz tabanlı ve kapalı ayakkabı giyin; yüksek topuklu ya da gevşek ayakkabıyla yük taşımayın.",
+     "Koşmayın, telefona bakarak yürümeyin; görüşünüzü kapatan yük taşımayın.",
+     "Düşme, kayma ya da az kalan olayı hemen sorumluya bildirin; kazanın tekrarlanmaması için nedenini birlikte inceleyin."
+   ],
+   "yasak": [
+     "Silinmemiş döküntünün başından, görmezden gelerek geçmek.",
+     "Uyarı levhasız ıslak paspas yapmak.",
+     "Geçiş yolunu ve acil çıkışı koli, kablo ya da malzemeyle kapatmak.",
+     "Kaygan zeminde koşmak."
+   ],
+   "kkd": "Kaymaz tabanlı kapalı ayakkabı; temizlik yapanlar için su geçirmez eldiven.",
+   "sorumlu": "İşveren ya da vekili zeminin kaymaz ve temiz olmasını, uyarı levhalarının bulunmasını ve geçiş yollarının açık kalmasını sağlar; çalışan talimata uyar ve döküntüyü bildirir."
  }
 ]};

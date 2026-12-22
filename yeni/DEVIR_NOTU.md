@@ -550,3 +550,9 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - Bir kurala bağlanan fotoğraf, o kuralın slaytının hemen arkasına "Görüntü · N. kural" slaytı olarak girer (yan yana iki fotoğraf; önce aynı slayta koyma denendi, metin kırpıldığı için vazgeçildi). Bağlanmayanlar yapılacaklardan sonra "Sahadan görüntüler" slaytı.
 - `talimat.js` konu(): "Slayt fotoğrafları (bu cihazda)" bölümü: kural seçimi, alt yazı, çoklu fotoğraf seçimi/çekimi, liste ve silme. Yüz/kişisel veri uyarısı metinde.
 - Test: IndexedDB ekle/listele/sil headless Chrome'da denendi (3000x2000 → 1280x853); 24 talimat + fotoğraflı örnek, yatay A4/telefon/ekranda taşma 0. Dosya seçme penceresi ve telefon kamerası denenmedi.
+
+## v293 · 23.12.2026 — Mutfak / yemek talimatları
+- `talimat.js` GRUP: yeni görev grubu `mutfak` ("Mutfak / yemek": mutfak, aşçı, yemek, fritöz, ocak, ızgara, bulaşık, komi, garson, pasta, pizza, kebap, dürümcü, lokanta, restoran).
+- `talimatveri.js` 6 yeni taslak talimat (kendi cümlelerimle, sayısal sınır yok; yalnız 112 acil numarası): mutfakgorevli, sicakyag (sıcak yağ ve fritöz), ocakizgara (ocak, ızgara, fırın), gazkokusu (gaz kokusu ve tüp güvenliği; görev mutfak+teknik), mutfakbicak (bıçak ve dilimleme makinesi), kayma (ıslak zemin, kayma ve düşme; hepsi). `elletasima` ve `kimyasaltemizlik` görevlerine `mutfak` eklendi. Toplam 30 talimat, 310 slayt; taşma 0.
+- Bunlar TASLAK. Yangın söndürücü türü (yağ yangını), gaz tesisatı kontrol süreleri ve tüp saklama kuralları işyerine ve mevzuata göre uzman tarafından kontrol edilmelidir; sayısal süre/mesafe bilerek yazılmadı.
+- Gıda hijyeni (HACCP) kapsam dışıdır; iş sağlığı ve güvenliği talimatlarıdır.
