@@ -556,3 +556,7 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - `talimatveri.js` 6 yeni taslak talimat (kendi cümlelerimle, sayısal sınır yok; yalnız 112 acil numarası): mutfakgorevli, sicakyag (sıcak yağ ve fritöz), ocakizgara (ocak, ızgara, fırın), gazkokusu (gaz kokusu ve tüp güvenliği; görev mutfak+teknik), mutfakbicak (bıçak ve dilimleme makinesi), kayma (ıslak zemin, kayma ve düşme; hepsi). `elletasima` ve `kimyasaltemizlik` görevlerine `mutfak` eklendi. Toplam 30 talimat, 310 slayt; taşma 0.
 - Bunlar TASLAK. Yangın söndürücü türü (yağ yangını), gaz tesisatı kontrol süreleri ve tüp saklama kuralları işyerine ve mevzuata göre uzman tarafından kontrol edilmelidir; sayısal süre/mesafe bilerek yazılmadı.
 - Gıda hijyeni (HACCP) kapsam dışıdır; iş sağlığı ve güvenliği talimatlarıdır.
+
+## v294 · 23.12.2026 — Mağaza ve acil durum talimatları
+- `talimatveri.js` 5 yeni taslak talimat (kendi cümlelerimle, sayısal sınır yok; yalnız 112): provakabini (prova kabini ve ürün toplama; görev satış+kasa), mankenvitrin (manken giydirme ve vitrin; satış), alarmsokum (güvenlik etiketi ve alarm sökme; satış+kasa), avmacil (AVM içi mağazada acil durum davranışı; hepsi), kazabildirim (kaza, ilk yardım ve olay bildirimi; hepsi). Toplam 35 talimat, 363 slayt, taşma 0.
+- Bunlar TASLAK; AVM tahliye düzeni, kabin kontrolü ve iş kazası bildirim süresi işyeri ve mevzuata göre uzmanca doğrulanmalıdır (süre bilerek yazılmadı).

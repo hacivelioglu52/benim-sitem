@@ -911,5 +911,151 @@ window.TalimatVeri={konular:[
    ],
    "kkd": "Kaymaz tabanlı kapalı ayakkabı; temizlik yapanlar için su geçirmez eldiven.",
    "sorumlu": "İşveren ya da vekili zeminin kaymaz ve temiz olmasını, uyarı levhalarının bulunmasını ve geçiş yollarının açık kalmasını sağlar; çalışan talimata uyar ve döküntüyü bildirir."
+ },
+ {
+   "id": "provakabini",
+   "ad": "Prova kabini ve ürün toplama talimatı",
+   "kat": "Mağaza",
+   "gorev": [
+     "satis",
+     "kasa"
+   ],
+   "amac": "Prova kabininde ve kabin çevresinde müşteri ile çalışanın düşme, takılma ve yaralanma risklerini azaltmak; acil durumda kabinlerin kontrol edilmesini sağlamak.",
+   "kapsam": "Prova kabinini açan, düzenleyen, kabinden ürün toplayan ve müşteriyi karşılayan tüm mağaza çalışanları.",
+   "md": [
+     "Vardiya başında her kabini kontrol edin: zemin kuru ve temiz, ayna ve askı çubuğu sağlam, perde ya da kapı düzgün çalışıyor, ışık yanıyor olmalıdır.",
+     "Kabin içine ürün dışında gereksiz malzeme, koli ve fazla askı koymayın; yerdeki ürün ve askı müşteriyi düşürebilir.",
+     "Kabin çevresinde ve çıkışında geçiş yolunu açık tutun; toplanmış ürün arabasını yolu kapatacak şekilde bırakmayın.",
+     "Askıları toplarken kollarınızın arasında görüşünüzü kapatacak kadar yük taşımayın; gerekirse iki seferde ya da bir arabayla taşıyın.",
+     "Kabinden ürün toplarken kabine girmeden önce seslenin ya da kontrol edin; içinde müşteri varsa perdeyi açmayın.",
+     "Kabin zemini ıslak, kaygan ya da kırık cam, iğne ve toplu iğne gibi keskin madde varsa hemen temizleyin; gerekiyorsa kabini kapalı tutun ve sorumluya haber verin.",
+     "Ayna, askılık ve perde rayı gevşekse ya da sallanıyorsa kullandırmayın; sorumluya bildirin ve onarılana kadar kabini kapatın.",
+     "Çocuklu müşteriyi ve yardıma ihtiyacı olanı, kabin kullanırken yalnız bırakmayın ya da kabine yakın yerde bekleyerek destek olun.",
+     "Acil durum ya da tahliyede, çıkmadan önce kabinleri hızlıca kontrol edip içerideki müşterileri çıkışa yönlendirin; tehlikeli bir yere girmeyin, kabin kapılarını kilitlemeyin.",
+     "Kabin çevresinde şüpheli bir durum ya da hırsızlık şüphesi görürseniz müşteriyle tartışmayın, sorumluya ve güvenliğe haber verin."
+   ],
+   "yasak": [
+     "Kabinin içini ya da önünü koliyle ve araçla kapatmak.",
+     "Kabin kapısını ya da perdesini içeriden kilitli bırakmak.",
+     "Müşteri içindeyken kabine girmek ya da perdeyi açmak.",
+     "Arızalı ayna ya da askılığı kullanıma açık bırakmak."
+   ],
+   "kkd": "Normal koşullarda gerekmez; kaymaz tabanlı kapalı ayakkabı önerilir.",
+   "sorumlu": "Mağaza sorumlusu kabinlerin günlük kontrolünü ve arızaların giderilmesini sağlar; çalışan talimata uyar ve eksikleri bildirir."
+ },
+ {
+   "id": "mankenvitrin",
+   "ad": "Manken giydirme ve vitrin düzenleme talimatı",
+   "kat": "Mağaza",
+   "gorev": [
+     "satis"
+   ],
+   "amac": "Manken giydirme, vitrin ve ürün sergileme işlerinde devrilme, ezilme, kesilme ve düşme risklerini azaltmak.",
+   "kapsam": "Manken giydiren, vitrin ve reyon düzenleyen, süsleme ve ışıklandırma yapan mağaza çalışanları.",
+   "md": [
+     "Mankeni giydirmeden önce sabit olup olmadığına bakın; sabit olmayan mankeni devrilmeyecek şekilde, sağlam bir zeminde ve gerekirse ikinci bir kişiyle tutarak çalışın.",
+     "Mankeni taşırken bacak, kol ve gövdeyi sıkıca kavrayın; kolu ya da başı çıkarırken parmaklarınızın ayrılan parçaların arasında kalmamasına dikkat edin.",
+     "Ağır ya da büyük mankeni tek başınıza kaldırmayın, yardım isteyin; yüksekteki mankeni ya da ürünü sabit ve sağlam bir basamakla çalışarak indirin.",
+     "Toplu iğne, ataç ve iğneyi tek bir kutuda tutun; ağzınızda ya da giysinizde taşımayın, kullandıktan sonra yerde bırakmayın.",
+     "Vitrin camı ve aynayı, kenar ve köşelerini kontrol ederek kullanın; çatlak ya da kırık cam varsa vitrini kapatın ve sorumluya bildirin.",
+     "Vitrin içinde çalışırken zemindeki kablo, süs ve ürünü toplayın; çıkışın ve geçiş yolunun açık olduğundan emin olun.",
+     "Vitrin ışığına ve spota dokunmadan önce ampulün soğumasını bekleyin; sıcak ampulü ve spotu elleyerek ayarlamayın. Elektrik bağlantılarını ıslak elle ya da ıslak bezle silerek temizlemeyin.",
+     "Yüksek bir yerde (vitrin üstü, raf tepesi) çalışırken portatif merdiveni talimata uygun kullanın; masa, sandalye ya da koli üzerine çıkmayın.",
+     "Kaldırma, itme ve çekme işlerinde bel ve sırtınızı zorlamayın; \"Elle taşıma ve kaldırma talimatı\"na uyun."
+   ],
+   "yasak": [
+     "Sabit olmayan mankeni yalnız başına, dengesiz zeminde taşımak ya da bırakmak.",
+     "Sandalye, koli ya da masa üzerine çıkarak yüksekte çalışmak.",
+     "Toplu iğne ve iğneyi ağızda ya da giysi üzerinde taşımak.",
+     "Sıcak spot ya da ampulü elle ayarlamak."
+   ],
+   "kkd": "Gerektiğinde iş eldiveni (cam ve keskin kenar için), kaymaz kapalı ayakkabı.",
+   "sorumlu": "Mağaza sorumlusu vitrin düzenini, mankenlerin sabitliğini ve sağlam basamak ya da merdiven bulunmasını sağlar; çalışan talimata uyar."
+ },
+ {
+   "id": "alarmsokum",
+   "ad": "Güvenlik etiketi ve alarm sökme talimatı",
+   "kat": "Mağaza",
+   "gorev": [
+     "satis",
+     "kasa"
+   ],
+   "amac": "Ürünlerden alarm etiketi, iğneli etiket ve güvenlik aparatı sökerken kesik, batma ve mürekkep teması risklerini önlemek.",
+   "kapsam": "Kasada ya da satış alanında ürünlerden güvenlik etiketi ve alarm aparatı söken tüm çalışanlar.",
+   "md": [
+     "Etiketi yalnızca mağazanın verdiği sökme aygıtıyla ve kendisi için tasarlandığı şekilde sökün; çatal, makas ya da bıçakla zorlamayın.",
+     "Sökücüyü sabit bir tezgâhta ve ürünü tutan elinizin sökücü ile iğnenin önüne gelmeyeceği şekilde kullanın; iğnenin ucunu kendinizden ve başkasından uzağa tutun.",
+     "Ürünü sökerken elinizi ya da parmağınızı etiketin arkasına koymayın; zorlayarak çekmeyin, gerekiyorsa sorumluya sorun.",
+     "Sökülen iğne ve etiketi, kasanın yanındaki kapaklı kutuda toplayın; masada, ceplerde ve yerde bırakmayın.",
+     "Mıknatıslı sökücüyü kredi kartı, telefon ve saat gibi cihazlardan uzak tutun. Kalp pili ya da benzeri tıbbi cihaz kullanan çalışan, sökücüyü kullanmadan önce sorumlusuna ve hekimine danışsın.",
+     "Mürekkepli etiketi yalnızca sökme aygıtıyla açın; zorlayarak ya da elle koparmayın, mürekkep ürüne ve elinize bulaşabilir. Cildinize bulaşırsa su ve sabunla yıkayın; göze ya da ağza gelirse bol suyla yıkayıp sorumluya bildirin.",
+     "Kasada ya da yakınında bir şey sökülemez ya da bozulmuşsa sökücüyü kullanmayı bırakın, sorumluya bildirin.",
+     "Müşteri ile tartışma çıkarsa tartışmayın, sakin kalın ve sorumluya haber verin."
+   ],
+   "yasak": [
+     "Etiketi makas, bıçak ya da başka sivri aletle zorlayarak çıkarmak.",
+     "Sökülmüş iğneyi masada, ceplerde ya da yerde bırakmak.",
+     "Sökücüyü çocukların ya da müşterilerin erişebileceği yerde bırakmak.",
+     "Mürekkepli etiketi müşterinin ya da başkasının yüzüne yakın açmak."
+   ],
+   "kkd": "Gerektiğinde kesilmeye ve batmaya dayanıklı eldiven.",
+   "sorumlu": "Mağaza sorumlusu sökme aygıtlarının bakımını, kapaklı atık kutusunu ve çalışan eğitimini sağlar; çalışan talimata uyar."
+ },
+ {
+   "id": "avmacil",
+   "ad": "AVM içi mağazada acil durum davranış talimatı",
+   "kat": "Acil durum",
+   "gorev": [
+     "hepsi"
+   ],
+   "amac": "AVM içinde yer alan mağazada yangın, deprem ya da tahliye gibi durumlarda çalışanın ve müşterinin doğru ve hızlı hareket etmesini sağlamak.",
+   "kapsam": "AVM içinde bulunan mağazada çalışan, görev yapan ve bulunan herkes.",
+   "md": [
+     "Mağazanın acil çıkışlarını, AVM'nin yönlendirme levhalarını ve toplanma alanını önceden öğrenin; AVM yönetiminin ve acil durum planının gösterdiği yolu izleyin.",
+     "AVM'nin alarm ya da anonsunu duyduğunuzda işinizi bırakın, sakin kalın ve acil durum ekibinin ya da sorumlunun yönlendirmesini izleyin.",
+     "Müşterilere sakin ve net bir şekilde en yakın güvenli çıkışı gösterin; koşmadan, itişmeden çıkmalarını sağlayın.",
+     "Prova kabinleri, depo ve yan odalar dahil mağazayı hızlıca kontrol edin; içeride kalan olmadığından emin olun. Kendinizi tehlikeye atmayın, yangın ya da duman varsa kontrolden vazgeçin.",
+     "Asansörü kullanmayın; yalnızca acil çıkış ve merdiveni kullanın.",
+     "Değerli eşyayı, parayı ya da kişisel eşyayı toplamak için zaman kaybetmeyin; önce insanların çıkmasını sağlayın.",
+     "Toplanma alanında kendi mağazanızın çalışanlarını sayın, eksik varsa sorumluya ve AVM görevlisine bildirin.",
+     "Mağaza sorumlusu, AVM yönetimi ile tahliye ve tatbikat koordinasyonunu kurar; mağaza acil durum ekiplerinin ve AVM ekiplerinin görev paylaşımı önceden bilinir.",
+     "Yangın ve duman tespitinde 112'yi ve AVM güvenliğini aramaktan çekinmeyin; küçük bir başlangıç yangınında yalnızca eğitimliyseniz ve kendinizi tehlikeye atmıyorsanız söndürücü kullanın."
+   ],
+   "yasak": [
+     "Asansör kullanarak tahliye olmak.",
+     "Acil çıkışı kilitli, kapalı ya da önü kapalı bırakmak.",
+     "Müşteriyi ya da çalışanı geride bırakıp yalnız çıkmak.",
+     "Eşyayı almak için tahliye yolunda oyalanmak."
+   ],
+   "kkd": "Gerekmez.",
+   "sorumlu": "İşveren ya da vekili AVM yönetimi ile acil durum koordinasyonunu kurar, tahliye planını ve yönlendirme levhalarını görünür tutar, destek elemanlarını eğitir; çalışan talimata uyar."
+ },
+ {
+   "id": "kazabildirim",
+   "ad": "Kaza, ilk yardım ve olay bildirim talimatı",
+   "kat": "Acil durum",
+   "gorev": [
+     "hepsi"
+   ],
+   "amac": "Yaralanma ve olay olduğunda doğru ilk müdahaleyi yapmak ve olayı eksiksiz bildirmek.",
+   "kapsam": "İşyerinde çalışan, ziyaret eden ya da bulunan herkes.",
+   "md": [
+     "İlk yardım çantasının yerini ve ilk yardımcı olarak görevlendirilen kişilerin kim olduğunu bilin; çanta kolay ulaşılır yerde ve içi eksiksiz olmalıdır.",
+     "Bir yaralanma olduğunda önce kendi güvenliğinizi sağlayın: tehlike devam ediyorsa (elektrik, yangın, düşen yük) önce kaynağı kesin ya da yaralıyı güvenle uzaklaştırın, kendinizi tehlikeye atmayın.",
+     "Durumu sorumluya ve ilk yardımcıya hemen bildirin; ciddi yaralanma, bilinç kaybı, ağır kanama, yanık ya da solunum güçlüğünde derhal 112'yi arayın.",
+     "Eğitimli değilseniz yaralıyı gereksiz yere hareket ettirmeyin; ilk yardımcı ya da sağlık ekibi gelene kadar yanında kalın, onu rahat ve sakin tutun.",
+     "Küçük kesik ve yanıkta temiz ve uygun malzemeyle ilk bakımı yapın, ilk yardım çantasından kullanılan malzemeyi sorumluya bildirin.",
+     "Her yaralanmayı, az kalan olayı ve maddi hasarı, küçük de olsa, sorumluya bildirin; kim, nerede, ne zaman, nasıl ve ne olduğu kısa notla yazılır.",
+     "İş kazası, yasal süre içinde ve usulüne uygun biçimde işveren tarafından ilgili kuruma bildirilir; çalışan bu konuda sorumluya bilgi ve yardım sağlar.",
+     "Kazanın nedeni sorumlu ile birlikte incelenir; tekrarlanmaması için düzeltici önlem alınır ve ilgili çalışanlara anlatılır."
+   ],
+   "yasak": [
+     "Yaralanmayı ya da olayı gizlemek ya da bildirmemek.",
+     "Eğitimsiz olarak yaralıya ilaç vermek ya da yarayı kendi yöntemleriyle tedavi etmek.",
+     "İlk yardım çantasının yerini kilitli ya da ulaşılamaz bırakmak.",
+     "Tehlike sürerken yaralıya kendini tehlikeye atarak müdahale etmeye çalışmak."
+   ],
+   "kkd": "İlk yardım uygularken eldiven.",
+   "sorumlu": "İşveren ya da vekili ilk yardım malzemesini ve görevlendirilmiş ilk yardımcıyı bulundurur, kazaları kayıt altına alır ve yasal süre içinde bildirir; çalışan olayı gecikmeden bildirir."
  }
 ]};
