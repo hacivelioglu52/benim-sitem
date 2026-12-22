@@ -61,6 +61,11 @@ window.Talimat=(function(){
     if(k.sorumlu){ ana.appendChild(E('h2',null,'Sorumluluk')); ana.appendChild(E('p',null,k.sorumlu)); }
     var li=E('label','form-alan'); li.appendChild(E('span',null,'İşyeri / mağaza adı (yazdırmada başlığa gelir)')); var iy=document.createElement('input'); iy.type='text'; if(on) iy.value=on.isim; li.appendChild(iy); ana.appendChild(li);
     var b=E('button','btn primary','A4 yazdır (imza listesiyle)'); b.type='button'; b.addEventListener('click',function(){ yazdir(k,iy.value.trim(),on?on.kisiler:[]); }); ana.appendChild(b);
+    if(window.TalimatSlayt){
+      ana.appendChild(E('p','not','Aynı talimatı eğitim slaytı olarak da kullanabilirsiniz: personele hatırlatma ve kısa eğitim. Slayt, talimat metninden otomatik çıkar; metni değiştirirseniz slayt da değişir.'));
+      var bs=E('button','btn primary','Slayt olarak göster (eğitim)'); bs.type='button'; bs.addEventListener('click',function(){ window.TalimatSlayt.ac(k,iy.value.trim(),on?on.kisiler:[]); }); ana.appendChild(bs);
+      var bp=E('button','btn','Slayt PDF (yatay A4)'); bp.type='button'; bp.addEventListener('click',function(){ window.TalimatSlayt.pdf(k,iy.value.trim(),on?on.kisiler:[]); }); ana.appendChild(bp);
+    }
   }
   function yazdir(k,iy,kisiler){ kisiler=kisiler||[];
     var w=window.open('','_blank'); if(!w){ alert('Açılır pencereye izin ver.'); return; }

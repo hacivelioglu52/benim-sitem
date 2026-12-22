@@ -537,3 +537,10 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - Tatbikat notu (`evrak.js` `tatbikatNot`, anahtar `kigu-tatnot-v1`, yedeğe girer): belge ayrıntı penceresinde açıklama, "AVM yönetimine yazılı başvuru yapıldı" işareti ve tarih. Not satırda görünür ama uyarıyı kaldırmaz (AVM'de tatbikat yapılamıyor; yönetmeliğe aykırı işlem yapılmaz, AVM yönetimine yazılı başvuru yapılır).
 - Eski uygulama (index.html v234) kuralları değişmedi; iki uygulamanın sayıları artık plan ve tatbikat için farklı çıkabilir.
 - Test: `node` ile 14 durum denendi (Aralık/Ocak sınırları, gelecek yıl dosyası, tatbikat 90 gün ve yıldönümü).
+
+## v291 · 23.12.2026 — Talimattan eğitim slaytı
+- Yeni `talimatslayt.js` (`window.TalimatSlayt`): talimat verisinden (amaç, kapsam, md, yasak, kkd, sorumlu) otomatik slayt üretir; hiçbir şey kaydedilmez. Slayt türleri: kapak, amaç/kapsam, yapılacaklar (3-4 madde/slayt), yasaklar (kırmızı), KKD+sorumluluk, "Hatırlayalım" (genel tartışma soruları; maddelerden türetilmiş değildir), katılım (şube seçiliyse personel adları).
+- `ac(k,isim,kisiler)`: tam ekran gösteri (ok tuşları, boşluk, kaydırma, Geri/İleri, Tam ekran, Kapat). `pdf(k,isim,kisiler)`: yatay A4, her slayt bir sayfa (yazdırma penceresi). `kur()` saf işlev.
+- `talimat.js` konu(): "Slayt olarak göster (eğitim)" ve "Slayt PDF (yatay A4)" düğmeleri.
+- Test: 24 talimat → 250 slayt, yatay A4 / telefon dikey / 1280x720 ekranda taşma 0 (headless Chrome ile `.sl-ic` scrollHeight ölçüldü); kasiyer ve site bahçe PDF'i Chrome'da 10 ve 15 sayfa. Tarayıcıda düğmelerin tıklanması (ac/kapat/Tam ekran) denenmedi.
+- Fotoğraf eklenmedi; görsellik renk şeritleri ve simgelerle. İstenirse slayta fotoğraf alanı eklenebilir. PPTX üretilmedi (karar: önce uygulama içi gösteri + PDF).
