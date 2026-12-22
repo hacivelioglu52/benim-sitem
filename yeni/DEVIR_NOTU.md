@@ -544,3 +544,9 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - `talimat.js` konu(): "Slayt olarak göster (eğitim)" ve "Slayt PDF (yatay A4)" düğmeleri.
 - Test: 24 talimat → 250 slayt, yatay A4 / telefon dikey / 1280x720 ekranda taşma 0 (headless Chrome ile `.sl-ic` scrollHeight ölçüldü); kasiyer ve site bahçe PDF'i Chrome'da 10 ve 15 sayfa. Tarayıcıda düğmelerin tıklanması (ac/kapat/Tam ekran) denenmedi.
 - Fotoğraf eklenmedi; görsellik renk şeritleri ve simgelerle. İstenirse slayta fotoğraf alanı eklenebilir. PPTX üretilmedi (karar: önce uygulama içi gösteri + PDF).
+
+## v292 · 23.12.2026 — Slaytlara fotoğraf
+- `talimatslayt.js`: fotoğraflar yalnız cihazda, IndexedDB `kigu-talfoto` (talimat başına, en uzun kenar 1280 px JPEG %80'e küçültülür). `liste/ekle/sil`. Yedeğe GİRMEZ (yedek.js'e eklenmedi); tarayıcı verisi silinirse gider.
+- Bir kurala bağlanan fotoğraf, o kuralın slaytının hemen arkasına "Görüntü · N. kural" slaytı olarak girer (yan yana iki fotoğraf; önce aynı slayta koyma denendi, metin kırpıldığı için vazgeçildi). Bağlanmayanlar yapılacaklardan sonra "Sahadan görüntüler" slaytı.
+- `talimat.js` konu(): "Slayt fotoğrafları (bu cihazda)" bölümü: kural seçimi, alt yazı, çoklu fotoğraf seçimi/çekimi, liste ve silme. Yüz/kişisel veri uyarısı metinde.
+- Test: IndexedDB ekle/listele/sil headless Chrome'da denendi (3000x2000 → 1280x853); 24 talimat + fotoğraflı örnek, yatay A4/telefon/ekranda taşma 0. Dosya seçme penceresi ve telefon kamerası denenmedi.
