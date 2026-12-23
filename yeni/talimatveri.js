@@ -138,7 +138,7 @@ window.TalimatVeri={konular:[
   "amac": "Başlangıç aşamasındaki yangınlara doğru ve güvenli müdahale etmek.",
   "kapsam": "İşyerindeki tüm çalışanlar.",
   "md": [
-   "Yangını fark edince önce alarmı verin, 110 ile itfaiyeyi arayın ve başkalarını uyarın.",
+   "Yangını fark edince önce alarmı verin, 112'yi arayın ve başkalarını uyarın.",
    "Yangın başlangıç aşamasındaysa, kendi güvenliğiniz tehlikede değilse ve çıkış yolunuz arkanızda açıksa söndürücüyü yerinden alın.",
    "Rüzgâr varsa arkanıza alın; yangına yaklaşık iki üç metreye kadar yaklaşın.",
    "Güvenlik pimini çekin.",

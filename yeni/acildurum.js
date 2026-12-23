@@ -57,7 +57,7 @@ window.AcilDurum=(function(){
     'Ofis':{faaliyet:'Ofis / büro faaliyetleri',kapali:['mutfak','soygun','kimyasal']},
     'Yemekhane / mutfak':{faaliyet:'Yemek ve mutfak hizmetleri',kapali:['soygun','asansor']}
   };
-  var SABIT=[['112','Acil çağrı merkezi'],['110','İtfaiye'],['155','Polis imdat'],['156','Jandarma'],['114','Ulusal zehir danışma'],['122','AFAD'],['186','Elektrik arıza'],['187','Doğal gaz acil'],['185','Su arıza']];
+  var SABIT=[['112','Acil çağrı merkezi (itfaiye, ambulans, polis, jandarma, AFAD)'],['114','Ulusal zehir danışma'],['186','Elektrik arıza'],['187','Doğal gaz acil'],['185','Su arıza']];
 
   function coz(ham){ var o=null; try{ o=ham?JSON.parse(ham):null; }catch(e){} if(!o||typeof o.y!=='object'||!o.y) o={v:1,y:{}}; return o; }
   function oku(){ return coz(localStorage.getItem(ANAHTAR)); }

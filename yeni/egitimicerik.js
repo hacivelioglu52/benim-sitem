@@ -17,13 +17,13 @@ window.EgitimIcerik=(function(){
   {id:'yangin',ad:'Yangın ve tahliye',tur:'tahliye',kim:'Tüm çalışanlar, acil durum ekipleri',sl:[
     ['Yangın nedir','Yangın için yanıcı madde, oksijen ve ısı birlikte gerekir.\nBunlardan biri kesilirse yangın söner.'],
     ['Önlem','Elektrik prizlerine aşırı yük bindirmeyin.\nYanıcı maddeleri ısı kaynağından uzak tutun.\nYangın söndürücü ve çıkış önü kapanmasın.'],
-    ['Yangın çıkarsa','1. Alarmı verin.\n2. 110\'u arayın.\n3. Küçükse ve eğitiminiz varsa söndürücü kullanın.\n4. Büyükse kendinizi kurtarın.'],
+    ['Yangın çıkarsa','1. Alarmı verin.\n2. 112\'yi arayın.\n3. Küçükse ve eğitiminiz varsa söndürücü kullanın.\n4. Büyükse kendinizi kurtarın.'],
     ['Söndürücü kullanımı','Pimi çekin, hortumu ateşin tabanına doğrultun, kolu sıkın, sağa sola süpürün.\nRüzgârı arkanıza alın.'],
     ['Tahliye','Acil çıkış levhalarını izleyin.\nKoşmayın, itmeyin, geri dönmeyin.\nToplanma alanında ekip sorumlusuna yoklama verin.'],
     ['Acil durum ekipleri','Söndürme, kurtarma, koruma ve ilk yardım ekipleri görevlendirilir.\nEkip üyeleri adlarını ve görevlerini bilmelidir.']],
    q:[['Yangın için hangisi gerekmez?',['Yanıcı madde','Oksijen','Su'],2],
       ['Tahliyede ne yapılmaz?',['Çıkış levhası izlenir','Geri dönülür','Toplanma alanına gidilir'],1],
-      ['Yangın ihbar numarası?',['110','112','155'],0],
+      ['Yangın ihbar numarası?',['112','110','155'],0],
       ['Söndürücü ateşin neresine tutulur?',['Alevin üstüne','Tabanına','Duvara'],1]]},
   {id:'isaret',ad:'Güvenlik işaretleri',tur:'isaret',kim:'Tüm çalışanlar',sl:[
     ['Neden işaret','İşaretler tehlikeyi, yasağı ve çıkışı hızlıca anlatır.'],
