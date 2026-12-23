@@ -598,3 +598,5 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v307 — SÜRÜM ETİKETİ: index.html'deki <span id=appver> metni her sürümde elle güncellenmeli (güncelleme düğmesi bu metni karşılaştırır). v290-v306'da unutulmuştu; etiket 289'da kalmıştı.
 
 ## v308 — animasyon karakterine KKD parçaları (p-baret, p-gozluk, p-yelek, p-eldiven; token {{kisi:sinif:#renk:bgye}}), hazır 'KKD takmadan çalışılmaz' animasyonu. Etiket 308.
+
+## v309 — resimli/videolu animasyon: sayfa altında editör (başlık, 2-8 adım: metin, afiş, tip, görsel/video), IndexedDB 'kigu-anim-medya' (yedeğe GİRMEZ, cihazda kalır), görseller 1280 px'e küçülür, video olduğu gibi. Oynatıcı: afiş, alt yazı, ses, özet kartı aynı. 'Görsel istemini kopyala' başka yapay zekaya yapıştırılacak istem verir. Etiket 309.
