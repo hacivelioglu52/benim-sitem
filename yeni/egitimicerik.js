@@ -98,6 +98,16 @@ window.EgitimIcerik=(function(){
     }); }
     sf.addEventListener('change',ciz); ciz();
     ana.appendChild(E('p','not','Hazır içerik genel bilgidir. Firmaya özel risk için eğitimi veren uzman kontrol eder.'));
+    var SL=window.SlaytListe||[];
+    if(SL.length){
+      [['egitim','PowerPoint eğitim slaytları'],['talimat','PowerPoint talimat slaytları']].forEach(function(x){
+        var L=SL.filter(function(y){ return y.tur===x[0]; }); if(!L.length) return;
+        var d=E('details','kutu'); d.appendChild(E('summary',null,x[1]+' ('+L.length+') · indir'));
+        var u=E('ul'); L.forEach(function(y){ var li=E('li'), a=E('a',null,y.ad); a.href='slayt/'+y.f; a.setAttribute('download',''); li.appendChild(a); u.appendChild(li); }); d.appendChild(u);
+        ana.appendChild(d);
+      });
+      ana.appendChild(E('p','not','Slaytlar fotoğrafsızdır; PowerPoint\'te düzenlenir. Fotoğraflı gösteri için talimat sayfasındaki "Slayt olarak göster" kullanılır.'));
+    }
   }
 
   function yazdir(k){

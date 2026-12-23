@@ -578,3 +578,5 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v297 — tatbikat formuna Word formundaki bölümler eklendi (ekipler, katılım sayıları, saatler, koordinasyon, eksik/düzeltici faaliyet).
 
 ## v298 — 'Çalışan sayısı ve tehlike sınıfı' alanı şubeden dolar.
+
+## v299 — PowerPoint slaytları: slayt/ klasörü (18 eğitim + 35 talimat, fotoğrafsız), slaytliste.js, Eğitim içerikleri sayfasında 'indir' listeleri. Üretim betikleri depoda yok (python-pptx ile üretildi); talimat metni değişirse yeniden üretilmeli.
