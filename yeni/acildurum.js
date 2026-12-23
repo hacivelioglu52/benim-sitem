@@ -76,7 +76,7 @@ window.AcilDurum=(function(){
     UI.sayfa('Acil durum planı taslağı','Mağaza için: '+ad+'. Bilgileri şubede kontrol edip düzeltin; onay sizdedir.',[['Şube evrakları','#evrak/'+enc(fid)+'/'+enc(sube||'~')]]);
     var recs=(V.lk&&V.lk.byUnit[yer])||[], kisiler=((V.kisiler||{})[yer]||[]).filter(function(x){ return x&&x.ad; });
     var info=(sube?(F.sbi||{})[sube]:F.info)||{};
-    function K(){ var o=oku(); if(!o.y[yer]){ o.y[yer]=bos({sgk:info.sgk,adres:recs[0]&&recs[0].adres,sinif:recs[0]&&/çok/i.test(recs[0].tehlike||'')?'Çok tehlikeli':(recs[0]&&/az/i.test(recs[0].tehlike||'')?'Az tehlikeli':(recs[0]?'Tehlikeli':null))}); } return o; }
+    function K(){ var o=oku(); if(!o.y[yer]){ o.y[yer]=bos({sgk:info.sgk,adres:recs[0]&&recs[0].adres,sinif:recs[0]&&/çok/i.test(recs[0].tehlike||'')?'Çok tehlikeli':(recs[0]&&/az/i.test(recs[0].tehlike||'')?'Az tehlikeli':(recs[0]?'Tehlikeli':null))}); } var kk=o.y[yer]; if(window.Bilgi&&!(kk.isveren&&kk.igu&&kk.adres)){ var bb=window.Bilgi.al(UI,fid,sube||''); if(!kk.adres&&bb.adres) kk.adres=bb.adres; if(!kk.isveren&&bb.isveren) kk.isveren=bb.isveren; if(!kk.igu&&bb.igu) kk.igu=bb.igu; } return o; }
     function kaydet(o){ try{ yaz(o); durum.textContent=''; }catch(e){ durum.textContent=e.message; } }
     var durum=E('p','not'); durum.setAttribute('role','status');
     ana.appendChild(E('p','bilgi','Bu bir taslaktır. Metinler genel öneridir; işyerinin durumuna göre siz kontrol edip düzeltirsiniz. Kayıtlar yalnızca bu cihazda tutulur. Hukuki bir belge değildir; plan, İşyerlerinde Acil Durumlar Hakkında Yönetmelik\'e göre işyerinin durumuna uygun hazırlanmalıdır.'));
@@ -104,6 +104,7 @@ window.AcilDurum=(function(){
     function gecYaz(){ var g=gecerlilik(iT.value,sS.value); gec.textContent=g?'Azami yenileme tarihi: '+g+' (yönetmelikte '+SINIF[sS.value]+' yıl). Çalışan sayısı kayıtlı: '+kisiler.length+'.':''; }
     function ust(){ var o=K(), k=o.y[yer]; k.tarih=iT.value; k.sinif=sS.value; k.sgk=iG.value.trim(); k.faaliyet=iF.value.trim(); k.adres=iA.value.trim(); k.isveren=iI.value.trim(); k.igu=iU.value.trim(); k.toplanma=iTo.value.trim(); k.hastane=iH.value.trim(); k.yonetim=iY.value.trim(); k.ek=iE.value.trim(); kaydet(o); gecYaz(); }
     [iT,sS,iG,iF,iA,iI,iU,iTo,iH,iY,iE].forEach(function(e){ e.addEventListener('change',ust); }); gecYaz();
+    [iA,iI,iU].forEach(function(e){ e.addEventListener('change',function(){ if(window.Bilgi){ var ms=window.Bilgi.esitle(UI,fid,sube||'',{adres:iA.value,isveren:iI.value,igu:iU.value},null); if(ms) durum.textContent=ms; } }); });
 
     var b2=bolum('2. Planda yer alacak acil durumlar',false); b2.appendChild(E('p','not','Şubede geçerli olmayanların işaretini kaldırın. Her birinin tanım, önlem ve eylem metni PDF\'e girer.'));
     TURLER.forEach(function(t){ var l=E('label','alt-alan'), c=document.createElement('input'); c.type='checkbox'; c.checked=sec(k0,t[0]); c.addEventListener('change',function(){ var o=K(); o.y[yer].secili[t[0]]=c.checked; kaydet(o); }); l.appendChild(c); l.appendChild(E('span',null,' '+t[1])); b2.appendChild(l); });

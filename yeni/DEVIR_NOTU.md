@@ -566,3 +566,11 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - Düzeltilen: yangın ihbarı için eski "110" kaldırıldı, 112'ye çevrildi (talimatveri yangintupu, egitimicerik yangın adımı ve sınav sorusu, acildurum.js telefon listesi: 110/155/156/122 satırları çıkarıldı, 112 açıklaması genişletildi). Gerekçe: acil çağrı numaraları 112'de birleştirildi (Temmuz 2021). acildurum.js içindeki senaryo metinlerinde "155'i ya da 112'yi arayın" ifadeleri duruyor; 155 hâlâ yönlendirme yapıyor olabilir, doğrulanmadı.
 - Düzeltilen: `kigu-siklik` (elle yazılan ziyaret sıklığı) yedeğe girmiyordu, eklendi.
 - Bilinen / bırakılan: `kigu-talfoto` (slayt fotoğrafları), `kigu-foto` yedekte yok (bilinçli). sw.js içindeki bazı `?v=` numaraları eski (191, 271...) — zararsız (ignoreSearch). Eski uygulama (kök index.html v234) kuralları güncellenmedi. Gerçek Teksen verisiyle deneme yapılmadı.
+
+## v296 — şube bilgisi tek merkez (bilgi.js)
+- `Bilgi.al(UI,fid,sube)`: adres/çalışan sayısı önce Teksen kaydı, yoksa şube ortak bilgisi (kigu-sube-v1), firma kaydı, personel listesi. İşveren/uzman/hekim/alan: şube ortak bilgisi.
+- `Bilgi.esitle(...)`: formda farklı değer yazılırsa "şube bilgisi güncellensin mi?" (Ortak.yaz). Teksen'le farkta yalnız uyarı; Teksen'e yazılmaz.
+- Depo formları: yeni etiketler (İşyeri adresi, Çalışan sayısı, İşyeri alanı (m²), İşveren / vekili, İş güvenliği uzmanı, İşyeri hekimi) şubeden dolar; PDF al'da karşılaştırılır. b-tatbikat bu alanları içerir.
+- acildurum.js: adres/işveren/uzman boşsa Bilgi'den dolar; değişince esitle.
+- tatbikat.js: kalan "110 aranır" → 112.
+- Test: node (Bilgi) + headless Chrome (tohumlu firma, Teksen kaydı, form doldurma, PDF al).

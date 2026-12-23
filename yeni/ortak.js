@@ -100,5 +100,5 @@ window.Ortak=(function(){
     },'dugme ana');
     ciz(); sayac();
   }
-  return {sayfa:sayfa,ANAHTAR:ANAHTAR,coz:coz,oku:oku,al:al,birlestir:birlestir,durumYazi:durumYazi,say:say,adres:adres,yerler:yerler,ALAN:ALAN};
+  return {sayfa:sayfa,yaz:yaz,ANAHTAR:ANAHTAR,coz:coz,oku:oku,al:al,birlestir:birlestir,durumYazi:durumYazi,say:say,adres:adres,yerler:yerler,ALAN:ALAN};
 })();
