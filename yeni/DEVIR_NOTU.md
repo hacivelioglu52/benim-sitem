@@ -588,3 +588,5 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v302 — animasyonlara ekran yazıları: üstte kısa afiş (kırmızı/yeşil/mavi), sahnede etiketler, bitişte 'Hatırlayalım' özeti.
 
 ## v303 — animasyon yükleme: JSON dosyası (kigu-anim-ek, yedeğe dahil), süzgeç (script/href/url/olay kodu atılır). Rehber: isg-kutuphane/animasyon-rehber.md + animasyon-ornek.json.
+
+## v304 — animasyon sayfasında 'Başka yapay zekaya animasyon hazırlat': konu yaz, Metni kopyala (kural+örnek hazır istem), cevabı yapıştır, Cevabı ekle.
