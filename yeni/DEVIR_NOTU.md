@@ -580,3 +580,5 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v298 — 'Çalışan sayısı ve tehlike sınıfı' alanı şubeden dolar.
 
 ## v299 — PowerPoint slaytları: slayt/ klasörü (18 eğitim + 35 talimat, fotoğrafsız), slaytliste.js, Eğitim içerikleri sayfasında 'indir' listeleri. Üretim betikleri depoda yok (python-pptx ile üretildi); talimat metni değişirse yeniden üretilmeli.
+
+## v300 — animasyon.js: 5 kısa SVG/CSS animasyon (kayma, yangın söndürücü, deprem, doğru kaldırma, acil çıkış). Rota #animasyon[/N], Eğitim sayfasında kutu. Ses yok, internet gerekmez. Yeni animasyon eklemek için A dizisine {ad,renk,adim,svg,css} eklenir.
