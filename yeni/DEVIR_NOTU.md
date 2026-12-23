@@ -574,3 +574,5 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - acildurum.js: adres/işveren/uzman boşsa Bilgi'den dolar; değişince esitle.
 - tatbikat.js: kalan "110 aranır" → 112.
 - Test: node (Bilgi) + headless Chrome (tohumlu firma, Teksen kaydı, form doldurma, PDF al).
+
+## v297 — tatbikat formuna Word formundaki bölümler eklendi (ekipler, katılım sayıları, saatler, koordinasyon, eksik/düzeltici faaliyet).

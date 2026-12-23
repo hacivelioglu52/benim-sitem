@@ -87,13 +87,14 @@ window.Tatbikat=(function(){
     s.yerKey=yk; s.yerAd=Y.ad; return s;
   }
   /* Depo formunun alan adlarıyla dolu harita döndürür */
+  var EKIP_SATIR='Söndürme ekibi: …\nKoruma ekibi: …\nKurtarma / tahliye ekibi: …\nİlkyardım ekibi: …\nAcil durum sorumlusu: …';
   function hazir(fa,mg,tr,kisiler,tur,yerOv){
     var s=senaryo(tur||'yangin',mg,fa,yerOv), kl=(kisiler||[]).filter(function(k){ return k&&k.ad; });
     return {'Firma adı':fa,'Mağaza adı':mg,'Tarih':tr,'Tatbikat türü':s.tur,'Tatbikat tarihi':tr,
       'Tatbikat saati (başlama - bitiş) ve süre':s.sure,'Tatbikatın amacı ve hedefi':s.amac,'Tatbikat senaryosu':s.senaryo,
       'Tatbikat yeri / toplanma yeri':s.yer,'Tatbikatı yönetecek kişi (ad soyad)':'',
       'Katılanlar ve görevleri (ad soyad - görev)':kl.length?kl.map(function(k){ return k.ad+' - '+(k.gorev||'…'); }).join('\n'):'',
-      'Katılımcı sayısı':kl.length?String(kl.length):'','Tahliye süresi':'… dakika … saniye',
+      'Acil durum ekipleri ve görevlileri':EKIP_SATIR,'Katılımcı sayısı':kl.length?String(kl.length):'','Katılan müşteri / ziyaretçi sayısı':'','Yardım gerektiren kişi sayısı (engelli, yaşlı, gebe vb.)':'','Alarm / anons saati':'','Tahliyenin başladığı saat':'','Yoklamanın tamamlandığı saat':'','Tahliye süresi':'… dakika … saniye','AVM / bina yönetimi ile koordinasyon (yazı tarihi, görüşülen kişi)':s.koor,'Tespit edilen eksikler ve düzeltici faaliyet (eksik - düzeltme - sorumlu - termin)':'1) … - … - … - …\n2) … - … - … - …',
       'Haberli mi (önceden duyuruldu / habersiz)':'Önceden duyuruldu',
       'Kullanılan ekipman (söndürücü, alarm, megafon vb.)':s.ekip,'Tatbikat izlenim ve değerlendirmesi':s.deg,
       'Tatbikat sonucu ve öneriler (eksikler, düzeltici faaliyet)':SON,
