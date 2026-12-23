@@ -586,3 +586,5 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v301 — animasyonlar: yeni karakter (yürüme animasyonu), mağaza arka planı, ilerleme çubuğu; ses: cihazın Türkçe sesiyle anlatım (speechSynthesis) + WebAudio efektleri (alarm, kayma, fıs, sarsıntı...). Oynat'a basınca başlar (ses için dokunuş gerekir); Türkçe ses yoksa efekt+yazı ile 4,2 sn/adım.
 
 ## v302 — animasyonlara ekran yazıları: üstte kısa afiş (kırmızı/yeşil/mavi), sahnede etiketler, bitişte 'Hatırlayalım' özeti.
+
+## v303 — animasyon yükleme: JSON dosyası (kigu-anim-ek, yedeğe dahil), süzgeç (script/href/url/olay kodu atılır). Rehber: isg-kutuphane/animasyon-rehber.md + animasyon-ornek.json.

@@ -120,13 +120,54 @@ window.Animasyon=(function(){
     git(0);
     window.addEventListener('hashchange',function h(){ dur(); oyna=false; window.removeEventListener('hashchange',h); });
   }
+  /* ---- Dışarıdan yüklenen animasyonlar (başka yapay zekada hazırlanıp JSON olarak eklenir) ---- */
+  var EKK='kigu-anim-ek';
+  function ekOku(){ try{ var v=JSON.parse(localStorage.getItem(EKK)||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+  function ekYaz(L){ localStorage.setItem(EKK,JSON.stringify(L)); }
+  function temizSvg(src){ /* script, foreignObject, olay işleyicileri ve dış bağlantılar atılır */
+    var d=new DOMParser().parseFromString('<svg xmlns="'+NS+'">'+src+'</svg>','image/svg+xml');
+    if(d.getElementsByTagName('parsererror').length) throw new Error('SVG okunamadı (geçersiz XML).');
+    var kok=d.documentElement, yasak=/^(script|foreignobject|iframe|object|embed|audio|video|image|a|animate|set|use)$/i;
+    (function gez(n){ Array.prototype.slice.call(n.childNodes).forEach(function(c){ if(c.nodeType!==1) return; if(yasak.test(c.localName)){ n.removeChild(c); return; } Array.prototype.slice.call(c.attributes).forEach(function(a){ if(/^on/i.test(a.name)||/javascript:|data:|url\(\s*['"]?https?:/i.test(a.value)||/^(xlink:)?href$/i.test(a.name)) c.removeAttribute(a.name); }); gez(c); }); })(kok);
+    return new XMLSerializer().serializeToString(kok).replace(/^<svg[^>]*>|<\/svg>$/g,'');
+  }
+  function temizCss(c){ if(/@import|expression\s*\(|javascript:|<\/?style|url\(/i.test(c)) throw new Error('CSS içinde izin verilmeyen ifade var (@import, url(...) vb.).'); return c; }
+  function dogrula(o,k){
+    var ad=String(o.ad||'').slice(0,80); if(!ad) throw new Error((k+1)+'. animasyonda "ad" yok.');
+    if(!Array.isArray(o.adim)||o.adim.length<2||o.adim.length>10) throw new Error(ad+': "adim" 2-10 metinlik liste olmalı.');
+    var n=o.adim.length, ST=function(x){ return String(x==null?'':x).slice(0,300); };
+    var svg=String(o.svg||'').replace(/\{\{kisi:([a-zA-Z0-9_-]{1,20})(?::(#[0-9a-fA-F]{6}))?\}\}/g,function(m,c,r){ return kisi(c,r); });
+    if(!svg) throw new Error(ad+': "svg" boş.');
+    var r={ad:ST(ad),adim:o.adim.map(ST),svg:temizSvg(svg),css:temizCss(String(o.css||'')),ek:true};
+    if(Array.isArray(o.etiket)) r.etiket=o.etiket.slice(0,n).map(function(x){ return ST(x).slice(0,40); });
+    if(Array.isArray(o.tip)) r.tip=o.tip.slice(0,n).map(function(x){ return /^[udb]$/.test(x)?x:'b'; });
+    if(Array.isArray(o.yuru)) r.yuru=o.yuru.slice(0,n).map(Boolean);
+    if(Array.isArray(o.fx)) r.fx=o.fx.slice(0,n).map(function(x){ return FX[x]?x:null; });
+    if(Array.isArray(o.ozet)) r.ozet=o.ozet.slice(0,5).map(ST);
+    if(Array.isArray(o.notlar)) r.notlar=o.notlar.slice(0,n).map(function(a){ return (Array.isArray(a)?a:[]).slice(0,4).map(function(q){ return [+q[0]||0,+q[1]||0,ST(q[2]).slice(0,30),/^#[0-9a-fA-F]{6}$/.test(q[3])?q[3]:'#222']; }); });
+    return r;
+  }
+  function ekle(metin){
+    var o=JSON.parse(metin), L=Array.isArray(o)?o:(o.animasyonlar||[o]); if(!L.length) throw new Error('Dosyada animasyon yok.');
+    var yeni=L.map(dogrula), mev=ekOku().filter(function(x){ return !yeni.some(function(y){ return y.ad===x.ad; }); });
+    ekYaz(mev.concat(yeni)); return yeni.length;
+  }
+  function hepsi(){ return A.concat(ekOku()); }
+
   function sayfa(UI,id){
-    var E=UI.E, ana=document.getElementById('ana');
-    var a=id!=null&&id!==''?A[+id]:null; if(a){ ciz(UI,a); return; }
+    var E=UI.E, ana=document.getElementById('ana'), H=hepsi();
+    var a=id!=null&&id!==''?H[+id]:null; if(a){ ciz(UI,a); return; }
     UI.sayfa('Kısa animasyonlar','Çalışanlara hatırlatma için 20 saniyelik görsel anlatımlar.',[['Eğitim','#egitim']]);
     var g=E('div','ana-izgara'); ana.appendChild(g);
-    A.forEach(function(x,k){ var l=E('a','ana-kart'); l.href='#animasyon/'+k; l.appendChild(E('b',null,x.ad)); l.appendChild(E('span',null,x.adim.length+' adım · otomatik oynar')); g.appendChild(l); });
+    H.forEach(function(x,k){ var l=E('a','ana-kart'); l.href='#animasyon/'+k; l.appendChild(E('b',null,x.ad)); l.appendChild(E('span',null,x.adim.length+' adım'+(x.ek?' · yüklenen':' · hazır'))); g.appendChild(l); });
     ana.appendChild(E('p','not','Telefonu ekran yansıtmayla ya da büyük ekranla işbaşı eğitiminde kullanabilirsiniz.'));
+    var kt=E('details','kutu'); kt.appendChild(E('summary',null,'Animasyon dosyası yükle / sil'));
+    kt.appendChild(E('p','not','Başka bir yapay zekada hazırlanan animasyon (JSON) buradan eklenir. Hazırlama kuralları: isg-kutuphane/animasyon-rehber.md. Dosya güvenlik için süzülür: script, dış bağlantı ve olay kodu atılır.'));
+    var fi=document.createElement('input'); fi.type='file'; fi.accept='.json,application/json,text/plain'; var dm=E('div','not',''); 
+    fi.addEventListener('change',function(){ var f=fi.files&&fi.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ try{ var n=ekle(String(r.result)); dm.textContent=n+' animasyon eklendi.'; setTimeout(function(){ sayfa(UI,''); },700); }catch(e){ dm.textContent='Eklenemedi: '+e.message; } }; r.readAsText(f); });
+    kt.appendChild(fi); kt.appendChild(dm);
+    var ek=ekOku(); if(ek.length){ var b=E('button','dugme-kucuk','Yüklenen animasyonların hepsini sil ('+ek.length+')'); b.type='button'; b.addEventListener('click',function(){ if(confirm('Yüklenen animasyonlar silinsin mi? Hazır olanlar kalır.')){ ekYaz([]); sayfa(UI,''); } }); kt.appendChild(b); }
+    ana.appendChild(kt);
   }
-  return {sayfa:sayfa,liste:A};
+  return {sayfa:sayfa,liste:A,ekle:ekle,hepsi:hepsi};
 })();
