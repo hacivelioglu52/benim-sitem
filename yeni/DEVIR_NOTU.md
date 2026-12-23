@@ -584,3 +584,5 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v300 — animasyon.js: 5 kısa SVG/CSS animasyon (kayma, yangın söndürücü, deprem, doğru kaldırma, acil çıkış). Rota #animasyon[/N], Eğitim sayfasında kutu. Ses yok, internet gerekmez. Yeni animasyon eklemek için A dizisine {ad,renk,adim,svg,css} eklenir.
 
 ## v301 — animasyonlar: yeni karakter (yürüme animasyonu), mağaza arka planı, ilerleme çubuğu; ses: cihazın Türkçe sesiyle anlatım (speechSynthesis) + WebAudio efektleri (alarm, kayma, fıs, sarsıntı...). Oynat'a basınca başlar (ses için dokunuş gerekir); Türkçe ses yoksa efekt+yazı ile 4,2 sn/adım.
+
+## v302 — animasyonlara ekran yazıları: üstte kısa afiş (kırmızı/yeşil/mavi), sahnede etiketler, bitişte 'Hatırlayalım' özeti.

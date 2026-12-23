@@ -2,7 +2,7 @@
    Genel bilgi amaçlıdır; firmaya özel kural yerine geçmez. */
 window.Animasyon=(function(){
   var NS='http://www.w3.org/2000/svg';
-  var YURU='.y .bacS{animation:bs .5s infinite alternate ease-in-out}.y .bacG{animation:bg .5s infinite alternate ease-in-out}.y .kolS{animation:bg .5s infinite alternate ease-in-out}.y .kolG{animation:bs .5s infinite alternate ease-in-out}@keyframes bs{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}@keyframes bg{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}.ani .ilerleme{height:6px;background:#dfe9f2;border-radius:3px;margin:8px 0}.ani .ilerleme i{display:block;height:100%;background:#0b4f8a;border-radius:3px;transition:width .5s}';
+  var YURU='.y .bacS{animation:bs .5s infinite alternate ease-in-out}.y .bacG{animation:bg .5s infinite alternate ease-in-out}.y .kolS{animation:bg .5s infinite alternate ease-in-out}.y .kolG{animation:bs .5s infinite alternate ease-in-out}@keyframes bs{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}@keyframes bg{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}.ani .sahne{position:relative}.ani .afis{position:absolute;left:8px;right:8px;top:8px;text-align:center;font-weight:800;font-size:1.25rem;letter-spacing:.3px;color:#fff;border-radius:10px;padding:7px 10px;animation:pop .5s ease-out;box-shadow:0 3px 10px rgba(0,0,0,.2)}.ani .afis.u{background:#c62828}.ani .afis.d{background:#2e7d32}.ani .afis.b{background:#0b4f8a}@keyframes pop{0%{transform:scale(.6) translateY(-12px);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}.ani .ozet{position:absolute;inset:0;background:rgba(11,79,138,.94);color:#fff;border-radius:12px;display:flex;flex-direction:column;justify-content:center;padding:18px 22px;gap:10px;animation:pop .5s ease-out}.ani .ozet b{font-size:1.3rem}.ani .ozet div{font-size:1.15rem}.ani svg .not text{font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.ani svg .not{animation:fade .6s ease-out}@keyframes fade{from{opacity:0}to{opacity:1}}.ani .ilerleme{height:6px;background:#dfe9f2;border-radius:3px;margin:8px 0}.ani .ilerleme i{display:block;height:100%;background:#0b4f8a;border-radius:3px;transition:width .5s}';
   /* Ses: konuşma (cihazın Türkçe sesi) + WebAudio ile üretilen efektler; dosya gerekmez */
   var AC=null;
   function ac(){ try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} return AC; }
@@ -39,7 +39,7 @@ window.Animasyon=(function(){
   var RAF='<g opacity=".55"><rect x="8" y="96" width="70" height="104" fill="#b0bec5"/><rect x="8" y="126" width="70" height="4" fill="#78909c"/><rect x="8" y="160" width="70" height="4" fill="#78909c"/><rect x="16" y="104" width="14" height="22" fill="#ef9a9a"/><rect x="36" y="108" width="14" height="18" fill="#90caf9"/><rect x="18" y="138" width="18" height="22" fill="#fff59d"/><rect x="48" y="140" width="20" height="20" fill="#a5d6a7"/></g>';
   var YER='<rect x="0" y="200" width="400" height="40" fill="#cfd8dc"/><line x1="0" y1="200" x2="400" y2="200" stroke="#78909c" stroke-width="2"/>';
   var A=[
-  {ad:'Islak zeminde kayma',fx:[null,'kay','sur','tamam'],yuru:[true,false,true,false],renk:'#0b4f8a',adim:[
+  {ad:'Islak zeminde kayma',etiket:['DİKKAT: ISLAK ZEMİN','KAYDI!','HEMEN SİL','LEVHA KOY'],tip:['u','u','d','d'],notlar:[[[200,172,'ıslak zemin','#0b4f8a']],[[215,150,'yaralanma riski','#b00020']],[[190,150,'silin','#1b7a3d']],[[300,140,'kaygan zemin levhası','#b58100']]],ozet:['Islak zemini hemen silin','Silemiyorsanız levha koyun','Amirinize bildirin'],fx:[null,'kay','sur','tamam'],yuru:[true,false,true,false],renk:'#0b4f8a',adim:[
     'Zemin ıslak ve uyarı yok. Fark edilmezse kayma olur.',
     'Kayan kişi düşer; kalça, bel ve el bileği yaralanabilir.',
     'Doğrusu: dökülen sıvıyı hemen silin.',
@@ -50,7 +50,7 @@ window.Animasyon=(function(){
     '<g class="levha"><polygon points="0,-58 26,-12 -26,-12" fill="#ffd600" stroke="#222" stroke-width="3"/><text x="0" y="-22" text-anchor="middle" font-size="22" font-weight="bold">!</text><line x1="0" y1="-12" x2="0" y2="0" stroke="#222" stroke-width="3"/></g>'+
     '<text class="isaret" x="200" y="60" text-anchor="middle" font-size="46">⚠️</text>',
    css:'.kisiA{transform:translate(40px,200px);transition:transform 1.8s linear}.s0 .kisiA{transform:translate(150px,200px)}.s1 .kisiA{transform:translate(215px,200px) rotate(-85deg)}.s2 .kisiA,.s3 .kisiA{transform:translate(90px,200px)}.paspas{transform:translate(110px,200px);opacity:0;transition:opacity .6s}.s2 .paspas{opacity:1;animation:sil 1s ease-in-out 3 alternate}@keyframes sil{from{transform:translate(110px,200px)}to{transform:translate(160px,200px)}}.su{transition:opacity 1s}.s2 .su,.s3 .su{opacity:0}.levha{transform:translate(300px,200px);opacity:0;transition:opacity .6s}.s3 .levha{opacity:1}.isaret{opacity:0;transition:opacity .4s}.s0 .isaret,.s1 .isaret{opacity:1}.s2 .isaret,.s3 .isaret{opacity:0}'},
-  {ad:'Yangın söndürücü: çek, nişan al, sık, süpür',fx:['alarm','pim','tik','fis'],yuru:[false,false,true,false],renk:'#b00020',adim:[
+  {ad:'Yangın söndürücü: çek, nişan al, sık, süpür',etiket:['112 + ALARM','1. ÇEK','2. NİŞAN AL','3-4. SIK + SÜPÜR'],tip:['u','d','d','d'],notlar:[[[330,100,'küçük yangın','#b00020'],[75,105,'çıkış arkanda','#0b4f8a']],[[215,150,'emniyet pimi','#b58100']],[[330,100,'alevin KÖKÜNE','#b00020']],[[300,140,'yandan yana','#1b7a3d']]],ozet:['Önce alarm ve 112','Çek, nişan al, sık, süpür','Yangın büyürse tahliye olun'],fx:['alarm','pim','tik','fis'],yuru:[false,false,true,false],renk:'#b00020',adim:[
     'Önce alarm verin ve 112\'yi arayın. Yangın küçükse ve çıkışınız arkanızdaysa müdahale edebilirsiniz.',
     '1. Çekin: söndürücünün emniyet pimini çekin.',
     '2. Nişan alın: hortumu alevin üstüne değil köküne doğrultun.',
@@ -60,7 +60,7 @@ window.Animasyon=(function(){
     '<g class="sondurucu"><rect x="-9" y="-30" width="18" height="30" rx="5" fill="#d32f2f"/><rect x="-5" y="-38" width="10" height="9" fill="#555"/><circle class="pim" cx="9" cy="-36" r="4" fill="none" stroke="#fbc02d" stroke-width="2.5"/></g>'+
     '<g class="kopuk"><circle cx="0" cy="0" r="6" fill="#e3f2fd"/><circle cx="14" cy="-8" r="8" fill="#e3f2fd"/><circle cx="30" cy="-2" r="7" fill="#e3f2fd"/><circle cx="48" cy="-6" r="9" fill="#e3f2fd"/></g>',
    css:'.alev{transform:translate(330px,200px) scale(1);transform-origin:0 0;transition:transform 2s}.alev{animation:titre .5s infinite alternate}@keyframes titre{from{opacity:.85}to{opacity:1}}.s3 .alev{transform:translate(330px,200px) scale(.05)}.kisiB{transform:translate(120px,200px)}.s2 .kisiB,.s3 .kisiB{transform:translate(170px,200px);transition:transform 1.2s}.sondurucu{transform:translate(150px,200px);transition:transform 1s}.s2 .sondurucu,.s3 .sondurucu{transform:translate(206px,170px) rotate(-30deg)}.pim{transition:transform .8s,opacity .8s}.s1 .pim,.s2 .pim,.s3 .pim{transform:translate(18px,-14px);opacity:0}.kopuk{opacity:0;transform:translate(232px,150px)}.s3 .kopuk{opacity:1;animation:yay 1.6s ease-in-out infinite alternate}@keyframes yay{from{transform:translate(232px,150px)}to{transform:translate(232px,172px)}}'},
-  {ad:'Deprem: çök, kapan, tutun',fx:['sars','sars','sars','tamam'],yuru:[false,false,false,true],renk:'#b58100',adim:[
+  {ad:'Deprem: çök, kapan, tutun',etiket:['SARSINTI!','ÇÖK','KAPAN + TUTUN','TAHLİYE'],tip:['u','d','d','d'],notlar:[[[90,140,'camdan uzak dur','#b00020']],[[200,120,'çök','#b58100']],[[200,120,'baş ve boynu koru','#1b7a3d']],[[290,120,'asansör YOK','#b00020']]],ozet:['Çök, kapan, tutun','Asansör kullanmayın','Toplanma alanında yoklama'],fx:['sars','sars','sars','tamam'],yuru:[false,false,false,true],renk:'#b58100',adim:[
     'Çalışırken sarsıntı başlar.',
     'ÇÖK: hemen yere çömelin. Cam, raf ve vitrinden uzak durun.',
     'KAPAN ve TUTUN: başınızı ve boynunuzu koruyun, sağlam masanın altında tutunun.',
@@ -68,7 +68,7 @@ window.Animasyon=(function(){
    svg:YER+'<g class="bina"><rect x="20" y="40" width="360" height="160" fill="#eceff1" stroke="#90a4ae" stroke-width="3"/><rect x="40" y="60" width="50" height="60" fill="#bbdefb" stroke="#555"/><rect x="310" y="60" width="50" height="60" fill="#bbdefb" stroke="#555"/><rect x="150" y="150" width="100" height="10" fill="#8d6e63"/><rect x="156" y="160" width="8" height="40" fill="#8d6e63"/><rect x="236" y="160" width="8" height="40" fill="#8d6e63"/><rect x="330" y="150" width="40" height="50" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2"/><text x="350" y="146" text-anchor="middle" font-size="11" fill="#2e7d32" font-weight="bold">ÇIKIŞ</text></g>'+
     '<g class="kisiC">'+kisi('k1')+'</g>',
    css:'.bina{transform-origin:200px 200px}.s0 .bina,.s1 .bina,.s2 .bina{animation:salla .25s infinite alternate}@keyframes salla{from{transform:translateX(-4px)}to{transform:translateX(4px)}}.kisiC{transform:translate(120px,200px);transition:transform 1.4s,opacity .4s}.s1 .kisiC{transform:translate(200px,200px) scale(1,.7)}.s2 .kisiC{transform:translate(200px,200px) scale(1,.55)}.s3 .kisiC{transform:translate(350px,200px)}'},
-  {ad:'Doğru kaldırma: bel yerine bacak',fx:['hata','tamam','tik','tamam'],yuru:[false,false,false,false],renk:'#1b7a3d',adim:[
+  {ad:'Doğru kaldırma: bel yerine bacak',etiket:['YANLIŞ: BEL','DOĞRU: DİZ','YÜKÜ YAKIN TUT','YARDIM İSTE'],tip:['u','d','d','b'],notlar:[[[205,125,'bel zorlanır','#b00020']],[[215,115,'sırt dik','#1b7a3d']],[[260,135,'vücuda yakın','#1b7a3d']],[[200,125,'ağırsa yardım / el arabası','#0b4f8a']]],ozet:['Dizden bükülün, sırt dik','Yükü vücuda yakın tutun','Ağırsa yardım isteyin'],fx:['hata','tamam','tik','tamam'],yuru:[false,false,false,false],renk:'#1b7a3d',adim:[
     'Yanlış: dizler dik, bel öne eğik. Bel ve omurga zorlanır.',
     'Doğru: yüke yaklaşın, dizlerinizden bükülün, sırtınız dik kalsın.',
     'Yükü vücuda yakın tutun ve bacaklarınızla kalkın.',
@@ -76,7 +76,7 @@ window.Animasyon=(function(){
    svg:YER+'<rect class="kutu" x="-22" y="-34" width="44" height="34" fill="#c69c6d" stroke="#6d4c41" stroke-width="2"/>'+
     '<g class="kisiD">'+kisi('k1')+'</g><text class="ok" x="200" y="60" text-anchor="middle" font-size="56">❌</text><text class="tamam" x="200" y="60" text-anchor="middle" font-size="56">✅</text>',
    css:'.kutu{transform:translate(250px,200px);transition:transform 1.4s}.kisiD{transform:translate(200px,200px);transform-origin:0 0;transition:transform 1.2s}.kisiD .govde{transition:all 1s}.s0 .kisiD{transform:translate(205px,200px) rotate(0)}.s0 .kisiD .govde{transform:rotate(40deg);transform-origin:0px -22px}.s0 .kisiD .basG{transform:translate(24px,-50px)}.s1 .kisiD{transform:translate(215px,200px) scale(1,.75)}.s2 .kisiD,.s3 .kisiD{transform:translate(215px,200px)}.s2 .kutu,.s3 .kutu{transform:translate(236px,170px)}.s3 .kutu{transform:translate(236px,170px)}.ok,.tamam{opacity:0;transition:opacity .4s}.s0 .ok{opacity:1}.s1 .tamam,.s2 .tamam,.s3 .tamam{opacity:1}'},
-  {ad:'Acil çıkış yolu açık kalmalı',fx:[null,'alarm','sur','tamam'],yuru:[false,true,false,true],renk:'#0b4f8a',adim:[
+  {ad:'Acil çıkış yolu açık kalmalı',etiket:['ÇIKIŞ KAPALI!','ALARM!','YOLU AÇ','ÇIKIŞ AÇIK'],tip:['u','u','d','d'],notlar:[[[285,100,'koli engeli','#b00020']],[[180,100,'çıkamıyor','#b00020']],[[200,125,'her zaman boş','#1b7a3d']],[[200,125,'toplanma alanına','#1b7a3d']]],ozet:['Çıkış yolu her zaman boş','Koli ve palet koymayın','Alarmda sakin ve hızlı çıkın'],fx:[null,'alarm','sur','tamam'],yuru:[false,true,false,true],renk:'#0b4f8a',adim:[
     'Acil çıkış önüne koli ve palet konmuş. Alarmda çıkış kapanır.',
     'Alarm çalar; çıkış yolu kapalı olduğu için kişiler çıkamaz.',
     'Doğrusu: kolileri hemen kaldırın; çıkış yolu her zaman boş kalmalı.',
@@ -92,18 +92,19 @@ window.Animasyon=(function(){
     var kutu=E('div','kutu'); kutu.style.cssText='padding:10px';
     var st=document.createElement('style'); st.textContent=YURU+A0.css+'.ani svg{width:100%;height:auto;background:linear-gradient(#eaf4fb,#f7fbff);border-radius:12px;border:1px solid #d0dde8}.ani .alt{font-size:1.15rem;line-height:1.45;min-height:4.5em;padding:6px 4px}.ani .dugme{display:flex;gap:8px;flex-wrap:wrap}.ani svg *{transition-timing-function:ease-in-out}'; kutu.appendChild(st);
     var w=E('div','ani'); kutu.appendChild(w);
-    var sv=document.createElementNS(NS,'svg'); sv.setAttribute('viewBox','0 0 400 240'); sv.setAttribute('role','img'); sv.setAttribute('aria-label',A0.ad); sv.innerHTML=A0.svg; w.appendChild(sv);
-    var ip=E('div','ilerleme'); var ib=E('i'); ip.appendChild(ib); w.appendChild(ip);
+    var sv=document.createElementNS(NS,'svg'); sv.setAttribute('viewBox','0 0 400 240'); sv.setAttribute('role','img'); sv.setAttribute('aria-label',A0.ad); sv.innerHTML=A0.svg+'<g class="not"></g>'; var sh=E('div','sahne'); sh.appendChild(sv); var afis=E('div','afis'); sh.appendChild(afis); w.appendChild(sh);
+    var ozetK=null; var ip=E('div','ilerleme'); var ib=E('i'); ip.appendChild(ib); w.appendChild(ip);
     var alt=E('div','alt'); w.appendChild(alt); var d=E('div','dugme'); w.appendChild(d);
     var n=A0.adim.length, i=0, tm=null, oyna=false, sira=0;
     function canli(){ return document.body.contains(sv); }
-    function git(k){ i=Math.max(0,Math.min(n-1,k)); sv.setAttribute('class','s'+i+(A0.yuru&&A0.yuru[i]?' y':'')); alt.textContent=(i+1)+'/'+n+'  '+A0.adim[i]; ib.style.width=((i+1)/n*100)+'%';
+    function git(k){ i=Math.max(0,Math.min(n-1,k)); sv.setAttribute('class','s'+i+(A0.yuru&&A0.yuru[i]?' y':'')); alt.textContent=(i+1)+'/'+n+'  '+A0.adim[i]; ib.style.width=((i+1)/n*100)+'%'; if(ozetK){ ozetK.remove(); ozetK=null; afis.style.display=''; } if(A0.etiket){ afis.className='afis '+(A0.tip[i]||'b'); afis.textContent=''; void afis.offsetWidth; afis.textContent=A0.etiket[i]; } var ng=sv.querySelector('.not'); if(ng){ ng.textContent=''; (A0.notlar&&A0.notlar[i]||[]).forEach(function(q){ var t=document.createElementNS(NS,'text'); t.setAttribute('x',q[0]); t.setAttribute('y',q[1]); t.setAttribute('text-anchor','middle'); t.setAttribute('font-size','13'); t.setAttribute('fill',q[3]||'#222'); t.textContent=q[2]; ng.appendChild(t); }); }
       var f=A0.fx&&A0.fx[i]; if(SES&&f&&FX[f]) setTimeout(function(){ if(canli()) FX[f](); },300); }
+    function ozetGoster(){ if(!A0.ozet||ozetK) return; ozetK=E('div','ozet'); ozetK.appendChild(E('b',null,'Hatırlayalım')); A0.ozet.forEach(function(x,k){ ozetK.appendChild(E('div',null,(k+1)+'. '+x)); }); afis.style.display='none'; sh.appendChild(ozetK); if(SES) FX.tamam(); }
     function dur(){ clearTimeout(tm); tm=null; sira++; sustur(); }
     function bekle(ms,fn){ clearTimeout(tm); tm=setTimeout(fn,ms); }
     function oynat(){ /* adımı göster, anlat, bitince sonrakine geç */
       if(!oyna||!canli()) return; var s=++sira; git(i);
-      var devam=function(){ if(s!==sira||!oyna||!canli()) return; if(i<n-1){ i++; oynat(); } else { oyna=false; bP.textContent='↻ Tekrar izle'; } };
+      var devam=function(){ if(s!==sira||!oyna||!canli()) return; if(i<n-1){ i++; oynat(); } else { oyna=false; bP.textContent='↻ Tekrar izle'; ozetGoster(); } };
       if(SES){ setTimeout(function(){ if(s!==sira) return; soyle(A0.adim[i],function(ok){ if(s!==sira) return; bekle(ok?900:4200,devam); }); },900); }
       else bekle(4200,devam);
     }
