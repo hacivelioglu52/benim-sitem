@@ -582,3 +582,5 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v299 — PowerPoint slaytları: slayt/ klasörü (18 eğitim + 35 talimat, fotoğrafsız), slaytliste.js, Eğitim içerikleri sayfasında 'indir' listeleri. Üretim betikleri depoda yok (python-pptx ile üretildi); talimat metni değişirse yeniden üretilmeli.
 
 ## v300 — animasyon.js: 5 kısa SVG/CSS animasyon (kayma, yangın söndürücü, deprem, doğru kaldırma, acil çıkış). Rota #animasyon[/N], Eğitim sayfasında kutu. Ses yok, internet gerekmez. Yeni animasyon eklemek için A dizisine {ad,renk,adim,svg,css} eklenir.
+
+## v301 — animasyonlar: yeni karakter (yürüme animasyonu), mağaza arka planı, ilerleme çubuğu; ses: cihazın Türkçe sesiyle anlatım (speechSynthesis) + WebAudio efektleri (alarm, kayma, fıs, sarsıntı...). Oynat'a basınca başlar (ses için dokunuş gerekir); Türkçe ses yoksa efekt+yazı ile 4,2 sn/adım.
