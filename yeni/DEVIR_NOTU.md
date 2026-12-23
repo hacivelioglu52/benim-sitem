@@ -596,3 +596,5 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v306 — JSON onarımı: geçersiz kaçış (\' \. vb.), sondaki virgül ve kontrol karakterleri otomatik düzeltilir.
 
 ## v307 — SÜRÜM ETİKETİ: index.html'deki <span id=appver> metni her sürümde elle güncellenmeli (güncelleme düğmesi bu metni karşılaştırır). v290-v306'da unutulmuştu; etiket 289'da kalmıştı.
+
+## v308 — animasyon karakterine KKD parçaları (p-baret, p-gozluk, p-yelek, p-eldiven; token {{kisi:sinif:#renk:bgye}}), hazır 'KKD takmadan çalışılmaz' animasyonu. Etiket 308.
