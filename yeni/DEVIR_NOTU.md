@@ -592,3 +592,5 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v304 — animasyon sayfasında 'Başka yapay zekaya animasyon hazırlat': konu yaz, Metni kopyala (kural+örnek hazır istem), cevabı yapıştır, Cevabı ekle.
 
 ## v305 — animasyon cevabı yapıştırma: JSON bloğu metinden ayıklanır (öncesi/sonrası yazı, ``` işaretleri), akıllı tırnak düzeltilir, hata mesajı sebebi söyler.
+
+## v306 — JSON onarımı: geçersiz kaçış (\' \. vb.), sondaki virgül ve kontrol karakterleri otomatik düzeltilir.
