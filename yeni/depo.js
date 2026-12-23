@@ -267,6 +267,7 @@ window.Depo=(function(){
       else if(/^(mağaza \/ firma adı|firma \/ mağaza|firma \/ mağaza adı)$/.test(l)) v=b.firma+(b.sube?' - '+b.sube:'');
       else if(/^(mağaza|mağaza adı|şube adı|mağaza kodu \/ adı|olayın gerçekleştiği şube)$/.test(l)) v=b.sube||b.firma;
       else if(l==='şehir') v=b.il; else if(/^(mağaza adres|adres|işyeri adresi|kazanın olduğu yer adresi)$/.test(l)) v=b.adres;
+      else if(/^çalışan sayısı ve tehlike sınıfı/.test(l)){ if(b.calisan) v=b.calisan+' çalışan'+(b.tehlike?' · '+String(b.tehlike).toLocaleLowerCase('tr'):''); }
       else if(/^(işyeri alanı \(m²\)|toplam alan \(m²\))$/.test(l)) v=b.alan; else if(/^(işveren|işveren \/ vekili|işveren \/ işveren vekili)$/.test(l)) v=b.isveren; else if(/^(iş güvenliği uzmanı|isg uzmanı)$/.test(l)) v=b.igu; else if(/^(işyeri hekimi)$/.test(l)) v=b.hekim;
       else if(/^(sicil no|kurum sicil no)$/.test(l)) v=b.sicil; else if(l==='çalışan sayısı') v=b.calisan;
     }
@@ -293,7 +294,7 @@ window.Depo=(function(){
     sB.addEventListener('change',function(){ var x=br[+sB.value]; sK.textContent=''; sK.appendChild(k0); sR.textContent=''; sR.appendChild(r0); K.kisi=null; K.ref=null; kl=[]; ayniKisi();
       if(!x||sB.value===''){ K.bilgi=null; K.bilgiYer=null; K.yenile(); return; }
       var rec=x.u.recs[0]||{}, L=(V.kisiler[x.u.fid+'|'+x.u.sube]||[]).filter(function(p){ return p.ad; }).slice().sort(function(a,b){ return String(a.ad).localeCompare(String(b.ad),'tr'); }); kl=L;
-      var BL=window.Bilgi?window.Bilgi.al(UI,x.u.fid,x.u.sube||''):{}; K.bilgi={firma:UI.firmaAd(x.F),sube:x.u.sube||'',il:rec.il||'',adres:BL.adres||rec.adres||'',sicil:rec.sicil||'',calisan:BL.calisan||L.length||rec.calisan||'',alan:BL.alan||'',isveren:BL.isveren||'',igu:BL.igu||'',hekim:BL.hekim||''}; K.bilgiYer={fid:x.u.fid,sube:x.u.sube||'',UI:UI};
+      var BL=window.Bilgi?window.Bilgi.al(UI,x.u.fid,x.u.sube||''):{}; K.bilgi={firma:UI.firmaAd(x.F),sube:x.u.sube||'',il:rec.il||'',adres:BL.adres||rec.adres||'',sicil:rec.sicil||'',calisan:BL.calisan||L.length||rec.calisan||'',tehlike:BL.tehlike||rec.tehlike||'',alan:BL.alan||'',isveren:BL.isveren||'',igu:BL.igu||'',hekim:BL.hekim||''}; K.bilgiYer={fid:x.u.fid,sube:x.u.sube||'',UI:UI};
       L.forEach(function(p,i){ var t=p.ad+(p.gorev?' · '+p.gorev:''), o=E('option',null,t), o2=E('option',null,t); o.value=o2.value=String(i); sK.appendChild(o); sR.appendChild(o2); }); K.yenile(); });
     sK.addEventListener('change',function(){ K.kisi=sK.value===''?null:{ad:kl[+sK.value].ad,gorev:kl[+sK.value].gorev||''}; ayniKisi(); K.yenile(); });
     sR.addEventListener('change',function(){ K.ref=(sR.value===''||ayniKisi())?null:{ad:kl[+sR.value].ad,gorev:kl[+sR.value].gorev||''}; K.yenile(); });

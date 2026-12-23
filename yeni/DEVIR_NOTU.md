@@ -576,3 +576,5 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - Test: node (Bilgi) + headless Chrome (tohumlu firma, Teksen kaydı, form doldurma, PDF al).
 
 ## v297 — tatbikat formuna Word formundaki bölümler eklendi (ekipler, katılım sayıları, saatler, koordinasyon, eksik/düzeltici faaliyet).
+
+## v298 — 'Çalışan sayısı ve tehlike sınıfı' alanı şubeden dolar.
