@@ -147,8 +147,14 @@ window.Animasyon=(function(){
     if(Array.isArray(o.notlar)) r.notlar=o.notlar.slice(0,n).map(function(a){ return (Array.isArray(a)?a:[]).slice(0,4).map(function(q){ return [+q[0]||0,+q[1]||0,ST(q[2]).slice(0,30),/^#[0-9a-fA-F]{6}$/.test(q[3])?q[3]:'#222']; }); });
     return r;
   }
+  function jsonCoz(metin){ /* cevabın içinden JSON bloğunu ayıklar; akıllı tırnakları düzeltmeyi dener */
+    var t=String(metin||'').trim(), a=t.indexOf('{'), b=t.lastIndexOf('}');
+    if(a<0||b<=a) throw new Error('Metinde JSON bulunamadı. Cevabın tamamını ({ ile başlayıp } ile biten kısmı) yapıştırın.');
+    t=t.slice(a,b+1);
+    try{ return JSON.parse(t); }catch(e1){ try{ return JSON.parse(t.replace(/[\u201C\u201D]/g,'"').replace(/[\u2018\u2019]/g,"'")); }catch(e2){ throw new Error('JSON okunamadı ('+e1.message.slice(0,80)+'). Cevap yarım kalmış olabilir; yapay zekadan "aynı JSON\'u baştan, eksiksiz yaz" diye isteyin.'); } }
+  }
   function ekle(metin){
-    var o=JSON.parse(metin), L=Array.isArray(o)?o:(o.animasyonlar||[o]); if(!L.length) throw new Error('Dosyada animasyon yok.');
+    var o=jsonCoz(metin), L=Array.isArray(o)?o:(o.animasyonlar||[o]); if(!L.length) throw new Error('Dosyada animasyon yok.');
     var yeni=L.map(dogrula), mev=ekOku().filter(function(x){ return !yeni.some(function(y){ return y.ad===x.ad; }); });
     ekYaz(mev.concat(yeni)); return yeni.length;
   }
