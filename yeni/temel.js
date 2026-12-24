@@ -44,6 +44,7 @@ window.TemelProgram=(function(){
       var b=E('div','satir'); b.style.cssText='flex-wrap:wrap;gap:8px';
       var a1=E('a','dugme','Aç'); a1.href='#icerik/'+k.id; b.appendChild(a1);
       (k.anim||[]).forEach(function(i){ if(an[i]){ var a2=E('a','dugme','▶ '+an[i].ad.split(':')[0]); a2.href='#animasyon/'+i; b.appendChild(a2); } });
+      if(k.ppt){ var pp=E('a','dugme','PowerPoint'); pp.href='slayt/'+k.ppt; pp.setAttribute('download',''); b.appendChild(pp); }
       var y=E('button','dugme','Anlatıldı'); y.type='button';
       y.addEventListener('click',function(){ var t=bugun(); kay[k.id]=(kay[k.id]||[]).filter(function(x){ return x!==t; }).concat([t]); yaz(kay); d.textContent=d.textContent.replace(/ · son anlatılış:.*$/,'')+' · son anlatılış: '+tr(t); ozet(); });
       b.appendChild(y);

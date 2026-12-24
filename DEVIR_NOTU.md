@@ -1429,3 +1429,7 @@ Kurallar: sade Türkçe; kısa plan, "yap" deyince yap, rapor; kişisel veri dep
 - 13 yeni modül eklendi (mevzuat, hukuki sonuçlar, biyolojik, bağımlılık, fiziksel, patlama, iş ekipmanı, ekranlı araç, kaza sebepleri, güvenlik kültürü, acil durum/tahliye/kurtarma, kapalı ortam, özel riskli ekipman). Toplam 31 modül, 22 başlığın hepsi kapsanıyor.
 - Sayfada "kapsanan başlık x/22", başlık yanında ✓; katılım formu içeriği resmî başlıkları (1.a) ...) yazar.
 - Liste yalnız az tehlikeli sınıf içindir; tehlikeli/çok tehlikeli 4. bölüm değerlendirmesi yapılmadı.
+
+## v314 (24.12.2026) Modül slaytları
+- 25 yeni Temel İSG modülü için `slayt/temel-*.pptx` (amaç, slaytlar, etkinlik, sınav; LibreOffice'te görsel kontrol edildi, gerçek PowerPoint'te açılmadı). `slaytliste.js` 78 kayıt. `temel.js` modül kartında "PowerPoint" düğmesi (`k.ppt`, `mikroveri.js` PPT tablosu).
+- Üretici: isg-kutuphane/slayt-arac/mk4.py (+ modüllerden dışa aktarım komutu OKU.md'de). Metin değişirse pptx yeniden üretilmeli.
