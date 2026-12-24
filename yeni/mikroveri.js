@@ -53,7 +53,7 @@
    q:[['Meslek hastalığı nasıl ortaya çıkar?',['Çoğunlukla zamanla','Hep aniden','Hiç çıkmaz'],0],
       ['Periyodik muayene kimin kontrolünde yapılır?',['İşyeri hekimi','Amir','Güvenlik'],0],
       ['Sürekli ağrı olursa ne yapılır?',['Beklenir','Hekime ve amire söylenir','Gizlenir'],1]]},
-  {id:'m-hijyen',grup:'Sağlık',dk:5,ad:'El hijyeni ve bulaşıcı hastalıklar',kim:'Tüm çalışanlar',sl:[
+  {id:'m-hijyen',grup:'Sağlık',dk:5,ad:'El hijyeni ve bulaşıcı hastalıklar',kim:'Tüm çalışanlar',anim:[10],sl:[
     ['Eller en büyük taşıyıcıdır','Mikroplar en çok ellerle bulaşır.\nTemizlik tüm işyerleri için önemlidir, özellikle yiyecek ve müşteri ile çalışırken.'],
     ['Ne zaman yıkanır','İşe başlarken, tuvaletten sonra, yemekten önce ve sonra.\nÇöp, para veya kirli malzemeye dokunduktan sonra.\nÖksürük veya hapşırıktan sonra.'],
     ['Nasıl yıkanır','Eller ıslatılır, sabunlanır, avuç içi, parmak arası ve tırnak altı ovulur.\nEn az 20 saniye ovulur, durulanır, kâğıt havluyla kurulanır.'],
@@ -143,7 +143,7 @@
    q:[['Kazadan sonra bildirim kimin sorumluluğundadır?',['İşverenin','Müşterinin','Kimsenin'],0],
       ['Kurallara uymamak sonucu etkiler mi?',['Evet, kusur sayılabilir','Hayır','Yalnız amir için'],0],
       ['Yaralanan çalışan hangi desteğe başvurabilir?',['Sosyal güvenlik yardımları','Hiçbiri','Yalnız izin'],0]]},
-  {id:'m-biyolojik',grup:'Sağlık',dk:6,ad:'Biyolojik risk etmenleri',kim:'Tüm çalışanlar',sl:[
+  {id:'m-biyolojik',grup:'Sağlık',dk:6,ad:'Biyolojik risk etmenleri',kim:'Tüm çalışanlar',anim:[10],sl:[
     ['Biyolojik etmen nedir','Hastalık yapabilen canlı veya türevleridir: bakteri, virüs, mantar ve parazit.'],
     ['Nasıl bulaşır','Temas, öksürük ve hapşırık damlacığı.\nKirli yiyecek ve su; kan veya vücut sıvıları.\nHayvan ve böcekler.'],
     ['Nerede karşılaşırız','Müşteri ve ziyaretçi temasında, tuvalet ve çöpte, mutfakta, nemli ve havasız yerlerde.'],
@@ -243,7 +243,7 @@
    q:[['Kapalı ortama tek başına girilir mi?',['Hayır','Evet','Acilse evet'],0],
       ['Arkadaşınız içeride fenalaşırsa?',['İçeri dalmadan yardım çağırırsınız','Hemen girersiniz','Beklersiniz'],0],
       ['Girmeden önce ne yapılır?',['Havalandırılır, izin alınır','Hemen girilir','Kapı kilitlenir'],0]]},
-  {id:'m-ozelekip',grup:'İşe özgü',dk:7,ad:'Özel risk taşıyan ekipmanlarla çalışma',kim:'Depo, mutfak, mağaza personeli',anim:[4],sl:[
+  {id:'m-ozelekip',grup:'İşe özgü',dk:7,ad:'Özel risk taşıyan ekipmanlarla çalışma',kim:'Depo, mutfak, mağaza personeli',anim:[4,11],sl:[
     ['Hangileri','Transpalet ve istif makinesi, kesici aletler (maket bıçağı, mutfak bıçağı), ocak ve fritöz, basınçlı tüp, ambalaj ve pres makineleri.'],
     ['Ortak kural','Yetkiniz ve eğitiminiz yoksa kullanmayın.\nKullanmadan önce gözle kontrol edin.\nUyarı levhalarını ve talimatı izleyin.'],
     ['Araçlar (transpalet)','Üzerine binmeyin, yük önde ise yürürken bakışınızı kaybetmeyin.\nYayalara yol verin, geçişi kapatarak park etmeyin.'],

@@ -1439,3 +1439,8 @@ Kurallar: sade Türkçe; kısa plan, "yap" deyince yap, rapor; kişisel veri dep
 
 ## v316 (24.12.2026) Sınav kâğıdı
 - `temel.js`: "Seçilenlerden sınav kâğıdı" (modül başına 1/2/tüm soru). A4 yazdırma: ad-soyad/imza alanı, şıklar döndürülerek (hep A çıkmaması için), 2. sayfada cevap anahtarı (katılımcıya verilmeden ayrılmalı). Puan/kaydet yok; kâğıt işlemi uzmandadır.
+
+## v317 (24.12.2026) 2 yeni animasyon
+- `animasyon.js`: "El yıkama: 20 saniye, 4 adım" (dizin 10) ve "Forklift: yaya yolu, düşük yük, dur ve bak" (dizin 11). Toplam 12 hazır. İkisi masaüstü Chrome ekran görüntüleriyle adım adım kontrol edildi; ses ve gerçek Türkçe seslendirme telefonda denenmedi.
+- `mikroveri.js`: hijyen ve biyolojik modüllere animasyon 10, özel riskli ekipman modülüne 4 ve 11 bağlandı.
+- Forklift metni "yalnız eğitimli ve yetkili operatör" der; belge veya mevzuat numarası vermez.
