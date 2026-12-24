@@ -1,61 +1,78 @@
-/* Temel İSG mikro eğitim programı: küçük modüller, oturum süresi, "anlatıldı" takibi.
-   Konu içerikleri mikroveri.js + egitimicerik.js. Kaydı yalnız bu cihazda (kigu-temel-v1) tutar; Teksen'e yazmaz. */
+/* Temel İSG eğitimi: resmî konu başlıklarına göre (1 Genel, 2 Sağlık, 3 Teknik, 4 İşe özgü) küçük modüller.
+   İçerik: mikroveri.js + egitimicerik.js. Anlatıldı kaydı yalnız bu cihazda (kigu-temel-v1); Teksen'e yazmaz. */
 window.TemelProgram=(function(){
   var KEY='kigu-temel-v1';
   function oku(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
   function yaz(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
   function tr(iso){ var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(iso||''); return m?m[3]+'.'+m[2]+'.'+m[1]:''; }
   function bugun(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
-  var GR=[['Genel','Genel konular'],['Sağlık','Sağlık konuları'],['Teknik','Teknik konular']];
+  var RES=[
+    ['1','Genel konular',[['a','Çalışma mevzuat bilgileri'],['b','Çalışanların yasal hak ve sorumlulukları'],['c','İşyeri temizliği ve düzeni'],['ç','İş kazası ve meslek hastalığından doğan hukuki sonuçlar']]],
+    ['2','Sağlık konuları',[['a','Meslek hastalıklarının sebepleri'],['b','Hastalıktan korunma prensipleri ve korunma tekniklerinin uygulanması'],['c','Biyolojik ve psikososyal risk etmenleri'],['ç','İlk yardım'],['d','Bağımlılık yapıcı maddelerin zararları ve teknolojik bağımlılık']]],
+    ['3','Teknik konular',[['a','Kimyasal, fiziksel ve ergonomik risk etmenleri'],['b','Elle kaldırma ve taşıma'],['c','Parlama, patlama'],['ç','Yangın ve yangından korunma'],['d','İş ekipmanlarının güvenli kullanımı'],['e','Ekranlı araçlarla çalışma'],['f','Elektrik tehlikeleri, riskleri ve önlemleri'],['g','İş kazalarının sebepleri ve koruma prensipleri ile tekniklerinin uygulanması'],['ğ','Sağlık ve güvenlik işaretleri'],['h','Kişisel koruyucu donanım kullanımı'],['ı','İş sağlığı ve güvenliği genel kuralları ve kültürü'],['i','Acil durumlar, tahliye ve kurtarma']]],
+    ['4','İşe ve işyerine özgü riskler ve risk değerlendirmesine dayalı konular',[['a','(Az tehlikeli sınıf) faaliyetin genel tehlike ve riskleri (yüksekte çalışma, yüksekten düşme, kapalı ortamda çalışma, yangın, özel risk taşıyan ekipmanla çalışma gibi)']]]
+  ];
+  var BASLIK={}; RES.forEach(function(g){ g[2].forEach(function(m){ BASLIK[g[0]+m[0]]=g[0]+'.'+m[0]+') '+m[1]; }); });
 
   function sayfa(UI){
     var E=UI.E, ana=document.getElementById('ana'), L=window.EgitimIcerik.mikro(), kay=oku(), sec={};
     var an=window.Animasyon?window.Animasyon.liste:[];
-    UI.sayfa('Temel İSG · küçük konular','Sekiz saatlik tek ders yerine 5-10 dakikalık modüller. İstediğiniz modülleri seçin, anlatın, işaretleyin.',[['Eğitim','#egitim']]);
-    var ust=E('div','ana-oge'), ob=E('b',null,''), os=E('span',null,''); ust.appendChild(ob); ust.appendChild(os); ana.appendChild(ust);
-    var isl=E('div','satir');
+    var TOP=0; RES.forEach(function(g){ TOP+=g[2].length; });
+    UI.sayfa('Temel İSG · küçük konular','Resmî konu başlıklarına göre 5-8 dakikalık modüller. İstediklerinizi seçin, anlatın, işaretleyin.',[['Eğitim','#egitim']]);
+    var ust=E('div','ana-oge'), ob=E('b',null,''), os=E('span',null,''), os2=E('span',null,''); ust.appendChild(ob); ust.appendChild(os); ust.appendChild(os2); ana.appendChild(ust);
+    var isl=E('div','satir'); isl.style.cssText='flex-wrap:wrap;gap:8px';
     var bF=E('button','dugme ana','Seçilenler için katılım formu'); bF.type='button';
     var bK=E('button','dugme','Seçilen konuları kopyala'); bK.type='button';
     isl.appendChild(bF); isl.appendChild(bK); ana.appendChild(isl);
     var dur=E('p','not',''); ana.appendChild(dur);
     function secili(){ return L.filter(function(k){ return sec[k.id]; }); }
+    function yapildi(k){ return (kay[k.id]||[]).length>0; }
+    var rozet={};
     function ozet(){
-      var s=secili(), t=s.reduce(function(a,k){ return a+k.dk; },0), yap=L.filter(function(k){ return (kay[k.id]||[]).length; }).length;
+      var s=secili(), t=s.reduce(function(a,k){ return a+k.dk; },0), yap=L.filter(yapildi).length, kap=0;
+      Object.keys(BASLIK).forEach(function(b){ var v=L.some(function(k){ return k.no===b&&yapildi(k); }); if(v) kap++; if(rozet[b]) rozet[b].textContent=v?' ✓ anlatıldı':''; });
       ob.textContent='Seçili: '+s.length+' modül · '+t+' dakika';
-      os.textContent='Anlatılan: '+yap+' / '+L.length+' modül'+(s.length?'':' · Önce aşağıdan modül işaretleyin');
+      os.textContent='Anlatılan: '+yap+' / '+L.length+' modül';
+      os2.textContent='Resmî başlıklardan kapsanan: '+kap+' / '+TOP+(s.length?'':' · Önce aşağıdan modül işaretleyin');
     }
-    GR.forEach(function(g){
-      var M=L.filter(function(k){ return k.grup===g[0]; }); if(!M.length) return;
-      ana.appendChild(E('h2',null,g[1]+' ('+M.reduce(function(a,k){ return a+k.dk; },0)+' dk)'));
-      M.forEach(function(k){
-        var kart=E('div','ana-oge'), r=E('label','satir'), c=document.createElement('input'); c.type='checkbox'; c.style.cssText='width:auto;margin-right:8px';
-        c.addEventListener('change',function(){ sec[k.id]=c.checked; ozet(); });
-        r.appendChild(c); r.appendChild(E('b',null,k.ad+' · '+k.dk+' dk')); kart.appendChild(r);
-        var son=(kay[k.id]||[]).slice(-1)[0];
-        var d=E('span',null,k.sl.length+' slayt · '+(k.uyg?'etkinlik · ':'')+k.q.length+' soru'+(son?' · son anlatılış: '+tr(son):'')); kart.appendChild(d);
-        var b=E('div','satir'); b.style.cssText='flex-wrap:wrap;gap:8px';
-        var a1=E('a','dugme','Aç'); a1.href='#icerik/'+k.id; b.appendChild(a1);
-        (k.anim||[]).forEach(function(i){ if(an[i]){ var a2=E('a','dugme','▶ '+an[i].ad.split(':')[0]); a2.href='#animasyon/'+i; b.appendChild(a2); } });
-        var y=E('button','dugme','Anlatıldı'); y.type='button';
-        y.addEventListener('click',function(){ var t=bugun(); kay[k.id]=(kay[k.id]||[]).filter(function(x){ return x!==t; }).concat([t]); yaz(kay); d.textContent=d.textContent.replace(/ · son anlatılış:.*$/,'')+' · son anlatılış: '+tr(t); ozet(); });
-        b.appendChild(y);
-        if((kay[k.id]||[]).length){ var gz=E('button','dugme','Geri al'); gz.type='button'; gz.addEventListener('click',function(){ kay[k.id]=[]; yaz(kay); sayfa(UI); }); b.appendChild(gz); }
-        kart.appendChild(b); ana.appendChild(kart);
+    function kart(k,kap){
+      var kt=E('div','ana-oge'), r=E('label','satir'), c=document.createElement('input'); c.type='checkbox'; c.style.cssText='width:auto;margin-right:8px';
+      c.addEventListener('change',function(){ sec[k.id]=c.checked; ozet(); });
+      r.appendChild(c); r.appendChild(E('b',null,k.ad+' · '+k.dk+' dk')); kt.appendChild(r);
+      var son=(kay[k.id]||[]).slice(-1)[0];
+      var d=E('span',null,k.sl.length+' slayt · '+(k.uyg?'etkinlik · ':'')+k.q.length+' soru'+(son?' · son anlatılış: '+tr(son):'')); kt.appendChild(d);
+      var b=E('div','satir'); b.style.cssText='flex-wrap:wrap;gap:8px';
+      var a1=E('a','dugme','Aç'); a1.href='#icerik/'+k.id; b.appendChild(a1);
+      (k.anim||[]).forEach(function(i){ if(an[i]){ var a2=E('a','dugme','▶ '+an[i].ad.split(':')[0]); a2.href='#animasyon/'+i; b.appendChild(a2); } });
+      var y=E('button','dugme','Anlatıldı'); y.type='button';
+      y.addEventListener('click',function(){ var t=bugun(); kay[k.id]=(kay[k.id]||[]).filter(function(x){ return x!==t; }).concat([t]); yaz(kay); d.textContent=d.textContent.replace(/ · son anlatılış:.*$/,'')+' · son anlatılış: '+tr(t); ozet(); });
+      b.appendChild(y);
+      if(yapildi(k)){ var gz=E('button','dugme','Geri al'); gz.type='button'; gz.addEventListener('click',function(){ kay[k.id]=[]; yaz(kay); sayfa(UI); }); b.appendChild(gz); }
+      kt.appendChild(b); kap.appendChild(kt);
+    }
+    RES.forEach(function(g){
+      var gt=g[2].reduce(function(a,m){ return a+L.filter(function(k){ return k.no===g[0]+m[0]; }).reduce(function(x,k){ return x+k.dk; },0); },0);
+      ana.appendChild(E('h2',null,g[0]+'. '+g[1]+' ('+gt+' dk)'));
+      g[2].forEach(function(m){
+        var b=g[0]+m[0], M=L.filter(function(k){ return k.no===b; });
+        var h=E('p','not',''), t=E('b',null,g[0]+'.'+m[0]+') '+m[1]); h.appendChild(t); var z=E('span',null,''); z.style.color='#1a7f37'; rozet[b]=z; h.appendChild(z); ana.appendChild(h);
+        if(!M.length){ ana.appendChild(E('p','not','Bu başlık için hazır modül yok; konuyu eğitimi veren uzman anlatır.')); return; }
+        M.forEach(function(k){ kart(k,ana); });
       });
     });
-    ana.appendChild(E('h2',null,'İşe özgü konular'));
-    var oz=E('div','ana-oge'); oz.appendChild(E('b',null,'İşyerine özel kısım')); oz.appendChild(E('span',null,'Makine, depo, mutfak veya kasa gibi işe özel riskleri eğitimi veren uzman ekler. Hazır talimatlar ve slaytlar aşağıda.'));
-    var ob2=E('div','satir'); [['Talimatlar','#talimat'],['Eğitim içerikleri','#icerik'],['Animasyonlar','#animasyon'],['Ön test / son test','#ontest']].forEach(function(x){ var a=E('a','dugme',x[0]); a.href=x[1]; ob2.appendChild(a); }); oz.appendChild(ob2); ana.appendChild(oz);
-    ana.appendChild(E('p','not','Modüller genel bilgidir; toplam süre, konu dağılımı ve kayıt yükümlülüğü için mevzuata uygunluğu eğitimi veren uzman belirler. Bu sayfa süreyi sizin yerinize yeterli saymaz. Anlatıldı işaretleri yalnız bu cihazda tutulur.'));
+    var oz=E('div','ana-oge'); oz.appendChild(E('b',null,'İşyerine özel risklere devam')); oz.appendChild(E('span',null,'4. bölümü işyerinin kendi risk değerlendirmesine göre uzman tamamlar. Hazır talimatlar, slaytlar ve animasyonlar:'));
+    var ob2=E('div','satir'); ob2.style.cssText='flex-wrap:wrap;gap:8px'; [['Talimatlar','#talimat'],['Eğitim içerikleri','#icerik'],['Animasyonlar','#animasyon'],['Ön test / son test','#ontest']].forEach(function(x){ var a=E('a','dugme',x[0]); a.href=x[1]; ob2.appendChild(a); }); oz.appendChild(ob2); ana.appendChild(oz);
+    ana.appendChild(E('p','not','Liste az tehlikeli sınıf içindir. Başlıklar yönetmelik konu listesine göre düzenlenmiştir. Modüller genel bilgidir; toplam süre, konu dağılımı ve kayıt yükümlülüğü için mevzuata uygunluğu eğitimi veren uzman belirler. Bu sayfa süreyi sizin yerinize yeterli saymaz. Anlatıldı işaretleri yalnız bu cihazda tutulur.'));
+    function basliklar(s){ var gor={}, o=[]; s.forEach(function(k){ if(!gor[k.no]){ gor[k.no]=1; o.push(k.no); } }); var sira=Object.keys(BASLIK); o.sort(function(a,b){ return sira.indexOf(a)-sira.indexOf(b); }); return o; }
     bF.addEventListener('click',function(){
       var s=secili(); if(!s.length){ dur.textContent='Önce en az bir modül işaretleyin.'; return; }
       var t=s.reduce(function(a,k){ return a+k.dk; },0);
-      window.KatilimTemel={ad:'TEMEL İSG EĞİTİMİ',ic:s.map(function(k){ return '*'+k.ad+','; }).join('\n'),sure:t+' dakika'};
+      window.KatilimTemel={ad:'TEMEL İSG EĞİTİMİ',ic:basliklar(s).map(function(b){ return '*'+BASLIK[b]+','; }).join('\n'),sure:t+' dakika'};
       location.hash='#katilim/temel';
     });
     bK.addEventListener('click',function(){
       var s=secili(); if(!s.length){ dur.textContent='Önce en az bir modül işaretleyin.'; return; }
-      var t=s.reduce(function(a,k){ return a+k.dk; },0), m=s.map(function(k){ return '- '+k.ad+' ('+k.dk+' dk)'; }).join('\n')+'\nToplam: '+t+' dakika';
+      var t=s.reduce(function(a,k){ return a+k.dk; },0), m=basliklar(s).map(function(b){ return '- '+BASLIK[b]; }).join('\n')+'\nToplam: '+t+' dakika';
       function ok(){ dur.textContent='Kopyalandı.'; }
       if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(m).then(ok,function(){ dur.textContent=m; }); else dur.textContent=m;
     });

@@ -1423,3 +1423,9 @@ Kurallar: sade Türkçe; kısa plan, "yap" deyince yap, rapor; kişisel veri dep
 - `temel.js` (`#temel`): gruplu liste, modül seçince süre toplamı, "Anlatıldı" (tarih, `kigu-temel-v1`, yedeğe dahil), "Seçilenler için katılım formu" (`KatilimTemel` ile katilim.js'e ad/içerik/süre aktarır), seçilenleri kopyala.
 - `egitimicerik.js` konu sayfası: etkinlik ve animasyon düğmeleri. Merkez > Eğitim: "Temel İSG · küçük konular" kutusu.
 - Süre toplamı mevzuat yeterliliği iddiası değildir; sayfadaki not bunu söyler.
+
+## v313 (24.12.2026) Temel İSG: resmî konu başlıklarına göre
+- Kullanıcı yönetmelik konu listesini gönderdi (1 Genel a-ç, 2 Sağlık a-d, 3 Teknik a-i, 4 İşe özgü, az tehlikeli). `temel.js` artık bu 22 başlığa göre dizili; her modülün `no` alanı (örn. 3a) var (`mikroveri.js` NO tablosu).
+- 13 yeni modül eklendi (mevzuat, hukuki sonuçlar, biyolojik, bağımlılık, fiziksel, patlama, iş ekipmanı, ekranlı araç, kaza sebepleri, güvenlik kültürü, acil durum/tahliye/kurtarma, kapalı ortam, özel riskli ekipman). Toplam 31 modül, 22 başlığın hepsi kapsanıyor.
+- Sayfada "kapsanan başlık x/22", başlık yanında ✓; katılım formu içeriği resmî başlıkları (1.a) ...) yazar.
+- Liste yalnız az tehlikeli sınıf içindir; tehlikeli/çok tehlikeli 4. bölüm değerlendirmesi yapılmadı.
