@@ -63,7 +63,7 @@
    q:[['El yıkama en az kaç saniye sürmeli?',['5','20','60'],1],
       ['Tuvaletten sonra ne yapılır?',['Eller yıkanır','Fark etmez','Eldiven takılır'],0],
       ['Hasta olunca ne yapılır?',['Amire haber verilir','Gizlenir','Yemek servisi yapılır'],0]]},
-  {id:'m-psiko',grup:'Sağlık',dk:6,ad:'Stres, baskı ve işyerinde şiddet',kim:'Tüm çalışanlar',sl:[
+  {id:'m-psiko',grup:'Sağlık',dk:6,ad:'Stres, baskı ve işyerinde şiddet',kim:'Tüm çalışanlar',anim:[13],sl:[
     ['Ruh sağlığı da iş sağlığı','Yoğun iş temposu, baskı ve belirsizlik zamanla yorgunluk ve hata getirir.'],
     ['Stres belirtileri','Uykusuzluk, sinirlilik, dikkat dağınıklığı, sürekli yorgunluk.\nFark edince konuşun; yalnız kalmayın.'],
     ['Kötü davranış','Aşağılama, sürekli eleştiri, dışlama veya tehdit kabul edilemez.\nYaşayan veya gören kişi amirine ya da yetkili kişiye bildirir.'],
@@ -223,7 +223,7 @@
    q:[['Güvenlik kültürü nedir?',['İzlenmesek de güvenli davranmak','Yalnız amire göre davranmak','Kameraya göre davranmak'],0],
       ['Emin değilseniz?',['Durup sorarsınız','Denersiniz','Geçersiniz'],0],
       ['Tehlike bildirmek?',['Beklenen davranıştır','Şikâyettir','Yasaktır'],0]]},
-  {id:'m-acil',grup:'Teknik',dk:7,ad:'Acil durumlar, tahliye ve kurtarma',kim:'Tüm çalışanlar, acil durum ekipleri',sl:[
+  {id:'m-acil',grup:'Teknik',dk:7,ad:'Acil durumlar, tahliye ve kurtarma',kim:'Tüm çalışanlar, acil durum ekipleri',anim:[12],sl:[
     ['Acil durum türleri','Yangın, deprem, sel, gaz kaçağı, patlama, saldırı veya tehdit, ciddi yaralanma.'],
     ['Acil durum planı','İşyerinin planı vardır: ekipler, görevliler, çıkışlar, toplanma alanı.\nPlanı ve kendi görevinizi öğrenin.'],
     ['Ekipler','Söndürme, kurtarma, koruma ve ilk yardım ekipleri.\nEkip üyesiyseniz adınızı ve görevinizi bilin.'],
@@ -255,7 +255,7 @@
       ['Arızalı ekipmanı gören ne yapar?',['Bırakır ve bildirir','Zorlayarak kullanır','Saklar'],0]]}
   ];
   // Mevcut konulardan mikro programa alınanlar: [id, grup, dk, animasyon dizinleri]
-  var MEV=[['isbasi','Genel',8,[]],['yangin','Teknik',8,[6]],['elektrik','Teknik',7,[3]],['isaret','Teknik',5,[]],['ilkyardim','Sağlık',8,[]],['ergonomi','Teknik',6,[]]];
+  var MEV=[['isbasi','Genel',8,[]],['yangin','Teknik',8,[6,12]],['elektrik','Teknik',7,[3]],['isaret','Teknik',5,[]],['ilkyardim','Sağlık',8,[]],['ergonomi','Teknik',6,[]]];
   var NO={'m-mevzuat':'1a','m-haklar':'1b','m-duzen':'1c','m-hukuk':'1ç',
     'm-hastalik':'2a','m-hijyen':'2b','m-biyolojik':'2c','m-psiko':'2c','ilkyardim':'2ç','m-bagimlilik':'2d',
     'm-kimyasal':'3a','m-fiziksel':'3a','ergonomi':'3a','m-elle':'3b','m-patlama':'3c','yangin':'3ç','m-ekipman':'3d','m-ekranli':'3e','elektrik':'3f',

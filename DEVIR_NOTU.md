@@ -1444,3 +1444,8 @@ Kurallar: sade Türkçe; kısa plan, "yap" deyince yap, rapor; kişisel veri dep
 - `animasyon.js`: "El yıkama: 20 saniye, 4 adım" (dizin 10) ve "Forklift: yaya yolu, düşük yük, dur ve bak" (dizin 11). Toplam 12 hazır. İkisi masaüstü Chrome ekran görüntüleriyle adım adım kontrol edildi; ses ve gerçek Türkçe seslendirme telefonda denenmedi.
 - `mikroveri.js`: hijyen ve biyolojik modüllere animasyon 10, özel riskli ekipman modülüne 4 ve 11 bağlandı.
 - Forklift metni "yalnız eğitimli ve yetkili operatör" der; belge veya mevzuat numarası vermez.
+
+## v318 (24.12.2026) 2 yeni animasyon
+- `animasyon.js`: "Yangında duman: eğil, kapıyı kontrol et, çık" (dizin 12) ve "Zor müşteri: sakin kal, sınır koy, bildir" (dizin 13). Toplam 14 hazır. Adımlar masaüstü Chrome görüntüleriyle kontrol edildi; ses telefonda denenmedi.
+- `mikroveri.js`: yangın konusuna 12, acil durum modülüne 12, psikososyal modüle 13 bağlandı.
+- Duman metni: alçak git, ağız-burun ıslak bezle, sıcak kapıyı açma, asansör yok, geri dönme, 112.
