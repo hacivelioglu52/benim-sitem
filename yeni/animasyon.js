@@ -320,5 +320,5 @@ window.Animasyon=(function(){
     var bm=E('button','dugme-kucuk','Resimli animasyonları sil'); bm.type='button'; bm.style.marginLeft='8px'; bm.addEventListener('click',function(){ mListe(function(L){ if(!L.length){ alert('Resimli animasyon yok.'); return; } if(!confirm(L.length+' resimli animasyon silinsin mi?')) return; var n=0; L.forEach(function(k){ mSil(k.id,function(){ if(++n===L.length) sayfa(UI,''); }); }); }); }); kt.appendChild(bm);
     ana.appendChild(kt);
   }
-  return {sayfa:sayfa,liste:A,ekle:ekle,hepsi:hepsi};
+  return {sayfa:sayfa,liste:A,ekle:ekle,hepsi:hepsi,medyaListe:mListe};
 })();

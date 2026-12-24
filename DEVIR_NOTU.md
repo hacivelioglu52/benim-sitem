@@ -1449,3 +1449,7 @@ Kurallar: sade Türkçe; kısa plan, "yap" deyince yap, rapor; kişisel veri dep
 - `animasyon.js`: "Yangında duman: eğil, kapıyı kontrol et, çık" (dizin 12) ve "Zor müşteri: sakin kal, sınır koy, bildir" (dizin 13). Toplam 14 hazır. Adımlar masaüstü Chrome görüntüleriyle kontrol edildi; ses telefonda denenmedi.
 - `mikroveri.js`: yangın konusuna 12, acil durum modülüne 12, psikososyal modüle 13 bağlandı.
 - Duman metni: alçak git, ağız-burun ıslak bezle, sıcak kapıyı açma, asansör yok, geri dönme, 112.
+
+## v319 (24.12.2026) Temel İSG sayfasında video kutusu
+- Kullanıcının 45 MB'lık Temel İSG mp4 videosu var. Yeni depolama yok: mevcut "Hızlı yol: tek video" (IndexedDB `kigu-anim-medya`) kullanılır. `temel.js` üstüne "Eğitim videosu" kutusu: cihazdaki tek-video kayıtlarını ▶ düğmesiyle listeler; `Animasyon.medyaListe` dışa açıldı.
+- Küçük webm ile denendi (ekle, listele, oynat, ses ve kontroller açık). 45 MB'lık gerçek dosya telefonda denenmedi. Video yedeğe girmez; orijinal dosya kullanıcıda kalmalı.
