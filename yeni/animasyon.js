@@ -259,9 +259,8 @@ window.Animasyon=(function(){
   function kucult(file,f){ /* büyük resimler 1280 px'e indirilir; video olduğu gibi */
     if(/^video/.test(file.type)||!/^image\//.test(file.type)) return f(file);
     var u=URL.createObjectURL(file), im=new Image(); im.onload=function(){ var k=Math.min(1,1280/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); c.toBlob(function(b){ f(b||file); },'image/jpeg',.82); }; im.onerror=function(){ f(file); }; im.src=u; }
-  function editor(UI,ana,yenile){
-    var E=UI.E, d=E('details','kutu'); d.appendChild(E('summary',null,'Resimli / videolu animasyon oluştur'));
-    d.appendChild(E('p','not','Görselleri başka bir yapay zekada hazırlayın (adım başına bir resim ya da kısa video). Buraya adım metni ve görseli ekleyin; uygulama sırayla, alt yazı, afiş ve sesle oynatır. Görseller bu cihazda saklanır, yedeğe girmez.'));
+  function hizliVideo(UI,yenile){
+    var E=UI.E;
     var hz=E('div','kutu'); hz.style.cssText='padding:8px;margin:8px 0;background:#f1f7fc'; hz.appendChild(E('b',null,'Hızlı yol: tek video (başlık + dosya, bitti)'));
     var hb=document.createElement('input'); hb.type='text'; hb.placeholder='Başlık'; hb.style.cssText='width:100%;padding:8px;margin:6px 0;box-sizing:border-box'; hz.appendChild(hb);
     var hf=document.createElement('input'); hf.type='file'; hf.accept='video/*'; hz.appendChild(hf);
@@ -271,6 +270,12 @@ window.Animasyon=(function(){
       function ac(){ hk.disabled=false; }
       mOku(f,function(blob){ hm.textContent='Kaydediliyor ('+mb+' MB)...';
         mYaz({id:'m'+Date.now(),ad:ad.slice(0,80),adimlar:[{metin:ad,etiket:'',tip:'b',blob:blob}],ozet:[]},function(e){ ac(); if(e){ hm.textContent=e.message; return; } hm.textContent='Eklendi.'; setTimeout(yenile,500); }); },function(e){ ac(); hm.textContent=e.message; }); });
+    return hz;
+  }
+  function editor(UI,ana,yenile){
+    var E=UI.E, d=E('details','kutu'); d.appendChild(E('summary',null,'Resimli / videolu animasyon oluştur'));
+    d.appendChild(E('p','not','Görselleri başka bir yapay zekada hazırlayın (adım başına bir resim ya da kısa video). Buraya adım metni ve görseli ekleyin; uygulama sırayla, alt yazı, afiş ve sesle oynatır. Görseller bu cihazda saklanır, yedeğe girmez.'));
+    var hz=hizliVideo(UI,yenile);
     d.appendChild(hz); d.appendChild(E('p','not','Ya da adım adım resimli animasyon:'));
     var bas=document.createElement('input'); bas.type='text'; bas.placeholder='Animasyon başlığı'; bas.style.cssText='width:100%;padding:10px;margin:6px 0;box-sizing:border-box'; d.appendChild(bas);
     var kap=E('div'); d.appendChild(kap); var satirlar=[];
@@ -330,5 +335,5 @@ window.Animasyon=(function(){
     var bm=E('button','dugme-kucuk','Resimli animasyonları sil'); bm.type='button'; bm.style.marginLeft='8px'; bm.addEventListener('click',function(){ mListe(function(L){ if(!L.length){ alert('Resimli animasyon yok.'); return; } if(!confirm(L.length+' resimli animasyon silinsin mi?')) return; var n=0; L.forEach(function(k){ mSil(k.id,function(){ if(++n===L.length) sayfa(UI,''); }); }); }); }); kt.appendChild(bm);
     ana.appendChild(kt);
   }
-  return {sayfa:sayfa,liste:A,ekle:ekle,hepsi:hepsi,medyaListe:mListe};
+  return {sayfa:sayfa,liste:A,ekle:ekle,hepsi:hepsi,medyaListe:mListe,hizliVideo:hizliVideo};
 })();

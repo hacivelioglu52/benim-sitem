@@ -30,9 +30,11 @@ window.TemelProgram=(function(){
     UI.sayfa('Temel İSG · küçük konular','Resmî konu başlıklarına göre 5-8 dakikalık modüller. İstediklerinizi seçin, anlatın, işaretleyin.',[['Eğitim','#egitim']]);
     var ust=E('div','ana-oge'), ob=E('b',null,''), os=E('span',null,''), os2=E('span',null,''); ust.appendChild(ob); ust.appendChild(os); ust.appendChild(os2); ana.appendChild(ust);
     var vk=E('div','ana-oge'); vk.appendChild(E('b',null,'Eğitim videosu')); var vm=E('span',null,'Yüklediğiniz videolar burada görünür.'); vk.appendChild(vm); var vb=E('div','satir'); vb.style.cssText='flex-wrap:wrap;gap:8px'; vk.appendChild(vb);
-    var vy=E('a','dugme','Video ekle / yönet'); vy.href='#animasyon'; vb.appendChild(vy); ana.appendChild(vk);
+    var vy=E('a','dugme','Tüm videolar / animasyonlar'); vy.href='#animasyon'; vb.appendChild(vy);
+    if(window.Animasyon&&window.Animasyon.hizliVideo){ var hv=window.Animasyon.hizliVideo(UI,function(){ sayfa(UI); }); hv.firstChild.textContent='Video ekle (başlık yaz, dosyayı seç)'; vk.appendChild(hv); }
+    ana.appendChild(vk);
     if(window.Animasyon&&window.Animasyon.medyaListe) window.Animasyon.medyaListe(function(M){ var V=M.filter(function(m){ return m.adimlar&&m.adimlar.length===1&&m.adimlar[0].blob&&/^video/.test(m.adimlar[0].blob.type||''); });
-      if(!V.length){ vm.textContent='Henüz video yok. "Video ekle / yönet"te "Hızlı yol: tek video" ile telefondan yükleyin. Video yalnız bu cihazda saklanır; yedeğe girmez.'; return; }
+      if(!V.length){ vm.textContent='Henüz video yok. Aşağıdaki "Video ekle" bölümünden telefondan yükleyin. Video yalnız bu cihazda saklanır; yedeğe girmez.'; return; }
       vm.textContent='Bu cihazdaki videolar:'; V.forEach(function(m){ var a=E('a','dugme','▶ '+m.ad); a.href='#animasyon/'+m.id; vb.insertBefore(a,vy); }); });
     var isl=E('div','satir'); isl.style.cssText='flex-wrap:wrap;gap:8px';
     var bF=E('button','dugme ana','Seçilenler için katılım formu'); bF.type='button';

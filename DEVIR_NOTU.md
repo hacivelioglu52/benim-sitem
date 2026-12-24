@@ -1457,3 +1457,6 @@ Kurallar: sade Türkçe; kısa plan, "yap" deyince yap, rapor; kişisel veri dep
 ## v320 (24.12.2026) Video yükleme sağlamlaştırıldı
 - Kullanıcı 45 MB mp4'ü telefonda "yüklenmedi" dedi (hata metni bilinmiyor). `animasyon.js`: hızlı video yolu artık dosyayı bellekte Blob'a çevirir (`mOku`), MIME boşsa uzantıdan video tipi verir, boyutu ve aşamayı yazar ("Okunuyor / Kaydediliyor"), düğmeyi kilitler; `mYaz` abort ve kota hatasını açık Türkçe mesajla bildirir.
 - 45 MB rastgele mp4 ile masaüstü Chrome'da ekleme+listeleme çalıştı; telefonda gerçek dosya denenmedi. Hâlâ olmazsa yedek yol: videoyu depoya koyup bağlantı vermek.
+
+## v321 (24.12.2026) Video yükleme Temel İSG sayfasında
+- Kullanıcı "video yükle"ye basınca animasyon sayfasına geçmesinden şikâyet etti. `Animasyon.hizliVideo(UI,yenile)` dışa açıldı; `temel.js` "Eğitim videosu" kutusuna doğrudan başlık+dosya+"Videoyu ekle" formu gömüldü (sayfadan ayrılmaz, eklenince yenilenir). Tüm videolar için "Tüm videolar / animasyonlar" bağlantısı duruyor.
