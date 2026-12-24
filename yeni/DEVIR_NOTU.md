@@ -600,3 +600,5 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v308 — animasyon karakterine KKD parçaları (p-baret, p-gozluk, p-yelek, p-eldiven; token {{kisi:sinif:#renk:bgye}}), hazır 'KKD takmadan çalışılmaz' animasyonu. Etiket 308.
 
 ## v309 — resimli/videolu animasyon: sayfa altında editör (başlık, 2-8 adım: metin, afiş, tip, görsel/video), IndexedDB 'kigu-anim-medya' (yedeğe GİRMEZ, cihazda kalır), görseller 1280 px'e küçülür, video olduğu gibi. Oynatıcı: afiş, alt yazı, ses, özet kartı aynı. 'Görsel istemini kopyala' başka yapay zekaya yapıştırılacak istem verir. Etiket 309.
+
+## v310 — Hızlı yol: tek video (başlık + dosya) eklenir; sesli, kontrollü oynatılır. Etiket 310.

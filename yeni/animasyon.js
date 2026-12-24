@@ -99,7 +99,7 @@ window.Animasyon=(function(){
     var kutu=E('div','kutu'); kutu.style.cssText='padding:10px';
     var st=document.createElement('style'); st.textContent=YURU+A0.css+'.ani svg{width:100%;height:auto;background:linear-gradient(#eaf4fb,#f7fbff);border-radius:12px;border:1px solid #d0dde8}.ani .alt{font-size:1.15rem;line-height:1.45;min-height:4.5em;padding:6px 4px}.ani .dugme{display:flex;gap:8px;flex-wrap:wrap}.ani svg *{transition-timing-function:ease-in-out}'; kutu.appendChild(st);
     var w=E('div','ani'); kutu.appendChild(w);
-    var sv=document.createElementNS(NS,'svg'); sv.setAttribute('viewBox','0 0 400 240'); sv.setAttribute('role','img'); sv.setAttribute('aria-label',A0.ad); sv.innerHTML=A0.svg+'<g class="not"></g>'; var sh=E('div','sahne'); var med=null; if(A0.medya){ med=E('div','medya'); A0.medya.forEach(function(m){ var e=m.tur==='v'?document.createElement('video'):document.createElement('img'); e.src=m.u; if(m.tur==='v'){ e.muted=true; e.loop=true; e.setAttribute('playsinline',''); } else e.alt=''; med.appendChild(e); }); sh.appendChild(med); sv.style.cssText='position:relative;background:transparent;border:0'; } sh.appendChild(sv); var afis=E('div','afis'); sh.appendChild(afis); w.appendChild(sh);
+    var sv=document.createElementNS(NS,'svg'); sv.setAttribute('viewBox','0 0 400 240'); sv.setAttribute('role','img'); sv.setAttribute('aria-label',A0.ad); sv.innerHTML=A0.svg+'<g class="not"></g>'; var sh=E('div','sahne'); var med=null; if(A0.medya){ med=E('div','medya'); A0.medya.forEach(function(m){ var e=m.tur==='v'?document.createElement('video'):document.createElement('img'); e.src=m.u; if(m.tur==='v'){ e.muted=!A0.tek; e.loop=!A0.tek; if(A0.tek) e.controls=true; e.setAttribute('playsinline',''); } else e.alt=''; med.appendChild(e); }); sh.appendChild(med); sv.style.cssText='position:relative;background:transparent;border:0'; } sh.appendChild(sv); var afis=E('div','afis'); sh.appendChild(afis); w.appendChild(sh);
     var ozetK=null; var ip=E('div','ilerleme'); var ib=E('i'); ip.appendChild(ib); w.appendChild(ip);
     var alt=E('div','alt'); w.appendChild(alt); var d=E('div','dugme'); w.appendChild(d);
     var n=A0.adim.length, i=0, tm=null, oyna=false, sira=0;
@@ -120,6 +120,7 @@ window.Animasyon=(function(){
     var bP=B('▶ Oynat',function(){ ac(); if(oyna){ oyna=false; dur(); bP.textContent='▶ Oynat'; } else { oyna=true; bP.textContent='⏸ Durdur'; if(i>=n-1&&bP.dataset.son!=='0'){ i=0; } oynat(); } });
     B('İleri ▶',function(){ oyna=false; dur(); bP.textContent='▶ Oynat'; git(i+1); });
     var bS=B(SES?'🔊 Ses açık':'🔇 Ses kapalı',function(){ SES=!SES; bS.textContent=SES?'🔊 Ses açık':'🔇 Ses kapalı'; if(!SES) sustur(); else ac(); });
+    if(A0.tek){ d.style.display='none'; ip.style.display='none'; var vv=sh.querySelector('video'); if(vv){ vv.style.pointerEvents='auto'; sv.style.pointerEvents='none'; } }
     ana.appendChild(kutu);
     var sesVar=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
     ana.appendChild(E('p','not',sesVar?'Konuşma cihazınızın Türkçe sesiyle yapılır; Türkçe ses yoksa yalnız efekt ve yazı çalışır. Telefon sessizdeyse sesi açın.':'Bu tarayıcıda konuşma yok; yalnız efekt ve yazı çalışır.'));
@@ -174,13 +175,20 @@ window.Animasyon=(function(){
   function mListe(f){ mdb(function(e,d){ if(e) return f([]); var q=d.transaction('a').objectStore('a').getAll(); q.onsuccess=function(){ d.close(); f(q.result||[]); }; q.onerror=function(){ d.close(); f([]); }; }); }
   function mYaz(kayit,f){ mdb(function(e,d){ if(e) return f(e); var t=d.transaction('a','readwrite'); t.objectStore('a').put(kayit); t.oncomplete=function(){ d.close(); f(null); }; t.onerror=function(){ d.close(); f(new Error('Kaydedilemedi (yer dolu olabilir).')); }; }); }
   function mSil(id,f){ mdb(function(e,d){ if(e) return f(); var t=d.transaction('a','readwrite'); t.objectStore('a').delete(id); t.oncomplete=function(){ d.close(); f(); }; }); }
-  function mAnim(k){ return {ad:k.ad,adim:k.adimlar.map(function(a){ return a.metin; }),etiket:k.adimlar.map(function(a){ return a.etiket||''; }),tip:k.adimlar.map(function(a){ return a.tip||'b'; }),ozet:k.ozet||null,svg:'',css:'',medya:k.adimlar.map(function(a){ return {u:URL.createObjectURL(a.blob),tur:/^video/.test(a.blob.type)?'v':'r'}; }),fx:null,yuru:null,notlar:null,mid:k.id}; }
+  function mAnim(k){ return {ad:k.ad,adim:k.adimlar.map(function(a){ return a.metin; }),etiket:k.adimlar.map(function(a){ return a.etiket||''; }),tip:k.adimlar.map(function(a){ return a.tip||'b'; }),ozet:k.ozet||null,svg:'',css:'',medya:k.adimlar.map(function(a){ return {u:URL.createObjectURL(a.blob),tur:/^video/.test(a.blob.type)?'v':'r'}; }),fx:null,yuru:null,notlar:null,mid:k.id,tek:k.adimlar.length===1}; }
   function kucult(file,f){ /* büyük resimler 1280 px'e indirilir; video olduğu gibi */
     if(/^video/.test(file.type)||!/^image\//.test(file.type)) return f(file);
     var u=URL.createObjectURL(file), im=new Image(); im.onload=function(){ var k=Math.min(1,1280/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); c.toBlob(function(b){ f(b||file); },'image/jpeg',.82); }; im.onerror=function(){ f(file); }; im.src=u; }
   function editor(UI,ana,yenile){
     var E=UI.E, d=E('details','kutu'); d.appendChild(E('summary',null,'Resimli / videolu animasyon oluştur'));
     d.appendChild(E('p','not','Görselleri başka bir yapay zekada hazırlayın (adım başına bir resim ya da kısa video). Buraya adım metni ve görseli ekleyin; uygulama sırayla, alt yazı, afiş ve sesle oynatır. Görseller bu cihazda saklanır, yedeğe girmez.'));
+    var hz=E('div','kutu'); hz.style.cssText='padding:8px;margin:8px 0;background:#f1f7fc'; hz.appendChild(E('b',null,'Hızlı yol: tek video (başlık + dosya, bitti)'));
+    var hb=document.createElement('input'); hb.type='text'; hb.placeholder='Başlık'; hb.style.cssText='width:100%;padding:8px;margin:6px 0;box-sizing:border-box'; hz.appendChild(hb);
+    var hf=document.createElement('input'); hf.type='file'; hf.accept='video/*'; hz.appendChild(hf);
+    var hk=E('button','dugme-kucuk','Videoyu ekle'); hk.type='button'; hk.style.marginTop='6px'; hz.appendChild(hk); var hm=E('div','not',''); hz.appendChild(hm);
+    hk.addEventListener('click',function(){ var ad=hb.value.trim(), f=hf.files&&hf.files[0]; if(!ad||!f){ hm.textContent='Başlık yazın ve video seçin.'; return; } hm.textContent='Kaydediliyor...';
+      mYaz({id:'m'+Date.now(),ad:ad.slice(0,80),adimlar:[{metin:ad,etiket:'',tip:'b',blob:f}],ozet:[]},function(e){ if(e){ hm.textContent=e.message; return; } hm.textContent='Eklendi.'; setTimeout(yenile,500); }); });
+    d.appendChild(hz); d.appendChild(E('p','not','Ya da adım adım resimli animasyon:'));
     var bas=document.createElement('input'); bas.type='text'; bas.placeholder='Animasyon başlığı'; bas.style.cssText='width:100%;padding:10px;margin:6px 0;box-sizing:border-box'; d.appendChild(bas);
     var kap=E('div'); d.appendChild(kap); var satirlar=[];
     function satir(){ var r=E('div','kutu'); r.style.cssText='padding:8px;margin:8px 0'; var no=E('b',null,(satirlar.length+1)+'. adım'); r.appendChild(no);
