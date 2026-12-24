@@ -1436,3 +1436,6 @@ Kurallar: sade Türkçe; kısa plan, "yap" deyince yap, rapor; kişisel veri dep
 
 ## v315 (24.12.2026) İşe özgü paketler
 - `temel.js`: "İşe özgü paketler" (mağaza/kasa, depo, mutfak, ofis, temizlik, güvenlik/kapı). Paket = modül listesi (`PAKET`) + ilgili talimat bağlantıları; "Paketi ekle" seçime ekler, "Ortak çekirdek" (14 modül, 86 dk, `CEKIRDEK`) ve "Seçimi temizle" düğmeleri. Paket içeriği benim kararımdır; uzman değiştirebilir (temel.js PAKET/CEKIRDEK dizileri).
+
+## v316 (24.12.2026) Sınav kâğıdı
+- `temel.js`: "Seçilenlerden sınav kâğıdı" (modül başına 1/2/tüm soru). A4 yazdırma: ad-soyad/imza alanı, şıklar döndürülerek (hep A çıkmaması için), 2. sayfada cevap anahtarı (katılımcıya verilmeden ayrılmalı). Puan/kaydet yok; kâğıt işlemi uzmandadır.

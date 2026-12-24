@@ -32,7 +32,9 @@ window.TemelProgram=(function(){
     var isl=E('div','satir'); isl.style.cssText='flex-wrap:wrap;gap:8px';
     var bF=E('button','dugme ana','Seçilenler için katılım formu'); bF.type='button';
     var bK=E('button','dugme','Seçilen konuları kopyala'); bK.type='button';
-    isl.appendChild(bF); isl.appendChild(bK); ana.appendChild(isl);
+    var bS=E('button','dugme','Seçilenlerden sınav kâğıdı'); bS.type='button';
+    var sS=document.createElement('select'); [['1','Modül başına 1 soru'],['2','Modül başına 2 soru'],['9','Modül başına tüm sorular']].forEach(function(o){ var op=E('option',null,o[1]); op.value=o[0]; sS.appendChild(op); }); sS.value='2'; sS.style.cssText='padding:8px;margin-left:4px';
+    isl.appendChild(bF); isl.appendChild(bK); isl.appendChild(bS); isl.appendChild(sS); ana.appendChild(isl);
     var dur=E('p','not',''); ana.appendChild(dur);
     function secili(){ return L.filter(function(k){ return sec[k.id]; }); }
     function yapildi(k){ return (kay[k.id]||[]).length>0; }
@@ -94,6 +96,19 @@ window.TemelProgram=(function(){
     var ob2=E('div','satir'); ob2.style.cssText='flex-wrap:wrap;gap:8px'; [['Talimatlar','#talimat'],['Eğitim içerikleri','#icerik'],['Animasyonlar','#animasyon'],['Ön test / son test','#ontest']].forEach(function(x){ var a=E('a','dugme',x[0]); a.href=x[1]; ob2.appendChild(a); }); oz.appendChild(ob2); ana.appendChild(oz);
     ana.appendChild(E('p','not','Liste az tehlikeli sınıf içindir. Başlıklar yönetmelik konu listesine göre düzenlenmiştir. Modüller genel bilgidir; toplam süre, konu dağılımı ve kayıt yükümlülüğü için mevzuata uygunluğu eğitimi veren uzman belirler. Bu sayfa süreyi sizin yerinize yeterli saymaz. Anlatıldı işaretleri yalnız bu cihazda tutulur.'));
     function basliklar(s){ var gor={}, o=[]; s.forEach(function(k){ if(!gor[k.no]){ gor[k.no]=1; o.push(k.no); } }); var sira=Object.keys(BASLIK); o.sort(function(a,b){ return sira.indexOf(a)-sira.indexOf(b); }); return o; }
+    function sinav(s,n){
+      var w=window.open('','_blank'); if(!w){ dur.textContent='Açılır pencereye izin verin.'; return; }
+      function esc(x){ return String(x).replace(/[&<>]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+      var Q=[]; s.forEach(function(k){ k.q.slice(0,n).forEach(function(q){ Q.push(q); }); });
+      Q=Q.map(function(q,i){ var o=q[1].slice(), r=(i*2+1)%o.length, d=q[1][q[2]], y=o.slice(r).concat(o.slice(0,r)); return [q[0],y,y.indexOf(d)]; });
+      var H='<meta charset="utf-8"><title>Temel İSG sınavı</title><style>body{font-family:Arial,sans-serif;font-size:14px;margin:0}.s{page-break-after:always}h1{font-size:20px;margin:0 0 6px}table{width:100%;border-collapse:collapse;margin:8px 0 14px}td{border:1px solid #444;padding:7px;font-size:13px}.q{margin:0 0 12px;break-inside:avoid}.q b{display:block;margin-bottom:3px}.q span{display:block;margin-left:18px}@page{size:A4;margin:14mm}</style>';
+      H+='<div class="s"><h1>TEMEL İŞ SAĞLIĞI VE GÜVENLİĞİ EĞİTİMİ · KISA SINAV</h1><table><tr><td>İşyeri:</td><td>&nbsp;</td><td>Tarih:</td><td>&nbsp;</td></tr><tr><td>Adı soyadı:</td><td>&nbsp;</td><td>İmza:</td><td>&nbsp;</td></tr></table><p>Her soruda tek doğru cevabı işaretleyin. Süre: '+Math.max(5,Q.length)+' dakika.</p>';
+      Q.forEach(function(q,i){ H+='<div class="q"><b>'+(i+1)+'. '+esc(q[0])+'</b>'+q[1].map(function(o,j){ return '<span>☐ '+'ABC'.charAt(j)+') '+esc(o)+'</span>'; }).join('')+'</div>'; });
+      H+='<p>Doğru sayısı: ____ / '+Q.length+'</p></div>';
+      H+='<h1>CEVAP ANAHTARI</h1>'; var no=0; H+='<p>'+Q.map(function(q,i){ return (i+1)+'-'+'ABC'.charAt(q[2]); }).join('&nbsp;&nbsp; ')+'</p><p style="font-size:12px">Eğitimi veren uzmana: anahtarı katılımcılara vermeden önce ayırın.</p>';
+      w.document.write(H); w.document.close(); setTimeout(function(){ w.print(); },400);
+    }
+    bS.addEventListener('click',function(){ var s=secili(); if(!s.length){ dur.textContent='Önce en az bir modül işaretleyin.'; return; } sinav(s,+sS.value); });
     bF.addEventListener('click',function(){
       var s=secili(); if(!s.length){ dur.textContent='Önce en az bir modül işaretleyin.'; return; }
       var t=s.reduce(function(a,k){ return a+k.dk; },0);
