@@ -1460,3 +1460,7 @@ Kurallar: sade Türkçe; kısa plan, "yap" deyince yap, rapor; kişisel veri dep
 
 ## v321 (24.12.2026) Video yükleme Temel İSG sayfasında
 - Kullanıcı "video yükle"ye basınca animasyon sayfasına geçmesinden şikâyet etti. `Animasyon.hizliVideo(UI,yenile)` dışa açıldı; `temel.js` "Eğitim videosu" kutusuna doğrudan başlık+dosya+"Videoyu ekle" formu gömüldü (sayfadan ayrılmaz, eklenince yenilenir). Tüm videolar için "Tüm videolar / animasyonlar" bağlantısı duruyor.
+
+## v322 (25.12.2026) YouTube bağlantısı
+- `temel.js`: Eğitim videosu kutusuna "YouTube bağlantısı ekle" (bağlantı, başlık, isteğe bağlı bölüm satırları "23:00 Yangın"). Kayıt `kigu-yt-v1` (yedeğe dahil, anahtar `ytlink`). Oynatma: youtube-nocookie gömme iframe'i, bölüm düğmesi `start=` ile o saniyeden açar; "YouTube'da aç" yedek bağlantısı.
+- Bağlantı ayrıştırma, bölüm süresi hesabı (23:00 → 1380 sn) ve iframe adresi masaüstü Chrome'da denendi. Sandbox YouTube'a erişemediği için gerçek oynatma denenmedi. Yalnızca genel veya "liste dışı" ve gömmeye izinli videolar oynar; çevrimdışı çalışmaz.

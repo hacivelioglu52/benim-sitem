@@ -23,6 +23,35 @@ window.TemelProgram=(function(){
   ];
   var BASLIK={}; RES.forEach(function(g){ g[2].forEach(function(m){ BASLIK[g[0]+m[0]]=g[0]+'.'+m[0]+') '+m[1]; }); });
 
+  var YK='kigu-yt-v1';
+  function ytOku(){ try{ var a=JSON.parse(localStorage.getItem(YK)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+  function ytYaz(a){ try{ localStorage.setItem(YK,JSON.stringify(a)); }catch(e){} }
+  function ytId(u){ u=String(u||'').trim(); var m=/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/))([A-Za-z0-9_-]{11})/.exec(u); if(m) return m[1]; return /^[A-Za-z0-9_-]{11}$/.test(u)?u:''; }
+  function sn(t){ var p=String(t).split(':').map(Number); if(p.some(isNaN)||p.length<2||p.length>3) return -1; return p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1]; }
+  function bolum(m){ var o=[]; String(m||'').split('\n').forEach(function(l){ var r=/^\s*(\d{1,2}(?::\d{1,2}){1,2})\s+(.+?)\s*$/.exec(l); if(r){ var x=sn(r[1]); if(x>=0) o.push({s:x,ad:r[2].slice(0,80),t:r[1]}); } }); return o; }
+  function ytKutu(UI,yenile){
+    var E=UI.E, k=E('div','kutu'); k.style.cssText='padding:8px;margin:8px 0;background:#fff4f0';
+    k.appendChild(E('b',null,'YouTube bağlantısı ekle (internet gerekir)'));
+    var li=document.createElement('input'); li.type='text'; li.placeholder='YouTube bağlantısı (https://youtu.be/...)'; li.style.cssText='width:100%;padding:8px;margin:6px 0;box-sizing:border-box'; k.appendChild(li);
+    var ba=document.createElement('input'); ba.type='text'; ba.placeholder='Başlık'; ba.style.cssText='width:100%;padding:8px;margin:6px 0;box-sizing:border-box'; k.appendChild(ba);
+    var bo=document.createElement('textarea'); bo.rows=4; bo.placeholder='Bölümler (isteğe bağlı), her satır: süre ve ad\n01:00 Yasal mevzuat\n23:00 Yangın'; bo.style.cssText='width:100%;padding:8px;margin:6px 0;box-sizing:border-box'; k.appendChild(bo);
+    var b=E('button','dugme-kucuk','Bağlantıyı ekle'); b.type='button'; var m=E('div','not',''); k.appendChild(b); k.appendChild(m);
+    b.addEventListener('click',function(){ var id=ytId(li.value), ad=ba.value.trim(); if(!id){ m.textContent='Geçerli bir YouTube bağlantısı yapıştırın.'; return; } if(!ad){ m.textContent='Başlık yazın.'; return; }
+      var a=ytOku(); a.push({id:'y'+Date.now(),ad:ad.slice(0,80),v:id,b:bolum(bo.value)}); ytYaz(a); m.textContent='Eklendi.'; setTimeout(yenile,300); });
+    return k;
+  }
+  function ytListe(UI,kap){
+    var E=UI.E, a=ytOku(); if(!a.length) return;
+    a.forEach(function(v){
+      var kt=E('div','ana-oge'); kt.appendChild(E('b',null,'▶ '+v.ad+' (YouTube)'));
+      var cer=E('div'); var bs=E('div','satir'); bs.style.cssText='flex-wrap:wrap;gap:6px;margin-top:6px';
+      function ac(sn_){ cer.innerHTML=''; var f=document.createElement('iframe'); f.src='https://www.youtube-nocookie.com/embed/'+v.v+'?rel=0&playsinline=1&autoplay=1'+(sn_?'&start='+sn_:''); f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.setAttribute('allowfullscreen',''); f.referrerPolicy='strict-origin-when-cross-origin'; f.style.cssText='width:100%;aspect-ratio:16/9;border:0;margin-top:8px;background:#000'; cer.appendChild(f);
+        var d=E('p','not',''); var yl=E('a',null,'YouTube\'da aç'); yl.href='https://www.youtube.com/watch?v='+v.v+(sn_?'&t='+sn_+'s':''); yl.target='_blank'; yl.rel='noopener'; d.appendChild(document.createTextNode('Oynamazsa internetinizi ya da videonun gömmeye izinli olduğunu kontrol edin. ')); d.appendChild(yl); cer.appendChild(d); }
+      var oy=E('button','dugme','Oynat'); oy.type='button'; oy.addEventListener('click',function(){ ac(0); }); bs.appendChild(oy);
+      (v.b||[]).forEach(function(x){ var bb=E('button','dugme',x.t+' '+x.ad); bb.type='button'; bb.addEventListener('click',function(){ ac(x.s); }); bs.appendChild(bb); });
+      var sl=E('button','dugme','Sil'); sl.type='button'; sl.addEventListener('click',function(){ if(!confirm('Bu bağlantı listeden silinsin mi? (Video YouTube\'da kalır.)')) return; ytYaz(ytOku().filter(function(x){ return x.id!==v.id; })); sayfa(UI); }); bs.appendChild(sl);
+      kt.appendChild(bs); kt.appendChild(cer); kap.appendChild(kt); });
+  }
   function sayfa(UI){
     var E=UI.E, ana=document.getElementById('ana'), L=window.EgitimIcerik.mikro(), kay=oku(), sec={};
     var an=window.Animasyon?window.Animasyon.liste:[];
@@ -32,7 +61,7 @@ window.TemelProgram=(function(){
     var vk=E('div','ana-oge'); vk.appendChild(E('b',null,'Eğitim videosu')); var vm=E('span',null,'Yüklediğiniz videolar burada görünür.'); vk.appendChild(vm); var vb=E('div','satir'); vb.style.cssText='flex-wrap:wrap;gap:8px'; vk.appendChild(vb);
     var vy=E('a','dugme','Tüm videolar / animasyonlar'); vy.href='#animasyon'; vb.appendChild(vy);
     if(window.Animasyon&&window.Animasyon.hizliVideo){ var hv=window.Animasyon.hizliVideo(UI,function(){ sayfa(UI); }); hv.firstChild.textContent='Video ekle (başlık yaz, dosyayı seç)'; vk.appendChild(hv); }
-    ana.appendChild(vk);
+    vk.appendChild(ytKutu(UI,function(){ sayfa(UI); })); ana.appendChild(vk); ytListe(UI,ana);
     if(window.Animasyon&&window.Animasyon.medyaListe) window.Animasyon.medyaListe(function(M){ var V=M.filter(function(m){ return m.adimlar&&m.adimlar.length===1&&m.adimlar[0].blob&&/^video/.test(m.adimlar[0].blob.type||''); });
       if(!V.length){ vm.textContent='Henüz video yok. Aşağıdaki "Video ekle" bölümünden telefondan yükleyin. Video yalnız bu cihazda saklanır; yedeğe girmez.'; return; }
       vm.textContent='Bu cihazdaki videolar:'; V.forEach(function(m){ var a=E('a','dugme','▶ '+m.ad); a.href='#animasyon/'+m.id; vb.insertBefore(a,vy); }); });
