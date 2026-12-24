@@ -1417,3 +1417,9 @@ Kullanıcı telefonda deneyip bildirecek:
 6. Akkurtlar firmasında plan bağlantısı eski davranışta bırakıldı (kullanıcı kararı).
 7. Rehber ve afiş (eski biçim) şimdilik kalıyor.
 Kurallar: sade Türkçe; kısa plan, "yap" deyince yap, rapor; kişisel veri depoya konmaz; hiçbir şey kendiliğinden kaydedilmez/gönderilmez; mesaj sonunda numaralı onay soruları; commit sonuna Co-Authored-By ve Claude-Session satırları.
+
+## v312 (24.12.2026) Temel İSG küçük konular
+- `mikroveri.js`: 12 yeni 5-7 dk modül (tehlike-risk, haklar, düzen, kaza/ramak kala, meslek hastalığı, el hijyeni, psikososyal, kayma/merdiven, elle taşıma, kimyasal, KKD, deprem). Her biri: slayt, "birlikte yapalım" etkinliği, 3-4 soru, ilgili animasyon bağlantısı. 6 mevcut konu (isbasi, yangin, elektrik, isaret, ilkyardim, ergonomi) programa `dk/grup` ile eklendi. Toplam 18 modül.
+- `temel.js` (`#temel`): gruplu liste, modül seçince süre toplamı, "Anlatıldı" (tarih, `kigu-temel-v1`, yedeğe dahil), "Seçilenler için katılım formu" (`KatilimTemel` ile katilim.js'e ad/içerik/süre aktarır), seçilenleri kopyala.
+- `egitimicerik.js` konu sayfası: etkinlik ve animasyon düğmeleri. Merkez > Eğitim: "Temel İSG · küçük konular" kutusu.
+- Süre toplamı mevzuat yeterliliği iddiası değildir; sayfadaki not bunu söyler.

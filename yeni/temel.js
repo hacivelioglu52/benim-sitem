@@ -32,7 +32,7 @@ window.TemelProgram=(function(){
         c.addEventListener('change',function(){ sec[k.id]=c.checked; ozet(); });
         r.appendChild(c); r.appendChild(E('b',null,k.ad+' · '+k.dk+' dk')); kart.appendChild(r);
         var son=(kay[k.id]||[]).slice(-1)[0];
-        var d=E('span',null,k.sl.length+' slayt · '+(k.uyg?'etkinlik · ':'')++k.q.length+' soru'+(son?' · son anlatılış: '+tr(son):'')); kart.appendChild(d);
+        var d=E('span',null,k.sl.length+' slayt · '+(k.uyg?'etkinlik · ':'')+k.q.length+' soru'+(son?' · son anlatılış: '+tr(son):'')); kart.appendChild(d);
         var b=E('div','satir'); b.style.cssText='flex-wrap:wrap;gap:8px';
         var a1=E('a','dugme','Aç'); a1.href='#icerik/'+k.id; b.appendChild(a1);
         (k.anim||[]).forEach(function(i){ if(an[i]){ var a2=E('a','dugme','▶ '+an[i].ad.split(':')[0]); a2.href='#animasyon/'+i; b.appendChild(a2); } });
