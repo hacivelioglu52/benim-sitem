@@ -119,43 +119,104 @@ window.EgitimIcerik=(function(){
     w.document.write(h); w.document.close(); setTimeout(function(){ w.print(); },400);
   }
 
+  function slStil(){
+    if(document.getElementById('sl-stil')) return;
+    var st=document.createElement('style'); st.id='sl-stil';
+    st.textContent=
+'.sl-sar{max-width:980px;margin:0}'+
+'.sl-sahne{container-type:inline-size;position:relative;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#0b3d6e 0%,#1565a8 60%,#1b7fc4 100%);color:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.25);user-select:none}'+
+'.sl-sahne.dar{aspect-ratio:4/5}'+
+'.sl-ic{position:absolute;inset:0;padding:5cqw 6cqw 8cqw;display:flex;flex-direction:column;justify-content:center}'+
+'.sl-sahne.kapak .sl-ic{align-items:center;text-align:center}'+
+'.sl-baslik{color:#fff !important;font-size:4.6cqw;font-weight:800;line-height:1.15;margin:0 0 3cqw;padding-bottom:2cqw;border-bottom:.4cqw solid rgba(255,255,255,.35)}'+
+'.sl-sahne.kapak .sl-baslik{font-size:6.4cqw;border:0;margin-bottom:2cqw}'+
+'.sl-sahne.dar .sl-baslik{font-size:7.4cqw}.sl-sahne.dar.kapak .sl-baslik{font-size:9cqw}'+
+'.sl-metin{font-size:3.2cqw;line-height:1.38;margin:0;padding:0;list-style:none}'+
+'.sl-metin li{position:relative;padding-left:3.4cqw;margin:0 0 1.8cqw}'+
+'.sl-metin li:before{content:"";position:absolute;left:0;top:1.3cqw;width:1.5cqw;height:1.5cqw;border-radius:50%;background:#ffd54f}'+
+'.sl-metin p{margin:0 0 1.6cqw}'+
+'.sl-sahne.kapak .sl-metin{font-size:3cqw;opacity:.9}'+
+'.sl-sahne.dar .sl-metin{font-size:5.6cqw}.sl-sahne.dar.kapak .sl-metin{font-size:5cqw}'+
+'.sl-sahne.etk{background:linear-gradient(135deg,#1b5e20,#2e7d32 60%,#43a047)}'+
+'.sl-alt{position:absolute;left:0;right:0;bottom:0;padding:1.6cqw 3cqw;display:flex;align-items:center;justify-content:space-between;font-size:2.2cqw;background:rgba(0,0,0,.22)}'+
+'.sl-sahne.dar .sl-alt{font-size:3.6cqw;padding:2.4cqw 4cqw}'+
+'.sl-nok{display:flex;gap:.9cqw}.sl-nok i{width:1.2cqw;height:1.2cqw;border-radius:50%;background:rgba(255,255,255,.4);display:block}.sl-nok i.a{background:#ffd54f}'+
+'.sl-ctl a.dugme{text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center}.sl-ctl{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}'+
+'.sl-ctl .dugme,.sl-ctl a.dugme{font-size:1.05em;padding:12px 20px;min-height:46px}'+
+'.sl-ctl .sl-b{flex:1 1 140px}'+
+'.sl-bol{margin:26px 0 10px;font-size:1.35em;font-weight:700}'+
+'.sl-soru{background:#fff;border:1px solid #d5dde5;border-radius:12px;padding:16px 18px;margin:0 0 14px}'+
+'.sl-soru b{display:block;font-size:1.12em;margin-bottom:8px}'+
+'.sl-sec{display:block;padding:11px 12px;margin:6px 0;border:1px solid #cfd8e0;border-radius:9px;font-size:1.05em;cursor:pointer}'+
+'.sl-sec:hover{background:#f1f7fc}.sl-sec input{width:auto;margin-right:10px;transform:scale(1.2)}'+
+'.sl-sec.d{background:#e6f4ea;border-color:#2e7d32}.sl-sec.y{background:#fdecea;border-color:#c62828}'+
+'.sl-sonuc{font-size:1.1em;font-weight:700;margin:12px 0}'+
+'.sl-sahne:fullscreen{border-radius:0;aspect-ratio:auto;width:100vw;height:100vh}';
+    document.head.appendChild(st);
+  }
+  function slMetin(m,kapak){
+    var ul=document.createElement('div'), L=String(m||'').split('\n').filter(function(x){ return x.trim(); });
+    if(kapak||(L.length<=1&&String(m||'').length<90)){ var p=document.createElement('p'); p.textContent=L.join(' · '); p.className='sl-metin'; return p; }
+    var u=document.createElement('ul'); u.className='sl-metin';
+    L.forEach(function(x){ var li=document.createElement('li'); li.textContent=x.replace(/^[-*•]\s*/,''); u.appendChild(li); });
+    return u;
+  }
   function konu(UI,id){
     var E=UI.E, ana=document.getElementById('ana'), k=bul(id);
     if(!k){ liste(UI); return; }
+    slStil();
     UI.sayfa(k.ad,k.kim,[['Eğitim içerikleri','#icerik']]);
-    var no=0, kart=E('div','ana-oge'), bas=E('b',null,''), met=E('span',null,''); met.style.whiteSpace='pre-line'; met.style.fontSize='1.1em';
-    kart.appendChild(bas); kart.appendChild(met); ana.appendChild(kart);
-    var say=E('p','not',''), bar=E('div','satir'); ana.appendChild(say); ana.appendChild(bar);
-    function goster(){ bas.textContent=(no+1)+'. '+k.sl[no][0]; met.textContent=k.sl[no][1]; say.textContent='Slayt '+(no+1)+' / '+k.sl.length; geri.disabled=no===0; ileri.disabled=no===k.sl.length-1; }
-    var geri=E('button','dugme','‹ Önceki'), ileri=E('button','dugme','Sonraki ›');
+    var sar=E('div','sl-sar'); ana.appendChild(sar);
+    // slaytlar: kapak + içerik + etkinlik
+    var S=[{t:k.ad,m:(k.kim||'')+(k.dk?'\n'+k.dk+' dakika':''),kapak:1}];
+    k.sl.forEach(function(x){ S.push({t:x[0],m:x[1]}); });
+    if(k.uyg) S.push({t:'Birlikte yapalım',m:k.uyg,etk:1});
+    var no=0, sah=E('div','sl-sahne'), ic=E('div','sl-ic'), alt=E('div','sl-alt'), say=E('span'), nok=E('div','sl-nok');
+    sah.appendChild(ic); alt.appendChild(say); alt.appendChild(nok); sah.appendChild(alt); sar.appendChild(sah);
+    S.forEach(function(){ nok.appendChild(document.createElement('i')); });
+    function olc(){ sah.classList.toggle('dar',sah.clientWidth<640&&!document.fullscreenElement); }
+    function goster(){
+      var x=S[no]; ic.innerHTML=''; var h=E('h2','sl-baslik'); h.textContent=x.t; ic.appendChild(h); ic.appendChild(slMetin(x.m,x.kapak));
+      sah.classList.toggle('kapak',!!x.kapak); sah.classList.toggle('etk',!!x.etk);
+      say.textContent=(no+1)+' / '+S.length; Array.prototype.forEach.call(nok.children,function(d,i){ d.className=i===no?'a':''; });
+      geri.disabled=no===0; ileri.disabled=no===S.length-1; olc();
+    }
+    var ctl=E('div','sl-ctl'), geri=E('button','dugme sl-b','‹ Önceki'), ileri=E('button','dugme ana sl-b','Sonraki ›');
     geri.type='button'; ileri.type='button';
-    geri.addEventListener('click',function(){ if(no>0){ no--; goster(); } });
-    ileri.addEventListener('click',function(){ if(no<k.sl.length-1){ no++; goster(); } });
-    bar.appendChild(geri); bar.appendChild(ileri); goster();
-    var b2=E('div','satir'); ana.appendChild(b2);
+    function git(d){ var n=no+d; if(n>=0&&n<S.length){ no=n; goster(); } }
+    geri.addEventListener('click',function(){ git(-1); }); ileri.addEventListener('click',function(){ git(1); });
+    ctl.appendChild(geri); ctl.appendChild(ileri); sar.appendChild(ctl);
+    var tam=E('button','dugme','Tam ekran'); tam.type='button'; tam.addEventListener('click',function(){ if(document.fullscreenElement){ document.exitFullscreen(); } else if(sah.requestFullscreen){ sah.requestFullscreen(); } });
     var pdf=E('button','dugme','Slaytları PDF yap / yazdır'); pdf.type='button'; pdf.addEventListener('click',function(){ yazdir(k); });
     var kat=E('a','dugme','Katılım formu hazırla'); kat.href='#katilim/'+k.tur;
-    b2.appendChild(pdf); b2.appendChild(kat);
-    if(k.uyg){ ana.appendChild(E('h2',null,'Birlikte yapalım'+(k.dk?' · toplam '+k.dk+' dk':''))); var ue=E('div','ana-oge'); ue.appendChild(E('span',null,k.uyg)); ana.appendChild(ue); }
-    if(k.anim&&k.anim.length&&window.Animasyon){ var ab=E('div','satir'); ab.style.cssText='flex-wrap:wrap;gap:8px'; k.anim.forEach(function(i){ var an=window.Animasyon.liste[i]; if(an){ var al=E('a','dugme','▶ '+an.ad.split(':')[0]); al.href='#animasyon/'+i; ab.appendChild(al); } }); ana.appendChild(ab); }
+    var c2=E('div','sl-ctl'); c2.appendChild(tam); c2.appendChild(pdf); c2.appendChild(kat); sar.appendChild(c2);
+    if(k.ppt){ var pp=E('a','dugme','PowerPoint indir'); pp.href='slayt/'+k.ppt; pp.setAttribute('download',''); c2.appendChild(pp); }
+    // klavye ve kaydırma
+    function tus(e){ if(!document.body.contains(sah)){ document.removeEventListener('keydown',tus); return; } var t=(e.target&&e.target.tagName)||''; if(/INPUT|TEXTAREA|SELECT/.test(t)) return; if(e.key==='ArrowRight'||e.key===' '){ git(1); e.preventDefault(); } else if(e.key==='ArrowLeft'){ git(-1); } }
+    document.addEventListener('keydown',tus);
+    var tx=null; sah.addEventListener('touchstart',function(e){ tx=e.touches[0].clientX; },{passive:true});
+    sah.addEventListener('touchend',function(e){ if(tx==null) return; var dx=e.changedTouches[0].clientX-tx; tx=null; if(Math.abs(dx)>50) git(dx<0?1:-1); },{passive:true});
+    sah.addEventListener('click',function(e){ var r=sah.getBoundingClientRect(); git(e.clientX-r.left>r.width/2?1:-1); });
+    window.addEventListener('resize',olc); document.addEventListener('fullscreenchange',olc);
+    goster();
+    if(k.anim&&k.anim.length&&window.Animasyon){ var ab=E('div','sl-ctl'); k.anim.forEach(function(i){ var an=window.Animasyon.liste[i]; if(an){ var al=E('a','dugme','▶ Animasyon: '+an.ad.split(':')[0]); al.href='#animasyon/'+i; ab.appendChild(al); } }); if(ab.childNodes.length) sar.appendChild(ab); }
     // sınav
-    ana.appendChild(E('h2',null,'Kısa sınav'));
-    var sonuc=E('p','not',''), cevap=[];
+    sar.appendChild(E('div','sl-bol','Kısa sınav'));
+    var sonuc=E('div','sl-sonuc',''), cevap=[], kaplar=[];
     k.q.forEach(function(q,qi){
-      var kap=E('div','ana-oge'); kap.appendChild(E('b',null,(qi+1)+'. '+q[0]));
+      var kap=E('div','sl-soru'); kap.appendChild(E('b',null,(qi+1)+'. '+q[0])); kaplar.push([]);
       q[1].forEach(function(sec,si){
-        var l=E('label',null,''); l.style.display='block'; l.style.padding='6px 0';
-        var r=document.createElement('input'); r.type='radio'; r.name='q'+qi; r.addEventListener('change',function(){ cevap[qi]=si; });
-        l.appendChild(r); l.appendChild(document.createTextNode(' '+sec)); kap.appendChild(l);
+        var l=E('label','sl-sec'), r=document.createElement('input'); r.type='radio'; r.name='q'+qi; r.addEventListener('change',function(){ cevap[qi]=si; });
+        l.appendChild(r); l.appendChild(document.createTextNode(sec)); kap.appendChild(l); kaplar[qi].push(l);
       });
-      ana.appendChild(kap);
+      sar.appendChild(kap);
     });
-    var bit=E('button','dugme','Sonucu göster'); bit.type='button';
+    var bit=E('button','dugme ana','Sonucu göster'); bit.type='button'; bit.style.cssText='font-size:1.05em;padding:12px 22px';
     bit.addEventListener('click',function(){
-      var d=0, yanlis=[]; k.q.forEach(function(q,i){ if(cevap[i]===q[2]) d++; else yanlis.push(i+1); });
-      sonuc.textContent='Doğru: '+d+' / '+k.q.length+(yanlis.length?' · Yanlış veya boş: '+yanlis.join(', ')+'. numaralı soru(lar)':' · Hepsi doğru.');
+      var d=0; k.q.forEach(function(q,i){ if(cevap[i]===q[2]) d++; kaplar[i].forEach(function(l,si){ l.classList.remove('d','y'); if(si===q[2]) l.classList.add('d'); else if(cevap[i]===si) l.classList.add('y'); }); });
+      sonuc.textContent='Doğru: '+d+' / '+k.q.length+(d===k.q.length?' · Hepsi doğru.':' · Yeşil doğru cevaptır, kırmızı sizin yanlış seçiminizdir.');
     });
-    ana.appendChild(bit); ana.appendChild(sonuc);
+    sar.appendChild(bit); sar.appendChild(sonuc);
   }
 
   return {liste:liste,konu:konu,konular:K};

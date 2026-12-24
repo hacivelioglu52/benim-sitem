@@ -604,3 +604,6 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v310 — Hızlı yol: tek video (başlık + dosya) eklenir; sesli, kontrollü oynatılır. Etiket 310.
 
 ## v311 — 4 yeni hazır animasyon: yüksekte çalışma (merdiven), kimyasal karıştırma, elektrik (hasarlı kablo), transpalet. Etiket 311.
+
+## v323 (25.12.2026)
+- Konu/modül sayfası slayt görünümüne çevrildi (`egitimicerik.js` `konu()`): 16:9 büyük kart, kapak + içerik + "Birlikte yapalım" slaytı, madde işaretli büyük yazı, nokta göstergesi, ok tuşları/kaydırma/dokunma, tam ekran, PDF, katılım formu, PowerPoint indir. Sınav kart kart, büyük yazı, doğru yeşil/yanlış kırmızı. Telefonda 4:5 dikey kart.
