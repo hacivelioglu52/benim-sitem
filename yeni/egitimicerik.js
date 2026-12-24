@@ -136,6 +136,8 @@ window.EgitimIcerik=(function(){
     var pdf=E('button','dugme','Slaytları PDF yap / yazdır'); pdf.type='button'; pdf.addEventListener('click',function(){ yazdir(k); });
     var kat=E('a','dugme','Katılım formu hazırla'); kat.href='#katilim/'+k.tur;
     b2.appendChild(pdf); b2.appendChild(kat);
+    if(k.uyg){ ana.appendChild(E('h2',null,'Birlikte yapalım'+(k.dk?' · toplam '+k.dk+' dk':''))); var ue=E('div','ana-oge'); ue.appendChild(E('span',null,k.uyg)); ana.appendChild(ue); }
+    if(k.anim&&k.anim.length&&window.Animasyon){ var ab=E('div','satir'); ab.style.cssText='flex-wrap:wrap;gap:8px'; k.anim.forEach(function(i){ var an=window.Animasyon.liste[i]; if(an){ var al=E('a','dugme','▶ '+an.ad.split(':')[0]); al.href='#animasyon/'+i; ab.appendChild(al); } }); ana.appendChild(ab); }
     // sınav
     ana.appendChild(E('h2',null,'Kısa sınav'));
     var sonuc=E('p','not',''), cevap=[];

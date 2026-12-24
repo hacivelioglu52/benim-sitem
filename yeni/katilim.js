@@ -77,6 +77,7 @@ window.Katilim=(function(){
     var isl=E('div','islemler alt'); var bP=E('button','dugme','Şube personelini al'), bPdf=E('button','dugme ana','Katılım formu (PDF)'); bP.type=bPdf.type='button'; isl.appendChild(bP); isl.appendChild(bPdf); kap.appendChild(isl); kap.appendChild(durum);
     sT.addEventListener('change',function(){ var t=TYPES[sT.value]; fAd.value=t.n; fIc.value=t.c; });
     if(tur&&TYPES[tur]){ sT.value=tur; fAd.value=TYPES[tur].n; fIc.value=TYPES[tur].c; }
+    if(tur==='temel'&&window.KatilimTemel){ var kt=window.KatilimTemel; window.KatilimTemel=null; fAd.value=kt.ad; fIc.value=kt.ic; fSure.value=kt.sure; }
     if(window.KatilimOn){ var on=window.KatilimOn; window.KatilimOn=null; birimler.forEach(function(b,i){ if(b.u.fid===on.fid&&b.u.sube===on.sube){ sB.value=String(i); if(!fIsy.value.trim()) fIsy.value=UI.firmaAd(b.F); } }); fKat.value=(on.adlar||[]).join('\n'); if(/^\d{4}-\d\d-\d\d$/.test(on.tarih||'')) fTar.value=on.tarih; }
     sB.addEventListener('change',function(){ var b=birimler[+sB.value]; if(b&&!fIsy.value.trim()) fIsy.value=UI.firmaAd(b.F); });
     bP.addEventListener('click',function(){ var b=birimler[+sB.value]; if(!b){ st('Önce firma / şube seçin.','bad'); return; }
