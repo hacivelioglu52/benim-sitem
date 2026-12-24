@@ -246,7 +246,14 @@ window.Animasyon=(function(){
   var MDB='kigu-anim-medya';
   function mdb(f){ var r=indexedDB.open(MDB,1); r.onupgradeneeded=function(){ r.result.createObjectStore('a',{keyPath:'id'}); }; r.onsuccess=function(){ f(null,r.result); }; r.onerror=function(){ f(new Error('Depolama açılamadı.')); }; }
   function mListe(f){ mdb(function(e,d){ if(e) return f([]); var q=d.transaction('a').objectStore('a').getAll(); q.onsuccess=function(){ d.close(); f(q.result||[]); }; q.onerror=function(){ d.close(); f([]); }; }); }
-  function mYaz(kayit,f){ mdb(function(e,d){ if(e) return f(e); var t=d.transaction('a','readwrite'); t.objectStore('a').put(kayit); t.oncomplete=function(){ d.close(); f(null); }; t.onerror=function(){ d.close(); f(new Error('Kaydedilemedi (yer dolu olabilir).')); }; }); }
+  function mYaz(kayit,f){ mdb(function(e,d){ if(e) return f(e); var bitti=false; function son(x){ if(bitti) return; bitti=true; try{ d.close(); }catch(z){} f(x); }
+      try{ var t=d.transaction('a','readwrite'); t.objectStore('a').put(kayit); t.oncomplete=function(){ son(null); };
+        function hata(){ var n=(t.error&&t.error.name)||''; son(new Error(/Quota/i.test(n)?'Telefonda yeterli boş yer yok. Depolama alanı açıp yeniden deneyin.':'Kaydedilemedi ('+(n||'bilinmeyen hata')+').')); }
+        t.onerror=hata; t.onabort=hata; }catch(z){ son(new Error('Kaydedilemedi ('+(z&&z.name||'hata')+').')); } }); }
+  function mTip(f){ var t=f.type||''; if(/^video\//.test(t)) return t; return /\.mov$/i.test(f.name||'')?'video/quicktime':(/\.(mp4|m4v)$/i.test(f.name||'')?'video/mp4':t); }
+  function mOku(f,tamam,hata){ /* dosyayı bellekte gerçek bir Blob'a çevirir: telefondaki dosya yolu/bulut bağlantısı sorunlarını önler */
+    var tip=mTip(f); if(!f.arrayBuffer){ tamam(f); return; }
+    f.arrayBuffer().then(function(b){ tamam(new Blob([b],{type:tip})); },function(){ hata(new Error('Dosya okunamadı. Videoyu telefona (Bu cihazda / İndirilenler) kopyalayıp oradan seçin; bulut sürücüden doğrudan seçmeyin.')); }); }
   function mSil(id,f){ mdb(function(e,d){ if(e) return f(); var t=d.transaction('a','readwrite'); t.objectStore('a').delete(id); t.oncomplete=function(){ d.close(); f(); }; }); }
   function mAnim(k){ return {ad:k.ad,adim:k.adimlar.map(function(a){ return a.metin; }),etiket:k.adimlar.map(function(a){ return a.etiket||''; }),tip:k.adimlar.map(function(a){ return a.tip||'b'; }),ozet:k.ozet||null,svg:'',css:'',medya:k.adimlar.map(function(a){ return {u:URL.createObjectURL(a.blob),tur:/^video/.test(a.blob.type)?'v':'r'}; }),fx:null,yuru:null,notlar:null,mid:k.id,tek:k.adimlar.length===1}; }
   function kucult(file,f){ /* büyük resimler 1280 px'e indirilir; video olduğu gibi */
@@ -259,8 +266,11 @@ window.Animasyon=(function(){
     var hb=document.createElement('input'); hb.type='text'; hb.placeholder='Başlık'; hb.style.cssText='width:100%;padding:8px;margin:6px 0;box-sizing:border-box'; hz.appendChild(hb);
     var hf=document.createElement('input'); hf.type='file'; hf.accept='video/*'; hz.appendChild(hf);
     var hk=E('button','dugme-kucuk','Videoyu ekle'); hk.type='button'; hk.style.marginTop='6px'; hz.appendChild(hk); var hm=E('div','not',''); hz.appendChild(hm);
-    hk.addEventListener('click',function(){ var ad=hb.value.trim(), f=hf.files&&hf.files[0]; if(!ad||!f){ hm.textContent='Başlık yazın ve video seçin.'; return; } hm.textContent='Kaydediliyor...';
-      mYaz({id:'m'+Date.now(),ad:ad.slice(0,80),adimlar:[{metin:ad,etiket:'',tip:'b',blob:f}],ozet:[]},function(e){ if(e){ hm.textContent=e.message; return; } hm.textContent='Eklendi.'; setTimeout(yenile,500); }); });
+    hk.addEventListener('click',function(){ var ad=hb.value.trim(), f=hf.files&&hf.files[0]; if(!ad&&!f){ hm.textContent='Başlık yazın ve video seçin.'; return; } if(!ad){ hm.textContent='Başlık yazın.'; return; } if(!f){ hm.textContent='Video seçilmedi. "Dosya seç"e basıp videoyu seçin.'; return; }
+      var mb=Math.round(f.size/1048576); hk.disabled=true; hm.textContent='Okunuyor ('+mb+' MB), bekleyin...';
+      function ac(){ hk.disabled=false; }
+      mOku(f,function(blob){ hm.textContent='Kaydediliyor ('+mb+' MB)...';
+        mYaz({id:'m'+Date.now(),ad:ad.slice(0,80),adimlar:[{metin:ad,etiket:'',tip:'b',blob:blob}],ozet:[]},function(e){ ac(); if(e){ hm.textContent=e.message; return; } hm.textContent='Eklendi.'; setTimeout(yenile,500); }); },function(e){ ac(); hm.textContent=e.message; }); });
     d.appendChild(hz); d.appendChild(E('p','not','Ya da adım adım resimli animasyon:'));
     var bas=document.createElement('input'); bas.type='text'; bas.placeholder='Animasyon başlığı'; bas.style.cssText='width:100%;padding:10px;margin:6px 0;box-sizing:border-box'; d.appendChild(bas);
     var kap=E('div'); d.appendChild(kap); var satirlar=[];

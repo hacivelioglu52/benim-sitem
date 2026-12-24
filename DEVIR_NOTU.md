@@ -1453,3 +1453,7 @@ Kurallar: sade Türkçe; kısa plan, "yap" deyince yap, rapor; kişisel veri dep
 ## v319 (24.12.2026) Temel İSG sayfasında video kutusu
 - Kullanıcının 45 MB'lık Temel İSG mp4 videosu var. Yeni depolama yok: mevcut "Hızlı yol: tek video" (IndexedDB `kigu-anim-medya`) kullanılır. `temel.js` üstüne "Eğitim videosu" kutusu: cihazdaki tek-video kayıtlarını ▶ düğmesiyle listeler; `Animasyon.medyaListe` dışa açıldı.
 - Küçük webm ile denendi (ekle, listele, oynat, ses ve kontroller açık). 45 MB'lık gerçek dosya telefonda denenmedi. Video yedeğe girmez; orijinal dosya kullanıcıda kalmalı.
+
+## v320 (24.12.2026) Video yükleme sağlamlaştırıldı
+- Kullanıcı 45 MB mp4'ü telefonda "yüklenmedi" dedi (hata metni bilinmiyor). `animasyon.js`: hızlı video yolu artık dosyayı bellekte Blob'a çevirir (`mOku`), MIME boşsa uzantıdan video tipi verir, boyutu ve aşamayı yazar ("Okunuyor / Kaydediliyor"), düğmeyi kilitler; `mYaz` abort ve kota hatasını açık Türkçe mesajla bildirir.
+- 45 MB rastgele mp4 ile masaüstü Chrome'da ekleme+listeleme çalıştı; telefonda gerçek dosya denenmedi. Hâlâ olmazsa yedek yol: videoyu depoya koyup bağlantı vermek.
