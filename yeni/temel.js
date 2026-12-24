@@ -12,6 +12,15 @@ window.TemelProgram=(function(){
     ['3','Teknik konular',[['a','Kimyasal, fiziksel ve ergonomik risk etmenleri'],['b','Elle kaldırma ve taşıma'],['c','Parlama, patlama'],['ç','Yangın ve yangından korunma'],['d','İş ekipmanlarının güvenli kullanımı'],['e','Ekranlı araçlarla çalışma'],['f','Elektrik tehlikeleri, riskleri ve önlemleri'],['g','İş kazalarının sebepleri ve koruma prensipleri ile tekniklerinin uygulanması'],['ğ','Sağlık ve güvenlik işaretleri'],['h','Kişisel koruyucu donanım kullanımı'],['ı','İş sağlığı ve güvenliği genel kuralları ve kültürü'],['i','Acil durumlar, tahliye ve kurtarma']]],
     ['4','İşe ve işyerine özgü riskler ve risk değerlendirmesine dayalı konular',[['a','(Az tehlikeli sınıf) faaliyetin genel tehlike ve riskleri (yüksekte çalışma, yüksekten düşme, kapalı ortamda çalışma, yangın, özel risk taşıyan ekipmanla çalışma gibi)']]]
   ];
+  var CEKIRDEK=['m-mevzuat','m-haklar','m-duzen','m-hukuk','m-hastalik','m-hijyen','ilkyardim','m-kkd','m-kazasebep','m-kultur','m-acil','yangin','isaret','elektrik'];
+  var PAKET=[
+    {ad:'Mağaza, reyon ve kasa',m:['m-kayma','m-elle','ergonomi','m-ekranli','m-psiko','m-ozelekip'],t:['kasiyer','satisgorevli','maketbicagi','rafistif','portatifmerdiven','alarmsokum','mankenvitrin']},
+    {ad:'Depo ve lojistik',m:['m-kayma','m-elle','m-ekipman','m-ozelekip','m-kapali','m-patlama','m-fiziksel'],t:['depogorevli','manueltranspalet','istifmakinesi','elletasima','maketbicagi','rafistif','portatifmerdiven']},
+    {ad:'Mutfak ve yemek hizmeti',m:['m-biyolojik','m-kimyasal','m-patlama','m-kapali','m-ozelekip','m-kayma','m-fiziksel'],t:['mutfakgorevli','mutfakbicak','ocakizgara','sicakyag','gazkokusu','kimyasaltemizlik']},
+    {ad:'Ofis ve ekran başı',m:['m-ekranli','ergonomi','m-psiko','m-bagimlilik','m-fiziksel'],t:['ofispersonel','ekranliarac','elektrikgenel']},
+    {ad:'Temizlik görevlisi',m:['m-kimyasal','m-biyolojik','m-kayma','m-elle','m-ekipman'],t:['temizlikgorevli','kimyasaltemizlik','portatifmerdiven','kayma']},
+    {ad:'Güvenlik ve kapı görevlisi',m:['m-psiko','m-bagimlilik','m-kapali'],t:['guvenlikgorevli','kapici','avmacil','yangintupu']}
+  ];
   var BASLIK={}; RES.forEach(function(g){ g[2].forEach(function(m){ BASLIK[g[0]+m[0]]=g[0]+'.'+m[0]+') '+m[1]; }); });
 
   function sayfa(UI){
@@ -27,7 +36,7 @@ window.TemelProgram=(function(){
     var dur=E('p','not',''); ana.appendChild(dur);
     function secili(){ return L.filter(function(k){ return sec[k.id]; }); }
     function yapildi(k){ return (kay[k.id]||[]).length>0; }
-    var rozet={};
+    var rozet={}, cks={};
     function ozet(){
       var s=secili(), t=s.reduce(function(a,k){ return a+k.dk; },0), yap=L.filter(yapildi).length, kap=0;
       Object.keys(BASLIK).forEach(function(b){ var v=L.some(function(k){ return k.no===b&&yapildi(k); }); if(v) kap++; if(rozet[b]) rozet[b].textContent=v?' ✓ anlatıldı':''; });
@@ -37,7 +46,7 @@ window.TemelProgram=(function(){
     }
     function kart(k,kap){
       var kt=E('div','ana-oge'), r=E('label','satir'), c=document.createElement('input'); c.type='checkbox'; c.style.cssText='width:auto;margin-right:8px';
-      c.addEventListener('change',function(){ sec[k.id]=c.checked; ozet(); });
+      cks[k.id]=c; c.addEventListener('change',function(){ sec[k.id]=c.checked; ozet(); });
       r.appendChild(c); r.appendChild(E('b',null,k.ad+' · '+k.dk+' dk')); kt.appendChild(r);
       var son=(kay[k.id]||[]).slice(-1)[0];
       var d=E('span',null,k.sl.length+' slayt · '+(k.uyg?'etkinlik · ':'')+k.q.length+' soru'+(son?' · son anlatılış: '+tr(son):'')); kt.appendChild(d);
@@ -60,6 +69,26 @@ window.TemelProgram=(function(){
         if(!M.length){ ana.appendChild(E('p','not','Bu başlık için hazır modül yok; konuyu eğitimi veren uzman anlatır.')); return; }
         M.forEach(function(k){ kart(k,ana); });
       });
+    });
+    function isaretle(idler,ekle){ if(!ekle) Object.keys(cks).forEach(function(i){ cks[i].checked=false; sec[i]=false; }); idler.forEach(function(i){ if(cks[i]){ cks[i].checked=true; sec[i]=true; } }); ozet(); window.scrollTo(0,0); dur.textContent=ekle?'Seçime eklendi.':'Seçildi. Üstteki toplam süreye bakın.'; }
+    ana.appendChild(E('h2',null,'İşe özgü paketler'));
+    ana.appendChild(E('p','not','Paket, o işe uygun modülleri ve talimatları bir araya getirir. "Paketi ekle" seçiminize ekler; önce ortak çekirdeği seçmek isterseniz aşağıdaki düğmeyi kullanın.'));
+    var cd=E('div','satir'); cd.style.cssText='flex-wrap:wrap;gap:8px';
+    var bc=E('button','dugme','Ortak çekirdek ('+CEKIRDEK.filter(function(i){ return cks[i]; }).reduce(function(a,i){ return a+L.filter(function(k){ return k.id===i; })[0].dk; },0)+' dk) seç'); bc.type='button'; bc.addEventListener('click',function(){ isaretle(CEKIRDEK,false); });
+    var bt=E('button','dugme','Seçimi temizle'); bt.type='button'; bt.addEventListener('click',function(){ isaretle([],false); dur.textContent='Seçim temizlendi.'; });
+    cd.appendChild(bc); cd.appendChild(bt); ana.appendChild(cd);
+    var TV=(window.TalimatVeri&&window.TalimatVeri.konular)||[];
+    PAKET.forEach(function(pk){
+      var kt=E('div','ana-oge'), dk=pk.m.reduce(function(a,i){ var k=L.filter(function(x){ return x.id===i; })[0]; return a+(k?k.dk:0); },0);
+      kt.appendChild(E('b',null,pk.ad+' · '+pk.m.length+' modül · '+dk+' dk'));
+      kt.appendChild(E('span',null,'Modüller: '+pk.m.map(function(i){ var k=L.filter(function(x){ return x.id===i; })[0]; return k?k.ad:i; }).join('; ')));
+      var tb=E('div','satir'); tb.style.cssText='flex-wrap:wrap;gap:8px';
+      var be=E('button','dugme ana','Paketi ekle'); be.type='button'; be.addEventListener('click',function(){ isaretle(pk.m,true); }); tb.appendChild(be);
+      kt.appendChild(tb);
+      var tu=E('ul'); tu.style.cssText='margin:8px 0 0;padding-left:18px';
+      pk.t.forEach(function(i){ var tk=TV.filter(function(x){ return x.id===i; })[0]; if(tk){ var li=E('li'), a=E('a',null,tk.ad.replace(/ talimatı$/,'')); a.href='#talimat/'+i; li.appendChild(a); tu.appendChild(li); } });
+      if(tu.childNodes.length){ kt.appendChild(E('p','not','Talimatlar (ziyarette tebliğ edilir):')); kt.appendChild(tu); }
+      ana.appendChild(kt);
     });
     var oz=E('div','ana-oge'); oz.appendChild(E('b',null,'İşyerine özel risklere devam')); oz.appendChild(E('span',null,'4. bölümü işyerinin kendi risk değerlendirmesine göre uzman tamamlar. Hazır talimatlar, slaytlar ve animasyonlar:'));
     var ob2=E('div','satir'); ob2.style.cssText='flex-wrap:wrap;gap:8px'; [['Talimatlar','#talimat'],['Eğitim içerikleri','#icerik'],['Animasyonlar','#animasyon'],['Ön test / son test','#ontest']].forEach(function(x){ var a=E('a','dugme',x[0]); a.href=x[1]; ob2.appendChild(a); }); oz.appendChild(ob2); ana.appendChild(oz);

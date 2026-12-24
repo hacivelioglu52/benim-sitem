@@ -1433,3 +1433,6 @@ Kurallar: sade Türkçe; kısa plan, "yap" deyince yap, rapor; kişisel veri dep
 ## v314 (24.12.2026) Modül slaytları
 - 25 yeni Temel İSG modülü için `slayt/temel-*.pptx` (amaç, slaytlar, etkinlik, sınav; LibreOffice'te görsel kontrol edildi, gerçek PowerPoint'te açılmadı). `slaytliste.js` 78 kayıt. `temel.js` modül kartında "PowerPoint" düğmesi (`k.ppt`, `mikroveri.js` PPT tablosu).
 - Üretici: isg-kutuphane/slayt-arac/mk4.py (+ modüllerden dışa aktarım komutu OKU.md'de). Metin değişirse pptx yeniden üretilmeli.
+
+## v315 (24.12.2026) İşe özgü paketler
+- `temel.js`: "İşe özgü paketler" (mağaza/kasa, depo, mutfak, ofis, temizlik, güvenlik/kapı). Paket = modül listesi (`PAKET`) + ilgili talimat bağlantıları; "Paketi ekle" seçime ekler, "Ortak çekirdek" (14 modül, 86 dk, `CEKIRDEK`) ve "Seçimi temizle" düğmeleri. Paket içeriği benim kararımdır; uzman değiştirebilir (temel.js PAKET/CEKIRDEK dizileri).
