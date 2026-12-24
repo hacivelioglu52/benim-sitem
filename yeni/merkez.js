@@ -204,7 +204,7 @@ window.Merkez=(function(){
       {ad:'Talimatlar',alt:window.TalimatVeri.konular.length?window.TalimatVeri.konular.length+' talimat · A4, imza listesiyle':'iş ve ekipman talimatları (alan hazır)',href:'#talimat'},
       {ad:'Ön test / Son test',alt:'10 soru: temel İSG + sektöre özel, cevap anahtarlı',href:'#ontest'},
       {ad:'Yıllık eğitim planı',alt:'firma toplu ya da şube şube',href:'#yillik/egt'},
-      {ad:'Eğitim içerikleri',alt:'işe özel slayt, sınav, form · '+window.EgitimIcerik.konular.length+' konu',href:'#icerik'},{ad:'Kısa animasyonlar',alt:window.Animasyon.liste.length+' animasyon · kayma, yangın, deprem, kaldırma, acil çıkış',href:'#animasyon'}]);
+      {ad:'Eğitim içerikleri',alt:'işe özel slayt, sınav, form · '+window.EgitimIcerik.konular.length+' konu',href:'#icerik'},{ad:'Kısa animasyonlar',alt:window.Animasyon.liste.length+' animasyon · KKD, kayma, yangın, deprem, elektrik, kimyasal…',href:'#animasyon'}]);
   }
 
   /* ---- Teksen ---- */
