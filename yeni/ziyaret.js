@@ -147,6 +147,13 @@ window.Ziyaret=(function(){
   }
 
   /* ---- Ekran ---- */
+  /* Kontrol listesinden gelen eksikleri bu şubenin açık (tamamlanmamış) en son ziyaretine iş olarak ekler. Açık ziyaret yoksa {yok:true} döner. */
+  function eksikEkle(fid,sube,liste){
+    var z=yerinde(oku(),fid,sube||'').filter(function(x){ return !x.tamam; })[0]; if(!z) return {yok:true};
+    var say=0, t=H.today();
+    guncelle(z.id,function(y){ liste.forEach(function(m){ var k='Kontrol listesi: '+m; if(y.devir.some(function(x){ return x.kod===k; })) return; y.devir.push({kod:k,not:'',tarih:t,d:'eksik',n:''}); say++; }); });
+    return {id:z.id,say:say};
+  }
   function el(id){ return document.getElementById(id); }
   function yerAdi(UI,fid,sube){ var F=UI.firma(fid); return F?UI.firmaAd(F)+(sube?' · '+sube:''):''; }
   function dugme(UI,ad,fn,sinif){ var b=UI.E('button',sinif||'dugme',ad); b.type='button'; b.addEventListener('click',fn); return b; }
@@ -244,6 +251,7 @@ window.Ziyaret=(function(){
     UI.sayfa(z.ad,TUR[z.tur]+' · '+H.vTr(z.tarih)+(z.tamam?' · tamamlandı':' · yazdıklarınız kendiliğinden kaydedilir'),[['Ziyaret','#ziyaret']]);
     if(!window.Kayit.onayli()) return;
     var sayac=E('p','bilgi'); sayac.setAttribute('role','status'); ana.appendChild(sayac);
+    if(z.fid) { var kl=E('a','dugme','Sektör kontrol listesini aç'); kl.href='#kontrolliste/'+encodeURIComponent(z.fid)+'/'+encodeURIComponent(z.sube||'~'); ana.appendChild(kl); }
     var hata=E('p','hata z-hata'); hata.setAttribute('role','alert');
     function kaydet(fn){ try{ z=guncelle(id,fn); hata.textContent=''; sayacCiz(); return true; }catch(e){ hata.textContent=e.message||String(e); alert(hata.textContent); return false; } }
     function sayacCiz(){ var n=kodlar(z.tur).length+z.devir.length, b=isaretsiz(z).length; sayac.textContent=n+' işten '+(n-b)+' tanesi işaretlendi · '+eksikler(z).length+' eksik'; }
@@ -335,5 +343,5 @@ window.Ziyaret=(function(){
   /* Genel kontrol için: son ziyaret formunda işi kalan yerler (eksik işaretli veya işaretlenmemiş madde) */
   function kalanYerler(){ try{ var g={}; canli(oku()).forEach(function(z){ var k=z.fid+'|'+z.sube; (g[k]=g[k]||[]).push(z); });
     return Object.keys(g).map(function(k){ var L=g[k].sort(sirala), n=kalanlar(L[0]).length; return n?{fid:L[0].fid,sube:L[0].sube,say:n,tarih:L[0].tarih}:null; }).filter(Boolean); }catch(e){ return []; } }
-  return {kalanYerler:kalanYerler,ANAHTAR:ANAHTAR,ADIM:ADIM,adimAd:adimAd,coz:coz,oku:oku,birlestir:birlestir,kalanlar:kalanlar,yeni:yeni,defterTaslagi:defterTaslagi,ozetMetni:ozetMetni,sayfa:sayfa,formSayfa:formSayfa,durumYazi:durumYazi};
+  return {eksikEkle:eksikEkle,kalanYerler:kalanYerler,ANAHTAR:ANAHTAR,ADIM:ADIM,adimAd:adimAd,coz:coz,oku:oku,birlestir:birlestir,kalanlar:kalanlar,yeni:yeni,defterTaslagi:defterTaslagi,ozetMetni:ozetMetni,sayfa:sayfa,formSayfa:formSayfa,durumYazi:durumYazi};
 })();

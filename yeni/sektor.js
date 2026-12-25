@@ -81,6 +81,13 @@
     var isl=E('div','islemler alt'); ana.appendChild(isl);
     var b=E('button','dugme ana','Yazdır (boş form)'); b.type='button'; isl.appendChild(b);
     var b2=E('button','dugme','İşaretleri temizle'); b2.type='button'; isl.appendChild(b2);
+    var b3=E('button','dugme','İşaretlenmeyenleri ziyaret formuna ekle'); b3.type='button'; isl.appendChild(b3);
+    var dur=E('p','not',''); dur.setAttribute('role','status'); ana.appendChild(dur);
+    b3.addEventListener('click',function(){
+      var bos=[]; gruplar.forEach(function(g,gi){ g[1][1].forEach(function(m,i){ if(!st[yer][g[0]+'|'+gi+'|'+i]) bos.push(m); }); });
+      if(!bos.length){ dur.textContent='İşaretlenmeyen madde yok.'; return; }
+      try{ var r=window.Ziyaret.eksikEkle(fid,sube||'',bos); if(r.yok){ dur.textContent='Bu şube için açık ziyaret yok. Önce Ziyaret formundan yeni ziyaret başlatın.'; return; } dur.textContent=r.say+' madde ziyaret formuna eksik olarak eklendi.'+(r.say<bos.length?' ('+(bos.length-r.say)+' tanesi zaten ekliydi.)':''); }catch(e){ dur.textContent=e.message||String(e); }
+    });
     b2.addEventListener('click',function(){ if(!confirm('Bu işyeri için tüm işaretler temizlensin mi?')) return; st[yer]={}; kaydet(st); UI.ciz(); });
     b.addEventListener('click',function(){
       var w=window.open('','_blank'); if(!w){ alert('Açılır pencere engellendi.'); return; }

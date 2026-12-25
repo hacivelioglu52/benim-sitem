@@ -662,3 +662,7 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v337 · 26.12.2026 — Tehlike sınıfı uyarısı, küçük düzeltmeler
 - `Sektor.uyari(UI,fid,sube,ana)`: Teksen kaydında tehlike sınıfı "Tehlikeli / Çok tehlikeli" ise kontrol listesi, acil durum, RD soruları ve risk sayfasının üstünde uyarı çıkar (belge sınıfı C: yalnız az tehlikeli).
 - Eğitim hub: grup sırası 1-2-3-4 oldu. Toolbox sayfası "75 / 248 konu" gösterir (sektör süzgeci yüzünden farklı görünüyordu).
+
+## v338 · 26.12.2026 — Kontrol listesi ↔ ziyaret formu
+- Kontrol listesi sayfasında "İşaretlenmeyenleri ziyaret formuna ekle": `Ziyaret.eksikEkle(fid,sube,liste)` şubenin açık (tamamlanmamış) en son ziyaretine `devir` işi olarak ("Kontrol listesi: …", durum eksik) yazar; aynı madde ikinci kez eklenmez. Açık ziyaret yoksa uyarı verir.
+- Ziyaret formunda "Sektör kontrol listesini aç" bağlantısı.
