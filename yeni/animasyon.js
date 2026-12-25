@@ -308,8 +308,10 @@ window.Animasyon=(function(){
     if(/^m/.test(id||'')){ mListe(function(L){ var k=L.filter(function(x){ return x.id===id; })[0]; if(k) ciz(UI,mAnim(k)); else sayfa(UI,''); }); return; }
     var a=id!=null&&id!==''?H[+id]:null; if(a){ ciz(UI,a); return; }
     UI.sayfa('Kısa animasyonlar','Çalışanlara hatırlatma için 20 saniyelik görsel anlatımlar.',[['Eğitim','#egitim']]);
+    var ar=document.createElement('input'); ar.type='search'; ar.placeholder='Animasyon ara…'; ar.style.cssText='width:100%;box-sizing:border-box;padding:12px;font-size:16px;margin:8px 0;border:1px solid #bcc7d3;border-radius:9px'; ana.appendChild(ar);
+    ar.addEventListener('input',function(){ var q=ar.value.trim().toLocaleLowerCase('tr'); Array.prototype.forEach.call(g.children,function(c){ c.style.display=!q||c.textContent.toLocaleLowerCase('tr').indexOf(q)>=0?'':'none'; }); });
     var g=E('div','ana-izgara'); ana.appendChild(g);
-    H.forEach(function(x,k){ var l=E('a','ana-kart'); l.href='#animasyon/'+k; l.appendChild(E('b',null,x.ad)); l.appendChild(E('span',null,x.adim.length+' adım'+(x.ek?' · yüklenen':' · hazır'))); g.appendChild(l); });
+    H.forEach(function(x,k){ var l=E('a','ana-kart'); l.href='#animasyon/'+k; l.appendChild(E('b',null,x.ad)); l.appendChild(E('span',null,x.adim.length+' adım'+(x.ek?' · yüklenen':''))); g.appendChild(l); });
     mListe(function(L){ L.forEach(function(k){ var l=E('a','ana-kart'); l.href='#animasyon/'+k.id; l.appendChild(E('b',null,k.ad)); l.appendChild(E('span',null,k.adimlar.length+' adım · resimli')); g.appendChild(l); }); });
     ana.appendChild(E('p','not','Telefonu ekran yansıtmayla ya da büyük ekranla işbaşı eğitiminde kullanabilirsiniz.'));
     editor(UI,ana,function(){ sayfa(UI,''); });

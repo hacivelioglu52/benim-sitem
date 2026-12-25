@@ -625,3 +625,6 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 
 ## v328 (25.12.2026)
 - Klavye: Backspace ve sol ok tuşu Geri işlevi görür (yazı alanı, açık pencere ve slayt gösterisinde sol ok hariç). `geriGit()` ortak.
+
+## v329 (25.12.2026)
+- Animasyon listesine arama kutusu; "hazır" etiketi kaldırıldı. Katılım formu zaten bölümlü (kontrol edildi, değişmedi).
