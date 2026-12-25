@@ -19,6 +19,9 @@ window.TemelProgram=(function(){
     {ad:'Mutfak ve yemek hizmeti',m:['m-biyolojik','m-kimyasal','m-patlama','m-kapali','m-ozelekip','m-kayma','m-fiziksel'],t:['mutfakgorevli','mutfakbicak','ocakizgara','sicakyag','gazkokusu','kimyasaltemizlik']},
     {ad:'Ofis ve ekran başı',m:['m-ekranli','ergonomi','m-psiko','m-bagimlilik','m-fiziksel'],t:['ofispersonel','ekranliarac','elektrikgenel']},
     {ad:'Temizlik görevlisi',m:['m-kimyasal','m-biyolojik','m-kayma','m-elle','m-ekipman'],t:['temizlikgorevli','kimyasaltemizlik','portatifmerdiven','kayma']},
+    {ad:'Okul / eğitim kurumu: öğretmen ve idari personel',m:['m-kayma','m-deprem','m-acil','ilkyardim','m-ekranli','m-psiko','m-elle','m-kimyasal','m-biyolojik','m-bagimlilik'],t:['ogretmensinif','okulnobet','okullab','okulspor','okultahliye','ekranliarac','elektrikgenel']},
+    {ad:'Okul kantin, yemekhane ve temizlik',m:['m-biyolojik','m-kimyasal','m-patlama','m-kayma','m-elle','m-ozelekip','m-hijyen'],t:['okulkantin','mutfakgorevli','ocakizgara','gazkokusu','sicakyag','temizlikgorevli','kimyasaltemizlik']},
+    {ad:'Okul güvenlik, servis ve kreş',m:['m-psiko','m-kapali','m-kayma','m-acil','ilkyardim','m-hijyen'],t:['okulservis','okulkres','guvenlikgorevli','okulnobet','okultahliye']},
     {ad:'Güvenlik ve kapı görevlisi',m:['m-psiko','m-bagimlilik','m-kapali'],t:['guvenlikgorevli','kapici','avmacil','yangintupu']}
   ];
   var BASLIK={}; RES.forEach(function(g){ g[2].forEach(function(m){ BASLIK[g[0]+m[0]]=g[0]+'.'+m[0]+') '+m[1]; }); });

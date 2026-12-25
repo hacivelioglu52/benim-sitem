@@ -36,7 +36,7 @@ window.Tatbikat=(function(){
     if(/cadde|caddesi|\bcd\b|sokak|bulvar|çarşı|carsi|meydan/.test(s)) return 'cadde';
     return 'genel';
   }
-  function sektorBul(firma){ try{ return (window.FirmaLogo&&window.FirmaLogo.sektor&&window.FirmaLogo.sektor(firma))||''; }catch(e){ return ''; } }
+  function sektorBul(firma){ if(/okul|kolej|kreş|kres|anaokul|dershane|kurs\b|kursu|lise|akademi|eğitim kurum|egitim kurum|üniversite|universite/i.test(String(firma||''))) return 'okul'; try{ return (window.FirmaLogo&&window.FirmaLogo.sektor&&window.FirmaLogo.sektor(firma))||''; }catch(e){ return ''; } }
   var EKP_Y='Yangın söndürücüler, yangın dolabı/hortum, alarm ve anons sistemi, megafon, acil çıkış levhaları, yoklama listesi, kronometre';
   var EKP_D='Megafon/anons, yoklama listesi, kronometre, el feneri, ilkyardım çantası, acil çıkış levhaları, toplanma yeri levhası';
   var EKP_I='İlkyardım çantası, battaniye, eldiven ve maske, AED (varsa), acil çağrı telefonu (112), yoklama ve not formu, kronometre';
@@ -81,9 +81,21 @@ window.Tatbikat=(function(){
       senaryo:'Mağaza yoğunken alarm verildiği ve mağazada tekerlekli sandalyedeki bir müşteri, hamile bir müşteri ve çocuklu bir aile bulunduğu varsayılır. Satış personeli panik yaratmadan müşterileri anons ve sözlü yönlendirmeyle '+Y.cikis+' kapılarına yönlendirir; refakatçi atanan çalışan engelli ve gebe müşteriye eşlik eder. Soyunma kabinleri kontrol edilir, kasa kapatılır (para ve değerli eşya almak için zaman kaybedilmez). '+Y.dikkat+' Toplanma yerinde müşteri ve personel sayımı yapılır; kayıp çocuk/kişi bildirimi güvenliğe iletilir.',
       yer:'Satış alanı, kabinler, kasa ve '+Y.cikis+'; toplanma yeri: '+Y.topla,ekip:'Megafon/anons, el feneri, yoklama listesi, kronometre, acil çıkış levhaları, tekerlekli sandalye (varsa)',deg:DEG_STD+'\nSoyunma kabinleri kontrol edildi: Evet / Hayır\nEngelli/gebe müşteriye refakat edildi: Evet / Hayır\nKasa/değerli eşya için tahliye geciktirilmedi: Evet / Hayır',not:Y.koor};
   }
+  function okulaCevir(s){
+    var R=[[/çalışanlar ve müşteriler/g,'öğretmen ve öğrenciler'],[/Çalışanlar ve müşteriler/g,'Öğretmen ve öğrenciler'],[/çalışan ve müşteri/g,'öğretmen ve öğrenci'],[/raf, vitrin, cam ve asılı ürünlerden/g,'cam, dolap ve asılı eşyalardan'],[/masa\/tezgâh/g,'sıra veya masa'],[/İşyerinin /g,'Okulun '],[/müşterilerin/g,'öğrencilerin'],[/müşterileri/g,'öğrencileri'],[/müşteriler/g,'öğrenciler'],[/Müşteri/g,'Öğrenci'],[/müşteri/g,'öğrenci'],[/satış alanı/g,'sınıf ve koridor alanı'],[/Satış alanı/g,'Sınıf ve koridor alanı'],[/vitrin, /g,''],[/soyunma kabinleri/g,'tuvalet ve soyunma odaları'],[/kabinler, /g,''],[/Çalışanlar/g,'Öğretmen ve öğrenciler'],[/çalışanlar/g,'öğretmen ve öğrenciler']];
+    ['amac','senaryo','yer','ekip','deg','not'].forEach(function(k){ if(typeof s[k]==='string') R.forEach(function(r){ s[k]=s[k].replace(r[0],r[1]); }); });
+    s.senaryo+=' Okul uygulaması: Her öğretmen sınıf listesini alır, öğrencileri sıralı biçimde toplanma alanına götürür ve sayım yapar; eksik öğrenci hemen acil durum sorumlusuna bildirilir.'; s.deg+='\nSınıf listesi alındı ve sayım yapıldı: Evet / Hayır\nEksik öğrenci yoktu veya hemen bildirildi: Evet / Hayır';
+    return s; }
+  function okulOzgu(Y){
+    return {tur:'işe özgü (okulda tahliye, öğrenci sayımı ve kayıp öğrenci)',sure:'11:00 - 11:30 (30 dakika)',
+      amac:'Okulda alarm anında öğretmenlerin sınıflarını liste ile tahliye etmesini, toplanma alanında sayımı, eksik öğrencinin hızlı bildirilmesini ve engelli veya hastalığı olan öğrencilere refakat edilmesini sınamak.',
+      senaryo:'Teneffüs sonrası alt kat koridorunda yangın alarmı verildiği ve duman kokusu geldiği varsayılır. Öğretmenler sınıf listesini ve ilaç çantasını alır, öğrencileri sıraya dizerek planda belirtilen yoldan çıkarır. Asansör kullanılmaz. Hareket kısıtlı bir öğrenciye refakatçi görevlendirilir. Toplanma alanında her sınıf kendi sayımını yapar; bir öğrencinin eksik olduğu bildirildiğinde acil durum sorumlusu ekipleri yönlendirir. 112 aranır ve okul adresi bildirilir. Tatbikat bitince değerlendirme yapılır.',
+      yer:'Sınıflar, koridor, merdiven ve '+Y.cikis+'; toplanma yeri: '+Y.topla,ekip:'Sınıf listeleri, megafon veya zil/alarm, yoklama formu, ilkyardım çantası, kronometre, toplanma alanı işaretleri',deg:DEG_STD+'\nSınıf sayımı yapıldı: Evet / Hayır\nHareket kısıtlı öğrenciye refakat edildi: Evet / Hayır',not:Y.koor};
+  }
   function senaryo(tur,mg,firma,yerOv){
     var yk=(yerOv&&YER[yerOv])?yerOv:yerBul(mg), Y=YER[yk], sek=sektorBul(firma||mg);
-    var s=tur==='deprem'?deprem(Y):(tur==='ozgu'?ozgu(Y,sek,yk):(tur==='ilkyardim'?ilkyardim(Y):yangin(Y,sek)));
+    var s=tur==='deprem'?deprem(Y):(tur==='ozgu'?(sek==='okul'?okulOzgu(Y):ozgu(Y,sek,yk)):(tur==='ilkyardim'?ilkyardim(Y):yangin(Y,sek)));
+    if(sek==='okul'&&tur!=='ozgu') s=okulaCevir(s);
     s.yerKey=yk; s.yerAd=Y.ad; return s;
   }
   /* Depo formunun alan adlarıyla dolu harita döndürür */

@@ -628,3 +628,11 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 
 ## v329 (25.12.2026)
 - Animasyon listesine arama kutusu; "hazır" etiketi kaldırıldı. Katılım formu zaten bölümlü (kontrol edildi, değişmedi).
+
+## v330 (25.12.2026) Eğitim kurumları (okul, kreş, kurs) paketi
+- 8 yeni talimat (kat "Okul / eğitim kurumu", gorev:['okul']): ogretmensinif, okulnobet, okullab, okulspor, okulkantin, okulservis, okulkres, okultahliye. talimat.js GRUP'a 'okul' eklendi (talimat sayısı 43).
+- RD soruları: TUR'a "Okul / eğitim kurumu" (indeks 5); genel sorulara 5 eklendi; yeni 18.x bölümü (18 soru).
+- Acil durum planı: işyeri türü 'Okul / eğitim kurumu'.
+- Tatbikat: firma adında okul/kolej/kreş/lise/kurs/akademi geçerse sektör 'okul': yangın/deprem/ilk yardım metinleri öğrenciye çevrilir, 'işe özgü' için okul senaryosu (sınıf sayımı, kayıp öğrenci). Form alan adları (Mağaza adı, müşteri sayısı) şablon gereği aynı kaldı.
+- Temel İSG paketleri: Okul öğretmen/idari, Okul kantin-yemekhane-temizlik, Okul güvenlik-servis-kreş.
+- Not: okul atölyesi/meslek lisesi makineli işler tehlikeli sınıfa girebilir: C belgesi kapsamı dışı, uzmana yönlendirme notu RD sorusunda var.

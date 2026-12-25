@@ -1057,5 +1057,241 @@ window.TalimatVeri={konular:[
    ],
    "kkd": "İlk yardım uygularken eldiven.",
    "sorumlu": "İşveren ya da vekili ilk yardım malzemesini ve görevlendirilmiş ilk yardımcıyı bulundurur, kazaları kayıt altına alır ve yasal süre içinde bildirir; çalışan olayı gecikmeden bildirir."
+ },
+ {
+  "id": "ogretmensinif",
+  "ad": "Öğretmen ve sınıf güvenliği talimatı",
+  "kat": "Okul / eğitim kurumu",
+  "gorev": [
+   "okul"
+  ],
+  "amac": "Dersin başından sonuna sınıfta öğrenci ve öğretmenin zarar görmesini önlemek.",
+  "kapsam": "Sınıf, derslik ve etüt odasında ders veren öğretmenler ve eğitim görevlileri.",
+  "md": [
+   "Derse girmeden önce sınıfın kapı, pencere, sıra ve zemin durumuna bakın; kırık cam, çıkıntılı çivi, devrilmeye yatkın dolap veya ıslak zemin görürseniz öğrenciyi oturtmadan idareye bildirin.",
+   "Sınıfın çıkış yolunu ve kapı önünü kapatmayın; sıra düzeni ile çanta ve eşyalar acil çıkışı engellemeyecek biçimde yerleştirilsin.",
+   "Pencere ve balkon kenarında öğrencinin oturmasına, eğilmesine veya pencereye çıkmasına izin vermeyin; pencere kolu ve sınırlayıcıları sağlam tutulsun.",
+   "Projeksiyon, akıllı tahta ve uzatma kablolarını öğrencilerin ulaşacağı yerde açık bırakmayın; kablo yere değil kanala veya duvara sabitlensin; ıslak elle prize dokunmayın.",
+   "Dolap, kitaplık ve askılı cihazların devrilmeye veya düşmeye karşı sabit olduğunu dönem başında kontrol edin.",
+   "Tenefüste sınıfı kilitli ve öğrencisiz bırakmayın; teneffüs nöbeti çizelgesine uyun, koridor ve merdivende koşmaya izin vermeyin.",
+   "Öğrencinin alerjisi, astımı, diyabeti, sara gibi bilinen sağlık durumunu idarenin verdiği listeden öğrenin; acil durumda uygulanacak adımları bilin.",
+   "Yaralanma, bayılma veya kavga olduğunda öğrenciyi yalnız bırakmayın; ilk yardımcıyı ve idareyi çağırın, ciddi durumda 112'yi arayın, olayı tutanağa geçirin.",
+   "Yangın alarmı, deprem veya tahliye durumunda sınıf listesini alın, öğrencileri sakin biçimde belirlenen yoldan toplanma alanına götürün ve sayım yapın.",
+   "Uzun süre ayakta kalma, ses yorgunluğu ve öğrenci veya veli kaynaklı şiddet gibi riskleri yaşarsanız idareye ve işyeri hekimine bildirin."
+  ],
+  "yasak": [
+   "Öğrenciyi sınıfta gözetimsiz bırakmak.",
+   "Sınıf kapısını dışarıdan kilitlemek.",
+   "Sandalye veya sıra üzerine çıkarak yüksekteki işi yapmak.",
+   "Elektrik prizini, panosunu öğrenciye açık bırakmak."
+  ],
+  "kkd": "Genellikle KKD gerekmez; ilk yardım müdahalesinde eldiven.",
+  "sorumlu": "Okul müdürü derslik güvenliğini ve nöbet düzenini sağlar; öğretmen kendi sınıfında yukarıdaki kurallara uyar ve eksikliği bildirir."
+ },
+ {
+  "id": "okulnobet",
+  "ad": "Okul bahçesi ve nöbet görevi talimatı",
+  "kat": "Okul / eğitim kurumu",
+  "gorev": [
+   "okul"
+  ],
+  "amac": "Nöbet sırasında bahçe, koridor ve giriş-çıkış alanlarında öğrenci kazalarını ve yetkisiz girişi önlemek.",
+  "kapsam": "Okul bahçesi, koridor, kantin önü ve giriş kapısında nöbet tutan öğretmen ve görevliler.",
+  "md": [
+   "Nöbet yerinize zamanında gidin; çizelgedeki yerinizi bırakmayın, bırakmanız gerekirse yerinize birini bildirin.",
+   "Bahçede zeminin kırık, çukur, buzlu veya ıslak olup olmadığına bakın; tehlikeli yeri işaretleyin ve idareye bildirin.",
+   "Oyun ve spor araçlarının (kale, pota, salıncak, kaydırak) sağlam ve sabit olduğunu gözleyin; bozuk olanı kullanıma kapatın.",
+   "Merdiven, koridor ve kapı önlerinde itişme, koşma ve tırmanma gibi tehlikeli oyunları durdurun.",
+   "Okul kapısında öğrencinin yalnız çıkışını ve yetkisiz kişinin girişini idarenin belirlediği kurala göre denetleyin; tanımadığınız kişiyi kapıdan geri çevirin veya idareye yönlendirin.",
+   "Servis ve veli araçlarının indirme-bindirme alanını yaya yolundan ayrı tutun; öğrencinin araç geçerken yola inmesine izin vermeyin.",
+   "Kavga veya kendine zarar verme durumunda öğrenciyi ayırın, sakinleştirin ve idareye bildirin; müdahale ederken kendinizi tehlikeye atmayın.",
+   "Yaralanma olursa öğrenciyi hareket ettirmeden ilk yardımcıyı çağırın; kafa, boyun veya sırt yaralanmasında 112'yi arayın.",
+   "Sıcak ve soğuk havada öğrencilerin gölge, su ve uygun kıyafet durumuna dikkat edin.",
+   "Nöbet sonunda gördüğünüz tehlike ve olayı nöbet defterine yazın."
+  ],
+  "yasak": [
+   "Nöbet yerini haber vermeden terk etmek.",
+   "Öğrenciyi okul sınırı dışına tek başına göndermek.",
+   "Kapıyı kilitleyip acil çıkışı engellemek."
+  ],
+  "kkd": "Nöbette görünür yelek (yol kenarında), mevsime uygun giysi.",
+  "sorumlu": "Okul müdürü nöbet çizelgesini ve alanları belirler; nöbetçi öğretmen kurallara uyar, tehlike ve olayı kayda geçirir."
+ },
+ {
+  "id": "okullab",
+  "ad": "Okul laboratuvarı kullanma talimatı",
+  "kat": "Okul / eğitim kurumu",
+  "gorev": [
+   "okul"
+  ],
+  "amac": "Fen, kimya, biyoloji ve bilişim laboratuvarında öğrenci ve öğretmenin kimyasal, elektrik ve kesici alet kaynaklı zarar görmesini önlemek.",
+  "kapsam": "Okul laboratuvarlarında ders yapan öğretmen, laborant ve öğrenciler.",
+  "md": [
+   "Laboratuvara öğrenciyi öğretmensiz almayın; deneyi önceden kendiniz deneyin ve öğrencinin yaşına uygun olmayan deneyi yapmayın.",
+   "Kimyasalları etiketli, kapalı ve kilitli dolapta saklayın; asit, baz, yanıcı ve oksitleyici maddeleri ayrı yerde tutun.",
+   "Kimyasal şişelerin etiketini ve güvenlik bilgi formunu okuyun; etiketsiz şişeyi kullanmayın.",
+   "Deney sırasında gözlük, önlük ve eldiven kullanın; uzun saçı toplayın, açık ayakkabı giymeyin.",
+   "Isıtma ve alevli işte (spirto, bunsen) yanıcıları uzakta tutun; alevi bırakıp gitmeyin, işiniz bitince kapatın.",
+   "Cam malzemeyi çatlak veya kırık kullanmayın; kırık camı elle toplamayın, faraş ve eldivenle toplayıp kırık cam kutusuna atın.",
+   "Kimyasalı koklamayın, tatmayın; buhar çıkaran işi çeker ocakta veya havalandırması iyi olan yerde yapın.",
+   "Dökülme ve sıçramada öğrenciyi uzaklaştırın; göze sıçramada göz yıkama, deriye sıçramada bol suyla yıkama yapın ve ilk yardımcıyı çağırın.",
+   "Deney artığını lavaboya veya çöpe gelişigüzel atmayın; kimyasal atık kabında biriktirin ve atık için idareye başvurun.",
+   "Laboratuvardan çıkarken elinizi yıkayın; yangın söndürücü, ilk yardım dolabı ve acil çıkışın yerini öğrencilere gösterin."
+  ],
+  "yasak": [
+   "Laboratuvarda yemek veya içmek.",
+   "Kimyasalı içecek şişesine koymak.",
+   "Öğrenciyi gözetimsiz bırakmak.",
+   "Birbirine karışması tehlikeli maddeleri aynı kapta toplamak."
+  ],
+  "kkd": "Koruyucu gözlük, laboratuvar önlüğü, eldiven.",
+  "sorumlu": "Okul müdürü laboratuvarın düzenini ve malzemesini sağlar; öğretmen ve laborant deneyi denetler ve eksikleri bildirir."
+ },
+ {
+  "id": "okulspor",
+  "ad": "Spor salonu ve beden eğitimi talimatı",
+  "kat": "Okul / eğitim kurumu",
+  "gorev": [
+   "okul"
+  ],
+  "amac": "Beden eğitimi ve spor etkinliklerinde öğrencinin çarpma, düşme ve burkulma gibi yaralanmalarını önlemek.",
+  "kapsam": "Okul spor salonu, spor sahası ve beden eğitimi derslerinde görevli öğretmenler.",
+  "md": [
+   "Derse başlamadan zemini, kale ve potaların sabitliğini, yer minderlerini ve araç gerecin durumunu kontrol edin.",
+   "Islak ve kaygan zeminde dersi yapmayın; terli veya ıslak zemini silin.",
+   "Öğrencilerin ısınma hareketlerini yaptırmadan zorlu harekete geçirmeyin.",
+   "Öğrencinin sağlık durumunu (astım, kalp, alerji, kemik sorunu) önceden öğrenin; şikayeti olanı zorlamayın.",
+   "Takı, saat, uzun kolye gibi tehlikeli eşyaları çıkartın; ayakkabı bağcığı bağlı olsun.",
+   "Kale, pota ve ağır araçların devrilmesine karşı sabitlendiğinden emin olun; öğrencinin kaleye veya potaya asılmasına izin vermeyin.",
+   "Atlama, kaydırma ve yüksekten iniş gibi harekette minder ve yardımcı kişi kullanın.",
+   "Sıcak havada su ve gölge molası verin; öğrencinin bayılma veya halsizlik belirtisini izleyin.",
+   "Yaralanmada öğrenciyi yerinden oynatmayın, ilk yardımcıyı çağırın; kafa-boyun yaralanmasında 112'yi arayın.",
+   "Salonu terk ederken ışıkları, kapıları ve araç depo kilidini kontrol edin."
+  ],
+  "yasak": [
+   "Öğrenciyi gözetimsiz bırakmak.",
+   "Bozuk veya sabitlenmemiş araçla ders yapmak.",
+   "Ayakkabısız veya tehlikeli kıyafetle derse almak."
+  ],
+  "kkd": "Spor ayakkabısı; öğretmen için gerektiğinde düdük ve ilk yardım çantası.",
+  "sorumlu": "Okul müdürü salon ve araç bakımını sağlar; beden eğitimi öğretmeni dersi güvenli yürütür ve eksikleri bildirir."
+ },
+ {
+  "id": "okulkantin",
+  "ad": "Okul kantini ve yemekhane talimatı",
+  "kat": "Okul / eğitim kurumu",
+  "gorev": [
+   "okul"
+  ],
+  "amac": "Okul kantin ve yemekhanesinde gıda güvenliği, yanık, kayma ve yangın risklerini önlemek.",
+  "kapsam": "Okul kantin ve yemekhanesinde çalışan personel ve yönetici.",
+  "md": [
+   "Gıdaya dokunmadan önce ellerinizi sabunla yıkayın; hasta iseniz gıda ile çalışmayın ve amirinize bildirin.",
+   "Soğutucu ve dondurucu ısılarını izleyin, kayda geçirin; son kullanma tarihi geçen ürünü satmayın.",
+   "Kantinde alerjen (süt, fındık, gluten gibi) içeren ürünlerin etiketini yerinde tutun; öğrencinin alerjisi bildirilmişse ürün seçiminde uyarın.",
+   "Sıcak yağ, kazan ve ocakta çocuk ve yetkisiz kişiyi mutfak arkasına almayın; sıcak kapları gövdenizden uzak taşıyın.",
+   "LPG veya doğal gaz kokusu alırsanız ocağı, ateşi ve elektrik düğmesini çalıştırmayın; pencereleri açın, gazı kapatın, binayı boşaltın ve 187'yi, gerekirse 112'yi arayın.",
+   "Yağ yangınına su dökmeyin; ocağı kapatın, kapağı kapatın ve yangın battaniyesi veya uygun söndürücü kullanın.",
+   "Zemini kuru tutun; ıslak zemin için uyarı levhası koyun, kaymaz ayakkabı giyin.",
+   "Kesici aletleri yerinde, keskin tarafı kendinizden uzakta kullanın ve kilitli yerde saklayın.",
+   "Temizlik kimyasalını gıdadan ayrı, etiketli kapta ve öğrencinin ulaşamayacağı yerde saklayın.",
+   "Öğrenciye servis ederken kuyruk düzenini koruyun; sıcak içecek ve yemeği küçük çocuğa tek başına vermeyin."
+  ],
+  "yasak": [
+   "Ocak yanarken başından ayrılmak.",
+   "Etiketsiz ve tarihi geçmiş ürün satmak.",
+   "Islak elle elektrikli cihaza dokunmak.",
+   "Temizlik maddesini yiyecek kabına koymak."
+  ],
+  "kkd": "Bone, önlük, kaymaz ayakkabı, ısıya dayanıklı eldiven.",
+  "sorumlu": "İşletmeci ve okul yönetimi hijyen ve güvenlik şartlarını sağlar; çalışanlar kurallara uyar."
+ },
+ {
+  "id": "okulservis",
+  "ad": "Okul servis aracı ve öğrenci taşıma talimatı",
+  "kat": "Okul / eğitim kurumu",
+  "gorev": [
+   "okul"
+  ],
+  "amac": "Öğrencinin servis aracına binme, inme ve yolculuk sırasında zarar görmesini önlemek.",
+  "kapsam": "Okul servis şoförü, servis hostesi/rehber personel ve servisi organize eden idareciler.",
+  "md": [
+   "Araç yola çıkmadan önce lastik, fren, ayna, kapı kilidi, kemer ve yangın söndürücüyü kontrol edin; eksik varsa sefere çıkmayın.",
+   "Her öğrenci oturmuş ve kemerli olmadan aracı hareket ettirmeyin; ayakta öğrenci taşımayın.",
+   "Servis rehber personeli öğrenci listesini yoklayarak bindirin ve indirin; her öğrencinin kimlerle indiği belli olsun.",
+   "Öğrenciyi güvenli alanda, trafiğe kapalı yönde indirin; araç durmadan kapıyı açmayın ve öğrenci araçtan indikten sonra aracın önünden veya arkasından geçirmeyin.",
+   "Aracı terk etmeden önce içeride unutulan öğrenci olup olmadığını koltuk koltuk kontrol edin.",
+   "Dar sokak ve geri manevrada rehber personelden yardım alın; öğrenciler araç etrafında yokken geri gidin.",
+   "Hız sınırlarına uyun, cep telefonu kullanmayın; yorgun, ilaçlı veya uykusuz iken araç sürmeyin.",
+   "Kaza veya arıza durumunda aracı güvenli yere çekin, dörtlüleri yakın, öğrencileri araçtan güvenli alana alın ve 112'yi arayın; idareyi ve velileri bilgilendirin.",
+   "Kış koşullarında zincir ve buzlanma önlemini alın; yol durumu tehlikeliyse idareye bildirin.",
+   "Aracı temiz tutun, acil çıkış kapısı ve camını açılır durumda bulundurun."
+  ],
+  "yasak": [
+   "Aşırı yolcu almak.",
+   "Öğrenciyi yola indirmek.",
+   "Telefonla konuşarak araç kullanmak.",
+   "Aracı içeride öğrenci varken terk etmek."
+  ],
+  "kkd": "Yansıtıcı yelek (indirme sırasında yolda), şoför için emniyet kemeri.",
+  "sorumlu": "Servis işleticisi aracın bakımını ve personeli sağlar; okul idaresi güzergâh ve rehber personeli denetler; şoför ve rehber bu talimata uyar."
+ },
+ {
+  "id": "okulkres",
+  "ad": "Anaokulu ve kreşte çocuk bakımı güvenliği talimatı",
+  "kat": "Okul / eğitim kurumu",
+  "gorev": [
+   "okul"
+  ],
+  "amac": "Küçük çocukların bakım, oyun ve beslenme sırasında yaralanma ve hastalıklara karşı korunması.",
+  "kapsam": "Anaokulu, kreş ve gündüz bakım hizmetinde çalışan eğitimci ve bakım personeli.",
+  "md": [
+   "Çocukları hiçbir zaman gözetimsiz bırakmayın; sayıyı sabah, öğlen ve çıkışta yoklayın.",
+   "Küçük parça, boncuk, para, pil gibi yutulabilecek eşyaları çocuğun ulaşacağı yerde bırakmayın; oyuncakları kırık ve keskin kenar açısından kontrol edin.",
+   "Prizlere koruyucu takın; kablo, ısıtıcı, sıcak su ve kimyasalı çocuğun ulaşamayacağı yerde tutun.",
+   "Kapılarda parmak sıkışmasına karşı koruyucu kullanın; merdiven ve pencerede kapı ve korkuluk tam olsun.",
+   "Bebek değiştirme ve bakımda elinizi yıkayın; kullandığınız yüzeyi dezenfekte edin ve çöpü kapalı kutuya atın.",
+   "Yemek sırasında çocuğu oturtun; boğulma riski olan besin (bütün üzüm, fındık gibi) vermeyin ve çocuğu yemek sırasında yalnız bırakmayın.",
+   "Çocuğun alerji, ilaç ve sağlık bilgisini kayıtta tutun; ilaçı yalnız veli yazılı izni ve talimatıyla verin.",
+   "Ateş, kusma, döküntü gibi bulaşıcı hastalık belirtisinde çocuğu ayırın ve veliyi çağırın; bildirim kurallarına uyun.",
+   "Çocuğu kaldırırken dizlerinizi bükün, sırtınızı düz tutun; alçak masa ve sandalyede uzun süre eğilmeyin.",
+   "Tahliyede çocukları ip veya liste ile gruplayın, en küçükleri yardımcıyla taşıyın ve toplanma alanında sayın."
+  ],
+  "yasak": [
+   "Çocuğu gözetimsiz bırakmak.",
+   "İlaç ve temizlik maddesini erişilebilir yerde saklamak.",
+   "Kapıyı kilitleyip acil çıkışı engellemek."
+  ],
+  "kkd": "Eldiven (bakım ve temizlikte), kaymaz ayakkabı.",
+  "sorumlu": "Kurum müdürü bakım ortamını ve personel sayısını sağlar; eğitimci ve bakım personeli bu talimata uyar."
+ },
+ {
+  "id": "okultahliye",
+  "ad": "Okulda yangın, deprem ve tahliye talimatı",
+  "kat": "Okul / eğitim kurumu",
+  "gorev": [
+   "okul"
+  ],
+  "amac": "Okulda acil durumda öğrenci ve personelin düzenli ve güvenli tahliyesini sağlamak.",
+  "kapsam": "Okulda görevli tüm öğretmen, idari ve yardımcı personel.",
+  "md": [
+   "Acil durum ekiplerini (söndürme, kurtarma, koruma, ilk yardım) ve görevlilerini okul panosunda ilan edin; her dönem başında yeniler.",
+   "Her sınıfta tahliye yolunu ve toplanma alanını gösteren plan asılı olsun; öğrenciler bu planı bilsin.",
+   "Alarm duyulduğunda dersi hemen bırakın; sınıf listesini ve varsa ilaç çantasını alın, öğrencileri sıraya dizerek belirlenen yoldan çıkarın.",
+   "Deprem anında öğrenciye çök-kapan-tutun hareketini yaptırın; sarsıntı bitince tahliye emri gelince sakin biçimde çıkın.",
+   "Yangında kapıyı kontrol ederek açın; duman varsa eğilerek ilerleyin, asansör kullanmayın, kapıları kapalı tutun.",
+   "Merdivende itişmeyin, geriye dönmeyin; en yaşlı veya engelli öğrenci ve personeli yardım ekibi ile birlikte çıkarın.",
+   "Toplanma alanında sınıf sayımı yapın, eksik öğrenciyi hemen ekip sorumlusuna bildirin; kimse binaya geri dönmesin.",
+   "112'yi arayın; okul adresini ve olayın türünü söyleyin.",
+   "Tahliye yolları ve çıkış kapıları ders sırasında kilitli olmasın; kapı önüne sıra, dolap ve çöp konmasın.",
+   "Yılda en az bir kez tatbikat yapın, sonuçları rapora geçirin ve eksikleri giderin."
+  ],
+  "yasak": [
+   "Alarmı ciddiye almamak.",
+   "Öğrenciyi asansörle tahliye etmek.",
+   "Tahliye yolunu eşya ile kapatmak."
+  ],
+  "kkd": "Acil durum ekibi için baret ve yelek (varsa), el feneri.",
+  "sorumlu": "Okul müdürü acil durum planını uygular ve tatbikatı yaptırır; öğretmenler sınıfını tahliye eder; acil durum ekipleri görevini yerine getirir."
  }
 ]};
