@@ -33,7 +33,7 @@
     if(!F){ location.replace('#evrak'); return; }
     var yer=fid+'|'+(sube||''), ad=UI.firmaAd(F)+(sube?' · '+sube:'');
     UI.sayfa('RD soruları','Risk değerlendirmesinden önce şubede cevaplanacak sorular: '+ad+'.',[['Risk analizi','#risk/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')]]);
-    function K(){ var o=oku(); if(!o.y[yer]) o.y[yer]=bos(); return o; }
+    function K(){ var o=oku(); if(!o.y[yer]){ o.y[yer]=bos(); try{ var T=window.Sektor&&window.Sektor.tur(F,UI.firmaAd(F)); if(T&&T.kol!=null){ var kk=o.y[yer]; kk.kol=T.kol; kk.tur=T.kol===0?0:T.kol+1; kk.yer=T.kol===0?0:2; } }catch(e){} } return o; }
     var durum=E('p','not'); durum.setAttribute('role','status');
     function kaydet(o){ try{ yaz(o); durum.textContent=''; }catch(e){ durum.textContent=e.message; } }
     ana.appendChild(E('p','bilgi','Evet = uygun, Hayır = uygunsuz, Kısmen, Gerekmez. Cevaplar yalnızca bu cihazda tutulur; Risk sayfasına satır, siz düğmeye basınca eklenir. Hukuki bir değerlendirme değildir.'));

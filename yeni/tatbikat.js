@@ -36,7 +36,7 @@ window.Tatbikat=(function(){
     if(/cadde|caddesi|\bcd\b|sokak|bulvar|çarşı|carsi|meydan/.test(s)) return 'cadde';
     return 'genel';
   }
-  function sektorBul(firma){ if(/okul|kolej|kreş|kres|anaokul|dershane|kurs\b|kursu|lise|akademi|eğitim kurum|egitim kurum|üniversite|universite/i.test(String(firma||''))) return 'okul'; try{ return (window.FirmaLogo&&window.FirmaLogo.sektor&&window.FirmaLogo.sektor(firma))||''; }catch(e){ return ''; } }
+  function sektorBul(firma){ try{ var sa=window.Sektor&&window.Sektor.adaGore(firma); if(sa==='okul') return 'okul'; if(sa==='yem') return 'yem'; }catch(e){} if(/okul|kolej|kreş|kres|anaokul|dershane|kurs\b|kursu|lise|akademi|eğitim kurum|egitim kurum|üniversite|universite/i.test(String(firma||''))) return 'okul'; try{ return (window.FirmaLogo&&window.FirmaLogo.sektor&&window.FirmaLogo.sektor(firma))||''; }catch(e){ return ''; } }
   var EKP_Y='Yangın söndürücüler, yangın dolabı/hortum, alarm ve anons sistemi, megafon, acil çıkış levhaları, yoklama listesi, kronometre';
   var EKP_D='Megafon/anons, yoklama listesi, kronometre, el feneri, ilkyardım çantası, acil çıkış levhaları, toplanma yeri levhası';
   var EKP_I='İlkyardım çantası, battaniye, eldiven ve maske, AED (varsa), acil çağrı telefonu (112), yoklama ve not formu, kronometre';

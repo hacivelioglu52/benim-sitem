@@ -653,3 +653,8 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 
 ## v335 (25.12.2026)
 - Animasyon 14 "Teneffüste merdiven" (m-kayma modülüne bağlandı), 15 "Okul servisi: kemer, dur, araç gidince geç". Toplam 16 animasyon.
+
+## v336 · 26.12.2026 — Firma sektörü ve kontrol listesi
+- `sektor.js` (`window.Sektor`): firma kaydındaki `f.sektor` artık mag/ofis/depo/yem/okul/uretim/servis olabilir (eski `g` ve `yem` korunur; `yem` = yemek/toplu yemek). Seçilmemişse firma adından tahmin edilir (okul, yemek).
+- Firma sayfasında "Firmanın sektörü" seçimi. Sektör acil durum planı (ilk kayıtta işyeri türü), RD sihirbazı (ilk kayıtta iş kolu) ve tatbikat (okul/yemek) için varsayılan olur; mevcut kayıtlar değişmez.
+- `kontrollisteveri.js` + `#kontrolliste/<firma>/<şube>`: ortak liste + sektör listesi, işaretlenir (`kigu-kl-v1`, yedeğe eklendi), boş form yazdırılır. Evrak > "Kontrol listesi" kartı.

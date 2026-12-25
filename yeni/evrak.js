@@ -117,6 +117,7 @@ window.Evrak=(function(){
     UI.kutu(g1,{ad:'Şube panosu',alt:'bilgiler ve kayıtlar',href:UI.panoAdres(fid,sube)});
     UI.kutu(g1,{ad:'Risk analizi hazırla',alt:'yeni taslak ya da eski rapor biçimi',href:'#hazirla/risk/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')});
     UI.kutu(g2,{ad:'Sertifika hazırla',alt:'bu şubenin personelinden',href:'#sertifika/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')});
+    UI.kutu(g1,{ad:'Kontrol listesi',alt:(function(){ try{ var t=window.Sektor.tur(UI.firma(fid),UI.firmaAd(UI.firma(fid))); return t?t.ad+' için işaretli liste':'firmanın sektörüne göre liste'; }catch(e){ return 'sektöre göre liste'; } })(),href:'#kontrolliste/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')});
     UI.kutu(g1,{ad:'Acil durum planı hazırla',alt:'yeni taslak ya da eski plan biçimi',href:'#hazirla/acil/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')});
     UI.kutu(g3,{ad:'Şube özeti (yazdır)',alt:'evrak durumu ve personel sayısı, tek sayfa',tik:function(){
       var y=document.getElementById('yazdir'); if(!y){ y=document.createElement('div'); y.id='yazdir'; document.body.appendChild(y); } y.textContent=''; y.className='acil';
