@@ -636,3 +636,8 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - Tatbikat: firma adında okul/kolej/kreş/lise/kurs/akademi geçerse sektör 'okul': yangın/deprem/ilk yardım metinleri öğrenciye çevrilir, 'işe özgü' için okul senaryosu (sınıf sayımı, kayıp öğrenci). Form alan adları (Mağaza adı, müşteri sayısı) şablon gereği aynı kaldı.
 - Temel İSG paketleri: Okul öğretmen/idari, Okul kantin-yemekhane-temizlik, Okul güvenlik-servis-kreş.
 - Not: okul atölyesi/meslek lisesi makineli işler tehlikeli sınıfa girebilir: C belgesi kapsamı dışı, uzmana yönlendirme notu RD sorusunda var.
+
+## v331 (25.12.2026)
+- Bilfen sayfaları CAPTCHA ile kapalıydı (aşılmadı); kamuya açık haberlerden grup alanları: okul, yayıncılık, matbaa/ambalaj, toplu yemek, servis, inşaat/gayrimenkul, tarım/besicilik.
+- Eklendi: talimat topluyemek (44 talimat); acil durum işyeri türleri "Toplu yemek üretimi (merkezi mutfak)" ve "Servis ve araç garajı".
+- Kapsam dışı (tehlikeli/çok tehlikeli, C belgesi dışı): matbaa/ambalaj, inşaat, tarım-hayvancılık.

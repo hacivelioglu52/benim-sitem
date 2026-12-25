@@ -56,6 +56,8 @@ window.AcilDurum=(function(){
     'Mağaza':{faaliyet:'Perakende mağazacılık',kapali:['mutfak']},
     'Ofis':{faaliyet:'Ofis / büro faaliyetleri',kapali:['mutfak','soygun','kimyasal']},
     'Yemekhane / mutfak':{faaliyet:'Yemek ve mutfak hizmetleri',kapali:['soygun','asansor']},
+    'Toplu yemek üretimi (merkezi mutfak)':{faaliyet:'Toplu yemek üretimi ve dağıtımı',kapali:['soygun','asansor']},
+    'Servis ve araç garajı':{faaliyet:'Servis taşımacılığı ve araç park/bakım alanı',kapali:['soygun','mutfak','asansor']},
     'Okul / eğitim kurumu':{faaliyet:'Eğitim faaliyeti (okul, kurs, kreş)',kapali:['soygun']}
   };
   var SABIT=[['112','Acil çağrı merkezi (itfaiye, ambulans, polis, jandarma, AFAD)'],['114','Ulusal zehir danışma'],['186','Elektrik arıza'],['187','Doğal gaz acil'],['185','Su arıza']];

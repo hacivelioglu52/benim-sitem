@@ -1293,5 +1293,36 @@ window.TalimatVeri={konular:[
   ],
   "kkd": "Acil durum ekibi için baret ve yelek (varsa), el feneri.",
   "sorumlu": "Okul müdürü acil durum planını uygular ve tatbikatı yaptırır; öğretmenler sınıfını tahliye eder; acil durum ekipleri görevini yerine getirir."
+ },
+ {
+  "id": "topluyemek",
+  "ad": "Toplu yemek üretimi ve dağıtımı talimatı",
+  "kat": "Mutfak",
+  "gorev": [
+   "mutfak"
+  ],
+  "amac": "Merkezi mutfakta büyük miktarda yemek üretimi, bekletme ve araçla dağıtım sırasında gıda güvenliği, yanık, yük taşıma ve kayma kazalarını önlemek.",
+  "kapsam": "Toplu yemek üretim mutfağında, soğuk hava deposunda ve dağıtımda çalışan personel ile vardiya sorumluları.",
+  "md": [
+   "Vardiyaya girerken ellerinizi yıkayın, bone, önlük ve temiz iş ayakkabısı giyin; hastaysanız gıdaya dokunmadan amirinize bildirin.",
+   "Hammaddeyi teslim alırken ısıyı, etiketi ve son kullanma tarihini kontrol edin; uygun olmayanı kabul etmeyin ve kayda geçirin.",
+   "Soğuk ve sıcak muhafaza ısılarını belirlenen aralıkta tutun, ölçüp kayda geçirin; pişmiş yemeği oda ısısında uzun süre bekletmeyin.",
+   "Büyük kazan, devrilir kazan ve fırınlarda kaynar yemeği dökmeden önce yolu açın; kazanı kapatın, kapakları kendinizden uzağa açın ve buhara karşı yüzünüzü çevirin.",
+   "Ağır gastronom kabı, kazan ve kasaları tek başınıza kaldırmayın; el arabası ve transpalet kullanın, iki kişi taşıyın.",
+   "Soğuk hava deposuna girerken kapının içeriden açılabildiğini bilin, yalnız başınıza uzun süre kalmayın ve uygun mont ile girin.",
+   "Zemini kuru tutun, dökülen yağ ve suyu hemen temizleyin; kaymaz ayakkabı giyin ve ıslak zemin levhasını kullanın.",
+   "Dilimleme makinesi, kıyma makinesi ve karıştırıcıda koruyucuları takılı kullanın; temizlik öncesi makineyi durdurun ve elektriğini kesin.",
+   "Gaz kokusu alırsanız cihazı ve ateşi açmayın; gazı kapatın, pencereleri açın, binayı boşaltın ve 187 ile gerekirse 112'yi arayın.",
+   "Dağıtım aracına yüklerken kapları sabitleyin, sıcak kabı sürücü ve yolcudan ayrı tutun; araç hareketliyken ayakta kap taşımayın.",
+   "Temizlik kimyasallarını gıdadan ayrı, etiketli kapta saklayın; kimyasalları karıştırmayın."
+  ],
+  "yasak": [
+   "Isı kaydı tutmadan yemek dağıtmak.",
+   "Kimyasalı gıda kabına koymak.",
+   "Koruyucusuz makine kullanmak.",
+   "Kaynar yemeği ayak veya geçit üzerinden taşımak."
+  ],
+  "kkd": "Bone, önlük, kaymaz ayakkabı, ısıya dayanıklı eldiven; soğuk depoda mont.",
+  "sorumlu": "İşveren ve mutfak şefi hijyen, ısı kontrolü ve makine koruyucularını sağlar; çalışanlar bu talimata uyar ve eksiği bildirir."
  }
 ]};
