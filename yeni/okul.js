@@ -9,8 +9,8 @@ window.OkulSeti=(function(){
       ['ok2','Saha gezisi yapın: aşağıdaki saha kontrol formunu yazdırıp doldurun.','#okulform'],
       ['ok3','Çalışan sayısını, öğrenci sayısını, katlar ve çıkışları not edin.',null]]],
     ['2 · Belgeleri hazırlayın',[
-      ['ok4','Risk değerlendirmesi: işyeri türü olarak "Okul / eğitim kurumu" seçin.','#risk'],
-      ['ok5','Acil durum planı: işyeri türü "Okul / eğitim kurumu".','#acildurum'],
+      ['ok4','Risk değerlendirmesi: Firmalar > firma > Risk analizi: hazır tehlike listesinden "Okul / eğitim kurumu" seçin; RD soruları için iş kolunu "Okul / eğitim kurumu" yapın.','#firmalar'],
+      ['ok5','Acil durum planı: firma sayfasından açın, işyeri türü "Okul / eğitim kurumu".','#acildurum'],
       ['ok6','Acil durum ekipleri ve çalışan temsilcisi.','#birlikte/'],
       ['ok7','Yıllık eğitim planı, çalışma planı ve değerlendirme raporu.','#yillik'],
       ['ok8','Kurul toplantısı gerekiyorsa gündem ve tutanak.','#kurul'],

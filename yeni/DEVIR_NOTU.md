@@ -647,3 +647,6 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 
 ## v333 (25.12.2026)
 - Toolbox: 6 okul konusu (toolboxveri3.js, s:["okul"], kategori "Okul ve öğrenci güvenliği", sektör seçeneği "Okul / eğitim kurumu"). Afiş sayfası eski uygulamada (Eski.sayfa) olduğu için dokunulmadı.
+
+## v334 (25.12.2026)
+- Eski uygulama bölümleri (RD, sertifika, afiş, OCR, acil rehber) yeni içinde iframe ile açılıyor; oraya dokunulmadı. Yeni uygulamadaki eksik: okul türü RD sihirbazında (rdsoru.js KOL) seçilemiyordu -> eklendi; risk.js hazır tehlike listesine "Okul / eğitim kurumu" (15 satır + ortak) eklendi.

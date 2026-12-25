@@ -5,7 +5,7 @@
   function coz(h){ var o=null; try{ o=h?JSON.parse(h):null; }catch(e){} if(!o||typeof o.y!=='object'||!o.y) o={v:1,y:{}}; return o; }
   function oku(){ return coz(localStorage.getItem(ANAHTAR)); }
   function yaz(o){ try{ localStorage.setItem(ANAHTAR,JSON.stringify(o)); }catch(e){ throw new Error('Kaydedilemedi: tarayıcının veri alanı dolu olabilir.'); } if(window.Esitle&&window.Esitle.degisti) window.Esitle.degisti(); }
-  var KOL=['Mağaza','Ofis','Depo / Lojistik','Üretim / Atölye'], YER=['AVM içi','Cadde','Diğer'], SINIF=['Az tehlikeli','Tehlikeli','Çok tehlikeli'];
+  var KOL=['Mağaza','Ofis','Depo / Lojistik','Üretim / Atölye','Okul / eğitim kurumu'], YER=['AVM içi','Cadde','Diğer'], SINIF=['Az tehlikeli','Tehlikeli','Çok tehlikeli'];
   function bos(){ return {tur:0,olcek:0,c:{},n:{},g:{},sinif:0,kol:0,yer:0,mod:'sihirbaz'}; }
   function turHesap(k){ if(+k.kol===0) return +k.yer===0?0:1; return +k.kol+1; }
   function kapiBul(kod){ return V.KAPI.filter(function(g){ return g[2].indexOf(kod)>=0; }); }
