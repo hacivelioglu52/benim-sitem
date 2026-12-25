@@ -100,25 +100,7 @@ window.EgitimIcerik=(function(){
     }); }
     sf.addEventListener('change',ciz); ar.addEventListener('input',ciz); ciz();
     ana.appendChild(E('p','not','Hazır içerik genel bilgidir. Firmaya özel risk için eğitimi veren uzman kontrol eder.'));
-    var SL=window.SlaytListe||[];
-    if(SL.length){
-      [['egitim','PowerPoint eğitim slaytları'],['talimat','PowerPoint talimat slaytları']].forEach(function(x){
-        var L=SL.filter(function(y){ return y.tur===x[0]; }); if(!L.length) return;
-        var d=E('details','kutu'); d.appendChild(E('summary',null,x[1]+' ('+L.length+') · indir'));
-        var u=E('ul'); L.forEach(function(y){ var li=E('li'), a=E('a',null,y.ad); a.href='slayt/'+y.f; a.setAttribute('download',''); li.appendChild(a); u.appendChild(li); }); d.appendChild(u);
-        ana.appendChild(d);
-      });
-      ana.appendChild(E('p','not','Slaytlar fotoğrafsızdır; PowerPoint\'te düzenlenir. Fotoğraflı gösteri için talimat sayfasındaki "Slayt olarak göster" kullanılır.'));
-    }
-  }
-
-  function yazdir(k){
-    var w=window.open('','_blank'); if(!w){ alert('Açılır pencereye izin ver.'); return; }
-    function esc(s){ return String(s).replace(/[&<>]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
-    var h='<meta charset="utf-8"><title>'+esc(k.ad)+'</title><style>body{font-family:Arial,sans-serif}section{page-break-after:always;padding:30px}h1{font-size:30px;color:#0b4f8a}p{font-size:22px;line-height:1.5;white-space:pre-line}@page{size:A4 landscape;margin:12mm}</style>';
-    h+='<section><h1>'+esc(k.ad)+'</h1><p>Hedef kitle: '+esc(k.kim)+'</p></section>';
-    k.sl.forEach(function(s,i){ h+='<section><h1>'+(i+1)+'. '+esc(s[0])+'</h1><p>'+esc(s[1])+'</p></section>'; });
-    w.document.write(h); w.document.close(); setTimeout(function(){ w.print(); },400);
+    ana.appendChild(E('a','dugme','PowerPoint dosyalarını indir ›')).href='#slaytlar';
   }
 
   function slStil(){
@@ -221,5 +203,18 @@ window.EgitimIcerik=(function(){
     sar.appendChild(bit); sar.appendChild(sonuc);
   }
 
-  return {liste:liste,konu:konu,konular:K};
+  function slaytlar(UI){
+    var E=UI.E, ana=document.getElementById('ana'), SL=window.SlaytListe||[];
+    UI.sayfa('PowerPoint slaytları (indir)','Dosyalar cihaza iner, PowerPoint ile açılır ve düzenlenir. Ekrandan anlatmak için Eğitim sayfasındaki 1. gruba bakın.',[['Eğitim','#egitim']]);
+    var ar=document.createElement('input'); ar.type='search'; ar.placeholder='Slayt ara…'; ar.style.cssText='width:100%;box-sizing:border-box;padding:12px;font-size:16px;margin:8px 0;border:1px solid #bcc7d3;border-radius:9px'; ana.appendChild(ar);
+    var kap=E('div'); ana.appendChild(kap);
+    function ciz(){ kap.textContent=''; var q=ar.value.trim().toLocaleLowerCase('tr');
+      [['egitim','Eğitim slaytları'],['talimat','Talimat slaytları']].forEach(function(x){
+        var L=SL.filter(function(y){ return y.tur===x[0]&&(!q||y.ad.toLocaleLowerCase('tr').indexOf(q)>=0); }); if(!L.length) return;
+        var d=E('details','depo-grup'); d.open=!!q||x[0]==='egitim'; d.appendChild(E('summary',null,x[1]+' ('+L.length+')'));
+        var u=E('ul'); L.forEach(function(y){ var li=E('li'), a=E('a',null,y.ad); a.href='slayt/'+y.f; a.setAttribute('download',''); li.appendChild(a); u.appendChild(li); }); d.appendChild(u); kap.appendChild(d); }); }
+    ar.addEventListener('input',ciz); ciz();
+    ana.appendChild(E('p','not','Slaytlar fotoğrafsızdır; PowerPoint\'te düzenlenir.'));
+  }
+  return {liste:liste,konu:konu,konular:K,slaytlar:slaytlar};
 })();

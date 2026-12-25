@@ -612,3 +612,7 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - Geri tuşu: açık pencere (dialog) varken geri önce pencereyi kapatır (uygulama.js, showModal sarmalayıcı; plan.js dahil).
 - Temel İSG sayfası 11.286 px -> ~1.300 px: yapışkan özet/işlem çubuğu, Konular/Paketler/Video sekmeleri, resmî başlıklar açılır grup, kompakt modül kartı. `.ana-oge` yerine `.blok` (ana-oge sağa yaslı flex, `.satir` ise ızgaraya çevriliyordu: dağınıklığın nedeni).
 - Eğitim içerikleri listesi: arama kutusu, mikro modüller Temel İSG kartında toplandı (3279 -> ~840 px).
+
+## v325 (25.12.2026)
+- Eğitim sayfası 3 gruba ayrıldı: 1 Anlat/izlet (Temel İSG, işe özel konular, animasyon, toolbox), 2 İndir/yazdır (PowerPoint, talimat, sınav kâğıdı, ön/son test), 3 Belge ve takip. Yeni sayfa `#slaytlar` (PowerPoint indirme listesi, arama); içerik listesinden ve Temel İSG kartlarından indirme listeleri kaldırıldı.
+- Geri: uygulama içi "Geri" düğmesi önceki kayıt yoksa üst sayfaya gider (navigation.canGoBack); pencereden kalan boş geçmiş kaydı popstate'te atlanır.

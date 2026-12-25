@@ -115,7 +115,6 @@ window.TemelProgram=(function(){
       y.addEventListener('click',function(){ var t=bugun(); kay[k.id]=(kay[k.id]||[]).filter(function(x){ return x!==t; }).concat([t]); yaz(kay); d.textContent=d.textContent.replace(/ · son anlatılış:.*$/,'')+' · son anlatılış: '+tr(t); ozet(); });
       b.appendChild(y);
       (k.anim||[]).forEach(function(i){ if(an[i]){ var a2=E('a','dugme','▶ '+an[i].ad.split(':')[0]); a2.href='#animasyon/'+i; b.appendChild(a2); } });
-      if(k.ppt){ var pp=E('a','dugme','PowerPoint'); pp.href='slayt/'+k.ppt; pp.setAttribute('download',''); b.appendChild(pp); }
       if(yapildi(k)){ var gz=E('button','dugme','Geri al'); gz.type='button'; gz.addEventListener('click',function(){ kay[k.id]=[]; yaz(kay); sayfa(UI); }); b.appendChild(gz); }
       kt.appendChild(b); kap.appendChild(kt);
     }

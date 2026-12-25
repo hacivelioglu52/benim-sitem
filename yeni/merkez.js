@@ -195,16 +195,21 @@ window.Merkez=(function(){
 
   /* ---- Eğitim ---- */
   function egitim(UI){
-    UI.sayfa('Eğitim','Personel, eğitim belgeleri ve işe özel eğitimler.');
-    liste(UI,'',[
+    UI.sayfa('Eğitim','Üç iş: anlatmak, indirip yazdırmak, belge ve takip.');
+    liste(UI,'1 · Anlat / izlet (ekrandan)',[
+      {ad:'Temel İSG · küçük konular',alt:window.EgitimIcerik.mikro().length+' modül, resmî başlıklara göre · slayt, etkinlik, sınav. Eğitimi buradan verin',href:'#temel'},
+      {ad:'İşe özel konular',alt:'yangın, elektrik, ilk yardım, ergonomi… slayt gibi ekrandan anlatılır',href:'#icerik'},
+      {ad:'Kısa animasyonlar',alt:window.Animasyon.liste.length+' animasyon · 20 sn, sesli · ekrana yansıtılır',href:'#animasyon'},
+      {ad:'Toolbox (iş başı konuşması)',alt:'resimli 5 dk konuşma · '+window.ToolboxVeri.konular.length+' konu',href:'#toolbox'}]);
+    liste(UI,'2 · İndir / yazdır',[
+      {ad:'PowerPoint slaytları (indir)',alt:'eğitim ve talimat slaytları .pptx · telefona ya da bilgisayara iner',href:'#slaytlar'},
+      {ad:'Talimatlar (A4 yazdır)',alt:window.TalimatVeri.konular.length?window.TalimatVeri.konular.length+' talimat · imza listesiyle basılır':'iş ve ekipman talimatları (alan hazır)',href:'#talimat'},
+      {ad:'Sınav kâğıdı (Teksen formu, kişi adlı)',alt:'ad, firma, tarih yazılı PDF · kişi başına bir sayfa',href:'#sinav'},
+      {ad:'Ön test / Son test (yazdır)',alt:'10 soru, cevap anahtarlı · eğitimden önce ve sonra',href:'#ontest'}]);
+    liste(UI,'3 · Belge ve takip',[
+      {ad:'Eğitim katılım formu',alt:'imzalatılacak PDF · şube personelinden isim alınabilir',href:'#katilim'},
       {ad:'Personel ve eğitim durumu',alt:window.Personel.say(UI)+' kişi · kimin eğitimi eksik',href:'#personel'},
-      {ad:'Eğitim katılım formu',alt:'PDF; şube personelinden isim alınabilir',href:'#katilim'},
-      {ad:'Sınav hazırla',alt:'kişi başına bir sayfa',href:'#sinav'},
-      {ad:'Toolbox (iş başı konuşması)',alt:'resimli kısa konular, telefonda ve A4 · '+window.ToolboxVeri.konular.length+' konu',href:'#toolbox'},
-      {ad:'Talimatlar',alt:window.TalimatVeri.konular.length?window.TalimatVeri.konular.length+' talimat · A4, imza listesiyle':'iş ve ekipman talimatları (alan hazır)',href:'#talimat'},
-      {ad:'Ön test / Son test',alt:'10 soru: temel İSG + sektöre özel, cevap anahtarlı',href:'#ontest'},
-      {ad:'Yıllık eğitim planı',alt:'firma toplu ya da şube şube',href:'#yillik/egt'},
-      {ad:'Temel İSG · küçük konular',alt:window.EgitimIcerik.mikro().length+' modül · 5-10 dk · sınav ve etkinlikli',href:'#temel'},{ad:'Eğitim içerikleri',alt:'işe özel slayt, sınav, form · '+window.EgitimIcerik.konular.length+' konu',href:'#icerik'},{ad:'Kısa animasyonlar',alt:window.Animasyon.liste.length+' animasyon · KKD, kayma, yangın, deprem, elektrik, kimyasal…',href:'#animasyon'}]);
+      {ad:'Yıllık eğitim planı',alt:'firma toplu ya da şube şube',href:'#yillik/egt'}]);
   }
 
   /* ---- Teksen ---- */
