@@ -644,3 +644,6 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 
 ## v332 (25.12.2026)
 - Yeni okul.js: #okul "Okul / eğitim kurumu seti" (5 adımlı işaretlenebilir iş listesi, kayıt kigu-okul-v1, A4 saha kontrol formu RD 18.x sorularından). Eğitim sayfasında 4. grup. Yedek anahtarı okulseti eklendi.
+
+## v333 (25.12.2026)
+- Toolbox: 6 okul konusu (toolboxveri3.js, s:["okul"], kategori "Okul ve öğrenci güvenliği", sektör seçeneği "Okul / eğitim kurumu"). Afiş sayfası eski uygulamada (Eski.sayfa) olduğu için dokunulmadı.

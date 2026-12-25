@@ -63,9 +63,10 @@ window.Toolbox=(function(){
 
   var HARF=['A','B','C','D'];
   var MO=' saniye alkol isaret ramak yuzey kacis gozyikama kazalar algin yeniisci tertip uzatmakablosu carpilma merdiven kazaraporlama tehlikebilinci stres arkadasgozet ofis ofisuygulama ofisyaralanma tutumdavranis acilhazirlik tertip2 deprem bel merdivenyol esaka kazamaliyeti vardiya yanginonleme yanginkapisi sondurucusinif kiyafet ceptelefonu carpilmailkyardim merdivenkontrol onaliskanlik bilgisayar isayakkabisi takimcantasi tekrarhareket elektriklialet dermatit ilkyardimhazirlik geriyuru sagduyu oneri amireiletme kusgribi kesikyanik bireyselkalite ilkyardimcantasi yeniyil agirtorba alcakis acilkaza kacisplani adimdikkat herkessorumlu riskalma yaziliprogram tatil ucnokta asirisicak sogukhava kararin gozemniyet kazaegilimi dusmeonleme bicak istifleme palet ilkyardim ';
-  var SK=[['Mağaza / ofis ziyareti (seçme konular)','mo'],['Tümü',''],['Mağaza / giyim','magaza'],['Yemek / mutfak','yemek'],['Sanayi / şantiye','sanayi']];
+  var SK=[['Mağaza / ofis ziyareti (seçme konular)','mo'],['Tümü',''],['Mağaza / giyim','magaza'],['Yemek / mutfak','yemek'],['Sanayi / şantiye','sanayi'],['Okul / eğitim kurumu','okul']];
   /* Başlıklar: yeni konu eklenince id'si buraya yazılır; yazılmayan "Diğer" altında görünür. */
   var KAT=[
+    ['Okul ve öğrenci güvenliği','okulmerdiven okulservistb okullabtb okulsportb okulkantintb okultahliyetb'],
     ['Yangın, yanıcılar ve kaynak','kaynak lpg benzin benzinbidonu galvaniz kaynakyangini yanginonleme yanginkapisi sondurucusinif parlayicisivi boskap yangingozcusu alevgeritepme isitici asetilen aracyangini oksiasetilen akaryakit dumandedektoru sondurucukullanim'],
     ['Elektrik','yuksekvoltaj uzatmakablosu carpilma temelelektrik carpilmailkyardim kilitleme santiyeelektrik elektriklialet elektriktesti vinchat kablotamiri statik uzatmalambasi jenerator havaihat elektrikvaka'],
     ['Yüksekte çalışma, düşme ve zemin','yuzey merdiven platform basyaralanma ucnokta merdivenyol korkuluk dusencisim dusmeonleme ismakinesi merdivenkontrol emniyetkemeri iskele geriyuru dosemebosluk dususdurdurma ankraj kemerkontrol kazicukur adimdikkat ahsapiskele'],
