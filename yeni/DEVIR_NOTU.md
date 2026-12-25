@@ -619,3 +619,6 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 
 ## v326 (25.12.2026)
 - Yıllık eğitim planı kopyası Eğitim sayfasından kaldırıldı; tek yer: Evrak > Yıllık plan ve raporlar.
+
+## v327 (25.12.2026)
+- Geri düğmesi tarayıcı geçmişine bağlı değil: uygulama kendi sayfa yığınını tutar (window.__gecmis, yonlendir içinde) ve önceki sayfaya gider; yığın boşsa üst sayfa. v324 pencere-geçmiş (pushState) düzeneği kaldırıldı (döngü riski).

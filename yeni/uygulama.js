@@ -2,24 +2,7 @@
 (function(){
   var H=window.Hesap, K=window.Kayit, V=null, OZ=null, UY={}, PASIF=false, ARA='';
   var ana=document.getElementById('ana'), pen=document.getElementById('pencere'), penB=document.getElementById('pencere-baslik'), penI=document.getElementById('pencere-icerik');
-  /* Geri tuşu: açık pencere (dialog) varsa önce onu kapatır */
-  window.addEventListener('popstate',function(e){ if(e.state&&e.state.pen&&!document.querySelector('dialog[open]')) history.back(); }); /* pencereden kalan boş geçmiş kaydını atla */
-  (function(){
-    var D=window.HTMLDialogElement&&HTMLDialogElement.prototype; if(!D||D.__geri) return; var asil=D.showModal; D.__geri=1;
-    D.showModal=function(){
-      var d=this, acikti=d.open; asil.apply(d,arguments);
-      if(acikti||d.__gl) return; d.__gl=1;
-      try{ history.pushState({pen:1,h:location.hash},'',location.href); }catch(x){ d.__gl=0; return; }
-      var h0=location.hash;
-      function pop(){ if(d.open){ d.__geriden=1; d.close(); } }
-      window.addEventListener('popstate',pop,{once:true});
-      d.addEventListener('close',function(){
-        d.__gl=0; window.removeEventListener('popstate',pop);
-        if(d.__geriden){ d.__geriden=0; return; }
-        setTimeout(function(){ if(history.state&&history.state.pen&&location.hash===h0) history.back(); },60);
-      },{once:true});
-    };
-  })();
+
 
   function E(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
   function kisiler(fid,sb){ return V.kisiler[fid+'|'+(sb||'')]||[]; }
@@ -67,7 +50,7 @@
     ana.textContent='';
     if((!yol||!yol.length)&&location.hash&&!/^#(ana)?(\/|$)/.test(location.hash)) yol=[['Ana sayfa','#ana']];
     if(yol&&yol.length){ var n=E('nav','yol'); var gb=E('button','dugme geri','‹ Geri'); gb.type='button'; gb.setAttribute('aria-label','Önceki sayfaya dön');
-      gb.addEventListener('click',function(){ var h0=location.hash; if(window.navigation&&navigation.canGoBack===false){ location.hash=yol[0][1]; return; } history.back(); setTimeout(function(){ if(location.hash===h0) location.hash=yol[0][1]; },350); }); n.appendChild(gb);
+      gb.addEventListener('click',function(){ var st=window.__gecmis||[]; st.pop(); var onc=st.pop(); window.__gecmis=st; location.hash=onc||yol[0][1]; }); n.appendChild(gb);
       yol.slice(0,1).forEach(function(y){ var a=E('a',null,'↑ '+y[0]); a.href=y[1]; a.title='Üst sayfa'; n.appendChild(a); }); ana.appendChild(n); }
     ana.appendChild(E('h1',null,baslik)); ana.appendChild(E('p','aciklama',aciklama));
     V.hata.forEach(function(h){ ana.appendChild(E('p','bilgi uyari',h)); });
@@ -737,6 +720,7 @@ kat('Ziyareti gecikmiş'); kat('Hiç ziyareti yok');
   function coz(x){ try{ return decodeURIComponent(x||''); }catch(e){ return ''; } }
   function yonlendir(){
     if(!V) return; if(pen.open) pen.close();
+    (function(){ var g=window.__gecmis=window.__gecmis||[]; if(g[g.length-1]!==location.hash){ g.push(location.hash||'#ana'); if(g.length>60) g.shift(); } })();
     var p=location.hash.slice(1).split('/'), s=p[0]||'ana';
     if(s==='firmalar') firmalarSayfa(coz(p[1]),p.length>2?coz(p[2]):null); else if(s==='firma') firmaSayfa(coz(p[1])); else if(s==='pano') panoSayfa(coz(p[1]),coz(p[2])); else if(s==='personel') window.Personel.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='fark') window.FarkEsit.sayfa(UI); else if(s==='prog') window.Merkez.prog(UI); else if(s==='bugun') window.Merkez.bugun(UI,coz(p[1])); else if(s==='isler') window.Merkez.firma(UI,coz(p[1])); else if(s==='uyarilar') bugunSayfa(); else if(s==='evraklar') window.Merkez.evrak(UI); else if(s==='egitim') window.Merkez.egitim(UI); else if(s==='yeni') window.Merkez.yeni(UI); else if(s==='siklik') window.Siklik.sayfa(UI,coz(p[1])); else if(s==='evrakoku') window.EvrakOku.sayfa(UI); else if(s==='animasyon') window.Animasyon.sayfa(UI,p[1]!=null?coz(p[1]):''); else if(s==='slaytlar') window.EgitimIcerik.slaytlar(UI); else if(s==='icerik') { if(p[1]) window.EgitimIcerik.konu(UI,coz(p[1])); else window.EgitimIcerik.liste(UI); } else if(s==='tek') window.Merkez.teksen(UI,teksenPenceresi,sonTeksen()); else if(s==='ayarlar') ayarSayfa(); else if(s==='depo') window.Depo.sayfa(UI); else if(s==='temel') window.TemelProgram.sayfa(UI); else if(s==='katilim') window.Katilim.sayfa(UI,coz(p[1])); else if(s==='sinav') window.Sinav.sayfa(UI); else if(s==='ontest') window.OnTest.sayfa(UI); else if(s==='talimat') { if(p[1]) window.Talimat.konu(UI,coz(p[1])); else window.Talimat.liste(UI); } else if(s==='toolbox') { if(p[1]) window.Toolbox.konu(UI,coz(p[1])); else window.Toolbox.liste(UI); } else if(s==='kaza') window.Kaza.sayfa(UI,p[1]?coz(p[1]):'',p[2]?coz(p[2]):''); else if(s==='kurul') window.Kurul.sayfa(UI,p[1]?coz(p[1]):'',p[2]?coz(p[2]):''); else if(s==='evrakliste') window.EvrakListesi.sayfa(UI,p[1]?coz(p[1]):'',p[2]?coz(p[2]):''); else if(s==='plan') window.Plan.sayfa(UI)
     else if(s==='yillik') window.Yillik.sayfa(UI,p[1]?coz(p[1]):'',p[2]?coz(p[2]):'',p.length>3?coz(p[3]):undefined); else if(s==='degerlendirme') window.Degerlendirme.sayfa(UI); else if(s==='koton') window.Koton.sayfa(UI); else if(s==='acildurum') window.AcilDurum.sayfa(UI,coz(p[1]),(coz(p[2])==='~'?'':coz(p[2]))); else if(s==='fotoper') window.FotoPer.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='risk') window.Risk.sayfa(UI,coz(p[1]),(coz(p[2])==='~'?'':coz(p[2]))); else if(s==='rdsoru') window.RdSoru.sayfa(UI,coz(p[1]),(coz(p[2])==='~'?'':coz(p[2]))); else if(s==='ortak') window.Ortak.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='risk') window.Eski.sayfa(UI,'risk'); else if(s==='sertifika') { if(p[1]) window.Sertifika.sayfa(UI,coz(p[1]),(coz(p[2])==='~'?'':coz(p[2]))); else window.Eski.sayfa(UI,'cert'); } else if(s==='hazirla') window.Hazirla.sayfa(UI,coz(p[1]),coz(p[2]),(coz(p[3])==='~'?'':coz(p[3]))); else if(s==='evraktakim') window.EvrakTakim.sayfa(UI,coz(p[1]),(coz(p[2])==='~'?'':coz(p[2]))); else if(s==='birlikte') window.Birlikte.sayfa(UI,coz(p[1]),(coz(p[2])==='~'?'':coz(p[2])),coz(p[3])); else if(s==='personelevrak') window.PersonelEvrak.sayfa(UI,coz(p[1]),(coz(p[2])==='~'?'':coz(p[2]))); else if(s==='eskievrak') { var ef=coz(p[2]),es=(coz(p[3])==='~'?'':coz(p[3])); window.Eski.sayfa(UI,coz(p[1]),['Şube evrakları','#evrak/'+encodeURIComponent(ef)+'/'+encodeURIComponent(es||'~')],{fid:ef,sube:es}); } else if(s==='sertifikaeski') { var gf=coz(p[1]),gs=(coz(p[2])==='~'?'':coz(p[2])); window.Eski.sayfa(UI,'cert',['Şube evrakları','#evrak/'+encodeURIComponent(gf)+'/'+encodeURIComponent(gs||'~')]); } else if(s==='acilrehber') window.Eski.sayfa(UI,'acilrehber'); else if(s==='afis') window.Eski.sayfa(UI,'afis'); else if(s==='ocr') window.Eski.sayfa(UI,'ocr'); else if(s==='evrak') window.Evrak.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='karne') window.Karne.sayfa(UI); else if(s==='kontrol') window.Kontrol.sayfa(UI,p[1]?coz(p[1]):'',p[2]?coz(p[2]):''); else if(s==='program') window.Program.sayfa(UI,coz(p[1])); else if(s==='takvim') window.Hazirlik.sayfa(UI); else if(s==='raporlar') window.Rapor.sayfa(UI,p[1]?coz(p[1]):null,p[2]?coz(p[2]):null,p[3]!=null?coz(p[3]):null); else if(s==='ziyaret') window.Ziyaret.sayfa(UI,coz(p[1]),coz(p[2])); else if(s==='esitle') window.Esitle.sayfa(UI); else if(s==='zform') window.Ziyaret.formSayfa(UI,coz(p[1])); else anaSayfa();
