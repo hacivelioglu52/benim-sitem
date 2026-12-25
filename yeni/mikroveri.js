@@ -73,7 +73,7 @@
    q:[['Zor müşteri sesini yükseltince ne yapılır?',['Sakin kalınır','Tartışılır','Tehdit edilir'],0],
       ['Tehdit veya şiddet varsa ne yapılır?',['Yardım çağrılır, amire bildirilir','Sessiz kalınır','Karşılık verilir'],0],
       ['Stres belirtisi hissedince?',['Gizlenir','Konuşulur ve destek istenir','İş bırakılır'],1]]},
-  {id:'m-kayma',grup:'Teknik',dk:7,ad:'Kayma, takılma, düşme ve merdiven',kim:'Tüm çalışanlar',anim:[5,1],sl:[
+  {id:'m-kayma',grup:'Teknik',dk:7,ad:'Kayma, takılma, düşme ve merdiven',kim:'Tüm çalışanlar',anim:[5,1,14],sl:[
     ['En sık kazalar','Kayma, takılma ve düşme en sık iş kazası nedenleri arasındadır.'],
     ['Kayma','Islak zemin tehlikelidir. Dökülen şeyi hemen silin, uyarı levhası koyun.\nIslak yerde koşmayın; kaymaz tabanlı ayakkabı giyin.'],
     ['Takılma','Yolda kablo, koli veya eşya bırakmayın.\nYürürken telefona bakmayın.'],

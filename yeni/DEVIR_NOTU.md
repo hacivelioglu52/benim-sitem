@@ -650,3 +650,6 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 
 ## v334 (25.12.2026)
 - Eski uygulama bölümleri (RD, sertifika, afiş, OCR, acil rehber) yeni içinde iframe ile açılıyor; oraya dokunulmadı. Yeni uygulamadaki eksik: okul türü RD sihirbazında (rdsoru.js KOL) seçilemiyordu -> eklendi; risk.js hazır tehlike listesine "Okul / eğitim kurumu" (15 satır + ortak) eklendi.
+
+## v335 (25.12.2026)
+- Animasyon 14 "Teneffüste merdiven" (m-kayma modülüne bağlandı), 15 "Okul servisi: kemer, dur, araç gidince geç". Toplam 16 animasyon.
