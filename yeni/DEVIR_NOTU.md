@@ -607,3 +607,8 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 
 ## v323 (25.12.2026)
 - Konu/modül sayfası slayt görünümüne çevrildi (`egitimicerik.js` `konu()`): 16:9 büyük kart, kapak + içerik + "Birlikte yapalım" slaytı, madde işaretli büyük yazı, nokta göstergesi, ok tuşları/kaydırma/dokunma, tam ekran, PDF, katılım formu, PowerPoint indir. Sınav kart kart, büyük yazı, doğru yeşil/yanlış kırmızı. Telefonda 4:5 dikey kart.
+
+## v324 (25.12.2026)
+- Geri tuşu: açık pencere (dialog) varken geri önce pencereyi kapatır (uygulama.js, showModal sarmalayıcı; plan.js dahil).
+- Temel İSG sayfası 11.286 px -> ~1.300 px: yapışkan özet/işlem çubuğu, Konular/Paketler/Video sekmeleri, resmî başlıklar açılır grup, kompakt modül kartı. `.ana-oge` yerine `.blok` (ana-oge sağa yaslı flex, `.satir` ise ızgaraya çevriliyordu: dağınıklığın nedeni).
+- Eğitim içerikleri listesi: arama kutusu, mikro modüller Temel İSG kartında toplandı (3279 -> ~840 px).

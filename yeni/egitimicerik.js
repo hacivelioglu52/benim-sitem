@@ -90,13 +90,15 @@ window.EgitimIcerik=(function(){
     UI.sayfa('Eğitim içerikleri','Konuyu seç: slaytlar, kısa sınav ve katılım formu.',[['Eğitim','#egitim']]);
     var GR=[['Tümü',''],['Yeni başlayan','yeni'],['Mağaza personeli','mağaza'],['Kasa ve ofis','kasa|ofis'],['Acil durum ekibi','acil durum|ilk yardımcı']];
     var lf=E('label','form-alan'); lf.appendChild(E('span',null,'Kime verilecek')); var sf=document.createElement('select'); GR.forEach(function(x,i){ var o=E('option',null,x[0]); o.value=String(i); sf.appendChild(o); }); lf.appendChild(sf); ana.appendChild(lf);
+    var ar=document.createElement('input'); ar.type='search'; ar.placeholder='Konu ara…'; ar.style.cssText='width:100%;box-sizing:border-box;padding:12px;font-size:16px;margin:8px 0;border:1px solid #bcc7d3;border-radius:9px'; ana.appendChild(ar);
+    var tl=E('a','ana-kart'); tl.href='#temel'; tl.appendChild(E('b',null,'Temel İSG · küçük konular (31 modül)')); tl.appendChild(E('span',null,'Resmî konu başlıklarına göre 5-8 dakikalık modüller · seç, anlat, işaretle')); ana.appendChild(tl);
     var g=E('div','ana-izgara'); ana.appendChild(g);
-    function ciz(){ g.textContent=''; var re=GR[+sf.value][1]?new RegExp(GR[+sf.value][1],'i'):null;
-    K.filter(function(k){ return !re||re.test(k.kim)||/^Tüm|Yeni/.test(k.kim)&&sf.value!=='1'; }).forEach(function(k){
+    function ciz(){ g.textContent=''; var re=GR[+sf.value][1]?new RegExp(GR[+sf.value][1],'i'):null, q=ar.value.trim().toLocaleLowerCase('tr');
+    K.filter(function(k){ if(k.mikro) return false; if(q&&(k.ad+' '+k.kim).toLocaleLowerCase('tr').indexOf(q)<0) return false; return !re||re.test(k.kim)||/^Tüm|Yeni/.test(k.kim)&&sf.value!=='1'; }).forEach(function(k){
       var a=E('a','ana-kart'); a.href='#icerik/'+k.id;
       a.appendChild(E('b',null,k.ad)); a.appendChild(E('span',null,k.sl.length+' slayt · '+k.q.length+' soru · '+k.kim)); g.appendChild(a);
     }); }
-    sf.addEventListener('change',ciz); ciz();
+    sf.addEventListener('change',ciz); ar.addEventListener('input',ciz); ciz();
     ana.appendChild(E('p','not','Hazır içerik genel bilgidir. Firmaya özel risk için eğitimi veren uzman kontrol eder.'));
     var SL=window.SlaytListe||[];
     if(SL.length){

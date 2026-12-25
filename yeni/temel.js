@@ -43,8 +43,8 @@ window.TemelProgram=(function(){
   function ytListe(UI,kap){
     var E=UI.E, a=ytOku(); if(!a.length) return;
     a.forEach(function(v){
-      var kt=E('div','ana-oge'); kt.appendChild(E('b',null,'▶ '+v.ad+' (YouTube)'));
-      var cer=E('div'); var bs=E('div','satir'); bs.style.cssText='flex-wrap:wrap;gap:6px;margin-top:6px';
+      var kt=E('div','blok'); kt.appendChild(E('b',null,'▶ '+v.ad+' (YouTube)'));
+      var cer=E('div'); var bs=E('div','bsira'); bs.style.cssText='flex-wrap:wrap;gap:6px;margin-top:6px';
       function ac(sn_){ cer.innerHTML=''; var f=document.createElement('iframe'); f.src='https://www.youtube-nocookie.com/embed/'+v.v+'?rel=0&playsinline=1&autoplay=1'+(sn_?'&start='+sn_:''); f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.setAttribute('allowfullscreen',''); f.referrerPolicy='strict-origin-when-cross-origin'; f.style.cssText='width:100%;aspect-ratio:16/9;border:0;margin-top:8px;background:#000'; cer.appendChild(f);
         var d=E('p','not',''); var yl=E('a',null,'YouTube\'da aç'); yl.href='https://www.youtube.com/watch?v='+v.v+(sn_?'&t='+sn_+'s':''); yl.target='_blank'; yl.rel='noopener'; d.appendChild(document.createTextNode('Oynamazsa internetinizi ya da videonun gömmeye izinli olduğunu kontrol edin. ')); d.appendChild(yl); cer.appendChild(d); }
       var oy=E('button','dugme','Oynat'); oy.type='button'; oy.addEventListener('click',function(){ ac(0); }); bs.appendChild(oy);
@@ -52,26 +52,47 @@ window.TemelProgram=(function(){
       var sl=E('button','dugme','Sil'); sl.type='button'; sl.addEventListener('click',function(){ if(!confirm('Bu bağlantı listeden silinsin mi? (Video YouTube\'da kalır.)')) return; ytYaz(ytOku().filter(function(x){ return x.id!==v.id; })); sayfa(UI); }); bs.appendChild(sl);
       kt.appendChild(bs); kt.appendChild(cer); kap.appendChild(kt); });
   }
+  function stil(){
+    if(document.getElementById('tm-stil')) return;
+    var st=document.createElement('style'); st.id='tm-stil';
+    st.textContent='.blok{display:block;padding:10px 12px;border:1px solid var(--cizgi,#d5dde5);border-radius:10px;margin:8px 0;background:#fff}'+
+    '.blok>b{display:block;font-size:1.02em}.blok>span{display:block;font-size:13px;color:var(--soluk,#667);margin:2px 0}'+
+    '.bsira{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 0}'+
+    '.bsira .dugme,.bsira a.dugme{font-size:13px;padding:7px 11px;min-height:36px;text-decoration:none;color:inherit}'+
+    '.tm-bar{position:sticky;top:0;z-index:5;background:#f3f5f9;border-bottom:1px solid #d5dde5;padding:8px 0;margin:0 0 8px}'+
+    '.tm-bar .bsira .dugme{font-size:13px}.tm-ozet{font-size:14px;line-height:1.35}.tm-sek{display:flex;gap:6px;margin:8px 0}'+
+    '.tm-sek button{flex:1;padding:11px 6px;border:1px solid #1a4fba;background:#fff;color:#1a4fba;border-radius:9px;font-weight:700;font-size:15px}'+
+    '.tm-sek button.a{background:#1a4fba;color:#fff}.tm-alt{font-size:14px;font-weight:700;color:#334;margin:12px 2px 2px}.tm-ek{margin:6px 2px;font-size:13px;color:#667}'+
+    '.tm-g>summary{display:flex;justify-content:space-between;gap:8px}.tm-g>summary small{font-weight:400;color:#667}';
+    document.head.appendChild(st);
+  }
   function sayfa(UI){
+    stil();
     var E=UI.E, ana=document.getElementById('ana'), L=window.EgitimIcerik.mikro(), kay=oku(), sec={};
     var an=window.Animasyon?window.Animasyon.liste:[];
     var TOP=0; RES.forEach(function(g){ TOP+=g[2].length; });
     UI.sayfa('Temel İSG · küçük konular','Resmî konu başlıklarına göre 5-8 dakikalık modüller. İstediklerinizi seçin, anlatın, işaretleyin.',[['Eğitim','#egitim']]);
-    var ust=E('div','ana-oge'), ob=E('b',null,''), os=E('span',null,''), os2=E('span',null,''); ust.appendChild(ob); ust.appendChild(os); ust.appendChild(os2); ana.appendChild(ust);
-    var vk=E('div','ana-oge'); vk.appendChild(E('b',null,'Eğitim videosu')); var vm=E('span',null,'Yüklediğiniz videolar burada görünür.'); vk.appendChild(vm); var vb=E('div','satir'); vb.style.cssText='flex-wrap:wrap;gap:8px'; vk.appendChild(vb);
+    var bar=E('div','tm-bar'); ana.appendChild(bar);
+    var ob=E('b',null,''), os=E('span',null,''), os2=E('span',null,''), ust=E('div','tm-ozet'); ust.appendChild(ob); ust.appendChild(document.createTextNode(' · ')); ust.appendChild(os); ust.appendChild(E('br')); ust.appendChild(os2); bar.appendChild(ust);
+    var sek=E('div','tm-sek'), pK=E('div'), pP=E('div'), pV=E('div'), SEK=[['Konular',pK],['Paketler',pP],['Video',pV]];
+    SEK.forEach(function(x,i){ var b=E('button',i?'':'a',x[0]); b.type='button'; b.addEventListener('click',function(){ SEK.forEach(function(y,j){ y[1].style.display=j===i?'':'none'; sek.children[j].className=j===i?'a':''; }); try{ sessionStorage.setItem('tm-sek',i); }catch(e){} }); sek.appendChild(b); });
+    ana.appendChild(sek); ana.appendChild(pK); ana.appendChild(pP); ana.appendChild(pV); pP.style.display='none'; pV.style.display='none';
+    try{ var si=+sessionStorage.getItem('tm-sek')||0; if(si>0&&si<3){ setTimeout(function(){ sek.children[si].click(); },0); } }catch(e){}
+    var vk=E('div','blok'); vk.appendChild(E('b',null,'Eğitim videosu')); var vm=E('span',null,'Yüklediğiniz videolar burada görünür.'); vk.appendChild(vm); var vb=E('div','bsira'); vb.style.cssText='flex-wrap:wrap;gap:8px'; vk.appendChild(vb);
     var vy=E('a','dugme','Tüm videolar / animasyonlar'); vy.href='#animasyon'; vb.appendChild(vy);
     if(window.Animasyon&&window.Animasyon.hizliVideo){ var hv=window.Animasyon.hizliVideo(UI,function(){ sayfa(UI); }); hv.firstChild.textContent='Video ekle (başlık yaz, dosyayı seç)'; vk.appendChild(hv); }
-    vk.appendChild(ytKutu(UI,function(){ sayfa(UI); })); ana.appendChild(vk); ytListe(UI,ana);
+    var yd=document.createElement('details'); var ys=document.createElement('summary'); ys.textContent='YouTube bağlantısı ekle'; ys.style.cssText='font-weight:700;padding:8px 0'; yd.appendChild(ys); yd.appendChild(ytKutu(UI,function(){ sayfa(UI); })); vk.appendChild(yd); pV.appendChild(vk); ytListe(UI,pV);
     if(window.Animasyon&&window.Animasyon.medyaListe) window.Animasyon.medyaListe(function(M){ var V=M.filter(function(m){ return m.adimlar&&m.adimlar.length===1&&m.adimlar[0].blob&&/^video/.test(m.adimlar[0].blob.type||''); });
       if(!V.length){ vm.textContent='Henüz video yok. Aşağıdaki "Video ekle" bölümünden telefondan yükleyin. Video yalnız bu cihazda saklanır; yedeğe girmez.'; return; }
       vm.textContent='Bu cihazdaki videolar:'; V.forEach(function(m){ var a=E('a','dugme','▶ '+m.ad); a.href='#animasyon/'+m.id; vb.insertBefore(a,vy); }); });
-    var isl=E('div','satir'); isl.style.cssText='flex-wrap:wrap;gap:8px';
+    var isl=E('div','bsira'); isl.style.cssText='flex-wrap:wrap;gap:8px';
     var bF=E('button','dugme ana','Seçilenler için katılım formu'); bF.type='button';
     var bK=E('button','dugme','Seçilen konuları kopyala'); bK.type='button';
     var bS=E('button','dugme','Seçilenlerden sınav kâğıdı'); bS.type='button';
     var sS=document.createElement('select'); [['1','Modül başına 1 soru'],['2','Modül başına 2 soru'],['9','Modül başına tüm sorular']].forEach(function(o){ var op=E('option',null,o[1]); op.value=o[0]; sS.appendChild(op); }); sS.value='2'; sS.style.cssText='padding:8px;margin-left:4px';
-    isl.appendChild(bF); isl.appendChild(bK); isl.appendChild(bS); isl.appendChild(sS); ana.appendChild(isl);
-    var dur=E('p','not',''); ana.appendChild(dur);
+    var mr=document.createElement('details'); var ms=document.createElement('summary'); ms.textContent='Sınav / kopyala'; ms.style.cssText='margin-top:6px;font-size:14px'; mr.appendChild(ms); var mi=E('div','bsira'); mi.appendChild(bK); mi.appendChild(bS); mi.appendChild(sS); mr.appendChild(mi);
+    isl.appendChild(bF); isl.appendChild(mr); bar.appendChild(isl);
+    var dur=E('p','not',''); bar.appendChild(dur);
     function secili(){ return L.filter(function(k){ return sec[k.id]; }); }
     function yapildi(k){ return (kay[k.id]||[]).length>0; }
     var rozet={}, cks={};
@@ -83,54 +104,57 @@ window.TemelProgram=(function(){
       os2.textContent='Resmî başlıklardan kapsanan: '+kap+' / '+TOP+(s.length?'':' · Önce aşağıdan modül işaretleyin');
     }
     function kart(k,kap){
-      var kt=E('div','ana-oge'), r=E('label','satir'), c=document.createElement('input'); c.type='checkbox'; c.style.cssText='width:auto;margin-right:8px';
+      var kt=E('div','blok'), r=E('label','bsira'), c=document.createElement('input'); c.type='checkbox'; c.style.cssText='width:auto;margin-right:4px;transform:scale(1.25)';
       cks[k.id]=c; c.addEventListener('change',function(){ sec[k.id]=c.checked; ozet(); });
-      r.appendChild(c); r.appendChild(E('b',null,k.ad+' · '+k.dk+' dk')); kt.appendChild(r);
+      r.appendChild(c); r.appendChild(E('b',null,k.ad+' · '+k.dk+' dk')); r.style.marginTop='0'; kt.appendChild(r);
       var son=(kay[k.id]||[]).slice(-1)[0];
-      var d=E('span',null,k.sl.length+' slayt · '+(k.uyg?'etkinlik · ':'')+k.q.length+' soru'+(son?' · son anlatılış: '+tr(son):'')); kt.appendChild(d);
-      var b=E('div','satir'); b.style.cssText='flex-wrap:wrap;gap:8px';
-      var a1=E('a','dugme','Aç'); a1.href='#icerik/'+k.id; b.appendChild(a1);
-      (k.anim||[]).forEach(function(i){ if(an[i]){ var a2=E('a','dugme','▶ '+an[i].ad.split(':')[0]); a2.href='#animasyon/'+i; b.appendChild(a2); } });
-      if(k.ppt){ var pp=E('a','dugme','PowerPoint'); pp.href='slayt/'+k.ppt; pp.setAttribute('download',''); b.appendChild(pp); }
+      var d=E('span',null,k.sl.length+' slayt · '+k.q.length+' soru'+(son?' · son anlatılış: '+tr(son):'')); kt.appendChild(d);
+      var b=E('div','bsira');
+      var a1=E('a','dugme ana','Aç'); a1.href='#icerik/'+k.id; b.appendChild(a1);
       var y=E('button','dugme','Anlatıldı'); y.type='button';
       y.addEventListener('click',function(){ var t=bugun(); kay[k.id]=(kay[k.id]||[]).filter(function(x){ return x!==t; }).concat([t]); yaz(kay); d.textContent=d.textContent.replace(/ · son anlatılış:.*$/,'')+' · son anlatılış: '+tr(t); ozet(); });
       b.appendChild(y);
+      (k.anim||[]).forEach(function(i){ if(an[i]){ var a2=E('a','dugme','▶ '+an[i].ad.split(':')[0]); a2.href='#animasyon/'+i; b.appendChild(a2); } });
+      if(k.ppt){ var pp=E('a','dugme','PowerPoint'); pp.href='slayt/'+k.ppt; pp.setAttribute('download',''); b.appendChild(pp); }
       if(yapildi(k)){ var gz=E('button','dugme','Geri al'); gz.type='button'; gz.addEventListener('click',function(){ kay[k.id]=[]; yaz(kay); sayfa(UI); }); b.appendChild(gz); }
       kt.appendChild(b); kap.appendChild(kt);
     }
-    RES.forEach(function(g){
+    RES.forEach(function(g,gi){
       var gt=g[2].reduce(function(a,m){ return a+L.filter(function(k){ return k.no===g[0]+m[0]; }).reduce(function(x,k){ return x+k.dk; },0); },0);
-      ana.appendChild(E('h2',null,g[0]+'. '+g[1]+' ('+gt+' dk)'));
+      var sv=L.filter(function(k){ return k.no&&k.no.charAt(0)===g[0]; }).length;
+      var dt=document.createElement('details'); dt.className='depo-grup tm-g'; if(gi===0) dt.open=true;
+      var sm=document.createElement('summary'); sm.appendChild(E('span',null,g[0]+'. '+g[1])); sm.appendChild(E('small',null,sv+' modül · '+gt+' dk')); dt.appendChild(sm);
       g[2].forEach(function(m){
         var b=g[0]+m[0], M=L.filter(function(k){ return k.no===b; });
-        var h=E('p','not',''), t=E('b',null,g[0]+'.'+m[0]+') '+m[1]); h.appendChild(t); var z=E('span',null,''); z.style.color='#1a7f37'; rozet[b]=z; h.appendChild(z); ana.appendChild(h);
-        if(!M.length){ ana.appendChild(E('p','not','Bu başlık için hazır modül yok; konuyu eğitimi veren uzman anlatır.')); return; }
-        M.forEach(function(k){ kart(k,ana); });
+        var h=E('div','tm-alt',''); h.appendChild(document.createTextNode(g[0]+'.'+m[0]+') '+m[1])); var z=E('span',null,''); z.style.color='#1a7f37'; rozet[b]=z; h.appendChild(z); dt.appendChild(h);
+        if(!M.length){ dt.appendChild(E('p','tm-ek','Bu başlık için hazır modül yok; konuyu eğitimi veren uzman anlatır.')); return; }
+        M.forEach(function(k){ kart(k,dt); });
       });
+      pK.appendChild(dt);
     });
-    function isaretle(idler,ekle){ if(!ekle) Object.keys(cks).forEach(function(i){ cks[i].checked=false; sec[i]=false; }); idler.forEach(function(i){ if(cks[i]){ cks[i].checked=true; sec[i]=true; } }); ozet(); window.scrollTo(0,0); dur.textContent=ekle?'Seçime eklendi.':'Seçildi. Üstteki toplam süreye bakın.'; }
-    ana.appendChild(E('h2',null,'İşe özgü paketler'));
-    ana.appendChild(E('p','not','Paket, o işe uygun modülleri ve talimatları bir araya getirir. "Paketi ekle" seçiminize ekler; önce ortak çekirdeği seçmek isterseniz aşağıdaki düğmeyi kullanın.'));
-    var cd=E('div','satir'); cd.style.cssText='flex-wrap:wrap;gap:8px';
+    function isaretle(idler,ekle){ if(!ekle) Object.keys(cks).forEach(function(i){ cks[i].checked=false; sec[i]=false; }); idler.forEach(function(i){ if(cks[i]){ cks[i].checked=true; sec[i]=true; } }); ozet(); dur.textContent=ekle?'Seçime eklendi.':'Seçildi. Üstteki toplam süreye bakın.'; }
+    pP.appendChild(E('h2',null,'İşe özgü paketler'));
+    pP.appendChild(E('p','not','Paket, o işe uygun modülleri ve talimatları bir araya getirir. "Paketi ekle" seçiminize ekler; önce ortak çekirdeği seçmek isterseniz aşağıdaki düğmeyi kullanın.'));
+    var cd=E('div','bsira'); cd.style.cssText='flex-wrap:wrap;gap:8px';
     var bc=E('button','dugme','Ortak çekirdek ('+CEKIRDEK.filter(function(i){ return cks[i]; }).reduce(function(a,i){ return a+L.filter(function(k){ return k.id===i; })[0].dk; },0)+' dk) seç'); bc.type='button'; bc.addEventListener('click',function(){ isaretle(CEKIRDEK,false); });
     var bt=E('button','dugme','Seçimi temizle'); bt.type='button'; bt.addEventListener('click',function(){ isaretle([],false); dur.textContent='Seçim temizlendi.'; });
-    cd.appendChild(bc); cd.appendChild(bt); ana.appendChild(cd);
+    cd.appendChild(bc); cd.appendChild(bt); pP.appendChild(cd);
     var TV=(window.TalimatVeri&&window.TalimatVeri.konular)||[];
     PAKET.forEach(function(pk){
-      var kt=E('div','ana-oge'), dk=pk.m.reduce(function(a,i){ var k=L.filter(function(x){ return x.id===i; })[0]; return a+(k?k.dk:0); },0);
+      var kt=E('div','blok'), dk=pk.m.reduce(function(a,i){ var k=L.filter(function(x){ return x.id===i; })[0]; return a+(k?k.dk:0); },0);
       kt.appendChild(E('b',null,pk.ad+' · '+pk.m.length+' modül · '+dk+' dk'));
       kt.appendChild(E('span',null,'Modüller: '+pk.m.map(function(i){ var k=L.filter(function(x){ return x.id===i; })[0]; return k?k.ad:i; }).join('; ')));
-      var tb=E('div','satir'); tb.style.cssText='flex-wrap:wrap;gap:8px';
+      var tb=E('div','bsira'); tb.style.cssText='flex-wrap:wrap;gap:8px';
       var be=E('button','dugme ana','Paketi ekle'); be.type='button'; be.addEventListener('click',function(){ isaretle(pk.m,true); }); tb.appendChild(be);
       kt.appendChild(tb);
       var tu=E('ul'); tu.style.cssText='margin:8px 0 0;padding-left:18px';
       pk.t.forEach(function(i){ var tk=TV.filter(function(x){ return x.id===i; })[0]; if(tk){ var li=E('li'), a=E('a',null,tk.ad.replace(/ talimatı$/,'')); a.href='#talimat/'+i; li.appendChild(a); tu.appendChild(li); } });
-      if(tu.childNodes.length){ kt.appendChild(E('p','not','Talimatlar (ziyarette tebliğ edilir):')); kt.appendChild(tu); }
-      ana.appendChild(kt);
+      if(tu.childNodes.length){ var td=document.createElement('details'); var tsu=document.createElement('summary'); tsu.textContent='Talimatlar ('+tu.childNodes.length+')'; tsu.style.cssText='margin-top:8px;font-size:14px'; td.appendChild(tsu); td.appendChild(tu); kt.appendChild(td); }
+      pP.appendChild(kt);
     });
-    var oz=E('div','ana-oge'); oz.appendChild(E('b',null,'İşyerine özel risklere devam')); oz.appendChild(E('span',null,'4. bölümü işyerinin kendi risk değerlendirmesine göre uzman tamamlar. Hazır talimatlar, slaytlar ve animasyonlar:'));
-    var ob2=E('div','satir'); ob2.style.cssText='flex-wrap:wrap;gap:8px'; [['Talimatlar','#talimat'],['Eğitim içerikleri','#icerik'],['Animasyonlar','#animasyon'],['Ön test / son test','#ontest']].forEach(function(x){ var a=E('a','dugme',x[0]); a.href=x[1]; ob2.appendChild(a); }); oz.appendChild(ob2); ana.appendChild(oz);
-    ana.appendChild(E('p','not','Liste az tehlikeli sınıf içindir. Başlıklar yönetmelik konu listesine göre düzenlenmiştir. Modüller genel bilgidir; toplam süre, konu dağılımı ve kayıt yükümlülüğü için mevzuata uygunluğu eğitimi veren uzman belirler. Bu sayfa süreyi sizin yerinize yeterli saymaz. Anlatıldı işaretleri yalnız bu cihazda tutulur.'));
+    var oz=E('div','blok'); oz.appendChild(E('b',null,'İşyerine özel risklere devam')); oz.appendChild(E('span',null,'4. bölümü işyerinin kendi risk değerlendirmesine göre uzman tamamlar. Hazır talimatlar, slaytlar ve animasyonlar:'));
+    var ob2=E('div','bsira'); ob2.style.cssText='flex-wrap:wrap;gap:8px'; [['Talimatlar','#talimat'],['Eğitim içerikleri','#icerik'],['Animasyonlar','#animasyon'],['Ön test / son test','#ontest']].forEach(function(x){ var a=E('a','dugme',x[0]); a.href=x[1]; ob2.appendChild(a); }); oz.appendChild(ob2); pP.appendChild(oz);
+    pP.appendChild(E('p','not','Liste az tehlikeli sınıf içindir. Başlıklar yönetmelik konu listesine göre düzenlenmiştir. Modüller genel bilgidir; toplam süre, konu dağılımı ve kayıt yükümlülüğü için mevzuata uygunluğu eğitimi veren uzman belirler. Bu sayfa süreyi sizin yerinize yeterli saymaz. Anlatıldı işaretleri yalnız bu cihazda tutulur.'));
     function basliklar(s){ var gor={}, o=[]; s.forEach(function(k){ if(!gor[k.no]){ gor[k.no]=1; o.push(k.no); } }); var sira=Object.keys(BASLIK); o.sort(function(a,b){ return sira.indexOf(a)-sira.indexOf(b); }); return o; }
     function sinav(s,n){
       var w=window.open('','_blank'); if(!w){ dur.textContent='Açılır pencereye izin verin.'; return; }
