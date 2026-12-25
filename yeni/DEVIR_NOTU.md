@@ -641,3 +641,6 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - Bilfen sayfaları CAPTCHA ile kapalıydı (aşılmadı); kamuya açık haberlerden grup alanları: okul, yayıncılık, matbaa/ambalaj, toplu yemek, servis, inşaat/gayrimenkul, tarım/besicilik.
 - Eklendi: talimat topluyemek (44 talimat); acil durum işyeri türleri "Toplu yemek üretimi (merkezi mutfak)" ve "Servis ve araç garajı".
 - Kapsam dışı (tehlikeli/çok tehlikeli, C belgesi dışı): matbaa/ambalaj, inşaat, tarım-hayvancılık.
+
+## v332 (25.12.2026)
+- Yeni okul.js: #okul "Okul / eğitim kurumu seti" (5 adımlı işaretlenebilir iş listesi, kayıt kigu-okul-v1, A4 saha kontrol formu RD 18.x sorularından). Eğitim sayfasında 4. grup. Yedek anahtarı okulseti eklendi.
