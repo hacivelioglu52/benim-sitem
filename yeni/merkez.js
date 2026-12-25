@@ -183,7 +183,7 @@ window.Merkez=(function(){
     liste(UI,'Sık kullanılanlar',[
       {ad:'Raporlar',alt:'eksik evrak, uygunsuzluk, kalan işler; PDF, Excel, Word',href:'#raporlar'},
       {ad:'Evrak durumu',alt:'firma belgelerinin bugünkü durumu',href:'#evrak'},
-      {ad:'Yıllık plan ve raporlar',alt:'eğitim, çalışma, değerlendirme; PDF, Word, Excel',href:'#yillik'},
+      {ad:'Yıllık plan ve raporlar',alt:'yıllık eğitim planı, çalışma planı, değerlendirme; PDF, Word, Excel',href:'#yillik'},
       {ad:'Risk değerlendirme (RD)',alt:'risk analizi taslağı',href:'#risk'},
       {ad:'Evrak deposu',alt:'hazır formlar ve kendi evraklarınız',href:'#depo'},
       {ad:'Tatbikat planı ve raporu',alt:'yangın, tahliye veya deprem',href:'#depo/sablon/b-tatbikat'},
@@ -208,8 +208,7 @@ window.Merkez=(function(){
       {ad:'Ön test / Son test (yazdır)',alt:'10 soru, cevap anahtarlı · eğitimden önce ve sonra',href:'#ontest'}]);
     liste(UI,'3 · Belge ve takip',[
       {ad:'Eğitim katılım formu',alt:'imzalatılacak PDF · şube personelinden isim alınabilir',href:'#katilim'},
-      {ad:'Personel ve eğitim durumu',alt:window.Personel.say(UI)+' kişi · kimin eğitimi eksik',href:'#personel'},
-      {ad:'Yıllık eğitim planı',alt:'firma toplu ya da şube şube',href:'#yillik/egt'}]);
+      {ad:'Personel ve eğitim durumu',alt:window.Personel.say(UI)+' kişi · kimin eğitimi eksik',href:'#personel'}]);
   }
 
   /* ---- Teksen ---- */

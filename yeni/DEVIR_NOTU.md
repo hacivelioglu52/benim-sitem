@@ -616,3 +616,6 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v325 (25.12.2026)
 - Eğitim sayfası 3 gruba ayrıldı: 1 Anlat/izlet (Temel İSG, işe özel konular, animasyon, toolbox), 2 İndir/yazdır (PowerPoint, talimat, sınav kâğıdı, ön/son test), 3 Belge ve takip. Yeni sayfa `#slaytlar` (PowerPoint indirme listesi, arama); içerik listesinden ve Temel İSG kartlarından indirme listeleri kaldırıldı.
 - Geri: uygulama içi "Geri" düğmesi önceki kayıt yoksa üst sayfaya gider (navigation.canGoBack); pencereden kalan boş geçmiş kaydı popstate'te atlanır.
+
+## v326 (25.12.2026)
+- Yıllık eğitim planı kopyası Eğitim sayfasından kaldırıldı; tek yer: Evrak > Yıllık plan ve raporlar.
