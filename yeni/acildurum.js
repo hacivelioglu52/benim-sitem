@@ -77,6 +77,7 @@ window.AcilDurum=(function(){
     if(!F){ location.replace('#evrak'); return; }
     var yer=fid+'|'+(sube||''), ad=UI.firmaAd(F)+(sube?' · '+sube:''), enc=encodeURIComponent;
     UI.sayfa('Acil durum planı taslağı','Mağaza için: '+ad+'. Bilgileri şubede kontrol edip düzeltin; onay sizdedir.',[['Şube evrakları','#evrak/'+enc(fid)+'/'+enc(sube||'~')]]);
+    try{ window.Sektor.uyari(UI,fid,sube,ana); }catch(e){}
     var recs=(V.lk&&V.lk.byUnit[yer])||[], kisiler=((V.kisiler||{})[yer]||[]).filter(function(x){ return x&&x.ad; });
     var info=(sube?(F.sbi||{})[sube]:F.info)||{};
     function ilkSektor(k){ try{ var T=window.Sektor&&window.Sektor.tur(F,UI.firmaAd(F)); if(T&&SEKTOR[T.acil]){ var P=SEKTOR[T.acil]; k.sektor=T.acil; k.faaliyet=P.faaliyet; TURLER.forEach(function(t){ k.secili[t[0]]=P.kapali.indexOf(t[0])<0; }); } }catch(e){} }

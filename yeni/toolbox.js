@@ -104,7 +104,7 @@ window.Toolbox=(function(){
       gr.forEach(function(L,i){ if(!L.length) return; var d=document.createElement('details'); d.style.marginBottom='8px'; d.open=!!a||sk.value!=='';
         var bas=E('summary','ana-oge',adlar[i]+' ('+L.length+')'); bas.style.cssText='cursor:pointer;font-weight:700;display:list-item'; d.appendChild(bas);
         var iz=E('div','ana-izgara'); iz.style.marginTop='8px'; L.forEach(function(k){ iz.appendChild(satirKart(k)); }); d.appendChild(iz); g.appendChild(d); });
-      sayi.textContent=n?n+' konu'+(a||sk.value!==''?'':' · başlığa dokun, açılsın'):'Bu aramaya uyan konu yok.'; }
+      sayi.textContent=n?n+(window.ToolboxVeri&&window.ToolboxVeri.konular.length>n?' / '+window.ToolboxVeri.konular.length:'')+' konu'+(a||sk.value!==''?'':' · başlığa dokun, açılsın'):'Bu aramaya uyan konu yok.'; }
     sf.addEventListener('change',ciz); sk.addEventListener('change',ciz); ara.addEventListener('input',ciz); ciz();
     ana.appendChild(E('p','not','Metinler kısa özetlerdir; firmaya özel durum için eğitimi veren uzman kontrol eder. Hiçbir şey kaydedilmez.'));
   }

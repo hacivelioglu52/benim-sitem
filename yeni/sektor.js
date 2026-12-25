@@ -34,12 +34,23 @@
   function oku(){ try{ var o=JSON.parse(localStorage.getItem(ANAHTAR)||'{}'); return o&&typeof o==='object'?o:{}; }catch(e){ return {}; } }
   function kaydet(o){ try{ localStorage.setItem(ANAHTAR,JSON.stringify(o)); if(window.Esitle&&window.Esitle.degisti) window.Esitle.degisti(); }catch(e){} }
 
+  /* Tehlike sınıfı uyarısı: belge sınıfı C ise yalnız az tehlikeli işyerleri değerlendirilir */
+  function sinifUyari(UI,fid,sube,kap,sinif){
+    try{
+      var t=sinif||''; if(!t){ var V=UI.veri(), r=(V.lk&&V.lk.byUnit[fid+'|'+(sube||'')])||[]; t=(r[0]&&r[0].tehlike)||''; }
+      if(!/tehlikeli/i.test(t)||/^\s*az/i.test(t)) return;
+      var d=document.createElement('p'); d.className='bilgi'; d.setAttribute('role','alert');
+      d.textContent='Uyarı: bu işyerinin tehlike sınıfı "'+t+'". C sınıfı belge yalnız az tehlikeli işyerleri için yeterlidir; risk değerlendirmesi, eğitim ve evrak kararlarını ilgili belgeye sahip uzmana bırakın.';
+      kap.appendChild(d);
+    }catch(e){}
+  }
   function sayfa(UI,fid,sube){
     var E=UI.E, ana=document.getElementById('ana'), F=fid?UI.firma(fid):null, V=window.KONTROLLISTE||{};
     if(!F){ location.replace('#evrak'); return; }
     var enc=encodeURIComponent, yer=fid+'|'+(sube||''), ad=UI.firmaAd(F)+(sube?' · '+sube:'');
     UI.sayfa('Kontrol listesi','İşyerinde gezerken işaretleyin. Liste firmanın sektörüne göre gelir: '+ad+'.',[['Şube evrakları','#evrak/'+enc(fid)+'/'+enc(sube||'~')]]);
     var T=tur(F), yazilabilir=false; try{ yazilabilir=window.Kayit.onayli(); }catch(e){}
+    sinifUyari(UI,fid,sube,ana);
     var secKap=E('div','form'); ana.appendChild(secKap);
     var l=E('label'); l.appendChild(E('span',null,'Firmanın sektörü')); var s=document.createElement('select');
     var o0=E('option',null,'Seçilmedi (yalnız ortak liste)'); o0.value=''; s.appendChild(o0);
@@ -84,5 +95,5 @@
       w.document.write(s2); w.document.close();
     });
   }
-  window.Sektor={LISTE:LISTE,bul:bul,anahtar:anahtar,tur:tur,adaGore:adaGore,yaz:yaz,sayfa:sayfa};
+  window.Sektor={LISTE:LISTE,bul:bul,anahtar:anahtar,tur:tur,adaGore:adaGore,uyari:sinifUyari,yaz:yaz,sayfa:sayfa};
 })();

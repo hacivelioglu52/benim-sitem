@@ -658,3 +658,7 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - `sektor.js` (`window.Sektor`): firma kaydındaki `f.sektor` artık mag/ofis/depo/yem/okul/uretim/servis olabilir (eski `g` ve `yem` korunur; `yem` = yemek/toplu yemek). Seçilmemişse firma adından tahmin edilir (okul, yemek).
 - Firma sayfasında "Firmanın sektörü" seçimi. Sektör acil durum planı (ilk kayıtta işyeri türü), RD sihirbazı (ilk kayıtta iş kolu) ve tatbikat (okul/yemek) için varsayılan olur; mevcut kayıtlar değişmez.
 - `kontrollisteveri.js` + `#kontrolliste/<firma>/<şube>`: ortak liste + sektör listesi, işaretlenir (`kigu-kl-v1`, yedeğe eklendi), boş form yazdırılır. Evrak > "Kontrol listesi" kartı.
+
+## v337 · 26.12.2026 — Tehlike sınıfı uyarısı, küçük düzeltmeler
+- `Sektor.uyari(UI,fid,sube,ana)`: Teksen kaydında tehlike sınıfı "Tehlikeli / Çok tehlikeli" ise kontrol listesi, acil durum, RD soruları ve risk sayfasının üstünde uyarı çıkar (belge sınıfı C: yalnız az tehlikeli).
+- Eğitim hub: grup sırası 1-2-3-4 oldu. Toolbox sayfası "75 / 248 konu" gösterir (sektör süzgeci yüzünden farklı görünüyordu).

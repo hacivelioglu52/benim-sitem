@@ -126,6 +126,7 @@ window.Risk=(function(){
     if(!F){ location.replace('#evrak'); return; }
     var yer=fid+'|'+(sube||''), ad=UI.firmaAd(F)+(sube?' · '+sube:'');
     UI.sayfa('Risk analizi taslağı','Fine-Kinney yöntemi: '+ad+'. Satırları şubede gözlemle kontrol edip düzeltin; onay ekibindedir.',[['Şube evrakları','#evrak/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~')]]);
+    try{ window.Sektor.uyari(UI,fid,sube,ana); }catch(e){}
     function K(){ var o=oku(); if(!o.y[yer]) o.y[yer]=bosKayit(); return o; }
     function kaydet(o){ try{ yaz(o); durum.textContent=''; }catch(e){ durum.textContent=e.message; } }
     var durum=E('p','not'); durum.setAttribute('role','status');

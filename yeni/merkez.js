@@ -206,11 +206,11 @@ window.Merkez=(function(){
       {ad:'Talimatlar (A4 yazdır)',alt:window.TalimatVeri.konular.length?window.TalimatVeri.konular.length+' talimat · imza listesiyle basılır':'iş ve ekipman talimatları (alan hazır)',href:'#talimat'},
       {ad:'Sınav kâğıdı (Teksen formu, kişi adlı)',alt:'ad, firma, tarih yazılı PDF · kişi başına bir sayfa',href:'#sinav'},
       {ad:'Ön test / Son test (yazdır)',alt:'10 soru, cevap anahtarlı · eğitimden önce ve sonra',href:'#ontest'}]);
-    liste(UI,'4 · Okul / eğitim kurumu',[
-      {ad:'Okul / eğitim kurumu seti',alt:'adım adım iş listesi, saha kontrol formu, okul talimatları ve eğitim paketleri',href:'#okul'}]);
     liste(UI,'3 · Belge ve takip',[
       {ad:'Eğitim katılım formu',alt:'imzalatılacak PDF · şube personelinden isim alınabilir',href:'#katilim'},
       {ad:'Personel ve eğitim durumu',alt:window.Personel.say(UI)+' kişi · kimin eğitimi eksik',href:'#personel'}]);
+    liste(UI,'4 · Okul / eğitim kurumu',[
+      {ad:'Okul / eğitim kurumu seti',alt:'adım adım iş listesi, saha kontrol formu, okul talimatları ve eğitim paketleri',href:'#okul'}]);
   }
 
   /* ---- Teksen ---- */
