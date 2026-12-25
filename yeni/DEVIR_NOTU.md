@@ -622,3 +622,6 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 
 ## v327 (25.12.2026)
 - Geri düğmesi tarayıcı geçmişine bağlı değil: uygulama kendi sayfa yığınını tutar (window.__gecmis, yonlendir içinde) ve önceki sayfaya gider; yığın boşsa üst sayfa. v324 pencere-geçmiş (pushState) düzeneği kaldırıldı (döngü riski).
+
+## v328 (25.12.2026)
+- Klavye: Backspace ve sol ok tuşu Geri işlevi görür (yazı alanı, açık pencere ve slayt gösterisinde sol ok hariç). `geriGit()` ortak.

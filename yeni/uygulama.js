@@ -45,12 +45,22 @@
     return out;
   }
 
+  function geriGit(){ var ust=window.__geriUst; if(!ust) return; var st=window.__gecmis||[]; st.pop(); var onc=st.pop(); window.__gecmis=st; location.hash=onc||ust; }
+  /* Klavye: Backspace ve sol ok = Geri (yazı alanında, pencerede ve slayt gösterisinde değil) */
+  document.addEventListener('keydown',function(e){
+    if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey) return;
+    if(e.key!=='Backspace'&&e.key!=='ArrowLeft') return;
+    var t=e.target, tg=(t&&t.tagName)||''; if(/INPUT|TEXTAREA|SELECT/.test(tg)||(t&&t.isContentEditable)) return;
+    if(document.querySelector('dialog[open]')) return;
+    if(e.key==='ArrowLeft'&&document.querySelector('.sl-sahne')) return;
+    if(window.__geriUst){ e.preventDefault(); geriGit(); }
+  });
   /* ---- ortak şablon ---- */
   function sayfa(baslik,aciklama,yol){
-    ana.textContent='';
+    ana.textContent=''; window.__geriUst=null;
     if((!yol||!yol.length)&&location.hash&&!/^#(ana)?(\/|$)/.test(location.hash)) yol=[['Ana sayfa','#ana']];
     if(yol&&yol.length){ var n=E('nav','yol'); var gb=E('button','dugme geri','‹ Geri'); gb.type='button'; gb.setAttribute('aria-label','Önceki sayfaya dön');
-      gb.addEventListener('click',function(){ var st=window.__gecmis||[]; st.pop(); var onc=st.pop(); window.__gecmis=st; location.hash=onc||yol[0][1]; }); n.appendChild(gb);
+      window.__geriUst=yol[0][1]; gb.addEventListener('click',geriGit); n.appendChild(gb);
       yol.slice(0,1).forEach(function(y){ var a=E('a',null,'↑ '+y[0]); a.href=y[1]; a.title='Üst sayfa'; n.appendChild(a); }); ana.appendChild(n); }
     ana.appendChild(E('h1',null,baslik)); ana.appendChild(E('p','aciklama',aciklama));
     V.hata.forEach(function(h){ ana.appendChild(E('p','bilgi uyari',h)); });
