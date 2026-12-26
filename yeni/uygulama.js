@@ -305,6 +305,14 @@
     kutu(g,{ad:'Yedek al',alt:yedekYazi(),tik:yedekPenceresi});
     kutu(g,{ad:'Yedekten geri yükle',alt:'bu cihazdaki kayıtların üzerine yazar',tik:geriPenceresi});
     kutu(g,{ad:'İki cihaz eşitleme',alt:window.Esitle.durumYazi(),ton:window.Esitle.hataVar()?'uyari':'',href:'#esitle'});
+    kutu(g,{ad:'Fotoğraf yedeği al',alt:'saha fotoğrafları genel yedeğe girmez · ayrı zip olarak iner',tik:function(){
+      pencereAc('Fotoğraf yedeği'); var d=E('p','not','Hazırlanıyor…'); penI.appendChild(d);
+      window.Foto.yedekle().then(function(r){ var u=URL.createObjectURL(r.blob), a=document.createElement('a'); a.href=u; a.download='Saha fotograflari yedek.zip'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },4000); d.textContent=r.say+' fotoğraf zip olarak indirildi. Güvenli bir yerde saklayın; fotoğraflar kişisel veri içerebilir.'; }).catch(function(e){ d.textContent=e.message||String(e); });
+    }});
+    kutu(g,{ad:'Fotoğrafları geri yükle',alt:'fotoğraf yedeği zip dosyasını seçin · var olanlar atlanır',tik:function(){
+      pencereAc('Fotoğrafları geri yükle'); var f=document.createElement('input'); f.type='file'; f.accept='.zip'; var d=E('p','not',''); penI.appendChild(f); penI.appendChild(d);
+      f.addEventListener('change',function(){ if(!f.files[0]) return; d.textContent='Yükleniyor…'; window.Foto.geriYukle(f.files[0]).then(function(r){ d.textContent=r.say+' fotoğraf geri yüklendi'+(r.atla?' ('+r.atla+' tanesi zaten vardı)':'')+'.'; }).catch(function(e){ d.textContent=e.message||String(e); }); });
+    }});
     kutu(g,{ad:'Hata kaydı',alt:window.HataKaydi.say()?window.HataKaydi.say()+' kayıt · bir şey çalışmazsa buraya bakın':'kayıt yok',tik:function(){
       pencereAc('Hata kaydı'); var L=window.HataKaydi.liste().slice().reverse();
       if(!L.length){ penI.appendChild(E('p',null,'Kayıtlı hata yok.')); return; }

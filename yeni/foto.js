@@ -59,5 +59,30 @@ window.Foto=(function(){
     });
     goster();
   }
-  return {ciz:ciz,KONULAR:KONULAR};
+  /* Ayrı fotoğraf yedeği: yalnız siz isterseniz zip olarak iner; genel yedeğe, eşitlemeye ya da internete gitmez. */
+  function yedekle(){
+    return islem('readonly',function(st){ return st.getAll(); }).then(function(L){
+      L=L||[]; if(!L.length) throw new Error('Yedeklenecek fotoğraf yok.');
+      var z=new window.JSZip(), meta=[];
+      L.forEach(function(x){ var ad='f_'+x.id+'.jpg'; z.file(ad,x.blob); meta.push({id:x.id,zid:x.zid,t:x.t,konu:x.konu||'',durum:x.durum||'',not:x.not||'',dosya:ad}); });
+      z.file('liste.json',JSON.stringify({v:1,foto:meta}));
+      return z.generateAsync({type:'blob'}).then(function(b){ return {blob:b,say:L.length}; });
+    });
+  }
+  function geriYukle(file){
+    return window.JSZip.loadAsync(file).then(function(z){
+      var m=z.file('liste.json'); if(!m) throw new Error('Bu dosya bir fotoğraf yedeği değil.');
+      return m.async('string').then(function(t){
+        var o=JSON.parse(t); if(!o||!Array.isArray(o.foto)) throw new Error('Yedek listesi okunamadı.');
+        return islem('readonly',function(st){ return st.getAllKeys(); }).then(function(keys){
+          var var_={}; (keys||[]).forEach(function(k){ var_[k]=1; }); var say=0, atla=0;
+          return o.foto.reduce(function(zinc,f){ return zinc.then(function(){
+            if(var_[f.id]||!z.file(f.dosya)){ atla++; return; }
+            return z.file(f.dosya).async('blob').then(function(b){ return islem('readwrite',function(st){ st.put({id:f.id,zid:f.zid,t:f.t,konu:f.konu,durum:f.durum,not:f.not,blob:new Blob([b],{type:'image/jpeg'})}); }).then(function(){ say++; }); });
+          }); },Promise.resolve()).then(function(){ return {say:say,atla:atla}; });
+        });
+      });
+    });
+  }
+  return {ciz:ciz,KONULAR:KONULAR,yedekle:yedekle,geriYukle:geriYukle};
 })();

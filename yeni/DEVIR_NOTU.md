@@ -674,3 +674,6 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 
 ## v340 · 26.12.2026 — Belge durumu
 - `belgedurum.js` (`window.BelgeDurum.kutu(UI,yer,key,kap)`, `kigu-bdurum-v1`, yedeğe eklendi): risk ve acil durum sayfalarının üstünde "Belge durumu" (taslak / işverene sunuldu / imzalandı) ve tarih. Belgenin kendisi değil yalnız aşaması tutulur.
+
+## v341 · 26.12.2026 — Fotoğraf yedeği
+- Saha fotoğrafları bilerek genel yedeğe/eşitlemeye girmez (gizlilik). `Foto.yedekle()` / `Foto.geriYukle(zip)`: Ayarlar'da "Fotoğraf yedeği al" (zip + liste.json) ve "Fotoğrafları geri yükle" (aynı kimlikli olanlar atlanır). Yalnız kullanıcı isterse iner.
