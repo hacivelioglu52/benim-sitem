@@ -671,3 +671,6 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - `kaza.js`: "İşverenin SGK'ya bildirim tarihi" alanı (`sgkTarih`). Kart, son günü (3 iş günü; hafta sonu hariç, resmî tatil hesaba katılmaz) gösterir; bildirilmediyse/geçtiyse uyarı. Ramak kala için gösterilmez. Süre 6331 md.14'e dayanır (ikincil kaynaklarda doğrulandı, resmî metin okunmadı). Bildirim işverenin sorumluluğu; uygulama yalnız takip eder.
 - `Sektor.sinifOnay(sınıf)`: tehlikeli/çok tehlikeli sınıfta risk PDF/Excel ve acil durum yazdırmadan önce onay sorar.
 - `hatakaydi.js` (`window.HataKaydi`): yakalanmayan hata/promise/yükleme hataları son 30 kayıt (`kigu-hata-v1`, yedeğe girmez). Ayarlar > Hata kaydı.
+
+## v340 · 26.12.2026 — Belge durumu
+- `belgedurum.js` (`window.BelgeDurum.kutu(UI,yer,key,kap)`, `kigu-bdurum-v1`, yedeğe eklendi): risk ve acil durum sayfalarının üstünde "Belge durumu" (taslak / işverene sunuldu / imzalandı) ve tarih. Belgenin kendisi değil yalnız aşaması tutulur.
