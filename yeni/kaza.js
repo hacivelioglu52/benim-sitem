@@ -6,6 +6,9 @@ window.Kaza=(function(){
   function yaz(o){ try{ localStorage.setItem(ANAHTAR,JSON.stringify(o)); }catch(e){ throw new Error('Kaydedilemedi: tarayıcının veri alanı dolu olabilir.'); } if(window.Esitle) window.Esitle.degisti(); }
   function bugun(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
   function tr(v){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||''); return m?m[3]+'.'+m[2]+'.'+m[1]:(v||''); }
+  /* Kazadan sonraki 3 iş günü (cumartesi-pazar sayılmaz; resmî tatil hesaba katılmaz). */
+  function sgkSon(t){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(t||''); if(!m) return ''; var d=new Date(+m[1],+m[2]-1,+m[3]), n=0; while(n<3){ d.setDate(d.getDate()+1); var g=d.getDay(); if(g!==0&&g!==6) n++; } return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+  function sgkDurum(k){ if(k.sonuc==='Ramak kala'||!k.tarih) return null; var son=sgkSon(k.tarih); if(k.sgkTarih) return {ok:true,m:'SGK bildirimi: '+tr(k.sgkTarih)+(son&&k.sgkTarih>son?' (süre sonrası: son gün '+tr(son)+')':''),gec:!!(son&&k.sgkTarih>son)}; return {ok:false,m:'SGK bildirimi yapılmadı · son gün '+tr(son)+(son<bugun()?' (SÜRE GEÇMİŞ)':''),gec:son<bugun()}; }
   function acik(k){ return !k.silindi&&k.durum!=='kapali'; }
   function gecmis(k){ return acik(k)&&k.termin&&k.termin<bugun(); }
   function durumYazi(fid,sube){ var L=oku().list.filter(function(k){ return !k.silindi&&(!fid||(k.fid===fid&&(k.sube||'')===(sube||''))); }), a=L.filter(acik).length, g=L.filter(gecmis).length; if(!L.length) return 'kayıt yok'; return a+' açık'+(g?' · '+g+' süresi geçmiş':'')+' · toplam '+L.length; }
@@ -51,6 +54,7 @@ window.Kaza=(function(){
       L.forEach(function(k){ var b=firmaBilgi(k), kart=E('div','panel'); kart.style.margin='8px 0';
         var bas=E('h3',null,tr(k.tarih)+' · '+(k.ad||'Kazazede')+' · '+b.fa+(b.sube?' · '+b.sube:'')); kart.appendChild(bas);
         kart.appendChild(E('p','not',(acik(k)?(gecmis(k)?'AÇIK, süresi geçmiş':'AÇIK'):'KAPANDI'+(k.kapanis?' ('+tr(k.kapanis)+')':''))+(k.sonuc?' · '+k.sonuc:'')+(k.termin&&acik(k)?' · DÖF termini '+tr(k.termin):'')+(k.sorumlu?' · Sorumlu: '+k.sorumlu:'')));
+        var sd=sgkDurum(k); if(sd) kart.appendChild(E('p',sd.gec?'dikkat':'not',sd.m));
         if(k.olay) kart.appendChild(E('p',null,k.olay.length>220?k.olay.slice(0,220)+'…':k.olay));
         var is=E('div','islemler'); function dg(ad,fn,ana){ var x=E('button','dugme'+(ana?' ana':''),ad); x.type='button'; x.addEventListener('click',fn); is.appendChild(x); }
         [['İş kazası tutanağı (Güncel)','g-kaza'],['Kaza araştırma raporu','b-arast'],['Kök neden / DÖF formu','b-kok'],['İşe dönüş eğitimi','b-donus']].forEach(function(f){ dg(f[0],function(){ var m=haritalar(k,b.fa,b.sube)[f[1]], t={}; Object.keys(m).forEach(function(a){ if(m[a]) t[a]=String(m[a]); }); if(window.Depo&&window.Depo.onDoldur) window.Depo.onDoldur(f[1],t); location.hash='#depo/sablon/'+encodeURIComponent(f[1]); }); });
@@ -70,6 +74,7 @@ window.Kaza=(function(){
       if(window.EvrakOku){ var bO=E('button','dugme','Tutanak veya notu dosyadan oku'); bO.type='button'; bO.addEventListener('click',function(){ window.EvrakOku.pencere(UI,'Kaza evrakını oku','Yazıyı olay alanına aktar',function(m){ var o=A.olay; o.value=(o.value?o.value.replace(/\s+$/,'')+'\n':'')+m.trim(); var kb=document.getElementById('pencere-kapat'); if(kb) kb.click(); st('Yazı olay alanına eklendi. Sağlık bilgisi varsa silin.','ok'); }); }); P.appendChild(bO); }
       var lS=E('label'); lS.appendChild(E('span',null,'Kazanın sonucu')); var sS=document.createElement('select'); var s0=E('option',null,'Seçilmedi'); s0.value=''; sS.appendChild(s0); SONUC.forEach(function(s){ var op=E('option',null,s); op.value=s; sS.appendChild(op); }); sS.value=k.sonuc||''; lS.appendChild(sS); P.appendChild(lS);
       alan('İş göremez gün sayısı','gun','text',k.gun);
+      alan('İşverenin SGK\'ya bildirim tarihi','sgkTarih','date',k.sgkTarih); P.appendChild(E('small','not','İş kazasında işveren, kazadan sonraki 3 iş günü içinde SGK\'ya bildirir (6331 md. 14). Bildirim işverenin sorumluluğundadır; burada yalnız takibi tutulur. Süre hafta sonları sayılmadan hesaplanır, resmî tatil ayrıca düşünülmelidir. Kolluğa bildirim derhal yapılır.'));
       P.appendChild(E('h3',null,'Kök neden ve düzeltici faaliyet (DÖF)'));
       var nd=k.nedenler||[]; for(var n=0;n<5;n++) alan((n+1)+'. neden (neden-sonuç)','n'+n,'text',nd[n]);
       alan('Olayın gerçek nedeni / nedenleri','gercek','area',k.gercek,3); alan('Düzeltici-önleyici faaliyetler (planlanan)','dof','area',k.dof,3); alan('Gerçekleştirilen faaliyetler','yapilan','area',k.yapilan,3);
@@ -86,7 +91,7 @@ window.Kaza=(function(){
       [sB,A.ad,A.tarih].forEach(function(i){ i.addEventListener('input',dogrula); i.addEventListener('change',dogrula); }); sK.addEventListener('change',dogrula); dogrula();
       bK.addEventListener('click',function(){ var b=birimler[+sB.value]; if(!b){ st('Önce firma / şube seçin.','bad'); return; } if(!A.ad.value.trim()){ st('Kazazedenin adını yazın.','bad'); return; } if(!A.tarih.value){ st('Kaza tarihini seçin.','bad'); return; }
         var O=oku(), r=O.list.filter(function(x){ return x.id===k.id; })[0]; if(!r){ r={id:'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),durum:'acik',olusturma:Date.now()}; O.list.push(r); }
-        r.fid=b.F.id; r.firmaAd=UI.firmaAd(b.F); r.sube=b.u.sube||''; ['ad','gorev','tarih','saat','bolum','konu','olay','gun','gercek','dof','yapilan','sorumlu','termin'].forEach(function(a){ r[a]=A[a].value.trim(); }); r.sonuc=sS.value; r.nedenler=[0,1,2,3,4].map(function(i){ return A['n'+i].value.trim(); }); r.g=Date.now();
+        r.fid=b.F.id; r.firmaAd=UI.firmaAd(b.F); r.sube=b.u.sube||''; ['ad','gorev','tarih','saat','bolum','konu','olay','gun','gercek','dof','yapilan','sorumlu','termin','sgkTarih'].forEach(function(a){ r[a]=A[a].value.trim(); }); r.sonuc=sS.value; r.nedenler=[0,1,2,3,4].map(function(i){ return A['n'+i].value.trim(); }); r.g=Date.now();
         try{ yaz(O); }catch(e){ st(e.message,'bad'); return; } form.hidden=true; st('Kaza kaydı kaydedildi.','ok'); ciz(); });
       try{ P.scrollIntoView(); }catch(e){} }
     bYeni.addEventListener('click',function(){ ac(null); }); ciz();

@@ -666,3 +666,8 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 ## v338 · 26.12.2026 — Kontrol listesi ↔ ziyaret formu
 - Kontrol listesi sayfasında "İşaretlenmeyenleri ziyaret formuna ekle": `Ziyaret.eksikEkle(fid,sube,liste)` şubenin açık (tamamlanmamış) en son ziyaretine `devir` işi olarak ("Kontrol listesi: …", durum eksik) yazar; aynı madde ikinci kez eklenmez. Açık ziyaret yoksa uyarı verir.
 - Ziyaret formunda "Sektör kontrol listesini aç" bağlantısı.
+
+## v339 · 26.12.2026 — Kaza SGK takibi, C sınıfı onayı, hata kaydı
+- `kaza.js`: "İşverenin SGK'ya bildirim tarihi" alanı (`sgkTarih`). Kart, son günü (3 iş günü; hafta sonu hariç, resmî tatil hesaba katılmaz) gösterir; bildirilmediyse/geçtiyse uyarı. Ramak kala için gösterilmez. Süre 6331 md.14'e dayanır (ikincil kaynaklarda doğrulandı, resmî metin okunmadı). Bildirim işverenin sorumluluğu; uygulama yalnız takip eder.
+- `Sektor.sinifOnay(sınıf)`: tehlikeli/çok tehlikeli sınıfta risk PDF/Excel ve acil durum yazdırmadan önce onay sorar.
+- `hatakaydi.js` (`window.HataKaydi`): yakalanmayan hata/promise/yükleme hataları son 30 kayıt (`kigu-hata-v1`, yedeğe girmez). Ayarlar > Hata kaydı.

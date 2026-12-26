@@ -136,7 +136,7 @@ window.AcilDurum=(function(){
     var bp=E('button','dugme ana','PDF al'); bp.type='button'; bp.addEventListener('click',function(){ yazdir(ad,K().y[yer]); }); bar.appendChild(bp);
   }
 
-  function yazdir(ad,k){
+  function yazdir(ad,k){ if(!window.Sektor.sinifOnay(k.sinif)) return;
     var y=document.getElementById('yazdir'); if(!y){ y=document.createElement('div'); y.id='yazdir'; document.body.appendChild(y); }
     y.textContent=''; y.className='acil';
     function el(t,v,yer){ var e=document.createElement(t); if(v!=null) e.textContent=String(v); (yer||y).appendChild(e); return e; }

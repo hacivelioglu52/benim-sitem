@@ -44,6 +44,7 @@
       kap.appendChild(d);
     }catch(e){}
   }
+  function sinifOnay(s){ if(!/tehlikeli/i.test(s||'')||/^\s*az/i.test(s||'')) return true; return confirm('Bu işyerinin tehlike sınıfı "'+s+'". C sınıfı belge yalnız az tehlikeli işyerleri için yeterlidir. Belgeyi yine de çıkarmak istiyor musunuz? Çıkan belgeyi ilgili belgeye sahip uzmanın değerlendirip imzalaması gerekir.'); }
   function sayfa(UI,fid,sube){
     var E=UI.E, ana=document.getElementById('ana'), F=fid?UI.firma(fid):null, V=window.KONTROLLISTE||{};
     if(!F){ location.replace('#evrak'); return; }
@@ -102,5 +103,5 @@
       w.document.write(s2); w.document.close();
     });
   }
-  window.Sektor={LISTE:LISTE,bul:bul,anahtar:anahtar,tur:tur,adaGore:adaGore,uyari:sinifUyari,yaz:yaz,sayfa:sayfa};
+  window.Sektor={LISTE:LISTE,bul:bul,anahtar:anahtar,tur:tur,adaGore:adaGore,uyari:sinifUyari,sinifOnay:sinifOnay,yaz:yaz,sayfa:sayfa};
 })();

@@ -305,6 +305,14 @@
     kutu(g,{ad:'Yedek al',alt:yedekYazi(),tik:yedekPenceresi});
     kutu(g,{ad:'Yedekten geri yükle',alt:'bu cihazdaki kayıtların üzerine yazar',tik:geriPenceresi});
     kutu(g,{ad:'İki cihaz eşitleme',alt:window.Esitle.durumYazi(),ton:window.Esitle.hataVar()?'uyari':'',href:'#esitle'});
+    kutu(g,{ad:'Hata kaydı',alt:window.HataKaydi.say()?window.HataKaydi.say()+' kayıt · bir şey çalışmazsa buraya bakın':'kayıt yok',tik:function(){
+      pencereAc('Hata kaydı'); var L=window.HataKaydi.liste().slice().reverse();
+      if(!L.length){ penI.appendChild(E('p',null,'Kayıtlı hata yok.')); return; }
+      var m=L.map(function(x){ return x.z.slice(0,16).replace('T',' ')+' · '+x.s+' · '+x.m+(x.k?' ('+x.k+')':''); }).join('\n');
+      var ta=document.createElement('textarea'); ta.readOnly=true; ta.rows=10; ta.style.width='100%'; ta.value=m; penI.appendChild(ta);
+      var b1=dugme('Kopyala',function(){ ta.select(); try{ document.execCommand('copy'); }catch(e){} }); penI.appendChild(b1);
+      var b2=dugme('Temizle',function(){ window.HataKaydi.temizle(); ta.value=''; }); penI.appendChild(b2);
+    }});
     kvkkKutusu(g);
     ana.appendChild(E('p','not','Yedek dosyasında kişisel bilgiler bulunur. Güvenli bir yerde saklayın; GitHub gibi herkese açık yerlere yüklemeyin. Eski ve yeni uygulama aynı yedek dosyasını kullanır.'));
   }

@@ -177,8 +177,8 @@ window.Risk=(function(){
     hazirCiz();
     dugme('Boş satır ekle',function(){ var o=K(); o.y[yer].rows.push(yeniSatir(null)); kaydet(o); satirlar(); });
     dugme('RD soruları',function(){ location.hash='#rdsoru/'+encodeURIComponent(fid)+'/'+encodeURIComponent(sube||'~'); });
-    dugme('PDF al',function(){ var k=K().y[yer]; if(!k.rows.length){ durum.textContent='Önce satır ekleyin.'; return; } yazdir(ad,k,F); },'dugme ana');
-    dugme('Excel indir',function(){ var k=K().y[yer]; if(!k.rows.length){ durum.textContent='Önce satır ekleyin.'; return; } excel(ad,k).then(function(b){ window.Rapor.indir(b,'Risk analizi - '+ad.replace(/[\\\/:*?"<>|]+/g,' ')+'.xlsx'); durum.textContent='Excel indirildi.'; },function(e){ durum.textContent='Excel hazırlanamadı: '+(e&&e.message||e); }); });
+    dugme('PDF al',function(){ var k=K().y[yer]; if(!k.rows.length){ durum.textContent='Önce satır ekleyin.'; return; } if(!window.Sektor.sinifOnay(k.sinif)) return; yazdir(ad,k,F); },'dugme ana');
+    dugme('Excel indir',function(){ var k=K().y[yer]; if(!k.rows.length){ durum.textContent='Önce satır ekleyin.'; return; } if(!window.Sektor.sinifOnay(k.sinif)) return; excel(ad,k).then(function(b){ window.Rapor.indir(b,'Risk analizi - '+ad.replace(/[\\\/:*?"<>|]+/g,' ')+'.xlsx'); durum.textContent='Excel indirildi.'; },function(e){ durum.textContent='Excel hazırlanamadı: '+(e&&e.message||e); }); });
 
     var ekipK=E('details','depo-grup'); ekipK.appendChild(E('summary',null,'Risk değerlendirme ekibi (PDF imza alanı)')); ana.appendChild(ekipK);
     var ekipI=E('div','form'); ekipK.appendChild(ekipI);
