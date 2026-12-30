@@ -67,7 +67,7 @@ footer{max-width:1180px;margin:0 auto;padding:6px 14px 30px;font-size:.78rem;col
     <section class="card">
       <h2>Eğitim ayrıntıları</h2>
       <div class="row2">
-        <div><label for="sure">Eğitimin süresi (sınıfa göre gelir, değiştirebilirsiniz)</label><input type="text" id="sure" placeholder="8 Saat"></div>
+        <div><label for="sure">Eğitimin süresi (sınıfa ve türe göre gelir, değiştirebilirsiniz)</label><input type="text" id="sure" placeholder="8 Saat"></div>
         <div><label for="sinif">Tehlike sınıfı (4. madde)</label><select id="sinif"><option value="Az tehlikeli sınıf">Az tehlikeli</option><option value="Tehlikeli sınıf">Tehlikeli</option><option value="Çok tehlikeli sınıf">Çok tehlikeli</option></select></div>
       </div>
       <label>Eğitim türü</label>
@@ -172,15 +172,25 @@ async function on(c,s,T){
   for(var i=0;i<3;i++){ var x=X[i]+6; yaz(c,s,K[i][0],x,452,9.3,{b:1,max:X[i+1]-X[i]-10}); yaz(c,s,'Adı Soyadı:',x,464,9.3,{}); yaz(c,s,T.im[K[i][1]].ad,x+50,464,9.3,{b:1,max:X[i+1]-X[i]-62}); yaz(c,s,'İmza:',x,477,9.3,{});
     var im=await yuklImg(T.im[K[i][1]].img); sigdr(c,s,im,[x+28,470,X[i+1]-4,Y1-2],true); }
 }
-var KONU=[['1.','Genel Konular','1 Ders saati',1],['a)','Çalışma Mevzuat Bilgileri','15 dk'],['b)','Çalışanların yasal hak ve sorumlulukları','10 dk'],['c)','İşyeri temizliği ve düzeni','10 dk'],['ç)','İş kazası ve meslek hastalığından doğan hukuki sonuçlar','10 dk'],
-['2.','Sağlık Konuları','2 Ders Saati',1],['a)','Meslek hastalıklarının sebepleri','25 dk'],['b)','Hastalıktan korunma prensipleri ve korunma tekniklerinin uygulanması','20 dk'],['c)','Biyolojik ve psikososyal risk etmenleri','15 dk'],['ç)','İlkyardım','15 dk'],['d)','Bağımlılık yapıcı maddelerin zararları ve teknolojik bağımlılık','15 dk'],
-['3.','Teknik Konular','3 Ders Saati',1],['a)','Kimyasal, fiziksel ve ergonomik risk etmenleri','15 dk'],['b)','Elle kaldırma ve taşıma','10 dk'],['c)','Parlama, patlama','10 dk'],['ç)','Yangın ve Yangından Korunma','10 dk'],['d)','İş ekipmanlarının güvenli kullanımı','10 dk'],['e)','Ekranlı araçlarla Çalışma','10 dk'],['f)','Elektrik tehlikeleri, riskleri ve önlemleri','10 dk'],['g)','İş kazalarının sebepleri ve koruma prensipleri ile tekniklerinin uygulanması','10 dk'],['ğ)','Sağlık ve Güvenlik işaretleri','10 dk'],['h)','Kişisel koruyucu donanım kullanımı','15 dk'],['ı)','İş sağlığı ve güvenliği genel kuralları ve kültürü','10 dk'],['i)','Acil durumlar, tahliye ve kurtarma','15 dk'],
-['4.','İşe ve işyerine özgü riskler ve risk değerlendirmesine dayalı konular','2 Ders Saati',1]];
+var GRUPLAR=[
+ {n:'1.',ad:'Genel Konular',k:[['a)','Çalışma Mevzuat Bilgileri',15],['b)','Çalışanların yasal hak ve sorumlulukları',10],['c)','İşyeri temizliği ve düzeni',10],['ç)','İş kazası ve meslek hastalığından doğan hukuki sonuçlar',10]]},
+ {n:'2.',ad:'Sağlık Konuları',k:[['a)','Meslek hastalıklarının sebepleri',25],['b)','Hastalıktan korunma prensipleri ve korunma tekniklerinin uygulanması',20],['c)','Biyolojik ve psikososyal risk etmenleri',15],['ç)','İlkyardım',15],['d)','Bağımlılık yapıcı maddelerin zararları ve teknolojik bağımlılık',15]]},
+ {n:'3.',ad:'Teknik Konular',k:[['a)','Kimyasal, fiziksel ve ergonomik risk etmenleri',15],['b)','Elle kaldırma ve taşıma',10],['c)','Parlama, patlama',10],['ç)','Yangın ve Yangından Korunma',10],['d)','İş ekipmanlarının güvenli kullanımı',10],['e)','Ekranlı araçlarla Çalışma',10],['f)','Elektrik tehlikeleri, riskleri ve önlemleri',10],['g)','İş kazalarının sebepleri ve koruma prensipleri ile tekniklerinin uygulanması',10],['ğ)','Sağlık ve Güvenlik işaretleri',10],['h)','Kişisel koruyucu donanım kullanımı',15],['ı)','İş sağlığı ve güvenliği genel kuralları ve kültürü',10],['i)','Acil durumlar, tahliye ve kurtarma',15]]}];
+/* Yönetmelik (2 Nisan 2026): temel eğitim 8/12/16 ders saati, 4. başlık en az 2/3/4, tekrar eğitimi her sınıfta 8 ders saati. 1 ders saati = 45 dk ders.
+   Genel / sağlık / teknik konuların aralarındaki dağılım yönetmelikte sabit değildir; kalan süre 1:2:3 oranında dağıtılır. */
+var TOPLAM={'Az tehlikeli sınıf':8,'Tehlikeli sınıf':12,'Çok tehlikeli sınıf':16}, DORDUNCU={'Az tehlikeli sınıf':2,'Tehlikeli sınıf':3,'Çok tehlikeli sınıf':4};
+function saatler(sinif,tur){ var top=tur==='tekrar'?8:(TOPLAM[sinif]||8), d=DORDUNCU[sinif]||2, R=top-d, w=[1,2,3], t=6, raw=w.map(function(x){ return R*x/t; }), fl=raw.map(Math.floor), kal=R-fl.reduce(function(a,b){ return a+b; },0);
+  var ord=[0,1,2].sort(function(a,b){ return (raw[b]-fl[b])-(raw[a]-fl[a])||b-a; }); for(var i=0;i<kal;i++) fl[ord[i]]++; return {g:fl,d:d,top:top}; }
+function dagit(base,hedef){ var top=base.reduce(function(a,b){ return a+b; },0), k=hedef/top, raw=base.map(function(x){ return x*k; }), r=raw.map(function(x){ return Math.round(x/5)*5; }), diff=hedef-r.reduce(function(a,b){ return a+b; },0), idx=base.map(function(_,i){ return i; }).sort(function(a,b){ return base[b]-base[a]; }), n=0;
+  while(diff!==0&&n<500){ var q=idx[n%idx.length]; var st=diff>0?5:-5; if(r[q]+st>=5){ r[q]+=st; diff-=st; } n++; } return r; }
+function dersYaz(h){ return h+' Ders saati'; }
 async function arka(c,s,T){
-  cerceve(c,s); var x0=56.6, x1=792, xs=738, y=49, rh=14.4; c.save(); c.strokeStyle='#000'; c.lineWidth=0.7*s;
+  cerceve(c,s); var x0=56.6, x1=792, xs=738, y=49, rh=14.4, sa=saatler(T.sinif,T.tur); c.save(); c.strokeStyle='#000'; c.lineWidth=0.7*s;
   function hat(yy,h){ c.strokeRect(x0*s,yy*s,(x1-x0)*s,h*s); c.beginPath(); c.moveTo(xs*s,yy*s); c.lineTo(xs*s,(yy+h)*s); c.stroke(); }
+  function satir(a,b,d,bold){ hat(y,rh); yaz(c,s,a,x0+30,y+10.5,bold?9.5:9,{b:bold}); yaz(c,s,b,x0+50,y+10.5,bold?9.5:9,{b:bold,max:xs-x0-56}); yaz(c,s,d,xs+4,y+10.5,bold?7.2:9,{max:x1-xs-6}); y+=rh; }
   hat(y,rh); yaz(c,s,'EĞİTİM KONULARI',x0+5,y+11,10.5,{b:1}); yaz(c,s,'SÜRE',xs+5,y+11,10.5,{b:1}); y+=rh;
-  KONU.forEach(function(r){ hat(y,rh); yaz(c,s,r[0],x0+(r[3]?30:30),y+10.5,r[3]?9.5:9,{b:!!r[3]}); yaz(c,s,r[1],x0+50,y+10.5,r[3]?9.5:9,{b:!!r[3],max:x1-xs+ (xs-x0-60)}); yaz(c,s,r[2],xs+4,y+10.5,r[3]?7.2:9,{max:x1-xs-6}); y+=rh; });
+  GRUPLAR.forEach(function(g,gi){ var h=sa.g[gi]; satir(g.n,g.ad,dersYaz(h),true); var dk=dagit(g.k.map(function(r){ return r[2]; }),h*45); g.k.forEach(function(r,i){ satir(r[0],r[1],dk[i]+' dk',false); }); });
+  satir('4.','İşe ve işyerine özgü riskler ve risk değerlendirmesine dayalı konular',dersYaz(sa.d),true);
   var hh=25; hat(y,hh); yaz(c,s,'a)',x0+30,y+11,9,{}); sar(c,s,'('+T.sinif+') faaliyetin genel tehlike ve riskleri(yüksekte çalışma, yüksekten düşme, kapalı ortamda çalışma, yangın, özel risk taşıyan ekipmanla çalışma gibi)',x0+50,y+11,9,xs-x0-100,11,{}); kutu(c,s,232,y+14,22,9,T.kutu); c.restore();
 }
 function veri(k){ var ad=k&&k.ad!=null?k.ad:S.ad; return {ad:ad,tarih:trTarih(S.tarih),gecer:S.gecer||'3 yıl',gorev:(k&&k.gorev)||S.gorev,sure:S.sure||'8 Saat',tur:S.tur,sekil:S.sekil,isyeri:S.isyeri,kurum:S.kurum,sinif:S.sinif,kutu:S.kutu,im:S.im}; }
@@ -227,9 +237,10 @@ function say(){ var n=String(S.liste||'').split(/\r?\n/).filter(function(l){ ret
 ['ad','gorev','tarih','gecer','sure','isyeri','kurum','liste'].forEach(function(k){ bagla(k,k); });
 var GECER={'Az tehlikeli sınıf':'3 yıl','Tehlikeli sınıf':'2 yıl','Çok tehlikeli sınıf':'1 yıl'};
 var SURE={'Az tehlikeli sınıf':'8 Saat','Tehlikeli sınıf':'12 Saat','Çok tehlikeli sınıf':'16 Saat'};
-$('sinif').value=S.sinif; $('sinif').addEventListener('change',function(){ S.sinif=$('sinif').value; S.sure=SURE[S.sinif]||S.sure; $('sure').value=S.sure; S.gecer=GECER[S.sinif]||S.gecer; $('gecer').value=S.gecer; kaydet(); plan(); });
+function otoSure(){ S.sure=S.tur==='tekrar'?'8 Saat':(SURE[S.sinif]||S.sure); $('sure').value=S.sure; }
+$('sinif').value=S.sinif; $('sinif').addEventListener('change',function(){ S.sinif=$('sinif').value; otoSure(); S.gecer=GECER[S.sinif]||S.gecer; $('gecer').value=S.gecer; kaydet(); plan(); });
 $('kutu').checked=!!S.kutu; $('kutu').addEventListener('change',function(){ S.kutu=$('kutu').checked; kaydet(); plan(); });
-function chips(id,opts,k){ var box=$(id); function ciz(){ box.textContent=''; opts.forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.textContent=o[1]; b.setAttribute('aria-pressed',S[k]===o[0]?'true':'false'); b.addEventListener('click',function(){ S[k]=o[0]; kaydet(); ciz(); plan(); }); box.appendChild(b); }); } ciz(); }
+function chips(id,opts,k){ var box=$(id); function ciz(){ box.textContent=''; opts.forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.textContent=o[1]; b.setAttribute('aria-pressed',S[k]===o[0]?'true':'false'); b.addEventListener('click',function(){ S[k]=o[0]; if(k==='tur') otoSure(); kaydet(); ciz(); plan(); }); box.appendChild(b); }); } ciz(); }
 chips('tur',[['','İşaretlenmesin'],['ilk','İlk defa verilen'],['tekrar','Tekrar verilen']],'tur');
 chips('sekil',[['ORGUN','Örgün (yüz yüze)'],['UZAKTAN','Uzaktan']],'sekil');
 
