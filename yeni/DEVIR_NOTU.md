@@ -685,3 +685,6 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 - Evrak takımı > Tatbikat formları: belge biçimi seçilir (tam rapor `b-tatbikat`, kısa tutanak `b-tat-kisa`, katılım formu `b-tat-katilim`, fotoğraf sayfası `b-tat-foto`), sonra Yangın / Deprem / İşe özgü / İlkyardım.
 - Teksen'den gelen: firma ünvanı, şube, adres, SGK sicil no, tehlike sınıfı, personel listesi. Tatbikat tarihi ve sonuçlar boş gelir (geriye dönük tarih yazılmaz).
 - Şablonlar `depo.js` içinde; senaryo metni `tatbikat.js` sektör/yer türüne göre.
+
+## v344 · 30.12.2026 · Tatbikat tek giriş
+- Tatbikat belgeleri yalnız firma/şube Evrak takımı sayfasından hazırlanır. Eğitim hub'ı, ziyaret akışı, okul listesi ve takvim bağlantıları oraya (veya firma seçimine `#evrak`) yönlenir; hazır bilgisiz boş form açılmaz (`depo.js`: b-tatbikat/b-tat-* doğrudan açılırsa `#evrak`a döner).

@@ -323,7 +323,7 @@ window.Depo=(function(){
     function sec(i){ K.d.hidden=i!==0; K.f.hidden=i!==1; b1.className='dugme'+(i===0?' ana':''); b2.className='dugme'+(i===1?' ana':''); }
     b1.addEventListener('click',function(){ sec(0); }); b2.addEventListener('click',function(){ sec(1); });
     sek.hidden=true; K.sec=sec; kur(); K.panel(UI,bg); K.yukle(); if(bg&&onVar&&K.tr) K.tr.hidden=true;
-    if(location.hash.indexOf('#depo/sablon')===0){ sec(1); var hp=location.hash.split('/'); if(hp[2]) try{ K.sablon(decodeURIComponent(hp[2])); }catch(e){} }
+    if(location.hash.indexOf('#depo/sablon')===0){ sec(1); var hp=location.hash.split('/'); if(hp[2]) try{ var sid=decodeURIComponent(hp[2]); if(/^b-tat(ikat|-)/.test(sid)&&!onVar){ location.replace('#evrak'); return; } K.sablon(sid); }catch(e){} }
   }
   K.motor=function(){ if(window.__OSGB) return Promise.resolve(); K.durum=null; K.d=document.createElement('div'); K.f=document.createElement('div'); try{ kur(); }catch(e){} return Promise.resolve(); };
   K.bagla=function(bg){ K.bg=bg||null; };

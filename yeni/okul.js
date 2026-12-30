@@ -14,7 +14,7 @@ window.OkulSeti=(function(){
       ['ok6','Acil durum ekipleri ve çalışan temsilcisi.','#birlikte/'],
       ['ok7','Yıllık eğitim planı, çalışma planı ve değerlendirme raporu.','#yillik'],
       ['ok8','Kurul toplantısı gerekiyorsa gündem ve tutanak.','#kurul'],
-      ['ok9','Tatbikat planı ve raporu (okul adında "okul, lise, kolej, kreş" geçince senaryo öğrenciye göre yazılır).','#depo/sablon/b-tatbikat']]],
+      ['ok9','Tatbikat planı ve raporu (okul adında "okul, lise, kolej, kreş" geçince senaryo öğrenciye göre yazılır).','#evrak']]],
     ['3 · Talimatları dağıtın',[
       ['ok10','Okul talimatları: öğretmen ve sınıf, nöbet, laboratuvar, spor salonu, kantin, servis, kreş, tahliye.','#talimat'],
       ['ok11','Talimatı tebliğ edin ve imza listesini saklayın.',null]]],

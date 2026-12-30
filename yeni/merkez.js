@@ -171,7 +171,7 @@ window.Merkez=(function(){
     var d=E('div','bilgi'); ana.appendChild(d);
     L.forEach(function(m){
       var a=E('a','satir'); a.href=l?window.Sihirbaz.hedef(UI,m,l.fid,l.sube||''):'#evrak'; a.appendChild(E('b',null,m.tur||'Eksik'));
-      if(l&&/tatbikat/i.test((m.tur||'')+' '+(m.m||''))){ a.href='#depo/sablon/b-tatbikat'; a.addEventListener('click',function(){ var F=UI.firma&&UI.firma(l.fid), fa=F?UI.firmaAd(F):'', bg=H.today(); if(window.Depo&&window.Depo.onDoldur) window.Depo.onDoldur('b-tatbikat',window.Depo.tatbikatHazir(fa,fa+(l.sube?' '+l.sube:''),bg.slice(8,10)+'.'+bg.slice(5,7)+'.'+bg.slice(0,4),((UI.veri().kisiler||{})[l.fid+'|'+(l.sube||'')]||[])),((UI.veri().kisiler||{})[l.fid+'|'+(l.sube||'')]||[]).filter(function(k){return k&&k.ad;}),{fid:l.fid,sube:l.sube||'',geri:location.hash,ad:fa+(l.sube?' · '+l.sube:'')}); }); }
+      if(l&&/tatbikat/i.test((m.tur||'')+' '+(m.m||''))){ a.href='#evraktakim/'+encodeURIComponent(l.fid)+'/'+encodeURIComponent(l.sube||'~'); }
       var mm=m.tur&&m.m.indexOf(m.tur+': ')===0?m.m.slice(m.tur.length+2):m.m; a.appendChild(E('span',null,(m.b==='yerinde'?'Yerinde bakılacak: ':m.b==='yaklasan'?'Yaklaşıyor: ':'')+mm)); d.appendChild(a);
     });
     })();
@@ -186,7 +186,7 @@ window.Merkez=(function(){
       {ad:'Yıllık plan ve raporlar',alt:'yıllık eğitim planı, çalışma planı, değerlendirme; PDF, Word, Excel',href:'#yillik'},
       {ad:'Risk değerlendirme (RD)',alt:'risk analizi taslağı',href:'#risk'},
       {ad:'Evrak deposu',alt:'hazır formlar ve kendi evraklarınız',href:'#depo'},
-      {ad:'Tatbikat planı ve raporu',alt:'yangın, tahliye veya deprem',href:'#depo/sablon/b-tatbikat'},
+      {ad:'Tatbikat planı ve raporu',alt:'firma ve şubenizi seçin; oradan hazırlanır',href:'#evrak'},
       {ad:'Koton yıl sonu raporu',alt:'Koton formu, mağaza başına',href:'#koton'}]);
     liste(UI,'Diğer araçlar',[
       {ad:'Evrak oku',alt:'PDF, fotoğraf veya Excel oku ve düzelt',href:'#evrakoku'},
