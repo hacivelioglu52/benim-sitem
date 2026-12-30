@@ -20,10 +20,15 @@ window.EvrakTakim=(function(){
       ana.appendChild(E('h2',null,'Tatbikat formları'));
       var yk=fid+'|'+(sube||'');
       if(window.Tatbikat){ var ys=E('select'); ys.style.cssText='width:100%;margin-bottom:8px;padding:8px'; [['','Tatbikat yer türü: şube adından anla (otomatik)'],['avm','Tatbikat yer türü: AVM içi mağaza'],['cadde','Tatbikat yer türü: cadde / sokak mağazası'],['bina','Tatbikat yer türü: iş hanı / plaza / ofis katı'],['mustakil','Tatbikat yer türü: müstakil işyeri / depo / atölye'],['genel','Tatbikat yer türü: genel']].forEach(function(o){ var op=E('option',null,o[1]); op.value=o[0]; ys.appendChild(op); }); ys.value=window.Tatbikat.yerGet(yk); ys.addEventListener('change',function(){ window.Tatbikat.yerSet(yk,ys.value); }); ana.appendChild(ys); }
+      var fs=E('select'); fs.style.cssText='width:100%;margin-bottom:8px;padding:8px'; [['b-tatbikat','Belge biçimi: tam rapor (plan ve rapor)'],['b-tat-kisa','Belge biçimi: kısa tutanak'],['b-tat-katilim','Belge biçimi: katılım formu'],['b-tat-foto','Belge biçimi: fotoğraf sayfası']].forEach(function(o){ var op=E('option',null,o[1]); op.value=o[0]; fs.appendChild(op); }); ana.appendChild(fs);
       var gt=UI.izgara();
-      [['Yangın','yangin'],['Deprem','deprem'],['İşe özgü','ozgu'],['İlkyardım','ilkyardim']].forEach(function(x){ UI.kutu(gt,{ad:x[0],alt:'plan ve rapor',tik:function(){
-        window.Depo.onDoldur('b-tatbikat',window.Depo.tatbikatHazir(fa,mg,tr,kisiler,x[1],window.Tatbikat?window.Tatbikat.yerGet(yk):''),kisiler,{fid:fid,sube:sube||'',geri:location.hash,ad:mg});
-        location.hash='#depo/sablon/b-tatbikat'; }}); });
+      var rec=((V.lk&&V.lk.byUnit)||{})[fid+'|'+(sube||'')]; rec=Array.isArray(rec)?rec[0]:rec; rec=rec||{};
+      [['Yangın','yangin'],['Deprem','deprem'],['İşe özgü (kimyasal, mutfak vb.)','ozgu'],['İlkyardım','ilkyardim']].forEach(function(x){ UI.kutu(gt,{ad:x[0],alt:'seçilen belge biçiminde hazır gelir',tik:function(){
+        var m=window.Depo.tatbikatHazir(fa,mg,tr,kisiler,x[1],window.Tatbikat?window.Tatbikat.yerGet(yk):'');
+        m['SGK sicil no']=rec.sgk||''; m['Tehlike sınıfı']=rec.tehlike||''; m['İşyeri adresi']=m['İşyeri adresi']||rec.adres||'';
+        m['Tatbikat tarihi']=''; m['Tarih']=tr;
+        window.Depo.onDoldur(fs.value,m,kisiler,{fid:fid,sube:sube||'',geri:location.hash,ad:mg});
+        location.hash='#depo/sablon/'+fs.value; }}); });
     }
     GRUP.forEach(function(g){ ana.appendChild(E('h2',null,g[0])); var iz=UI.izgara();
       g[1].filter(function(x){ return x[0]!=='b-tatbikat'; }).forEach(function(x){ UI.kutu(iz,{ad:x[1],alt:'hazır form',tik:function(){

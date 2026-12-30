@@ -680,3 +680,8 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 
 ## v342 · 26.12.2026 — Sağlık muayenesi takibi
 - `saglik.js` (`window.Saglik`, `kigu-saglik-v1`, yedeğe eklendi): kişi penceresinde "Son muayene" ve "Sonraki muayene (hekimin belirlediği)" tarihleri; şube personel sayfasında özet (geçen / 30 gün içinde / tarih girilmemiş). Hazır yasal süre yok; sağlık bilgisi tutulmaz. Akkurt kişileri yalnız görüntülenir (tarih yazılmaz).
+
+## v343 · 30.12.2026 · Tatbikat belge biçimleri (tüm Teksen firmaları)
+- Evrak takımı > Tatbikat formları: belge biçimi seçilir (tam rapor `b-tatbikat`, kısa tutanak `b-tat-kisa`, katılım formu `b-tat-katilim`, fotoğraf sayfası `b-tat-foto`), sonra Yangın / Deprem / İşe özgü / İlkyardım.
+- Teksen'den gelen: firma ünvanı, şube, adres, SGK sicil no, tehlike sınıfı, personel listesi. Tatbikat tarihi ve sonuçlar boş gelir (geriye dönük tarih yazılmaz).
+- Şablonlar `depo.js` içinde; senaryo metni `tatbikat.js` sektör/yer türüne göre.
