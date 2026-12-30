@@ -1464,3 +1464,8 @@ Kurallar: sade Türkçe; kısa plan, "yap" deyince yap, rapor; kişisel veri dep
 ## v322 (25.12.2026) YouTube bağlantısı
 - `temel.js`: Eğitim videosu kutusuna "YouTube bağlantısı ekle" (bağlantı, başlık, isteğe bağlı bölüm satırları "23:00 Yangın"). Kayıt `kigu-yt-v1` (yedeğe dahil, anahtar `ytlink`). Oynatma: youtube-nocookie gömme iframe'i, bölüm düğmesi `start=` ile o saniyeden açar; "YouTube'da aç" yedek bağlantısı.
 - Bağlantı ayrıştırma, bölüm süresi hesabı (23:00 → 1380 sn) ve iframe adresi masaüstü Chrome'da denendi. Sandbox YouTube'a erişemediği için gerçek oynatma denenmedi. Yalnızca genel veya "liste dışı" ve gömmeye izinli videolar oynar; çevrimdışı çalışmaz.
+
+## Herkese açık sertifika aracı (`sertifika/`) · 30.12.2026
+- Bağımsız tek sayfa PWA: `.../benim-sitem/sertifika/`. Temel İSG Eğitimi Belgesi (2 sayfa) canvas ile sıfırdan çizilir; kişisel veri, Teksen/Akkurt logosu, imza örneği YOKTUR. Logo ve imzayı kullanıcı kendi cihazında yükler; veri localStorage `sertifika-v1`, sunucuya gitmez.
+- Özellikler: tek kişi / toplu liste (TC sütunu alınmaz), tehlike sınıfı metni, PDF / toplu PDF / JPG.
+- Eski uygulamanın (index.html) sertifika bölümüne dokunulmadı.

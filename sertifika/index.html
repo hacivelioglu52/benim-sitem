@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temel İSG Eğitimi Belgesi Hazırla</title>
+<meta name="theme-color" content="#0070c0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,Segoe UI,Arial,sans-serif;background:#f1f5f9;color:#0f172a}
+header{background:#0070c0;color:#fff;padding:14px 16px}
+header h1{margin:0;font-size:1.2rem}
+header p{margin:4px 0 0;font-size:.85rem;opacity:.9}
+main{max-width:1180px;margin:0 auto;padding:12px;display:grid;gap:14px}
+@media(min-width:900px){main{grid-template-columns:minmax(360px,460px) 1fr;align-items:start}.prev{position:sticky;top:8px}}
+.card{background:#fff;border:1px solid #d6dee8;border-radius:12px;padding:12px 14px}
+.card h2{margin:0 0 8px;font-size:1rem}
+label{display:block;font-size:.82rem;font-weight:600;margin:10px 0 3px;color:#334155}
+input[type=text],input[type=date],select,textarea{width:100%;padding:10px;border:1px solid #b8c4d2;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hint{font-size:.8rem;color:#64748b;margin:4px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.chips button,.btn{border:1px solid #0070c0;background:#fff;color:#0070c0;border-radius:999px;padding:8px 14px;font:inherit;font-size:.88rem;cursor:pointer}
+.chips button[aria-pressed=true]{background:#0070c0;color:#fff}
+.btn.p{background:#0070c0;color:#fff}
+.btn.q{border-color:#94a3b8;color:#475569}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+details{border-top:1px solid #e2e8f0;margin-top:10px;padding-top:6px}
+summary{cursor:pointer;font-weight:600;padding:6px 0}
+.imgrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.imgrow img{max-height:48px;max-width:140px;border:1px dashed #94a3b8;border-radius:6px;background:#fff}
+.prev canvas{width:100%;height:auto;border:1px solid #cbd5e1;border-radius:6px;background:#fff;display:block}
+.prev .tabs{display:flex;gap:6px;margin-bottom:8px}
+.warn{color:#b45309;font-size:.85rem;margin-top:8px}
+.ok{color:#15803d;font-size:.85rem;margin-top:8px}
+footer{max-width:1180px;margin:0 auto;padding:6px 14px 30px;font-size:.78rem;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+  <h1>Temel İSG Eğitimi Belgesi Hazırla</h1>
+  <p>Bilgileri yazın, logo ve imzanızı ekleyin; PDF olarak indirin. Her şey telefonunuzda/bilgisayarınızda kalır, hiçbir yere gönderilmez.</p>
+</header>
+<main>
+  <div>
+    <section class="card">
+      <h2>Katılımcı</h2>
+      <label for="ad">Ad soyad (tek kişi)</label>
+      <input type="text" id="ad" autocomplete="off" placeholder="Ad Soyad">
+      <label for="gorev">Bölüm / görev</label>
+      <input type="text" id="gorev" autocomplete="off" placeholder="Örn. Şoför, Kasiyer, Depo görevlisi">
+      <div class="row2">
+        <div><label for="tarih">Veriliş tarihi</label><input type="date" id="tarih"></div>
+        <div><label for="gecer">Geçerlilik süresi</label><input type="text" id="gecer" placeholder="3 yıl"></div>
+      </div>
+      <details id="toplu">
+        <summary>Birden fazla kişi (toplu)</summary>
+        <p class="hint">Her satıra bir kişi yazın. Görev farklıysa ad soyadın yanına <b>;</b> veya <b>Tab</b> ile yazın (Excel'den kopyalayıp yapıştırabilirsiniz). Görev yazılmayan kişiye yukarıdaki görev basılır. 6 haneden uzun sayılar (TC kimlik no gibi) alınmaz, belgeye basılmaz.</p>
+        <textarea id="liste" placeholder="Ayşe Yılmaz; Kasiyer&#10;Mehmet Demir; Depo"></textarea>
+        <p class="hint" id="listesay"></p>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Eğitim ayrıntıları</h2>
+      <div class="row2">
+        <div><label for="sure">Eğitimin süresi</label><input type="text" id="sure" placeholder="8 Saat"></div>
+        <div><label for="sinif">Tehlike sınıfı (4. madde)</label><select id="sinif"><option value="Az tehlikeli sınıf">Az tehlikeli</option><option value="Tehlikeli sınıf">Tehlikeli</option><option value="Çok tehlikeli sınıf">Çok tehlikeli</option></select></div>
+      </div>
+      <label>Eğitim türü</label>
+      <div class="chips" id="tur"></div>
+      <label>Eğitimin şekli</label>
+      <div class="chips" id="sekil"></div>
+      <label for="isyeri">Çalışanın eğitim aldığı işyerinin ünvanı</label>
+      <input type="text" id="isyeri" autocomplete="off" placeholder="İşyeri ünvanı">
+      <label for="kurum">Eğitimi veren kurum ünvanı</label>
+      <input type="text" id="kurum" autocomplete="off" placeholder="Eğitim kurumu / OSGB ünvanı">
+      <label class="chips" style="font-weight:400"><span><input type="checkbox" id="kutu"> 4. madde kutusunu işaretle</span></label>
+    </section>
+
+    <section class="card">
+      <h2>Logolar</h2>
+      <label>Sol üst logo (işyeri)</label>
+      <div class="imgrow"><input type="file" accept="image/*" id="lg1"><img id="lg1p" alt="" hidden><button class="btn q" id="lg1x" type="button" hidden>Kaldır</button></div>
+      <label>Sağ üst logo (eğitim kurumu)</label>
+      <div class="imgrow"><input type="file" accept="image/*" id="lg2"><img id="lg2p" alt="" hidden><button class="btn q" id="lg2x" type="button" hidden>Kaldır</button></div>
+      <p class="hint">Logo seçmezseniz o alan boş kalır.</p>
+    </section>
+
+    <section class="card">
+      <h2>İmzalar</h2>
+      <p class="hint">Ad soyadı yazarsanız belgede yazılı çıkar. İmza veya kaşe fotoğrafı yüklerseniz imza alanına basılır (beyaz zemin otomatik şeffaf gibi davranır). Boş bırakırsanız ıslak imza için boş kalır.</p>
+      <div id="imzalar"></div>
+    </section>
+
+    <section class="card">
+      <h2>Kaydet</h2>
+      <div class="acts">
+        <button class="btn p" id="pdf" type="button">PDF indir</button>
+        <button class="btn" id="pdfhepsi" type="button">Toplu PDF (listedeki herkes)</button>
+        <button class="btn" id="png" type="button">Ön yüz görsel (JPG)</button>
+        <button class="btn q" id="sil" type="button">Bu cihazdaki kayıtlı bilgileri sil</button>
+      </div>
+      <p class="hint">PDF iki sayfadır: ön yüz belge, arka yüz eğitim konuları. Yazdırmak için A4 yatay seçin.</p>
+      <p id="dur" role="status"></p>
+    </section>
+  </div>
+
+  <div class="prev">
+    <section class="card">
+      <h2>Önizleme</h2>
+      <div class="tabs"><button class="btn" id="t1" type="button">Ön yüz</button><button class="btn q" id="t2" type="button">Arka yüz</button></div>
+      <canvas id="cv" width="1263" height="893" aria-label="Belge önizlemesi"></canvas>
+    </section>
+  </div>
+</main>
+<footer>Bu araç belge düzenini hazırlamanıza yardım eder. Belgenin içeriğinden, imzalardan ve geçerliliğinden belgeyi düzenleyen kurum ve işyeri sorumludur. Eğitim süreleri ve konuları için yürürlükteki yönetmeliği esas alın.</footer>
+
+<script>
+(function(){
+'use strict';
+var KEY='sertifika-v1', W=841.92, H=595.32;
+var S={ad:'',gorev:'',tarih:'',gecer:'3 yıl',sure:'8 Saat',sinif:'Az tehlikeli sınıf',tur:'',sekil:'ORGUN',isyeri:'',kurum:'',kutu:false,liste:'',
+  lg1:'',lg2:'',im:{uzman:{ad:'',img:''},hekim:{ad:'',img:''},isveren:{ad:'',img:''}}};
+function $(i){ return document.getElementById(i); }
+function bugun(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function yukle(){ try{ var o=JSON.parse(localStorage.getItem(KEY)||'null'); if(o){ Object.keys(S).forEach(function(k){ if(o[k]!=null) S[k]=o[k]; }); } }catch(e){} if(!S.tarih) S.tarih=bugun(); }
+var kt; function kaydet(){ clearTimeout(kt); kt=setTimeout(function(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){ $('dur').className='warn'; $('dur').textContent='Bu cihazda kayıt yapılamadı (görseller büyük olabilir). Belge yine de hazırlanır.'; } },300); }
+yukle();
+function trTarih(iso){ return iso&&iso.length>=10? iso.slice(8,10)+'.'+iso.slice(5,7)+'.'+iso.slice(0,4):''; }
+
+/* ---------- çizim ---------- */
+var imgCache={};
+function yuklImg(src){ return new Promise(function(res){ if(!src) return res(null); if(imgCache[src]) return res(imgCache[src]); var i=new Image(); i.onload=function(){ imgCache[src]=i; res(i); }; i.onerror=function(){ res(null); }; i.src=src; }); }
+var FONT='"Segoe UI",Arial,Helvetica,sans-serif';
+function yaz(c,s,t,x,y,pt,o){ o=o||{}; c.save(); c.font=(o.it?'italic ':'')+(o.b?'bold ':'')+(pt*s)+'px '+FONT; c.fillStyle=o.col||'#000'; c.textBaseline='alphabetic'; c.textAlign=o.al||'left';
+  var w=c.measureText(t).width, mx=(o.max||9999)*s; if(w>mx){ var k=mx/w; c.font=(o.it?'italic ':'')+(o.b?'bold ':'')+(pt*s*k)+'px '+FONT; } c.fillText(t,x*s,y*s); c.restore(); }
+function sar(c,s,t,x,y,pt,maxW,lh,o){ var w=t.split(/\s+/), line='', yy=y; c.save(); c.font=(o.it?'italic ':'')+(o.b?'bold ':'')+(pt*s)+'px '+FONT; var ind=o.ind||0, cur=ind;
+  var out=[]; w.forEach(function(word){ var test=line?line+' '+word:word; if(c.measureText(test).width/s+cur>maxW && line){ out.push([line,cur]); line=word; cur=0; } else line=test; }); if(line) out.push([line,cur]); c.restore();
+  out.forEach(function(r,i){ yaz(c,s,r[0],x+r[1],y+i*lh,pt,o); }); return out.length; }
+function cerceve(c,s){ c.fillStyle='#fff'; c.fillRect(0,0,W*s,H*s); c.strokeStyle='#0070c0'; c.lineWidth=9.6*s; c.strokeRect(28.8*s,28.8*s,(W-57.6)*s,(H-57.6)*s); c.lineWidth=3.6*s; c.strokeRect(37.5*s,37.5*s,(W-75)*s,(H-75)*s); }
+function sigdr(c,s,im,box,multiply){ if(!im) return; var bw=box[2]-box[0], bh=box[3]-box[1], k=Math.min(bw/im.naturalWidth,bh/im.naturalHeight), w=im.naturalWidth*k, h=im.naturalHeight*k;
+  c.save(); if(multiply) c.globalCompositeOperation='multiply'; c.imageSmoothingQuality='high'; c.drawImage(im,(box[0]+(bw-w)/2)*s,(box[1]+(bh-h)/2)*s,w*s,h*s); c.restore(); }
+function kutu(c,s,x,y,w,h,isaret){ c.save(); c.strokeStyle='#1f3a5f'; c.lineWidth=1.6*s; c.strokeRect(x*s,y*s,w*s,h*s); if(isaret){ c.strokeStyle='#000'; c.lineWidth=1.5*s; c.beginPath(); c.moveTo((x+2)*s,(y+h/2)*s); c.lineTo((x+w/2.4)*s,(y+h-2)*s); c.lineTo((x+w-2)*s,(y+2)*s); c.stroke(); } c.restore(); }
+
+async function on(c,s,T){
+  cerceve(c,s);
+  var l1=await yuklImg(S.lg1), l2=await yuklImg(S.lg2);
+  sigdr(c,s,l1,[62,42,250,90],false);
+  if(l2) sigdr(c,s,l2,[640,42,779,90],false);
+  yaz(c,s,'TEMEL İSG EĞİTİMİ BELGESİ',W/2,158,26,{b:1,al:'center',max:700});
+  var RED='#c00000';
+  yaz(c,s,'Katılımcının; Adı soyadı',50,193,12.5,{b:1,col:RED}); yaz(c,s,':',196,193,12.5,{b:1,col:RED}); yaz(c,s,T.ad,208,193,14,{b:1,max:560});
+  yaz(c,s,'Veriliş tarihi',50,222,12.5,{b:1,col:RED}); yaz(c,s,':',196,222,12.5,{b:1,col:RED}); yaz(c,s,T.tarih,208,222,14,{b:1,max:90});
+  yaz(c,s,'( Geçerlilik Süresi: '+T.gecer+' )',305,222,14,{b:1,max:400});
+  yaz(c,s,'Bölüm/Görev',50,251,12.5,{b:1,col:RED}); yaz(c,s,':',196,251,12.5,{b:1,col:RED}); yaz(c,s,T.gorev,208,251,14,{b:1,max:560});
+  sar(c,s,'Yukarıda adı geçen, Çalışanların İş sağlığı ve Güvenliği Eğitimlerinin Usul ve Esasları Hakkında Yönetmelik kapsamında verilen iş sağlığı ve güvenliği eğitimlerini başarıyla tamamlayarak bu eğitim belgesini almaya hak kazanmıştır.',42,278,11.3,760,20,{b:1,it:1,col:RED,ind:12});
+  var L=[['Eğitimin Süresi',313],['Eğitim Türü',327],['Eğitimin Şekli (uzaktan/örgün)',355],['Çalışanın Eğitim Aldığı İşyerinin Ünvanı',369.5],['Eğitimi Veren Kurum Ünvanı',383.5]];
+  L.forEach(function(r){ yaz(c,s,r[0],62.4,r[1],8.6,{b:1,max:168}); yaz(c,s,':',233.6,r[1],8.6,{b:1}); });
+  yaz(c,s,T.sure,239.7,313,8.6,{b:1,max:300});
+  yaz(c,s,'İlk Defa Verilen Eğitim',239.4,327,8.6,{b:1}); kutu(c,s,337.6,321,15,10,T.tur==='ilk');
+  yaz(c,s,'Tekrar Verilen Eğitim',239.4,341,8.6,{b:1}); kutu(c,s,334.4,336,15,10,T.tur==='tekrar');
+  yaz(c,s,T.sekil==='UZAKTAN'?'UZAKTAN':'ÖRGÜN (Yüz Yüze)',239.6,355,8.6,{b:1});
+  yaz(c,s,T.isyeri,238.6,369.5,8.6,{b:1,max:520}); yaz(c,s,T.kurum,239,383.5,8.6,{b:1,max:520});
+  /* imza tablosu */
+  c.save(); c.strokeStyle='#000'; c.lineWidth=0.8*s; var X=[63,276,581,772], Y0=444, Y1=520;
+  c.strokeRect(X[0]*s,Y0*s,(X[3]-X[0])*s,(Y1-Y0)*s); c.beginPath(); [1,2].forEach(function(i){ c.moveTo(X[i]*s,Y0*s); c.lineTo(X[i]*s,Y1*s); }); c.stroke(); c.restore();
+  var K=[['Eğitmen (İŞ GÜVENLİĞİ UZMANI)','uzman',[66,466,273,519]],['Eğitmen (İŞ YERİ HEKİMİ)','hekim',[278,466,578,519]],['İşveren/İşveren Vekili','isveren',[583,466,769,519]]];
+  for(var i=0;i<3;i++){ var x=X[i]+6; yaz(c,s,K[i][0],x,452,9.3,{b:1,max:X[i+1]-X[i]-10}); yaz(c,s,'Adı Soyadı:',x,464,9.3,{}); yaz(c,s,T.im[K[i][1]].ad,x+50,464,9.3,{b:1,max:X[i+1]-X[i]-62}); yaz(c,s,'İmza:',x,477,9.3,{});
+    var im=await yuklImg(T.im[K[i][1]].img); sigdr(c,s,im,[x+28,470,X[i+1]-4,Y1-2],true); }
+}
+var KONU=[['1.','Genel Konular','1 Ders saati',1],['a)','Çalışma Mevzuat Bilgileri','15 dk'],['b)','Çalışanların yasal hak ve sorumlulukları','10 dk'],['c)','İşyeri temizliği ve düzeni','10 dk'],['ç)','İş kazası ve meslek hastalığından doğan hukuki sonuçlar','10 dk'],
+['2.','Sağlık Konuları','2 Ders Saati',1],['a)','Meslek hastalıklarının sebepleri','25 dk'],['b)','Hastalıktan korunma prensipleri ve korunma tekniklerinin uygulanması','20 dk'],['c)','Biyolojik ve psikososyal risk etmenleri','15 dk'],['ç)','İlkyardım','15 dk'],['d)','Bağımlılık yapıcı maddelerin zararları ve teknolojik bağımlılık','15 dk'],
+['3.','Teknik Konular','3 Ders Saati',1],['a)','Kimyasal, fiziksel ve ergonomik risk etmenleri','15 dk'],['b)','Elle kaldırma ve taşıma','10 dk'],['c)','Parlama, patlama','10 dk'],['ç)','Yangın ve Yangından Korunma','10 dk'],['d)','İş ekipmanlarının güvenli kullanımı','10 dk'],['e)','Ekranlı araçlarla Çalışma','10 dk'],['f)','Elektrik tehlikeleri, riskleri ve önlemleri','10 dk'],['g)','İş kazalarının sebepleri ve koruma prensipleri ile tekniklerinin uygulanması','10 dk'],['ğ)','Sağlık ve Güvenlik işaretleri','10 dk'],['h)','Kişisel koruyucu donanım kullanımı','15 dk'],['ı)','İş sağlığı ve güvenliği genel kuralları ve kültürü','10 dk'],['i)','Acil durumlar, tahliye ve kurtarma','15 dk'],
+['4.','İşe ve işyerine özgü riskler ve risk değerlendirmesine dayalı konular','2 Ders Saati',1]];
+async function arka(c,s,T){
+  cerceve(c,s); var x0=56.6, x1=792, xs=738, y=49, rh=14.4; c.save(); c.strokeStyle='#000'; c.lineWidth=0.7*s;
+  function hat(yy,h){ c.strokeRect(x0*s,yy*s,(x1-x0)*s,h*s); c.beginPath(); c.moveTo(xs*s,yy*s); c.lineTo(xs*s,(yy+h)*s); c.stroke(); }
+  hat(y,rh); yaz(c,s,'EĞİTİM KONULARI',x0+5,y+11,10.5,{b:1}); yaz(c,s,'SÜRE',xs+5,y+11,10.5,{b:1}); y+=rh;
+  KONU.forEach(function(r){ hat(y,rh); yaz(c,s,r[0],x0+(r[3]?30:30),y+10.5,r[3]?9.5:9,{b:!!r[3]}); yaz(c,s,r[1],x0+50,y+10.5,r[3]?9.5:9,{b:!!r[3],max:x1-xs+ (xs-x0-60)}); yaz(c,s,r[2],xs+4,y+10.5,r[3]?7.2:9,{max:x1-xs-6}); y+=rh; });
+  var hh=25; hat(y,hh); yaz(c,s,'a)',x0+30,y+11,9,{}); sar(c,s,'('+T.sinif+') faaliyetin genel tehlike ve riskleri(yüksekte çalışma, yüksekten düşme, kapalı ortamda çalışma, yangın, özel risk taşıyan ekipmanla çalışma gibi)',x0+50,y+11,9,xs-x0-100,11,{}); kutu(c,s,232,y+14,22,9,T.kutu); c.restore();
+}
+function veri(k){ var ad=k&&k.ad!=null?k.ad:S.ad; return {ad:ad,tarih:trTarih(S.tarih),gecer:S.gecer||'3 yıl',gorev:(k&&k.gorev)||S.gorev,sure:S.sure||'8 Saat',tur:S.tur,sekil:S.sekil,isyeri:S.isyeri,kurum:S.kurum,sinif:S.sinif,kutu:S.kutu,im:S.im}; }
+function tuval(sc){ var cv=document.createElement('canvas'); cv.width=Math.round(W*sc); cv.height=Math.round(H*sc); return cv; }
+var yuz=1, ptim;
+async function onizle(){ var cv=$('cv'), sc=cv.width/W, c=cv.getContext('2d'); var T=veri(kisiler()[0]); if(yuz===1) await on(c,sc,T); else await arka(c,sc,T); }
+function plan(){ clearTimeout(ptim); ptim=setTimeout(onizle,80); }
+
+/* ---------- kişiler ---------- */
+function kisiler(){ var out=[]; String(S.liste||'').split(/\r?\n/).forEach(function(l){ if(!l.trim()) return; var c=l.indexOf('\t')>=0?l.split('\t'):(l.indexOf(';')>=0?l.split(';'):[l]); c=c.map(function(x){ return x.replace(/\s+/g,' ').trim(); });
+  if(c.length>1&&/^\d{6,}$/.test(c[0])) c=c.slice(1); if(!c[0]||/^\d{6,}$/.test(c[0])) return; out.push({ad:c[0],gorev:c[1]||''}); });
+  if(!out.length) return [{ad:S.ad,gorev:S.gorev}]; return out; }
+
+/* ---------- PDF ---------- */
+function jpg(cv){ return new Promise(function(res,rej){ cv.toBlob(function(b){ if(!b) return rej(new Error('Sayfa oluşturulamadı.')); b.arrayBuffer().then(function(ab){ res(new Uint8Array(ab)); }); },'image/jpeg',0.9); }); }
+function pdfBlob(pages){ var enc=new TextEncoder(), ch=[], offs=[], pos=0; function put(x){ var b=typeof x==='string'?enc.encode(x):x; ch.push(b); pos+=b.length; } function obj(n,body){ offs[n]=pos; put(n+' 0 obj\n'); put(body); put('\nendobj\n'); }
+  put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'); var n=pages.length, kids=[]; for(var i=0;i<n;i++) kids.push((3+i*3)+' 0 R');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>'); obj(2,'<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+n+' >>');
+  for(var k=0;k<n;k++){ var p=pages[k], pid=3+k*3, cid=pid+1, iid=pid+2, w=W.toFixed(2), h=H.toFixed(2);
+    obj(pid,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+w+' '+h+'] /Resources << /XObject << /Im0 '+iid+' 0 R >> >> /Contents '+cid+' 0 R >>');
+    var cs='q '+w+' 0 0 '+h+' 0 0 cm /Im0 Do Q'; obj(cid,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
+    offs[iid]=pos; put(iid+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+p.w+' /Height '+p.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.j.length+' >>\nstream\n'); put(p.j); put('\nendstream\nendobj\n'); }
+  var total=3+n*3, xr=pos, x='xref\n0 '+total+'\n0000000000 65535 f \n'; for(var j=1;j<total;j++) x+=('0000000000'+offs[j]).slice(-10)+' 00000 n \n';
+  put(x); put('trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF'); return new Blob(ch,{type:'application/pdf'}); }
+async function sayfalar(k,arkaDa){ var sc=3, T=veri(k), out=[], a=tuval(sc), b=tuval(sc); await on(a.getContext('2d'),sc,T); out.push({w:a.width,h:a.height,j:await jpg(a)});
+  if(arkaDa!==false){ await arka(b.getContext('2d'),sc,T); out.push({w:b.width,h:b.height,j:await jpg(b)}); } return out; }
+function indir(blob,ad){ var u=URL.createObjectURL(blob), a=document.createElement('a'); a.href=u; a.download=ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },4000); }
+function dosyaAd(s){ return String(s||'belge').replace(/[^A-Za-z0-9ÇĞİÖŞÜçğıöşü \-_.]/g,'').trim().replace(/\s+/g,' ')||'belge'; }
+function eksik(k){ var m=[]; if(!(k.ad||'').trim()) m.push('ad soyad'); if(!((k.gorev||S.gorev)||'').trim()) m.push('bölüm / görev'); if(!S.isyeri.trim()) m.push('işyeri ünvanı'); return m; }
+function dur(t,c){ var e=$('dur'); e.className=c||''; e.textContent=t; }
+
+$('pdf').addEventListener('click',async function(){ var k=kisiler()[0], m=eksik(k); if(m.length){ dur('Önce şunları doldurun: '+m.join(', ')+'.','warn'); return; } dur('Hazırlanıyor…'); try{ indir(pdfBlob(await sayfalar(k)),dosyaAd('Temel ISG Belgesi '+k.ad)+'.pdf'); dur('PDF hazır.','ok'); }catch(e){ dur(e.message||'Hazırlanamadı.','warn'); } });
+$('pdfhepsi').addEventListener('click',async function(){ var ks=kisiler(); var m=[]; ks.forEach(function(k,i){ var e=eksik(k); if(e.length) m.push((i+1)+'. kişi: '+e.join(', ')); }); if(m.length){ dur('Eksik: '+m.slice(0,3).join(' · ')+(m.length>3?' …':''),'warn'); return; }
+  dur('Hazırlanıyor… ('+ks.length+' kişi)'); try{ var pg=[]; for(var i=0;i<ks.length;i++){ var p=await sayfalar(ks[i]); pg=pg.concat(p); dur('Hazırlanıyor… '+(i+1)+'/'+ks.length); await new Promise(function(r){ setTimeout(r,0); }); }
+    indir(pdfBlob(pg),'Temel ISG Belgeleri '+ks.length+' kisi.pdf'); dur(ks.length+' kişilik PDF hazır (her kişi 2 sayfa).','ok'); }catch(e){ dur(e.message||'Hazırlanamadı.','warn'); } });
+$('png').addEventListener('click',async function(){ var k=kisiler()[0], m=eksik(k); if(m.length){ dur('Önce şunları doldurun: '+m.join(', ')+'.','warn'); return; } var cv=tuval(3); await on(cv.getContext('2d'),3,veri(k)); cv.toBlob(function(b){ indir(b,dosyaAd('Temel ISG Belgesi '+k.ad)+'.jpg'); dur('Görsel hazır.','ok'); },'image/jpeg',0.92); });
+$('sil').addEventListener('click',function(){ if(!confirm('Bu cihazdaki kayıtlı bilgiler (isimler, logolar, imzalar) silinsin mi?')) return; try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); });
+$('t1').addEventListener('click',function(){ yuz=1; $('t1').className='btn'; $('t2').className='btn q'; plan(); });
+$('t2').addEventListener('click',function(){ yuz=2; $('t2').className='btn'; $('t1').className='btn q'; plan(); });
+
+/* ---------- form bağlama ---------- */
+function bagla(id,k){ var e=$(id); e.value=S[k]||''; e.addEventListener('input',function(){ S[k]=e.value; kaydet(); if(k==='liste') say(); plan(); }); }
+function say(){ var n=String(S.liste||'').split(/\r?\n/).filter(function(l){ return l.trim(); }).length; $('listesay').textContent=n?'Listede '+n+' satır var. Ön izleme ilk kişiyi gösterir; “Toplu PDF” hepsini hazırlar.':''; if(n) $('toplu').open=true; }
+['ad','gorev','tarih','gecer','sure','isyeri','kurum','liste'].forEach(function(k){ bagla(k,k); });
+$('sinif').value=S.sinif; $('sinif').addEventListener('change',function(){ S.sinif=$('sinif').value; kaydet(); plan(); });
+$('kutu').checked=!!S.kutu; $('kutu').addEventListener('change',function(){ S.kutu=$('kutu').checked; kaydet(); plan(); });
+function chips(id,opts,k){ var box=$(id); function ciz(){ box.textContent=''; opts.forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.textContent=o[1]; b.setAttribute('aria-pressed',S[k]===o[0]?'true':'false'); b.addEventListener('click',function(){ S[k]=o[0]; kaydet(); ciz(); plan(); }); box.appendChild(b); }); } ciz(); }
+chips('tur',[['','İşaretlenmesin'],['ilk','İlk defa verilen'],['tekrar','Tekrar verilen']],'tur');
+chips('sekil',[['ORGUN','Örgün (yüz yüze)'],['UZAKTAN','Uzaktan']],'sekil');
+
+function kucult(file,max){ return new Promise(function(res,rej){ var fr=new FileReader(); fr.onerror=function(){ rej(new Error('Dosya okunamadı.')); }; fr.onload=function(){ var i=new Image(); i.onerror=function(){ rej(new Error('Görsel açılamadı.')); }; i.onload=function(){ var k=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight)), cv=document.createElement('canvas'); cv.width=Math.max(1,Math.round(i.naturalWidth*k)); cv.height=Math.max(1,Math.round(i.naturalHeight*k)); var c=cv.getContext('2d'); c.fillStyle='#fff'; c.fillRect(0,0,cv.width,cv.height); c.drawImage(i,0,0,cv.width,cv.height); res(cv.toDataURL('image/jpeg',0.9)); }; i.src=fr.result; }; fr.readAsDataURL(file); }); }
+function resimAlan(inp,prev,x,get,set){ function g(){ var v=get(); prev.hidden=!v; x.hidden=!v; if(v) prev.src=v; }
+  inp.addEventListener('change',async function(){ var f=inp.files&&inp.files[0]; inp.value=''; if(!f) return; try{ set(await kucult(f,900)); g(); kaydet(); plan(); }catch(e){ dur(e.message,'warn'); } });
+  x.addEventListener('click',function(){ set(''); g(); kaydet(); plan(); }); g(); }
+resimAlan($('lg1'),$('lg1p'),$('lg1x'),function(){ return S.lg1; },function(v){ S.lg1=v; });
+resimAlan($('lg2'),$('lg2p'),$('lg2x'),function(){ return S.lg2; },function(v){ S.lg2=v; });
+[['uzman','Eğitmen (iş güvenliği uzmanı)'],['hekim','Eğitmen (işyeri hekimi)'],['isveren','İşveren / işveren vekili']].forEach(function(m){ var d=document.createElement('div'); d.innerHTML='<label>'+m[1]+' — ad soyad</label><input type="text" autocomplete="off" placeholder="Ad Soyad"><div class="imgrow"><input type="file" accept="image/*"><img alt="" hidden><button class="btn q" type="button" hidden>Kaldır</button></div>'; $('imzalar').appendChild(d);
+  var t=d.querySelector('input[type=text]'); t.value=S.im[m[0]].ad||''; t.addEventListener('input',function(){ S.im[m[0]].ad=t.value; kaydet(); plan(); });
+  resimAlan(d.querySelector('input[type=file]'),d.querySelector('img'),d.querySelector('button'),function(){ return S.im[m[0]].img; },function(v){ S.im[m[0]].img=v; }); });
+
+say(); plan();
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+})();
+</script>
+</body>
+</html>
