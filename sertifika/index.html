@@ -30,6 +30,7 @@ textarea{min-height:90px;resize:vertical}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 details{border-top:1px solid #e2e8f0;margin-top:10px;padding-top:6px}
 summary{cursor:pointer;font-weight:600;padding:6px 0}
+.logo2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.logo2 input[type=file]{width:100%;font-size:.8rem}.logo2 .sag{text-align:right}.logo2 .sag input[type=file]{direction:rtl}
 .imgrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
 .imgrow img{max-height:48px;max-width:140px;border:1px dashed #94a3b8;border-radius:6px;background:#fff}
 .prev canvas{width:100%;height:auto;border:1px solid #cbd5e1;border-radius:6px;background:#fff;display:block}
@@ -48,10 +49,12 @@ footer{max-width:1180px;margin:0 auto;padding:6px 14px 30px;font-size:.78rem;col
   <div>
     <section class="card">
       <h2>Logolar</h2>
-      <label>Sol üst logo (işyeri)</label>
-      <div class="imgrow"><input type="file" accept="image/*" id="lg1"><img id="lg1p" alt="" hidden><button class="btn q" id="lg1x" type="button" hidden>Kaldır</button></div>
-      <label>Sağ üst logo (eğitim kurumu)</label>
-      <div class="imgrow"><input type="file" accept="image/*" id="lg2"><img id="lg2p" alt="" hidden><button class="btn q" id="lg2x" type="button" hidden>Kaldır</button></div>
+      <div class="logo2">
+        <div><label>Sol üst logo (işyeri)</label>
+          <input type="file" accept="image/*" id="lg1"><div class="imgrow"><img id="lg1p" alt="" hidden><button class="btn q" id="lg1x" type="button" hidden>Kaldır</button></div></div>
+        <div class="sag"><label>Sağ üst logo (eğitim kurumu)</label>
+          <input type="file" accept="image/*" id="lg2"><div class="imgrow" style="justify-content:flex-end"><img id="lg2p" alt="" hidden><button class="btn q" id="lg2x" type="button" hidden>Kaldır</button></div></div>
+      </div>
       <p class="hint">Logo seçmezseniz o alan boş kalır.</p>
     </section>
 
