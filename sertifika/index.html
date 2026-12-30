@@ -100,11 +100,10 @@ footer{max-width:1180px;margin:0 auto;padding:6px 14px 30px;font-size:.78rem;col
       <h2>Kaydet</h2>
       <div class="acts">
         <button class="btn p" id="pdf" type="button">PDF indir</button>
-        <button class="btn" id="pdfhepsi" type="button">Toplu PDF (listedeki herkes)</button>
         <button class="btn" id="png" type="button">Ön yüz görsel (JPG)</button>
         <button class="btn q" id="sil" type="button">Bu cihazdaki kayıtlı bilgileri sil</button>
       </div>
-      <p class="hint">PDF iki sayfadır: ön yüz belge, arka yüz eğitim konuları. Yazdırmak için A4 yatay seçin.</p>
+      <p class="hint">Birden fazla kişi yazdıysanız tek düğmeyle hem ZIP (her kişi ayrı PDF) hem tek PDF iner. Her PDF iki sayfadır: ön yüz belge, arka yüz eğitim konuları. Yazdırmak için A4 yatay seçin.</p>
       <p id="dur" role="status"></p>
     </section>
   </div>
@@ -222,17 +221,35 @@ function dosyaAd(s){ return String(s||'belge').replace(/[^A-Za-z0-9ÇĞİÖŞÜ�
 function eksik(k){ var m=[]; if(!(k.ad||'').trim()) m.push('ad soyad'); if(!((k.gorev||S.gorev)||'').trim()) m.push('bölüm / görev'); if(!S.isyeri.trim()) m.push('işyeri ünvanı'); return m; }
 function dur(t,c){ var e=$('dur'); e.className=c||''; e.textContent=t; }
 
-$('pdf').addEventListener('click',async function(){ var k=kisiler()[0], m=eksik(k); if(m.length){ dur('Önce şunları doldurun: '+m.join(', ')+'.','warn'); return; } dur('Hazırlanıyor…'); try{ indir(pdfBlob(await sayfalar(k)),dosyaAd('Temel ISG Belgesi '+k.ad)+'.pdf'); dur('PDF hazır.','ok'); }catch(e){ dur(e.message||'Hazırlanamadı.','warn'); } });
-$('pdfhepsi').addEventListener('click',async function(){ var ks=kisiler(); var m=[]; ks.forEach(function(k,i){ var e=eksik(k); if(e.length) m.push((i+1)+'. kişi: '+e.join(', ')); }); if(m.length){ dur('Eksik: '+m.slice(0,3).join(' · ')+(m.length>3?' …':''),'warn'); return; }
-  dur('Hazırlanıyor… ('+ks.length+' kişi)'); try{ var pg=[]; for(var i=0;i<ks.length;i++){ var p=await sayfalar(ks[i]); pg=pg.concat(p); dur('Hazırlanıyor… '+(i+1)+'/'+ks.length); await new Promise(function(r){ setTimeout(r,0); }); }
-    indir(pdfBlob(pg),'Temel ISG Belgeleri '+ks.length+' kisi.pdf'); dur(ks.length+' kişilik PDF hazır (her kişi 2 sayfa).','ok'); }catch(e){ dur(e.message||'Hazırlanamadı.','warn'); } });
+/* ZIP (sıkıştırmasız) yazıcı */
+var CRCT=(function(){ var t=[],c,n,k; for(n=0;n<256;n++){ c=n; for(k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } return t; })();
+function crc32(u){ var c=0xFFFFFFFF; for(var i=0;i<u.length;i++) c=CRCT[(c^u[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+function zipBlob(files){ var enc=new TextEncoder(), parts=[], cen=[], off=0; var d=new Date(), dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)), dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate());
+  function u16(v){ return [v&255,(v>>8)&255]; } function u32(v){ return [v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255]; }
+  files.forEach(function(f){ var nm=enc.encode(f.ad), cr=crc32(f.data), hd=new Uint8Array([].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(dt),u16(dd),u32(cr),u32(f.data.length),u32(f.data.length),u16(nm.length),u16(0)));
+    parts.push(hd,nm,f.data); cen.push(new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(dt),u16(dd),u32(cr),u32(f.data.length),u32(f.data.length),u16(nm.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off))),nm); off+=hd.length+nm.length+f.data.length; });
+  var cs=0; cen.forEach(function(x){ cs+=x.length; }); var end=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cs),u32(off),u16(0)));
+  return new Blob(parts.concat(cen,[end]),{type:'application/zip'}); }
+async function blobBytes(b){ return new Uint8Array(await b.arrayBuffer()); }
+function bekle(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+function btnYaz(){ var n=kisiler().length; $('pdf').textContent=n>1?'İndir ('+n+' kişi: ZIP + tek PDF)':'PDF indir'; }
+$('pdf').addEventListener('click',async function(){ var ks=kisiler(), m=[];
+  ks.forEach(function(k,i){ var e=eksik(k); if(e.length) m.push(ks.length>1?(i+1)+'. kişi: '+e.join(', '):e.join(', ')); });
+  if(m.length){ dur((ks.length>1?'Eksik: ':'Önce şunları doldurun: ')+m.slice(0,3).join(' · ')+(m.length>3?' …':'')+'.','warn'); return; }
+  dur('Hazırlanıyor…'); try{
+    if(ks.length===1){ indir(pdfBlob(await sayfalar(ks[0])),dosyaAd('Temel ISG Belgesi '+ks[0].ad)+'.pdf'); dur('PDF hazır.','ok'); return; }
+    var pg=[], dosyalar=[], kul={};
+    for(var i=0;i<ks.length;i++){ var p=await sayfalar(ks[i]); pg=pg.concat(p); var ad=('0'+(i+1)).slice(-2)+' '+dosyaAd(ks[i].ad); if(kul[ad]) ad+=' '+i; kul[ad]=1; dosyalar.push({ad:ad+'.pdf',data:await blobBytes(pdfBlob(p))}); dur('Hazırlanıyor… '+(i+1)+'/'+ks.length); await bekle(0); }
+    indir(zipBlob(dosyalar),'Temel ISG Belgeleri '+ks.length+' kisi (tek tek).zip'); await bekle(700);
+    indir(pdfBlob(pg),'Temel ISG Belgeleri '+ks.length+' kisi (tek PDF).pdf');
+    dur(ks.length+' kişi için iki dosya indirildi: ZIP (her kişi ayrı PDF) ve tek PDF. Tarayıcı ikinci dosyayı engellerse izin verin.','ok'); }catch(e){ dur(e.message||'Hazırlanamadı.','warn'); } });
 $('png').addEventListener('click',async function(){ var k=kisiler()[0], m=eksik(k); if(m.length){ dur('Önce şunları doldurun: '+m.join(', ')+'.','warn'); return; } var cv=tuval(3); await on(cv.getContext('2d'),3,veri(k)); cv.toBlob(function(b){ indir(b,dosyaAd('Temel ISG Belgesi '+k.ad)+'.jpg'); dur('Görsel hazır.','ok'); },'image/jpeg',0.92); });
 $('sil').addEventListener('click',function(){ if(!confirm('Bu cihazdaki kayıtlı bilgiler (isimler, logolar, imzalar) silinsin mi?')) return; try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); });
 $('t1').addEventListener('click',function(){ yuz=1; $('t1').className='btn'; $('t2').className='btn q'; plan(); });
 $('t2').addEventListener('click',function(){ yuz=2; $('t2').className='btn'; $('t1').className='btn q'; plan(); });
 
 /* ---------- form bağlama ---------- */
-function bagla(id,k){ var e=$(id); e.value=S[k]||''; e.addEventListener('input',function(){ S[k]=e.value; kaydet(); if(k==='liste') say(); plan(); }); }
+function bagla(id,k){ var e=$(id); e.value=S[k]||''; e.addEventListener('input',function(){ S[k]=e.value; kaydet(); if(k==='liste'){ say(); btnYaz(); } plan(); }); }
 function say(){ var n=String(S.liste||'').split(/\r?\n/).filter(function(l){ return l.trim(); }).length; $('listesay').textContent=n?'Listede '+n+' satır var. Ön izleme ilk kişiyi gösterir; “Toplu PDF” hepsini hazırlar.':''; if(n) $('toplu').open=true; }
 ['ad','gorev','tarih','gecer','sure','isyeri','kurum','liste'].forEach(function(k){ bagla(k,k); });
 var GECER={'Az tehlikeli sınıf':'3 yıl','Tehlikeli sınıf':'2 yıl','Çok tehlikeli sınıf':'1 yıl'};
@@ -254,7 +271,7 @@ resimAlan($('lg2'),$('lg2p'),$('lg2x'),function(){ return S.lg2; },function(v){ 
   var t=d.querySelector('input[type=text]'); t.value=S.im[m[0]].ad||''; t.addEventListener('input',function(){ S.im[m[0]].ad=t.value; kaydet(); plan(); });
   resimAlan(d.querySelector('input[type=file]'),d.querySelector('img'),d.querySelector('button'),function(){ return S.im[m[0]].img; },function(v){ S.im[m[0]].img=v; }); });
 
-say(); plan();
+say(); btnYaz(); plan();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
 })();
 </script>
