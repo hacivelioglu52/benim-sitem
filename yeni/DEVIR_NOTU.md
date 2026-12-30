@@ -677,3 +677,6 @@ Sistem değerlendirmesi (yeni firma ziyareti, mevcut şube ziyareti, iş olmayan
 
 ## v341 · 26.12.2026 — Fotoğraf yedeği
 - Saha fotoğrafları bilerek genel yedeğe/eşitlemeye girmez (gizlilik). `Foto.yedekle()` / `Foto.geriYukle(zip)`: Ayarlar'da "Fotoğraf yedeği al" (zip + liste.json) ve "Fotoğrafları geri yükle" (aynı kimlikli olanlar atlanır). Yalnız kullanıcı isterse iner.
+
+## v342 · 26.12.2026 — Sağlık muayenesi takibi
+- `saglik.js` (`window.Saglik`, `kigu-saglik-v1`, yedeğe eklendi): kişi penceresinde "Son muayene" ve "Sonraki muayene (hekimin belirlediği)" tarihleri; şube personel sayfasında özet (geçen / 30 gün içinde / tarih girilmemiş). Hazır yasal süre yok; sağlık bilgisi tutulmaz. Akkurt kişileri yalnız görüntülenir (tarih yazılmaz).

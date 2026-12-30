@@ -157,6 +157,7 @@ window.Personel=(function(){
     var L=(x.egt||[]).filter(function(y){ return y&&y.t; }).sort(function(a,b){ return a.t<b.t?1:-1; });
     if(!L.length) g.appendChild(E('p','bilgi','Kayıt yok.'));
     L.forEach(function(y){ var d=E('div','satir'); d.appendChild(E('b',null,tarih(y.t))); d.appendChild(E('span',null,[y.konu||'Eğitim',y.sure?y.sure+' saat':'',y.kay||'Elle'].filter(Boolean).join(' · '))); g.appendChild(d); });
+    try{ window.Saglik.kisiBolum(U,g,x,yaz); }catch(e){}
     if(!yaz){ if(K.akkurt(p.F.name)) g.appendChild(E('p','not','Akkurtlar kaydı bu uygulamada yalnızca görüntülenir.')); return; }
     var s=E('div','islemler'); g.appendChild(s);
     function dugme(ad,fn,ana){ var b=E('button','dugme'+(ana?' ana':''),ad); b.type='button'; b.addEventListener('click',fn); s.appendChild(b); return b; }
@@ -212,6 +213,7 @@ window.Personel=(function(){
     var yer=fid+'|'+(sb||''); if(yer!==SON){ SON=yer; SUZ=''; ARA=''; SINIR=60; }
     U.sayfa(F?'Personel: '+(sb||'Firma geneli'):'Personel',F?U.firmaAd(F)+' kişileri ve eğitim durumları.':'Tüm kişileri bulun, eğitim durumlarını görün.',F?[['Şube panosu',U.panoAdres(fid,sb)],['Tüm personel','#personel']]:null);
     if(mesaj){ var m=mesaj; mesaj=null; var d=E('div','bilgi'); d.setAttribute('role','status'); d.appendChild(E('span',null,m.yazi+' ')); if(m.geriAl){ var gb=E('button','dugme','Geri al'); gb.type='button'; gb.addEventListener('click',function(){ gb.disabled=true; geriAl(U,m.geriAl); }); d.appendChild(gb); } ana().appendChild(d); }
+    try{ if(F&&!K.akkurt(F.name)) window.Saglik.ozet(U,(U.veri().kisiler||{})[yer],document.getElementById('ana')); }catch(e){}
     if(window.KisiOn&&K.onayli()&&!(F&&K.akkurt(F.name))) setTimeout(function(){ topluEkle(U,fid,sb); },0);
     if(K.onayli()&&!(F&&K.akkurt(F.name))){
       U.islem('+ Kişi ekle',function(){ kisiEkle(U,fid,sb); });
