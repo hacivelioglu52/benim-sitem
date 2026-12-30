@@ -47,32 +47,32 @@ footer{max-width:1180px;margin:0 auto;padding:6px 14px 30px;font-size:.78rem;col
 <main>
   <div>
     <section class="card">
-      <h2>Katılımcı</h2>
-      <label for="ad">Ad soyad (tek kişi)</label>
+      <h2>Logolar</h2>
+      <label>Sol üst logo (işyeri)</label>
+      <div class="imgrow"><input type="file" accept="image/*" id="lg1"><img id="lg1p" alt="" hidden><button class="btn q" id="lg1x" type="button" hidden>Kaldır</button></div>
+      <label>Sağ üst logo (eğitim kurumu)</label>
+      <div class="imgrow"><input type="file" accept="image/*" id="lg2"><img id="lg2p" alt="" hidden><button class="btn q" id="lg2x" type="button" hidden>Kaldır</button></div>
+      <p class="hint">Logo seçmezseniz o alan boş kalır.</p>
+    </section>
+
+    <section class="card">
+      <h2>Belge bilgileri <span class="hint">(belgedeki sıra ile aynı)</span></h2>
+      <label for="ad">Katılımcının adı soyadı</label>
       <input type="text" id="ad" autocomplete="off" placeholder="Ad Soyad">
-      <label for="gorev">Bölüm / görev</label>
-      <input type="text" id="gorev" autocomplete="off" placeholder="Örn. Şoför, Kasiyer, Depo görevlisi">
-      <label for="proje">Çalıştığı proje (isteğe bağlı)</label>
-      <input type="text" id="proje" autocomplete="off" placeholder="Örn. Kuzey Hastanesi; belgede 'Kuzey Hastanesi projesinde çalışmaktadır' yazar">
-      <label class="chips" style="font-weight:400"><span><input type="checkbox" id="projeOn"> "Çalıştığı proje" satırını bas (proje doluysa)</span></label>
-      <div class="row2">
-        <div><label for="tarih">Veriliş tarihi</label><input type="date" id="tarih"></div>
-        <div><label for="gecer">Geçerlilik süresi (sınıfa göre gelir)</label><input type="text" id="gecer" placeholder="3 yıl"></div>
-      </div>
       <details id="toplu">
         <summary>Birden fazla kişi (toplu)</summary>
         <p class="hint">Her satıra bir kişi yazın. Görev ve proje farklıysa ad soyadın yanına <b>;</b> veya <b>Tab</b> ile sırayla görev, proje yazın (Excel'den kopyalayıp yapıştırabilirsiniz). Yazılmayan kişiye yukarıdaki görev ve proje basılır. 6 haneden uzun sayılar (TC kimlik no gibi) alınmaz, belgeye basılmaz.</p>
         <textarea id="liste" placeholder="Ayşe Yılmaz; Kasiyer; Proje A&#10;Mehmet Demir; Depo"></textarea>
         <p class="hint" id="listesay"></p>
       </details>
-    </section>
-
-    <section class="card">
-      <h2>Eğitim ayrıntıları</h2>
       <div class="row2">
-        <div><label for="sure">Eğitimin süresi (sınıfa ve türe göre gelir, değiştirebilirsiniz)</label><input type="text" id="sure" placeholder="8 Saat"></div>
-        <div><label for="sinif">Tehlike sınıfı (4. madde)</label><select id="sinif"><option value="Az tehlikeli sınıf">Az tehlikeli</option><option value="Tehlikeli sınıf">Tehlikeli</option><option value="Çok tehlikeli sınıf">Çok tehlikeli</option></select></div>
+        <div><label for="tarih">Veriliş tarihi</label><input type="date" id="tarih"></div>
+        <div><label for="gecer">Geçerlilik süresi</label><input type="text" id="gecer" placeholder="3 yıl"></div>
       </div>
+      <label for="gorev">Bölüm / görev</label>
+      <input type="text" id="gorev" autocomplete="off" placeholder="Örn. Şoför, Kasiyer, Depo görevlisi">
+      <label for="sure">Eğitimin süresi</label>
+      <input type="text" id="sure" placeholder="8 Saat">
       <label>Eğitim türü</label>
       <div class="chips" id="tur"></div>
       <label>Eğitimin şekli</label>
@@ -81,16 +81,17 @@ footer{max-width:1180px;margin:0 auto;padding:6px 14px 30px;font-size:.78rem;col
       <input type="text" id="isyeri" autocomplete="off" placeholder="İşyeri ünvanı">
       <label for="kurum">Eğitimi veren kurum ünvanı</label>
       <input type="text" id="kurum" autocomplete="off" placeholder="Eğitim kurumu / OSGB ünvanı">
-      <label class="chips" style="font-weight:400"><span><input type="checkbox" id="kutu"> 4. madde kutusunu işaretle</span></label>
+      <label for="proje">Çalıştığı proje (isteğe bağlı)</label>
+      <input type="text" id="proje" autocomplete="off" placeholder="Örn. Kuzey Hastanesi; belgede 'Kuzey Hastanesi projesinde çalışmaktadır' yazar">
+      <label class="chips" style="font-weight:400"><span><input type="checkbox" id="projeOn"> "Çalıştığı proje" satırını bas (proje doluysa)</span></label>
     </section>
 
     <section class="card">
-      <h2>Logolar</h2>
-      <label>Sol üst logo (işyeri)</label>
-      <div class="imgrow"><input type="file" accept="image/*" id="lg1"><img id="lg1p" alt="" hidden><button class="btn q" id="lg1x" type="button" hidden>Kaldır</button></div>
-      <label>Sağ üst logo (eğitim kurumu)</label>
-      <div class="imgrow"><input type="file" accept="image/*" id="lg2"><img id="lg2p" alt="" hidden><button class="btn q" id="lg2x" type="button" hidden>Kaldır</button></div>
-      <p class="hint">Logo seçmezseniz o alan boş kalır.</p>
+      <h2>Arka yüz ve otomatik süreler</h2>
+      <label for="sinif">Tehlike sınıfı</label>
+      <select id="sinif"><option value="Az tehlikeli sınıf">Az tehlikeli</option><option value="Tehlikeli sınıf">Tehlikeli</option><option value="Çok tehlikeli sınıf">Çok tehlikeli</option></select>
+      <p class="hint">Sınıfı seçince eğitim süresi, geçerlilik süresi ve arka yüzdeki konu saatleri yönetmeliğe göre kendiliğinden gelir; sonra elle değiştirebilirsiniz. Önce sınıfı seçin, sonra süreleri düzeltin.</p>
+      <label class="chips" style="font-weight:400"><span><input type="checkbox" id="kutu"> 4. madde kutusunu işaretle</span></label>
     </section>
 
     <section class="card">
