@@ -54,7 +54,7 @@ footer{max-width:1180px;margin:0 auto;padding:6px 14px 30px;font-size:.78rem;col
       <input type="text" id="gorev" autocomplete="off" placeholder="Örn. Şoför, Kasiyer, Depo görevlisi">
       <div class="row2">
         <div><label for="tarih">Veriliş tarihi</label><input type="date" id="tarih"></div>
-        <div><label for="gecer">Geçerlilik süresi</label><input type="text" id="gecer" placeholder="3 yıl"></div>
+        <div><label for="gecer">Geçerlilik süresi (sınıfa göre gelir)</label><input type="text" id="gecer" placeholder="3 yıl"></div>
       </div>
       <details id="toplu">
         <summary>Birden fazla kişi (toplu)</summary>
@@ -225,8 +225,9 @@ $('t2').addEventListener('click',function(){ yuz=2; $('t2').className='btn'; $('
 function bagla(id,k){ var e=$(id); e.value=S[k]||''; e.addEventListener('input',function(){ S[k]=e.value; kaydet(); if(k==='liste') say(); plan(); }); }
 function say(){ var n=String(S.liste||'').split(/\r?\n/).filter(function(l){ return l.trim(); }).length; $('listesay').textContent=n?'Listede '+n+' satır var. Ön izleme ilk kişiyi gösterir; “Toplu PDF” hepsini hazırlar.':''; if(n) $('toplu').open=true; }
 ['ad','gorev','tarih','gecer','sure','isyeri','kurum','liste'].forEach(function(k){ bagla(k,k); });
+var GECER={'Az tehlikeli sınıf':'3 yıl','Tehlikeli sınıf':'2 yıl','Çok tehlikeli sınıf':'1 yıl'};
 var SURE={'Az tehlikeli sınıf':'8 Saat','Tehlikeli sınıf':'12 Saat','Çok tehlikeli sınıf':'16 Saat'};
-$('sinif').value=S.sinif; $('sinif').addEventListener('change',function(){ S.sinif=$('sinif').value; S.sure=SURE[S.sinif]||S.sure; $('sure').value=S.sure; kaydet(); plan(); });
+$('sinif').value=S.sinif; $('sinif').addEventListener('change',function(){ S.sinif=$('sinif').value; S.sure=SURE[S.sinif]||S.sure; $('sure').value=S.sure; S.gecer=GECER[S.sinif]||S.gecer; $('gecer').value=S.gecer; kaydet(); plan(); });
 $('kutu').checked=!!S.kutu; $('kutu').addEventListener('change',function(){ S.kutu=$('kutu').checked; kaydet(); plan(); });
 function chips(id,opts,k){ var box=$(id); function ciz(){ box.textContent=''; opts.forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.textContent=o[1]; b.setAttribute('aria-pressed',S[k]===o[0]?'true':'false'); b.addEventListener('click',function(){ S[k]=o[0]; kaydet(); ciz(); plan(); }); box.appendChild(b); }); } ciz(); }
 chips('tur',[['','İşaretlenmesin'],['ilk','İlk defa verilen'],['tekrar','Tekrar verilen']],'tur');
