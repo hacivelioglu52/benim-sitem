@@ -53,7 +53,7 @@ footer{max-width:1180px;margin:0 auto;padding:6px 14px 30px;font-size:.78rem;col
       <label for="gorev">Bölüm / görev</label>
       <input type="text" id="gorev" autocomplete="off" placeholder="Örn. Şoför, Kasiyer, Depo görevlisi">
       <label for="proje">Çalıştığı proje (isteğe bağlı)</label>
-      <input type="text" id="proje" autocomplete="off" placeholder="Doluysa belgede 'Çalıştığı Proje' satırı basılır">
+      <input type="text" id="proje" autocomplete="off" placeholder="Örn. Kuzey Hastanesi; belgede 'Kuzey Hastanesi projesinde çalışmaktadır' yazar">
       <label class="chips" style="font-weight:400"><span><input type="checkbox" id="projeOn"> "Çalıştığı proje" satırını bas (proje doluysa)</span></label>
       <div class="row2">
         <div><label for="tarih">Veriliş tarihi</label><input type="date" id="tarih"></div>
@@ -168,7 +168,7 @@ async function on(c,s,T){
   yaz(c,s,'Tekrar Verilen Eğitim',239.4,341,8.6,{b:1}); kutu(c,s,334.4,336,15,10,T.tur==='tekrar');
   yaz(c,s,T.sekil==='UZAKTAN'?'UZAKTAN':'ÖRGÜN (Yüz Yüze)',239.6,355,8.6,{b:1});
   yaz(c,s,T.isyeri,238.6,369.5,8.6,{b:1,max:520}); yaz(c,s,T.kurum,239,383.5,8.6,{b:1,max:520});
-  if((T.proje||'').trim()){ yaz(c,s,'Çalıştığı Proje',62.4,397.5,8.6,{b:1,max:168}); yaz(c,s,':',233.6,397.5,8.6,{b:1}); yaz(c,s,T.proje,239,397.5,8.6,{b:1,max:520}); }
+  if((T.proje||'').trim()){ yaz(c,s,'Çalıştığı Proje',62.4,397.5,8.6,{b:1,max:168}); yaz(c,s,':',233.6,397.5,8.6,{b:1}); yaz(c,s,/çalışmaktadır\s*\.?$/i.test(T.proje.trim())?T.proje.trim():T.proje.trim().replace(/\s+projesi(nde)?$/i,'').replace(/\s+proje$/i,'')+' projesinde çalışmaktadır',239,397.5,8.6,{b:1,max:520}); }
   /* imza tablosu */
   c.save(); c.strokeStyle='#000'; c.lineWidth=0.8*s; var X=[63,276,581,772], Y0=444, Y1=520;
   c.strokeRect(X[0]*s,Y0*s,(X[3]-X[0])*s,(Y1-Y0)*s); c.beginPath(); [1,2].forEach(function(i){ c.moveTo(X[i]*s,Y0*s); c.lineTo(X[i]*s,Y1*s); }); c.stroke(); c.restore();
