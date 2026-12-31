@@ -99,7 +99,7 @@ footer{max-width:1180px;margin:0 auto;padding:6px 14px 30px;font-size:.78rem;col
 
     <section class="card">
       <h2>İmzalar</h2>
-      <p class="hint">Her rol için istediğiniz sayıda kişi kaydedebilirsiniz (ad soyad + imza/kaşe görseli). Listeden seçtiğiniz kişi yeni hazırladığınız her belgede otomatik kullanılır; kişi değişince listeden başkasını seçmeniz yeterli, yeniden yüklemek gerekmez. “İmzasız / boş” seçerseniz ıslak imza için boş kalır.</p>
+      <p class="hint">Her rol için istediğiniz sayıda kişi kaydedebilirsiniz. Bir kişiye istediğiniz kadar imza/kaşe görseli yükleyin (örneğin aynı uzmanın 10 farklı imzası). Birden fazla belge hazırlarken her belge sırayla bir sonraki görseli alır, böylece her belgede farklı imza basılır. “İmzasız / boş” seçerseniz ıslak imza için boş kalır.</p>
       <div id="imzalar"></div>
     </section>
 
@@ -131,7 +131,7 @@ footer{max-width:1180px;margin:0 auto;padding:6px 14px 30px;font-size:.78rem;col
 'use strict';
 var KEY='sertifika-v1', W=841.92, H=595.32;
 var S={ad:'',gorev:'',tarih:'',gecer:'3 yıl',sure:'8 Saat',sinif:'Az tehlikeli sınıf',proje:'',projeOn:true,tur:'',sekil:'ORGUN',isyeri:'',kurum:'',kutu:false,liste:'',
-  lg1:'',lg2:'',im:{uzman:{ad:'',img:''},hekim:{ad:'',img:''},isveren:{ad:'',img:''}},lib:{uzman:[],hekim:[],isveren:[]},sel:{uzman:-1,hekim:-1,isveren:-1}};
+  lg1:'',lg2:'',im:{uzman:{ad:'',img:''},hekim:{ad:'',img:''},isveren:{ad:'',img:''}},lib:{uzman:[],hekim:[],isveren:[]},sel:{uzman:-1,hekim:-1,isveren:-1},say:{uzman:0,hekim:0,isveren:0}};
 function $(i){ return document.getElementById(i); }
 function bugun(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
 /* Kayıt: IndexedDB (kota sınırı yok), olmazsa localStorage */
@@ -141,7 +141,7 @@ function dbSet(k,v){ return dbAc().then(function(db){ return new Promise(functio
 function dbSil(){ return dbAc().then(function(db){ return new Promise(function(res){ var t=db.transaction('kv','readwrite'); t.objectStore('kv').clear(); t.oncomplete=function(){ res(); }; t.onerror=function(){ res(); }; }); }).catch(function(){}); }
 async function yukle(){ var o=null; try{ o=await dbGet(KEY); }catch(e){} if(!o){ try{ o=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){} }
   if(o){ Object.keys(S).forEach(function(k){ if(o[k]!=null) S[k]=o[k]; }); }
-  ['uzman','hekim','isveren'].forEach(function(r){ if(!S.lib[r]) S.lib[r]=[]; if(S.sel[r]==null) S.sel[r]=-1; if(!S.lib[r].length&&(S.im[r].ad||S.im[r].img)){ S.lib[r].push({ad:S.im[r].ad||'',img:S.im[r].img||''}); S.sel[r]=0; } });
+  ['uzman','hekim','isveren'].forEach(function(r){ if(!S.lib[r]) S.lib[r]=[]; if(S.sel[r]==null) S.sel[r]=-1; S.lib[r].forEach(function(e){ if(!e.imgs){ e.imgs=e.img?[e.img]:[]; } delete e.img; }); if(!S.lib[r].length&&(S.im[r].ad||S.im[r].img)){ S.lib[r].push({ad:S.im[r].ad||'',imgs:S.im[r].img?[S.im[r].img]:[]}); S.sel[r]=0; } if(!S.say) S.say={}; if(!S.say[r]) S.say[r]=0; });
   if(!S.tarih) S.tarih=bugun(); }
 var kt; function kaydet(){ clearTimeout(kt); kt=setTimeout(async function(){ try{ await dbSet(KEY,JSON.parse(JSON.stringify(S))); }catch(e){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e2){ $('dur').className='warn'; $('dur').textContent='Bu cihazda kayıt yapılamadı. Belge yine de hazırlanır.'; } } },300); }
 await yukle();
@@ -215,7 +215,9 @@ async function arka(c,s,T){
   satir('4.','İşe ve işyerine özgü riskler ve risk değerlendirmesine dayalı konular',dersYaz(sa.d),true);
   var hh=25; hat(y,hh); yaz(c,s,'a)',x0+30,y+11,9,{}); sar(c,s,'('+T.sinif+') faaliyetin genel tehlike ve riskleri(yüksekte çalışma, yüksekten düşme, kapalı ortamda çalışma, yangın, özel risk taşıyan ekipmanla çalışma gibi)',x0+50,y+11,9,xs-x0-100,11,{}); kutu(c,s,232,y+14,22,9,T.kutu); c.restore();
 }
-function veri(k){ var ad=k&&k.ad!=null?k.ad:S.ad; return {ad:ad,tarih:trTarih(S.tarih),gecer:S.gecer||'3 yıl',gorev:(k&&k.gorev)||S.gorev,proje:S.projeOn?(((k&&k.proje)||S.proje)||''):'',sure:S.sure||'8 Saat',tur:S.tur,sekil:S.sekil,isyeri:S.isyeri,kurum:S.kurum,sinif:S.sinif,kutu:S.kutu,im:S.im}; }
+function veri(k){ var ad=k&&k.ad!=null?k.ad:S.ad; return {ad:ad,tarih:trTarih(S.tarih),gecer:S.gecer||'3 yıl',gorev:(k&&k.gorev)||S.gorev,proje:S.projeOn?(((k&&k.proje)||S.proje)||''):'',sure:S.sure||'8 Saat',tur:S.tur,sekil:S.sekil,isyeri:S.isyeri,kurum:S.kurum,sinif:S.sinif,kutu:S.kutu,im:imSec(k)}; }
+function imSec(k){ var o={}, i=(k&&k.i)||0; ['uzman','hekim','isveren'].forEach(function(r){ var m=S.im[r]||{ad:'',imgs:[]}, g=m.imgs||[]; o[r]={ad:m.ad||'',img:g.length?g[(((S.say&&S.say[r])||0)+i)%g.length]:''}; }); return o; }
+function sayacIlerlet(n){ ['uzman','hekim','isveren'].forEach(function(r){ var g=(S.im[r]&&S.im[r].imgs)||[]; if(g.length) S.say[r]=((S.say[r]||0)+n)%g.length; }); kaydet(); if(typeof sayacYaz==='function') sayacYaz(); plan(); }
 function tuval(sc){ var cv=document.createElement('canvas'); cv.width=Math.round(W*sc); cv.height=Math.round(H*sc); return cv; }
 var yuz=1, ptim;
 async function onizle(){ var cv=$('cv'), sc=cv.width/W, c=cv.getContext('2d'); var T=veri(kisiler()[0]); if(yuz===1) await on(c,sc,T); else await arka(c,sc,T); }
@@ -224,7 +226,7 @@ function plan(){ clearTimeout(ptim); ptim=setTimeout(onizle,80); }
 /* ---------- kişiler ---------- */
 function kisiler(){ var out=[]; String(S.liste||'').split(/\r?\n/).forEach(function(l){ if(!l.trim()) return; var c=l.indexOf('\t')>=0?l.split('\t'):(l.indexOf(';')>=0?l.split(';'):[l]); c=c.map(function(x){ return x.replace(/\s+/g,' ').trim(); });
   if(c.length>1&&/^\d{6,}$/.test(c[0])) c=c.slice(1); if(!c[0]||/^\d{6,}$/.test(c[0])) return; out.push({ad:c[0],gorev:c[1]||'',proje:c[2]||''}); });
-  if(!out.length) return [{ad:S.ad,gorev:S.gorev,proje:S.proje}]; return out; }
+  if(!out.length) out=[{ad:S.ad,gorev:S.gorev,proje:S.proje}]; out.forEach(function(k,i){ k.i=i; }); return out; }
 
 /* ---------- PDF ---------- */
 function jpg(cv){ return new Promise(function(res,rej){ cv.toBlob(function(b){ if(!b) return rej(new Error('Sayfa oluşturulamadı.')); b.arrayBuffer().then(function(ab){ res(new Uint8Array(ab)); }); },'image/jpeg',0.9); }); }
@@ -259,12 +261,12 @@ function btnYaz(){ var n=kisiler().length; $('pdf').textContent=n>1?'Tek PDF ind
 function belgeAd(k){ return dosyaAd(k.ad+' TEMEL İSG SERTİFİKASI'); }
 function kontrol(ks){ var m=[]; ks.forEach(function(k,i){ var e=eksik(k); if(e.length) m.push(ks.length>1?(i+1)+'. kişi: '+e.join(', '):e.join(', ')); }); if(m.length){ dur((ks.length>1?'Eksik: ':'Önce şunları doldurun: ')+m.slice(0,3).join(' · ')+(m.length>3?' …':'')+'.','warn'); return false; } return true; }
 $('pdf').addEventListener('click',async function(){ var ks=kisiler(); if(!kontrol(ks)) return; dur('Hazırlanıyor…'); try{
-    if(ks.length===1){ indir(pdfBlob(await sayfalar(ks[0])),belgeAd(ks[0])+'.pdf'); dur('PDF hazır.','ok'); return; }
+    if(ks.length===1){ indir(pdfBlob(await sayfalar(ks[0])),belgeAd(ks[0])+'.pdf'); sayacIlerlet(1); dur('PDF hazır.','ok'); return; }
     var pg=[]; for(var i=0;i<ks.length;i++){ pg=pg.concat(await sayfalar(ks[i])); dur('Hazırlanıyor… '+(i+1)+'/'+ks.length); await bekle(0); }
-    indir(pdfBlob(pg),'Temel ISG Sertifikalari '+ks.length+' kisi.pdf'); dur(ks.length+' kişilik tek PDF hazır (her kişi 2 sayfa).','ok'); }catch(e){ dur(e.message||'Hazırlanamadı.','warn'); } });
+    indir(pdfBlob(pg),'Temel ISG Sertifikalari '+ks.length+' kisi.pdf'); sayacIlerlet(ks.length); dur(ks.length+' kişilik tek PDF hazır (her kişi 2 sayfa).','ok'); }catch(e){ dur(e.message||'Hazırlanamadı.','warn'); } });
 $('zip').addEventListener('click',async function(){ var ks=kisiler(); if(!kontrol(ks)) return; dur('Hazırlanıyor…'); try{ var dosyalar=[], kul={};
     for(var i=0;i<ks.length;i++){ var ad=belgeAd(ks[i]), n=ad; if(kul[ad]){ kul[ad]++; n=ad+' ('+kul[ad]+')'; } else kul[ad]=1; dosyalar.push({ad:n+'.pdf',data:await blobBytes(pdfBlob(await sayfalar(ks[i])))}); dur('Hazırlanıyor… '+(i+1)+'/'+ks.length); await bekle(0); }
-    indir(zipBlob(dosyalar),'Temel ISG Sertifikalari '+ks.length+' kisi.zip'); dur(ks.length+' kişilik ZIP hazır (her kişi ayrı PDF).','ok'); }catch(e){ dur(e.message||'Hazırlanamadı.','warn'); } });
+    indir(zipBlob(dosyalar),'Temel ISG Sertifikalari '+ks.length+' kisi.zip'); sayacIlerlet(ks.length); dur(ks.length+' kişilik ZIP hazır (her kişi ayrı PDF).','ok'); }catch(e){ dur(e.message||'Hazırlanamadı.','warn'); } });
 $('png').addEventListener('click',async function(){ var k=kisiler()[0], m=eksik(k); if(m.length){ dur('Önce şunları doldurun: '+m.join(', ')+'.','warn'); return; } var cv=tuval(3); await on(cv.getContext('2d'),3,veri(k)); cv.toBlob(function(b){ indir(b,belgeAd(k)+'.jpg'); dur('Görsel hazır.','ok'); },'image/jpeg',0.92); });
 $('sil').addEventListener('click',function(){ if(!confirm('Bu cihazdaki kayıtlı bilgiler (isimler, logolar, imzalar) silinsin mi?')) return; try{ localStorage.removeItem(KEY); }catch(e){} dbSil().then(function(){ location.reload(); }); });
 $('t1').addEventListener('click',function(){ yuz=1; $('t1').className='btn'; $('t2').className='btn q'; plan(); });
@@ -290,19 +292,26 @@ function resimAlan(inp,prev,x,get,set){ function g(){ var v=get(); prev.hidden=!
   x.addEventListener('click',function(){ set(''); g(); kaydet(); plan(); }); g(); }
 resimAlan($('lg1'),$('lg1p'),$('lg1x'),function(){ return S.lg1; },function(v){ S.lg1=v; });
 resimAlan($('lg2'),$('lg2p'),$('lg2x'),function(){ return S.lg2; },function(v){ S.lg2=v; });
+var yenile=[];
+function sayacYaz(){ yenile.forEach(function(f){ f(); }); }
 [['uzman','Eğitmen (iş güvenliği uzmanı)'],['hekim','Eğitmen (işyeri hekimi)'],['isveren','İşveren / işveren vekili']].forEach(function(m){ var r=m[0], d=document.createElement('div'); d.style.cssText='border-top:1px solid #e2e8f0;margin-top:10px;padding-top:6px';
-  d.innerHTML='<label>'+m[1]+'</label><div class="row2"><select class="lsel"></select><div class="acts" style="margin-top:0"><button class="btn q lyeni" type="button">+ Yeni kişi</button><button class="btn q lsil" type="button">Sil</button></div></div><label>Ad soyad</label><input type="text" class="lad" autocomplete="off" placeholder="Ad Soyad"><div class="imgrow"><input type="file" accept="image/*" class="lf"><img alt="" hidden><button class="btn q lx" type="button" hidden>Kaldır</button></div>';
+  d.innerHTML='<label>'+m[1]+'</label><div class="row2"><select class="lsel"></select><div class="acts" style="margin-top:0"><button class="btn q lyeni" type="button">+ Yeni kişi</button><button class="btn q lsil" type="button">Sil</button></div></div><label>Ad soyad</label><input type="text" class="lad" autocomplete="off" placeholder="Ad Soyad"><label>İmza / kaşe görselleri (istediğiniz kadar)</label><input type="file" accept="image/*" multiple class="lf"><div class="thumbs" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"></div><p class="hint lsay"></p>';
   $('imzalar').appendChild(d);
-  var sel=d.querySelector('.lsel'), t=d.querySelector('.lad'), im=d.querySelector('img'), x=d.querySelector('.lx'), f=d.querySelector('.lf');
+  var sel=d.querySelector('.lsel'), t=d.querySelector('.lad'), th=d.querySelector('.thumbs'), f=d.querySelector('.lf'), sy=d.querySelector('.lsay');
   function aktif(){ var i=S.sel[r]; return i>=0&&S.lib[r][i]?S.lib[r][i]:null; }
-  function esitle(){ var e=aktif(); S.im[r]=e?{ad:e.ad,img:e.img}:{ad:'',img:''}; }
-  function ciz(){ sel.textContent=''; var o=document.createElement('option'); o.value='-1'; o.textContent='— imzasız / boş —'; sel.appendChild(o); S.lib[r].forEach(function(e,i){ var q=document.createElement('option'); q.value=i; q.textContent=(e.ad||'(adsız)')+(e.img?' · imza/kaşe var':''); sel.appendChild(q); }); sel.value=String(S.sel[r]); var e=aktif(); t.value=e?e.ad:''; t.disabled=!e; f.disabled=!e; im.hidden=!(e&&e.img); x.hidden=im.hidden; if(!im.hidden) im.src=e.img; }
+  function esitle(){ var e=aktif(); S.im[r]=e?{ad:e.ad,imgs:e.imgs.slice()}:{ad:'',imgs:[]}; if(S.im[r].imgs.length) S.say[r]=(S.say[r]||0)%S.im[r].imgs.length; else S.say[r]=0; }
+  function adEt(e){ return (e.ad||'(adsız)')+(e.imgs.length?' · '+e.imgs.length+' görsel':''); }
+  function sayi(){ var n=S.im[r].imgs.length; sy.textContent=n>1?'Sıradaki belge '+(((S.say[r]||0)%n)+1)+'. görseli kullanacak. Birden fazla belge hazırlarken her belge sırayla bir sonraki görseli alır; görsel sayısı belgeden azsa başa dönülür.':(n===1?'Tek görsel yüklü, her belgede o kullanılır.':''); }
+  function ciz(){ sel.textContent=''; var o=document.createElement('option'); o.value='-1'; o.textContent='— imzasız / boş —'; sel.appendChild(o); S.lib[r].forEach(function(e,i){ var q=document.createElement('option'); q.value=i; q.textContent=adEt(e); sel.appendChild(q); }); sel.value=String(S.sel[r]);
+    var e=aktif(); t.value=e?e.ad:''; t.disabled=!e; f.disabled=!e; th.textContent='';
+    if(e) e.imgs.forEach(function(src,gi){ var w=document.createElement('div'); w.style.cssText='position:relative'; var im=document.createElement('img'); im.src=src; im.alt=''; im.style.cssText='max-height:52px;max-width:110px;border:1px dashed #94a3b8;border-radius:6px;background:#fff;display:block'; var b=document.createElement('button'); b.type='button'; b.textContent='×'; b.setAttribute('aria-label','Görseli kaldır'); b.style.cssText='position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;border:1px solid #94a3b8;background:#fff;cursor:pointer;line-height:1'; b.addEventListener('click',function(){ e.imgs.splice(gi,1); esitle(); ciz(); kaydet(); plan(); }); w.appendChild(im); w.appendChild(b); th.appendChild(w); });
+    sayi(); }
+  yenile.push(sayi);
   sel.addEventListener('change',function(){ S.sel[r]=parseInt(sel.value,10); esitle(); ciz(); kaydet(); plan(); });
-  d.querySelector('.lyeni').addEventListener('click',function(){ S.lib[r].push({ad:'',img:''}); S.sel[r]=S.lib[r].length-1; esitle(); ciz(); kaydet(); plan(); t.focus(); });
+  d.querySelector('.lyeni').addEventListener('click',function(){ S.lib[r].push({ad:'',imgs:[]}); S.sel[r]=S.lib[r].length-1; esitle(); ciz(); kaydet(); plan(); t.focus(); });
   d.querySelector('.lsil').addEventListener('click',function(){ var e=aktif(); if(!e||!confirm('"'+(e.ad||'adsız')+'" kaydı silinsin mi?')) return; S.lib[r].splice(S.sel[r],1); S.sel[r]=S.lib[r].length?0:-1; esitle(); ciz(); kaydet(); plan(); });
-  t.addEventListener('input',function(){ var e=aktif(); if(!e) return; e.ad=t.value; esitle(); kaydet(); plan(); var o=sel.options[S.sel[r]+1]; if(o) o.textContent=(e.ad||'(adsız)')+(e.img?' · imza/kaşe var':''); });
-  f.addEventListener('change',async function(){ var file=f.files&&f.files[0]; f.value=''; var e=aktif(); if(!file||!e) return; try{ e.img=await kucult(file,1400); esitle(); ciz(); kaydet(); plan(); }catch(er){ dur(er.message,'warn'); } });
-  x.addEventListener('click',function(){ var e=aktif(); if(!e) return; e.img=''; esitle(); ciz(); kaydet(); plan(); });
+  t.addEventListener('input',function(){ var e=aktif(); if(!e) return; e.ad=t.value; esitle(); kaydet(); plan(); var o=sel.options[S.sel[r]+1]; if(o) o.textContent=adEt(e); });
+  f.addEventListener('change',async function(){ var files=Array.prototype.slice.call(f.files||[]); f.value=''; var e=aktif(); if(!files.length||!e) return; dur('Görseller yükleniyor…'); try{ for(var i=0;i<files.length;i++) e.imgs.push(await kucult(files[i],1400)); dur(''); esitle(); ciz(); kaydet(); plan(); }catch(er){ dur(er.message,'warn'); } });
   esitle(); ciz(); });
 
 say(); btnYaz(); plan();
