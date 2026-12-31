@@ -31,6 +31,7 @@ textarea{min-height:90px;resize:vertical}
 details{border-top:1px solid #e2e8f0;margin-top:10px;padding-top:6px}
 summary{cursor:pointer;font-weight:600;padding:6px 0}
 .logo2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.logo2 input[type=file]{width:100%;font-size:.8rem}.logo2 .sag{text-align:right}.logo2 .sag input[type=file]{direction:rtl}
+.imzsat{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #e2e8f0;padding:8px 0}.imzsat .ad{flex:1;min-width:150px;font-size:.88rem}.imzsat .ad b{display:block}dialog{border:0;border-radius:14px;padding:0;width:min(560px,94vw);max-height:88vh}dialog::backdrop{background:rgba(15,23,42,.5)}.dlg{padding:14px 16px}.dlg h3{margin:0 0 6px}.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:8px}.tg .th{border:1px solid #cbd5e1;border-radius:8px;padding:6px;font-size:.78rem;background:#fff}.tg .th img{max-width:100%;max-height:56px;display:block;margin:0 auto 4px}.tg .th.off{opacity:.45}
 .imgrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
 .imgrow img{max-height:48px;max-width:140px;border:1px dashed #94a3b8;border-radius:6px;background:#fff}
 .prev canvas{width:100%;height:auto;border:1px solid #cbd5e1;border-radius:6px;background:#fff;display:block}
@@ -99,7 +100,7 @@ footer{max-width:1180px;margin:0 auto;padding:6px 14px 30px;font-size:.78rem;col
 
     <section class="card">
       <h2>İmzalar</h2>
-      <p class="hint">Her rol için istediğiniz sayıda kişi kaydedebilirsiniz. Bir kişiye istediğiniz kadar imza/kaşe görseli yükleyin (örneğin aynı uzmanın 10 farklı imzası). Birden fazla belge hazırlarken her belge sırayla bir sonraki görseli alır, böylece her belgede farklı imza basılır. “İmzasız / boş” seçerseniz ıslak imza için boş kalır.</p>
+      <p class="hint">Her rol için “İmzalı” kutusunu işaretleyin ya da kaldırın. İşaretsizse ad yazılır ama imza alanı ıslak imza için boş kalır. “İmza / kaşe seç…” penceresinde kişileri ve görselleri yönetirsiniz; işaretli görseller birden fazla belgede sırayla kullanılır.</p>
       <div id="imzalar"></div>
     </section>
 
@@ -131,7 +132,7 @@ footer{max-width:1180px;margin:0 auto;padding:6px 14px 30px;font-size:.78rem;col
 'use strict';
 var KEY='sertifika-v1', W=841.92, H=595.32;
 var S={ad:'',gorev:'',tarih:'',gecer:'3 yıl',sure:'8 Saat',sinif:'Az tehlikeli sınıf',proje:'',projeOn:true,tur:'',sekil:'ORGUN',isyeri:'',kurum:'',kutu:false,liste:'',
-  lg1:'',lg2:'',im:{uzman:{ad:'',img:''},hekim:{ad:'',img:''},isveren:{ad:'',img:''}},lib:{uzman:[],hekim:[],isveren:[]},sel:{uzman:-1,hekim:-1,isveren:-1},say:{uzman:0,hekim:0,isveren:0}};
+  lg1:'',lg2:'',im:{uzman:{ad:'',img:''},hekim:{ad:'',img:''},isveren:{ad:'',img:''}},lib:{uzman:[],hekim:[],isveren:[]},sel:{uzman:-1,hekim:-1,isveren:-1},say:{uzman:0,hekim:0,isveren:0},imzali:{uzman:true,hekim:true,isveren:true}};
 function $(i){ return document.getElementById(i); }
 function bugun(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
 /* Kayıt: IndexedDB (kota sınırı yok), olmazsa localStorage */
@@ -141,7 +142,7 @@ function dbSet(k,v){ return dbAc().then(function(db){ return new Promise(functio
 function dbSil(){ return dbAc().then(function(db){ return new Promise(function(res){ var t=db.transaction('kv','readwrite'); t.objectStore('kv').clear(); t.oncomplete=function(){ res(); }; t.onerror=function(){ res(); }; }); }).catch(function(){}); }
 async function yukle(){ var o=null; try{ o=await dbGet(KEY); }catch(e){} if(!o){ try{ o=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){} }
   if(o){ Object.keys(S).forEach(function(k){ if(o[k]!=null) S[k]=o[k]; }); }
-  ['uzman','hekim','isveren'].forEach(function(r){ if(!S.lib[r]) S.lib[r]=[]; if(S.sel[r]==null) S.sel[r]=-1; S.lib[r].forEach(function(e){ if(!e.imgs){ e.imgs=e.img?[e.img]:[]; } delete e.img; }); if(!S.lib[r].length&&(S.im[r].ad||S.im[r].img)){ S.lib[r].push({ad:S.im[r].ad||'',imgs:S.im[r].img?[S.im[r].img]:[]}); S.sel[r]=0; } if(!S.say) S.say={}; if(!S.say[r]) S.say[r]=0; });
+  ['uzman','hekim','isveren'].forEach(function(r){ if(!S.lib[r]) S.lib[r]=[]; if(S.sel[r]==null) S.sel[r]=-1; S.lib[r].forEach(function(e){ if(!e.imgs){ e.imgs=e.img?[e.img]:[]; } delete e.img; e.imgs=e.imgs.map(function(x){ return typeof x==='string'?{s:x,on:true}:x; }); }); if(!S.imzali) S.imzali={}; if(S.imzali[r]==null) S.imzali[r]=true; if(!S.lib[r].length&&(S.im[r].ad||S.im[r].img)){ S.lib[r].push({ad:S.im[r].ad||'',imgs:S.im[r].img?[{s:S.im[r].img,on:true}]:[]}); S.sel[r]=0; } if(!S.say) S.say={}; if(!S.say[r]) S.say[r]=0; });
   if(!S.tarih) S.tarih=bugun(); }
 var kt; function kaydet(){ clearTimeout(kt); kt=setTimeout(async function(){ try{ await dbSet(KEY,JSON.parse(JSON.stringify(S))); }catch(e){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e2){ $('dur').className='warn'; $('dur').textContent='Bu cihazda kayıt yapılamadı. Belge yine de hazırlanır.'; } } },300); }
 await yukle();
@@ -294,25 +295,40 @@ resimAlan($('lg1'),$('lg1p'),$('lg1x'),function(){ return S.lg1; },function(v){ 
 resimAlan($('lg2'),$('lg2p'),$('lg2x'),function(){ return S.lg2; },function(v){ S.lg2=v; });
 var yenile=[];
 function sayacYaz(){ yenile.forEach(function(f){ f(); }); }
-[['uzman','Eğitmen (iş güvenliği uzmanı)'],['hekim','Eğitmen (işyeri hekimi)'],['isveren','İşveren / işveren vekili']].forEach(function(m){ var r=m[0], d=document.createElement('div'); d.style.cssText='border-top:1px solid #e2e8f0;margin-top:10px;padding-top:6px';
-  d.innerHTML='<label>'+m[1]+'</label><div class="row2"><select class="lsel"></select><div class="acts" style="margin-top:0"><button class="btn q lyeni" type="button">+ Yeni kişi</button><button class="btn q lsil" type="button">Sil</button></div></div><label>Ad soyad</label><input type="text" class="lad" autocomplete="off" placeholder="Ad Soyad"><label>İmza / kaşe görselleri (istediğiniz kadar)</label><input type="file" accept="image/*" multiple class="lf"><div class="thumbs" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"></div><p class="hint lsay"></p>';
-  $('imzalar').appendChild(d);
-  var sel=d.querySelector('.lsel'), t=d.querySelector('.lad'), th=d.querySelector('.thumbs'), f=d.querySelector('.lf'), sy=d.querySelector('.lsay');
+[['uzman','Eğitmen (iş güvenliği uzmanı)'],['hekim','Eğitmen (işyeri hekimi)'],['isveren','İşveren / işveren vekili']].forEach(function(m){ var r=m[0];
   function aktif(){ var i=S.sel[r]; return i>=0&&S.lib[r][i]?S.lib[r][i]:null; }
-  function esitle(){ var e=aktif(); S.im[r]=e?{ad:e.ad,imgs:e.imgs.slice()}:{ad:'',imgs:[]}; if(S.im[r].imgs.length) S.say[r]=(S.say[r]||0)%S.im[r].imgs.length; else S.say[r]=0; }
-  function adEt(e){ return (e.ad||'(adsız)')+(e.imgs.length?' · '+e.imgs.length+' görsel':''); }
-  function sayi(){ var n=S.im[r].imgs.length; sy.textContent=n>1?'Sıradaki belge '+(((S.say[r]||0)%n)+1)+'. görseli kullanacak. Birden fazla belge hazırlarken her belge sırayla bir sonraki görseli alır; görsel sayısı belgeden azsa başa dönülür.':(n===1?'Tek görsel yüklü, her belgede o kullanılır.':''); }
-  function ciz(){ sel.textContent=''; var o=document.createElement('option'); o.value='-1'; o.textContent='— imzasız / boş —'; sel.appendChild(o); S.lib[r].forEach(function(e,i){ var q=document.createElement('option'); q.value=i; q.textContent=adEt(e); sel.appendChild(q); }); sel.value=String(S.sel[r]);
-    var e=aktif(); t.value=e?e.ad:''; t.disabled=!e; f.disabled=!e; th.textContent='';
-    if(e) e.imgs.forEach(function(src,gi){ var w=document.createElement('div'); w.style.cssText='position:relative'; var im=document.createElement('img'); im.src=src; im.alt=''; im.style.cssText='max-height:52px;max-width:110px;border:1px dashed #94a3b8;border-radius:6px;background:#fff;display:block'; var b=document.createElement('button'); b.type='button'; b.textContent='×'; b.setAttribute('aria-label','Görseli kaldır'); b.style.cssText='position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;border:1px solid #94a3b8;background:#fff;cursor:pointer;line-height:1'; b.addEventListener('click',function(){ e.imgs.splice(gi,1); esitle(); ciz(); kaydet(); plan(); }); w.appendChild(im); w.appendChild(b); th.appendChild(w); });
-    sayi(); }
-  yenile.push(sayi);
-  sel.addEventListener('change',function(){ S.sel[r]=parseInt(sel.value,10); esitle(); ciz(); kaydet(); plan(); });
-  d.querySelector('.lyeni').addEventListener('click',function(){ S.lib[r].push({ad:'',imgs:[]}); S.sel[r]=S.lib[r].length-1; esitle(); ciz(); kaydet(); plan(); t.focus(); });
-  d.querySelector('.lsil').addEventListener('click',function(){ var e=aktif(); if(!e||!confirm('"'+(e.ad||'adsız')+'" kaydı silinsin mi?')) return; S.lib[r].splice(S.sel[r],1); S.sel[r]=S.lib[r].length?0:-1; esitle(); ciz(); kaydet(); plan(); });
-  t.addEventListener('input',function(){ var e=aktif(); if(!e) return; e.ad=t.value; esitle(); kaydet(); plan(); var o=sel.options[S.sel[r]+1]; if(o) o.textContent=adEt(e); });
-  f.addEventListener('change',async function(){ var files=Array.prototype.slice.call(f.files||[]); f.value=''; var e=aktif(); if(!files.length||!e) return; dur('Görseller yükleniyor…'); try{ for(var i=0;i<files.length;i++) e.imgs.push(await kucult(files[i],1400)); dur(''); esitle(); ciz(); kaydet(); plan(); }catch(er){ dur(er.message,'warn'); } });
-  esitle(); ciz(); });
+  function acik(e){ return e?e.imgs.filter(function(x){ return x.on; }).map(function(x){ return x.s; }):[]; }
+  function esitle(){ var e=aktif(); S.im[r]={ad:e?e.ad:'',imgs:(e&&S.imzali[r])?acik(e):[]}; var n=S.im[r].imgs.length; S.say[r]=n?(S.say[r]||0)%n:0; }
+  function adEt(e){ var a=acik(e).length; return (e.ad||'(adsız)')+' · '+a+'/'+e.imgs.length+' görsel'; }
+  /* kart satırı */
+  var row=document.createElement('div'); row.className='imzsat';
+  row.innerHTML='<label style="margin:0;display:flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" class="imz"> İmzalı</label><div class="ad"><b>'+m[1]+'</b><span class="ozet"></span></div><button class="btn" type="button">İmza / kaşe seç…</button>';
+  $('imzalar').appendChild(row);
+  var cb=row.querySelector('.imz'), oz=row.querySelector('.ozet'), bt=row.querySelector('button');
+  function ozet(){ var e=aktif(), n=S.im[r].imgs.length; cb.checked=!!S.imzali[r]; oz.textContent=e?((e.ad||'(adsız)')+(S.imzali[r]?(n?' · '+n+' görsel kullanılacak (sıradaki: '+(((S.say[r]||0)%n)+1)+')':' · görsel seçilmedi'):' · imzasız (alan boş kalır)')):'Kişi seçilmedi (ad ve imza boş)'; }
+  yenile.push(ozet);
+  cb.addEventListener('change',function(){ S.imzali[r]=cb.checked; esitle(); ozet(); kaydet(); plan(); });
+  /* pencere */
+  bt.addEventListener('click',function(){
+    var dlg=document.createElement('dialog'); dlg.innerHTML='<div class="dlg"><h3>'+m[1]+'</h3><div class="row2"><select class="lsel"></select><div class="acts" style="margin-top:0"><button class="btn q lyeni" type="button">+ Yeni kişi</button><button class="btn q lsil" type="button">Sil</button></div></div><label>Ad soyad</label><input type="text" class="lad" autocomplete="off" placeholder="Ad Soyad"><label>İmza / kaşe görselleri (istediğiniz kadar)</label><input type="file" accept="image/*" multiple class="lf"><div class="acts"><button class="btn q hep" type="button">Hepsini seç</button><button class="btn q hic" type="button">Hiçbirini seçme</button></div><div class="tg"></div><p class="hint lsay"></p><div class="acts"><button class="btn p kapat" type="button">Tamam</button></div></div>';
+    document.body.appendChild(dlg);
+    var sel=dlg.querySelector('.lsel'), t=dlg.querySelector('.lad'), tg=dlg.querySelector('.tg'), f=dlg.querySelector('.lf'), sy=dlg.querySelector('.lsay');
+    function ciz(){ sel.textContent=''; var o=document.createElement('option'); o.value='-1'; o.textContent='— kişi seçilmedi —'; sel.appendChild(o); S.lib[r].forEach(function(e,i){ var q=document.createElement('option'); q.value=i; q.textContent=adEt(e); sel.appendChild(q); }); sel.value=String(S.sel[r]);
+      var e=aktif(); t.value=e?e.ad:''; t.disabled=!e; f.disabled=!e; tg.textContent='';
+      if(e) e.imgs.forEach(function(x,gi){ var w=document.createElement('label'); w.className='th'+(x.on?'':' off'); w.style.cssText='margin:0;font-weight:400;position:relative'; var im=document.createElement('img'); im.src=x.s; im.alt=''; var c=document.createElement('input'); c.type='checkbox'; c.checked=x.on; c.addEventListener('change',function(){ x.on=c.checked; w.className='th'+(x.on?'':' off'); esitle(); ozet(); sayi(); var oo=sel.options[S.sel[r]+1]; if(oo) oo.textContent=adEt(e); kaydet(); plan(); }); var d=document.createElement('button'); d.type='button'; d.textContent='Kaldır'; d.className='btn q'; d.style.cssText='padding:2px 8px;font-size:.72rem;margin-left:6px'; d.addEventListener('click',function(ev){ ev.preventDefault(); e.imgs.splice(gi,1); esitle(); ciz(); ozet(); kaydet(); plan(); }); w.appendChild(im); w.appendChild(c); w.appendChild(document.createTextNode(' '+(gi+1))); w.appendChild(d); tg.appendChild(w); });
+      sayi(); }
+    function sayi(){ var n=S.im[r].imgs.length; sy.textContent=n>1?'İşaretli '+n+' görsel her belgede sırayla kullanılır (görsel sayısı belgeden azsa başa dönülür).':(n===1?'Tek görsel işaretli, her belgede o kullanılır.':(aktif()?'Hiç görsel işaretli değil.':'')); }
+    sel.addEventListener('change',function(){ S.sel[r]=parseInt(sel.value,10); S.say[r]=0; esitle(); ciz(); ozet(); kaydet(); plan(); });
+    dlg.querySelector('.lyeni').addEventListener('click',function(){ S.lib[r].push({ad:'',imgs:[]}); S.sel[r]=S.lib[r].length-1; esitle(); ciz(); ozet(); kaydet(); plan(); t.focus(); });
+    dlg.querySelector('.lsil').addEventListener('click',function(){ var e=aktif(); if(!e||!confirm('"'+(e.ad||'adsız')+'" kaydı silinsin mi?')) return; S.lib[r].splice(S.sel[r],1); S.sel[r]=S.lib[r].length?0:-1; esitle(); ciz(); ozet(); kaydet(); plan(); });
+    t.addEventListener('input',function(){ var e=aktif(); if(!e) return; e.ad=t.value; esitle(); ozet(); kaydet(); plan(); var o=sel.options[S.sel[r]+1]; if(o) o.textContent=adEt(e); });
+    f.addEventListener('change',async function(){ var files=Array.prototype.slice.call(f.files||[]); f.value=''; var e=aktif(); if(!files.length||!e) return; sy.textContent='Görseller yükleniyor…'; try{ for(var i=0;i<files.length;i++) e.imgs.push({s:await kucult(files[i],1400),on:true}); esitle(); ciz(); ozet(); kaydet(); plan(); }catch(er){ sy.textContent=er.message; } });
+    dlg.querySelector('.hep').addEventListener('click',function(){ var e=aktif(); if(!e) return; e.imgs.forEach(function(x){ x.on=true; }); esitle(); ciz(); ozet(); kaydet(); plan(); });
+    dlg.querySelector('.hic').addEventListener('click',function(){ var e=aktif(); if(!e) return; e.imgs.forEach(function(x){ x.on=false; }); esitle(); ciz(); ozet(); kaydet(); plan(); });
+    function kapat(){ dlg.close(); dlg.remove(); }
+    dlg.querySelector('.kapat').addEventListener('click',kapat); dlg.addEventListener('cancel',function(){ setTimeout(function(){ dlg.remove(); },0); });
+    ciz(); dlg.showModal(); });
+  esitle(); ozet(); });
 
 say(); btnYaz(); plan();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
