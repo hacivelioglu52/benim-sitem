@@ -153,11 +153,17 @@ function sigdr(c,s,im,box,multiply){ if(!im) return; var bw=box[2]-box[0], bh=bo
   c.save(); if(multiply) c.globalCompositeOperation='multiply'; c.imageSmoothingQuality='high'; c.drawImage(im,(box[0]+(bw-w)/2)*s,(box[1]+(bh-h)/2)*s,w*s,h*s); c.restore(); }
 function kutu(c,s,x,y,w,h,isaret){ c.save(); c.strokeStyle='#1f3a5f'; c.lineWidth=1.6*s; c.strokeRect(x*s,y*s,w*s,h*s); if(isaret){ c.strokeStyle='#000'; c.lineWidth=1.5*s; c.beginPath(); c.moveTo((x+2)*s,(y+h/2)*s); c.lineTo((x+w/2.4)*s,(y+h-2)*s); c.lineTo((x+w-2)*s,(y+2)*s); c.stroke(); } c.restore(); }
 
+/* Logo: boş kenarlar kırpılır, iki logo aynı kutuya (170x58 pt) sığdırılır, sol logo sola, sağ logo sağa yaslanır, dikeyde ortalanır */
+var trimC={};
+function kirp(im){ if(!im) return null; var key=im.src.length+':'+im.src.slice(-40); if(trimC[key]) return trimC[key]; var w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,600/Math.max(w,h)),cw=Math.max(1,Math.round(w*k)),ch=Math.max(1,Math.round(h*k)),cv=document.createElement('canvas'); cv.width=cw; cv.height=ch; var x=cv.getContext('2d'); x.drawImage(im,0,0,cw,ch);
+  var d=x.getImageData(0,0,cw,ch).data, x0=cw,y0=ch,x1=-1,y1=-1; for(var y=0;y<ch;y++) for(var xx=0;xx<cw;xx++){ var i=(y*cw+xx)*4, a=d[i+3], bos=a<20||(d[i]>240&&d[i+1]>240&&d[i+2]>240); if(!bos){ if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(y<y0)y0=y; if(y>y1)y1=y; } }
+  var r={cv:cv,x:0,y:0,w:cw,h:ch}; if(x1>=x0&&y1>=y0){ r.x=x0; r.y=y0; r.w=x1-x0+1; r.h=y1-y0+1; } trimC[key]=r; return r; }
+function logoCiz(c,s,im,yan){ var t=kirp(im); if(!t) return; var BW=170,BH=58,CY=80,k=Math.min(BW/t.w,BH/t.h), w=t.w*k, h=t.h*k, x=yan==='sol'?70:W-70-w, y=CY-h/2;
+  c.save(); c.imageSmoothingQuality='high'; c.drawImage(t.cv,t.x,t.y,t.w,t.h,x*s,y*s,w*s,h*s); c.restore(); }
 async function on(c,s,T){
   cerceve(c,s);
   var l1=await yuklImg(S.lg1), l2=await yuklImg(S.lg2);
-  sigdr(c,s,l1,[62,42,250,90],false);
-  if(l2) sigdr(c,s,l2,[640,42,779,90],false);
+  logoCiz(c,s,l1,'sol'); logoCiz(c,s,l2,'sag');
   yaz(c,s,'TEMEL İSG EĞİTİMİ BELGESİ',W/2,158,26,{b:1,al:'center',max:700});
   var RED='#c00000';
   yaz(c,s,'Katılımcının; Adı soyadı',50,193,12.5,{b:1,col:RED}); yaz(c,s,':',196,193,12.5,{b:1,col:RED}); yaz(c,s,T.ad,208,193,14,{b:1,max:560});
